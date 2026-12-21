@@ -32,6 +32,24 @@
     }
   }, true);
 
+  /* ============================================================
+     01 · 封面二维码放大：点二维码放大，再点任意处或 Esc 退出
+     ============================================================ */
+  (function initCoverZoom() {
+    const card = $('#cover-qr'), zoom = $('#qr-zoom');
+    if (!card || !zoom) return;
+    on(card.querySelector('svg'), 'click', function () { zoom.hidden = !zoom.hidden; });
+    on(zoom, 'click', function () { zoom.hidden = true; });
+    on(zoom.querySelector('.qr-zoom-close'), 'click', function () { zoom.hidden = true; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !zoom.hidden) {
+        zoom.hidden = true;
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+  })();
+
   /* data-go 统一跳转（runtime.js 监听 hashchange） */
   document.addEventListener('click', function (e) {
     const btn = e.target.closest ? e.target.closest('[data-go]') : null;
