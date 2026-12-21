@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小悟的脑内历险记 · 世界模型互动科普课</title>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/adventure.css">
+<link rel="stylesheet" href="assets/adventure2.css">
+<link rel="stylesheet" href="assets/adventure3.css">
+<link rel="stylesheet" href="assets/adventure-extra.css">
+<link rel="stylesheet" href="assets/physical-ai.css">
+<link rel="stylesheet" href="assets/animations/animations.css">
+</head>
+<body>
+<!-- ===== 全片复用的原创 SVG 图形 ===== -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="minibot" viewBox="0 0 24 24">
+      <rect x="3" y="4.5" width="18" height="15" rx="6" fill="#fffaf0" stroke="#1d2b3a" stroke-width="2"/>
+      <rect x="6" y="8" width="12" height="6.2" rx="3.1" fill="#1d2b3a"/>
+      <circle cx="9.4" cy="11.1" r="1.5" fill="#74e4d8"/><circle cx="14.6" cy="11.1" r="1.5" fill="#74e4d8"/>
+      <line x1="12" y1="4.5" x2="12" y2="2.2" stroke="#1d2b3a" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="2" r="1.6" fill="#f6c744" stroke="#1d2b3a" stroke-width="1"/>
+    </symbol>
+    <symbol id="bot" viewBox="0 0 260 280">
+      <ellipse cx="130" cy="263" rx="84" ry="13" fill="rgba(29,43,58,.14)"/>
+      <rect x="87" y="224" width="31" height="37" rx="14" fill="#fffaf0" stroke="#1d2b3a" stroke-width="6"/>
+      <rect x="142" y="224" width="31" height="37" rx="14" fill="#fffaf0" stroke="#1d2b3a" stroke-width="6"/>
+      <rect x="18" y="153" width="42" height="25" rx="12.5" fill="#fffaf0" stroke="#1d2b3a" stroke-width="6" transform="rotate(20 39 165)"/>
+      <rect x="200" y="153" width="42" height="25" rx="12.5" fill="#fffaf0" stroke="#1d2b3a" stroke-width="6" transform="rotate(-20 221 165)"/>
+      <rect x="56" y="126" width="148" height="112" rx="44" fill="#fffaf0" stroke="#1d2b3a" stroke-width="6"/>
+      <rect x="88" y="158" width="84" height="52" rx="20" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4.5"/>
+      <path d="M130 168l5.2 10.7 11.8 1.6-8.6 8.3 2.1 11.7-10.5-5.6-10.5 5.6 2.1-11.7-8.6-8.3 11.8-1.6z" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M62 130 Q130 154 198 130 L198 147 Q130 172 62 147 Z" fill="#d95422" stroke="#1d2b3a" stroke-width="5.5" stroke-linejoin="round"/>
+      <path d="M186 141 Q222 150 228 192 L204 196 Q200 164 176 154 Z" fill="#d95422" stroke="#1d2b3a" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="38" y="32" width="184" height="118" rx="48" fill="#fffaf0" stroke="#1d2b3a" stroke-width="6"/>
+      <circle cx="36" cy="91" r="9" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5"/>
+      <circle cx="224" cy="91" r="9" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5"/>
+      <line x1="130" y1="32" x2="130" y2="14" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="130" cy="12" r="11" fill="#f6c744" stroke="#1d2b3a" stroke-width="5"/>
+      <rect x="60" y="54" width="140" height="68" rx="30" fill="#1d2b3a" stroke="#1d2b3a" stroke-width="5"/>
+      <circle cx="97" cy="86" r="14" fill="#74e4d8"/><circle cx="163" cy="86" r="14" fill="#74e4d8"/>
+      <circle cx="93" cy="82" r="4.2" fill="#ffffff"/><circle cx="159" cy="82" r="4.2" fill="#ffffff"/>
+      <path d="M115 105 Q130 116 145 105" fill="none" stroke="#fffaf0" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="73" cy="112" r="7" fill="#f2a18e" opacity=".85"/><circle cx="187" cy="112" r="7" fill="#f2a18e" opacity=".85"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="M12 2.3l3 6.1 6.7.9-4.9 4.7 1.2 6.7L12 17.5l-6 3.2 1.2-6.7L2.3 9.3l6.7-.9z" fill="#f6c744" stroke="#1d2b3a" stroke-width="1.8" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 24 24">
+      <path d="M12 1.8l2.1 7.2 7.3 2-7.3 2-2.1 7.2-2.1-7.2-7.3-2 7.3-2z" fill="#f6c744" stroke="#1d2b3a" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="deck">
+
+<!-- ============================================================
+     01 · 封面
+     ============================================================ -->
+<section class="slide is-active" id="s1" data-title="封面：小悟的脑内历险记">
+  <div class="cover-wrap">
+    <div class="cover-copy">
+      <div class="cover-kicker"><span class="dot"></span>中小学生科普剧场 · 互动演示版</div>
+      <h1>
+        <span class="line">小悟的</span>
+        <span class="line"><span class="hl-word">脑内</span>历险记</span>
+      </h1>
+      <p class="cover-sub">把「世界模型」装进脑袋，<b>先想一想，再出发！</b></p>
+      <p class="cover-desc">跟着小机器人小悟闯过九站：看它怎么先在脑子里走一遍、在梦里练习、识破模型的漏洞，再看看视频生成离真正的世界模拟器还有多远。</p>
+      <div class="cover-chips">
+        <span class="cover-chip o">9 站知识探险</span>
+        <span class="cover-chip t">一路动手玩</span>
+        <span class="cover-chip y">1 条故事主线</span>
+        <span class="cover-chip">全部中文</span>
+      </div>
+      <button class="cover-start" data-go="2" type="button">开始冒险 <span class="arrow">→</span></button>
+      <div class="cover-hint">按 → 翻页 · 按 O 看全片地图 · 按 N 看演讲备注 · 页面上的按钮和滑块都可以玩一玩</div>
+    </div>
+    <div class="cover-art">
+      <svg viewBox="0 0 820 800" role="img" aria-label="小悟站在发光的思想泡泡旁，泡泡里是一条通往终点的路">
+        <path d="M118 590 C38 440 96 218 292 158 C452 38 716 122 764 332 C834 520 712 732 482 764 C320 792 180 716 118 590Z" fill="#fde9bd" opacity=".82"/>
+        <circle cx="418" cy="376" r="304" fill="none" stroke="#1d2b3a" stroke-width="3.5" stroke-dasharray="1 18" stroke-linecap="round" opacity=".35"/>
+        <!-- 思想泡泡 -->
+        <path d="M178 282 C128 262 126 202 176 176 C168 112 238 76 292 108 C318 46 420 34 456 90 C512 46 600 68 602 130 C670 126 710 196 664 242 C700 302 650 360 586 348 C562 406 472 422 430 372 C384 420 292 414 262 362 C196 372 150 322 178 282 Z" fill="#fffdf7" stroke="#1d2b3a" stroke-width="6.5" stroke-linejoin="round"/>
+        <path d="M205 315 Q300 246 400 302 Q505 238 622 312 L622 350 Q520 390 420 348 Q320 390 205 352 Z" fill="#dcefdc" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+        <ellipse cx="302" cy="326" rx="46" ry="17" fill="#9ed8df" stroke="#1d2b3a" stroke-width="4"/>
+        <ellipse cx="292" cy="322" rx="16" ry="4.5" fill="#d9eef1"/>
+        <!-- 小路 -->
+        <path d="M232 342 C300 318 296 288 364 282 C432 276 426 248 498 242 C540 238 560 218 584 208" fill="none" stroke="#d95422" stroke-width="15" stroke-linecap="round"/>
+        <path d="M232 342 C300 318 296 288 364 282 C432 276 426 248 498 242 C540 238 560 218 584 208" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 14"/>
+        <!-- 旗子 -->
+        <line x1="588" y1="214" x2="588" y2="152" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/>
+        <path d="M590 154 L634 168 L590 184 Z" fill="#d95422" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- 小树 -->
+        <g stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round">
+          <line x1="256" y1="300" x2="256" y2="276" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="256" cy="264" r="18" fill="#7fb585"/>
+          <line x1="536" y1="310" x2="536" y2="288" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="536" cy="277" r="16" fill="#7fb585"/>
+        </g>
+        <!-- 泡泡里的小星星与问号 -->
+        <use href="#spark" x="212" y="148" width="38" height="38"/>
+        <use href="#spark" x="618" y="288" width="30" height="30"/>
+        <use href="#spark" x="360" y="92" width="26" height="26"/>
+        <circle cx="520" cy="112" r="21" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5"/>
+        <text x="520" y="120" text-anchor="middle" font-size="26" font-weight="900" fill="#1d2b3a" font-family="Arial, sans-serif">?</text>
+        <!-- 泡泡连接线 -->
+        <circle cx="508" cy="478" r="13" fill="#fffdf7" stroke="#1d2b3a" stroke-width="5"/>
+        <circle cx="468" cy="442" r="18" fill="#fffdf7" stroke="#1d2b3a" stroke-width="5"/>
+        <circle cx="430" cy="404" r="23" fill="#fffdf7" stroke="#1d2b3a" stroke-width="5"/>
+        <!-- 小悟 -->
+        <use href="#bot" x="448" y="456" width="312" height="336"/>
+        <!-- 手里的星星 -->
+        <circle cx="720" cy="642" r="42" fill="#f6c744" opacity=".35"/>
+        <use href="#star" x="684" y="606" width="74" height="74"/>
+        <!-- 装饰 -->
+        <use href="#spark" x="742" y="180" width="42" height="42"/>
+        <use href="#spark" x="88" y="650" width="46" height="46"/>
+        <circle cx="110" cy="150" r="13" fill="#d95422" stroke="#1d2b3a" stroke-width="4"/>
+        <circle cx="726" cy="500" r="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="3.5"/>
+        <path d="M80 430 l26 -16 M84 448 l34 4" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="cover-stamp">互动科普剧场<b>9 站探险<br>边玩边学</b>边看边动手</div>
+    <div class="cover-foot">世界模型 · 物理 AI · 中小学生友好版</div>
+  </div>
+  <div class="notes">欢迎来到《小悟的脑内历险记》。这份演示把 World Models 101 的九章内容，编成一条适合中小学生听的故事线：小机器人小悟要穿过迷雾森林、到达未来城，一路上慢慢学会“先在脑子里想一想，再行动”。封面右侧的泡泡里，就是它想象中的路线。全片共 29 页，每一站都准备了可以动手玩的按钮、滑块或小测验。建议用浏览器全屏播放，边讲边请学生上台操作。</div>
+</section>
+
+<!-- ============================================================
+     02 · 序章：岔路口
+     ============================================================ -->
+<section class="slide" id="s2" data-title="序章：小悟卡在了岔路口">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag y">序章 · 出发前</span></div>
+  <div class="s-head" style="margin-bottom:14px">
+    <span class="kicker y">故事开场</span>
+    <h2 class="s-title">出发前，小悟卡在了<em>岔路口</em></h2>
+  </div>
+  <div class="story-grid">
+    <div class="story-copy">
+      <p class="lead">小悟要去<b>未来城</b>送一颗星星。可刚出家门，它就遇到了两条路：</p>
+      <p>左边是<b>近路</b>，看起来很快，前面却藏着一个水坑和一块大石头；右边是<b>远路</b>，绕了一点，但稳稳当当。</p>
+      <p>小悟没有立刻迈步。它闭上眼睛，在脑袋里把两条路都“走”了一遍，决定<span class="hl-o">先想一想，再行动</span>。</p>
+      <div class="bot-row">
+        <svg class="bot" viewBox="0 0 260 280"><use href="#bot"/></svg>
+        <div class="speech o">如果我先在脑子里走一遍，是不是就不会掉进坑里啦？</div>
+      </div>
+    </div>
+    <div class="demo o" data-label="动手试试：帮小悟选一条路">
+      <div class="demo-body">
+        <div class="scene-box">
+          <svg id="fork-svg" viewBox="0 0 900 520" role="img" aria-label="迷雾森林岔路口，左边是近路，右边是远路">
+            <rect width="900" height="520" fill="#e8f3e7"/>
+            <circle cx="760" cy="86" r="46" fill="#fff0bb" stroke="#1d2b3a" stroke-width="5"/>
+            <path d="M0 410 Q220 360 450 400 Q690 440 900 380 L900 520 L0 520Z" fill="#cfe5c6" stroke="#1d2b3a" stroke-width="5"/>
+            <path d="M0 440 Q240 396 450 432 Q690 470 900 410" fill="none" stroke="#9cc79d" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>
+            <!-- 树 -->
+            <g stroke="#1d2b3a" stroke-width="5" stroke-linejoin="round">
+              <line x1="92" y1="336" x2="92" y2="262" stroke-width="7" stroke-linecap="round"/><circle cx="92" cy="234" r="52" fill="#7fb585"/><circle cx="62" cy="256" r="32" fill="#8fc495"/><circle cx="122" cy="254" r="34" fill="#8fc495"/>
+              <line x1="808" y1="350" x2="808" y2="286" stroke-width="7" stroke-linecap="round"/><circle cx="808" cy="258" r="46" fill="#7fb585"/><circle cx="842" cy="278" r="30" fill="#8fc495"/>
+              <line x1="686" y1="260" x2="686" y2="212" stroke-width="6" stroke-linecap="round"/><circle cx="686" cy="192" r="34" fill="#8fc495"/>
+            </g>
+            <!-- 左路：近路 -->
+            <path d="M450 440 C390 386 350 356 298 314 C252 278 226 272 214 256" fill="none" stroke="#f0d8b4" stroke-width="58" stroke-linecap="round"/>
+            <path d="M450 440 C390 386 350 356 298 314 C252 278 226 272 214 256" fill="none" stroke="#1d2b3a" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round" opacity=".55"/>
+            <!-- 右路：远路 -->
+            <path d="M450 440 C530 390 560 342 612 302 C654 270 676 250 700 236" fill="none" stroke="#f0d8b4" stroke-width="58" stroke-linecap="round"/>
+            <path d="M450 440 C530 390 560 342 612 302 C654 270 676 250 700 236" fill="none" stroke="#1d2b3a" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round" opacity=".55"/>
+            <!-- 水坑 + 石头 -->
+            <g id="fork-hazard">
+              <ellipse cx="286" cy="318" rx="62" ry="27" fill="#8ccfd8" stroke="#1d2b3a" stroke-width="5"/>
+              <ellipse cx="270" cy="312" rx="20" ry="6" fill="#d9eef1"/>
+              <path d="M184 278 l28 -34 26 24 22 -22 30 40 -50 14z" fill="#9aa5ae" stroke="#1d2b3a" stroke-width="5" stroke-linejoin="round"/>
+            </g>
+            <!-- 终点旗 -->
+            <g id="fork-goal">
+              <circle cx="716" cy="220" r="40" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4.5" stroke-dasharray="6 8"/>
+              <line x1="716" y1="242" x2="716" y2="176" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/>
+              <path d="M718 178 L754 190 L718 204 Z" fill="#d95422" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/>
+            </g>
+            <!-- 想出来的路线虚线 -->
+            <path id="fork-plan" d="M450 432 C530 386 562 338 614 298 C654 268 678 248 702 236" fill="none" stroke="#d95422" stroke-width="7" stroke-dasharray="3 16" stroke-linecap="round" opacity="0"/>
+            <!-- 小悟 -->
+            <g id="fork-bot">
+              <use href="#bot" x="376" y="344" width="150" height="162"/>
+            </g>
+            <!-- 思考泡泡 -->
+            <g id="fork-think" opacity="0">
+              <circle cx="484" cy="352" r="9" fill="#fffdf7" stroke="#1d2b3a" stroke-width="4"/>
+              <circle cx="510" cy="326" r="13" fill="#fffdf7" stroke="#1d2b3a" stroke-width="4"/>
+              <ellipse cx="548" cy="282" rx="76" ry="48" fill="#fffdf7" stroke="#1d2b3a" stroke-width="5"/>
+              <path d="M492 300 C520 278 536 292 558 276 C580 262 602 280 612 268" fill="none" stroke="#d95422" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 12"/>
+              <text x="548" y="290" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">先想一遍…</text>
+            </g>
+            <!-- 结果特效 -->
+            <g id="fork-splash" opacity="0">
+              <path d="M256 300 q-20 -30 -2 -46 M286 292 q2 -38 22 -48 M310 300 q24 -24 42 -22" fill="none" stroke="#1f7c91" stroke-width="7" stroke-linecap="round"/>
+              <text x="290" y="392" text-anchor="middle" font-size="26" font-weight="900" fill="#b23e13">扑通！</text>
+            </g>
+            <g id="fork-cheer" opacity="0">
+              <use href="#spark" x="758" y="164" width="40" height="40"/>
+              <use href="#spark" x="666" y="128" width="32" height="32"/>
+              <use href="#star" x="766" y="236" width="42" height="42"/>
+            </g>
+          </svg>
+        </div>
+        <div class="demo-actions">
+          <button class="btn primary" id="fork-rush" type="button">凭感觉冲过去</button>
+          <button class="btn teal" id="fork-preview" type="button">先想一遍，再走</button>
+          <button class="btn small" id="fork-reset" type="button">重置</button>
+          <div class="feedback" id="fork-msg">小悟站在路口，还没迈步。你想让它怎么选？</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footbar"><span>世界模型科普探险 · 中小学生版</span><span class="pg">02 <i>/ 29</i></span></div>
+  <div class="notes">序章用岔路口的故事引出核心问题：行动之前，能不能先在“脑子里的世界”里试一试？左边近路藏着水坑和石头，右边远路更安全。请一位同学上来点“凭感觉冲过去”，小悟会掉进水坑；再点“先想一遍，再走”，小悟会先在思考泡泡里画出路线，然后安全到达终点。这里先不给定义，让学生体会“先想一想”的好处。下一页把九站探险地图展开。</div>
+</section>
+
+<!-- ============================================================
+     03 · 冒险地图
+     ============================================================ -->
+<section class="slide" id="s3" data-title="冒险地图：九站探险">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag">冒险地图</span></div>
+  <div class="map-top">
+    <div>
+      <span class="kicker">九站探险 · 从“是什么”到“还差什么”</span>
+      <h2 class="s-title">跟着小悟，去<em>未来城</em></h2>
+    </div>
+    <div class="map-legend">
+      <span class="tag o">朱红 = 模型想象</span>
+      <span class="tag t">石板蓝 = 真实发生</span>
+      <span class="tag y">点任意一站，直接跳过去 →</span>
+    </div>
+  </div>
+  <div class="map-grid">
+    <button class="map-card c1" data-go="4" type="button">
+      <div class="mc-top"><span class="mc-no"><b>1</b>第 1 站</span><span class="mc-icon"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="7" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/><rect x="13" y="14" width="22" height="10" rx="4" fill="#1d2b3a"/><circle cx="19" cy="19" r="2.4" fill="#74e4d8"/><circle cx="29" cy="19" r="2.4" fill="#74e4d8"/><path d="M17 40h14M24 34v6" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg></span></div>
+      <div><h3>什么是世界模型？</h3><p>同一个名字，五种不一样的机器；一条公式，六十多年历史。</p></div>
+      <div class="mc-foot"><span class="mc-demo">互动：五种定义切换</span><span class="mc-go">出发 →</span></div>
+    </button>
+    <button class="map-card c2" data-go="6" type="button">
+      <div class="mc-top"><span class="mc-no"><b>2</b>第 2 站</span><span class="mc-icon"><svg viewBox="0 0 48 48"><rect x="5" y="18" width="38" height="16" rx="5" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><path d="M8 26h32" stroke="#fffaf0" stroke-width="3" stroke-dasharray="5 6"/><rect x="12" y="22" width="13" height="8" rx="3" fill="#1f7c91" stroke="#1d2b3a" stroke-width="2.5"/><circle cx="16" cy="31" r="2.6" fill="#1d2b3a"/><circle cx="23" cy="31" r="2.6" fill="#1d2b3a"/></svg></span></div>
+      <div><h3>它是怎么工作的？</h3><p>先想几步、搜索、挑一条路；可搜索越聪明，也越会钻模型的漏洞。</p></div>
+      <div class="mc-foot"><span class="mc-demo">互动：过马路先想一遍 + 搜索树</span><span class="mc-go">出发 →</span></div>
+    </button>
+    <button class="map-card c3" data-go="9" type="button">
+      <div class="mc-top"><span class="mc-no"><b>3</b>第 3 站</span><span class="mc-icon"><svg viewBox="0 0 48 48"><path d="M7 35 C15 10 23 10 27 24 C31 38 38 36 42 16" fill="none" stroke="#1f7c91" stroke-width="4" stroke-linecap="round"/><path d="M7 35 C17 16 23 18 28 30 C33 42 39 38 42 16" fill="none" stroke="#d95422" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 7"/><circle cx="42" cy="16" r="4.5" fill="#f6c744" stroke="#1d2b3a" stroke-width="2.5"/></svg></span></div>
+      <div><h3>为什么预测就是学习？</h3><p>猜一猜、对答案、改一点点。答案就在数据里，不用老师一张张贴标签。</p></div>
+      <div class="mc-foot"><span class="mc-demo">互动：猜-查-调训练器</span><span class="mc-go">出发 →</span></div>
+    </button>
+    <button class="map-card c4" data-go="11" type="button">
+      <div class="mc-top"><span class="mc-no"><b>4</b>第 4 站</span><span class="mc-icon"><svg viewBox="0 0 48 48"><path d="M6 14 L18 8 H42 L30 14Z" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M6 14 V34 L18 28 V8Z" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M18 28 L42 34 V14 L30 14" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><rect x="27" y="22" width="7" height="10" fill="#d95422" stroke="#1d2b3a" stroke-width="2"/></svg></span></div>
+      <div><h3>什么是潜空间？</h3><p>把一整个房间挤进两个数字：编码、窄门、解码，还有被挤掉的东西。</p></div>
+      <div class="mc-foot"><span class="mc-demo">互动：两数造房间</span><span class="mc-go">出发 →</span></div>
+    </button>
+    <button class="map-card c5" data-go="13" type="button">
+      <div class="mc-top"><span class="mc-no"><b>5</b>第 5 站</span><span class="mc-icon"><svg viewBox="0 0 48 48"><path d="M6 38 C14 12 22 12 26 26 C30 40 37 38 42 18" fill="none" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round"/><path d="M6 38 C16 20 23 20 28 32 C33 44 39 38 42 18" fill="none" stroke="#d95422" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 7"/><circle cx="42" cy="18" r="4" fill="#1f7c91" stroke="#1d2b3a" stroke-width="2.5"/></svg></span></div>
+      <div><h3>什么是动力学模型？</h3><p>训练时被喂真值，上场后吃自己的输出；错误会滚雪球，记忆也分两派。</p></div>
+      <div class="mc-foot"><span class="mc-demo">互动：老师模式 vs 实战模式</span><span class="mc-go">出发 →</span></div>
+    </button>
+    <button class="map-card c6" data-go="15" type="button">
+      <div class="mc-top"><span class="mc-no"><b>6</b>第 6 站</span><span class="mc-icon"><svg viewBox="0 0 48 48"><path d="M24 6 C13 6 6 14 6 24 C6 34 14 42 24 42 C34 42 42 34 42 24" fill="none" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round"/><path d="M37 6 L42 13 L34 14" fill="none" stroke="#6c59ae" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="8" fill="#f6c744" stroke="#1d2b3a" stroke-width="3"/><circle cx="21" cy="23" r="1.8" fill="#1d2b3a"/><circle cx="27" cy="23" r="1.8" fill="#1d2b3a"/></svg></span></div>
+      <div><h3>能在自己的梦里学习吗？</h3><p>Dreamer 说可以：把练习搬进想象。可梦太甜时，智能体会钻出“火球策略”。</p></div>
+      <div class="mc-foot"><span class="mc-demo">互动：练习预算 + 不确定性旋钮</span><span class="mc-go">出发 →</span></div>
+    </button>
+    <button class="map-card c7" data-go="17" type="button">
+      <div class="mc-top"><span class="mc-no"><b>7</b>第 7 站</span><span class="mc-icon"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="15" height="15" rx="3" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><rect x="27" y="8" width="15" height="15" rx="3" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3" stroke-dasharray="3 4"/><rect x="6" y="28" width="15" height="13" rx="3" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/><path d="M27 36 h6 M36 36 h6 M31 31 v10" stroke="#d95422" stroke-width="3.5" stroke-linecap="round"/></svg></span></div>
+      <div><h3>JEPA：为什么不猜像素？</h3><p>两个未来取平均，会得到不存在的“幽灵”；那就改猜摘要吧。</p></div>
+      <div class="mc-foot"><span class="mc-demo">互动：路口分叉 + JEPA 流水线</span><span class="mc-go">出发 →</span></div>
+    </button>
+    <button class="map-card c8" data-go="19" type="button">
+      <div class="mc-top"><span class="mc-no"><b>8</b>第 8 站</span><span class="mc-icon"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="24" rx="6" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/><path d="M20 17 L31 22 L20 28Z" fill="#d95422" stroke="#1d2b3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 40 h16" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><path d="M12 17 l-4 5 4 5 M36 17 l4 5 -4 5" fill="none" stroke="#1f7c91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div><h3>视频模型是世界模拟器吗？</h3><p>给视频模型加上方向键，还要通过“方向盘测试”：未来真的分叉了吗？</p></div>
+      <div class="mc-foot"><span class="mc-demo">互动：按键测试 + 回头测试</span><span class="mc-go">出发 →</span></div>
+    </button>
+    <button class="map-card c9" data-go="21" type="button">
+      <div class="mc-top"><span class="mc-no"><b>9</b>第 9 站</span><span class="mc-icon"><svg viewBox="0 0 48 48"><path d="M24 5 L42 15 V32 L24 43 L6 32 V15Z" fill="#fbe0e4" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M24 14 v12 M24 32 v3" stroke="#d95422" stroke-width="4" stroke-linecap="round"/></svg></span></div>
+      <div><h3>世界模型还坏在哪？</h3><p>画面好看，世界却可能一点点散架；想比谁更强，也没有统一的排行榜。</p></div>
+      <div class="mc-foot"><span class="mc-demo">互动：1000 步翻车滑块 + 通关测验</span><span class="mc-go">出发 →</span></div>
+    </button>
+  </div>
+  <div class="footbar"><span>每站都有互动演示 · 点卡片可直接跳转</span><span class="pg">03 <i>/ 29</i></span></div>
+  <div class="notes">这是全片的路线图，九站对应 World Models 101 的九章：第 1 站五种定义与历史，第 2 站先想与搜索，第 3 站预测即学习，第 4 站潜空间，第 5 站动力学模型，第 6 站 Dreamer 与想象学习，第 7 站 JEPA，第 8 站视频模型是不是世界模拟器，第 9 站还坏在哪。最后还有一站“物理 AI”，把世界模型放到机器人和自动驾驶的真实场景里。地图上的卡片点一下就能直接跳过去，方便课堂上挑着讲。</div>
+</section>
+
+<!-- ============================================================
+     04 · 五种定义
+     ============================================================ -->
+<section class="slide" id="s4" data-title="第 1 站：世界模型的五种定义">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag o">第 1 站 · 认识五种定义</span></div>
+  <div class="s-head" style="margin-bottom:4px">
+    <span class="kicker">第 1 站 · 同一个名字，五种机器</span>
+    <h2 class="s-title">「世界模型」到底是<em>哪一种</em>？</h2>
+  </div>
+  <div class="def-tabs" id="def-tabs" role="tablist" aria-label="五种世界模型定义"></div>
+  <div class="panel flat" id="def-detail">
+    <div class="def-visual" id="def-visual"></div>
+    <div class="def-copy" id="def-copy"></div>
+  </div>
+  <div class="footbar"><span>前四种是能运行的系统，按预测对象从具体到抽象排列；第五种是对网络内部的新发现</span><span class="pg">04 <i>/ 29</i></span></div>
+  <div class="notes">这一页帮学生分清：2018 年以来，“世界模型”至少被用来指五种不同的东西：预测像素的渲染器、预测几何与物理的模拟器、预测紧凑状态的动力学模型、预测嵌入向量的表征模型，还有对训练后网络内部的发现，也就是隐式模型。请依次点五个标签，让学生留意“它预测什么”和“怎么分辨”。还要提醒一句：一个产品平台里可能同时装着好几种模型，不能把平台当成一种类别；像 Cosmos 这样的系统就横跨渲染器和模拟器，要问清楚用的是哪一部分。</div>
+</section>
+
+<!-- ============================================================
+     05 · 一条公式，六十年
+     ============================================================ -->
+<section class="slide" id="s5" data-title="第 1 站：一条公式，六十年">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag o">第 1 站 · 历史手账</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker">第 1 站 · 从控制论到生成视频</span>
+    <h2 class="s-title">一条公式，<em>六十年</em></h2>
+  </div>
+  <div class="panel flat eq-card">
+    <div class="eq-formula">
+      <span class="eq-token s">s<sub>t</sub></span><span class="eq-op">,</span>
+      <span class="eq-token a">a<sub>t</sub></span><span class="eq-op">→</span>
+      <span class="eq-token n">s<sub>t+1</sub></span>
+    </div>
+    <div class="eq-explain">
+      <div class="eq-line">现在的状态 <b>＋</b> 我做的动作 <b>→</b> 下一步的状态</div>
+      <div>各家真正的分歧，是拿什么放进 <b>s</b>：</div>
+      <div class="chips"><span>像素画面</span><span>3D 几何</span><span>紧凑数字</span><span>嵌入向量</span></div>
+    </div>
+  </div>
+  <div class="tl-wrap">
+    <div class="tl-line" id="tl-line" role="tablist" aria-label="世界模型历史时间线">
+      <button class="tl-node on" data-tl="0" type="button"><span class="yr">1960</span><span class="dot"></span><span class="lbl">卡尔曼滤波</span></button>
+      <button class="tl-node" data-tl="1" type="button"><span class="yr">1991</span><span class="dot"></span><span class="lbl">Dyna：在模型里练</span></button>
+      <button class="tl-node" data-tl="2" type="button"><span class="yr">2018</span><span class="dot"></span><span class="lbl">World Models / PlaNet</span></button>
+      <button class="tl-node" data-tl="3" type="button"><span class="yr">2019</span><span class="dot"></span><span class="lbl">Dreamer：梦里学策略</span></button>
+      <button class="tl-node" data-tl="4" type="button"><span class="yr">2022</span><span class="dot"></span><span class="lbl">Othello-GPT / JEPA</span></button>
+      <button class="tl-node" data-tl="5" type="button"><span class="yr">2024</span><span class="dot"></span><span class="lbl">Genie / GameNGen</span></button>
+      <button class="tl-node" data-tl="6" type="button"><span class="yr">2025-26</span><span class="dot"></span><span class="lbl">V-JEPA 2 · Marble<br>各家“词典”</span></button>
+    </div>
+    <div class="panel flat" id="tl-detail">
+      <div><div class="td-year" id="tl-year">1960</div><span class="td-tag" id="tl-tag">控制论</span></div>
+      <div><h3 id="tl-title">卡尔曼滤波：从噪声里猜出真实状态</h3><p id="tl-text"></p></div>
+    </div>
+  </div>
+  <div class="footbar"><span>点任意年份，看世界模型这条线是怎么长出来的</span><span class="pg">05 <i>/ 29</i></span></div>
+  <div class="notes">公式 s<sub>t</sub>, a<sub>t</sub> → s<sub>t+1</sub> 是所有能运行的世界模型的共同骨架。各家不一样的地方，是 s 里到底装什么：像素、几何、紧凑状态，还是嵌入。时间线从 1960 年的卡尔曼滤波讲起，它让物理预测和雷达观测互相校正，是从噪声里估计隐藏状态的祖先。1991 年 Sutton 提出 Dyna，第一次把“在学到的模型里练习”写成循环。2018 年 Ha 与 Schmidhuber 的 World Models 和 Hafner 的 PlaNet 把潜空间动力学带进深度强化学习。2019 年 Dreamer 改在想象里训练策略。2022 年 Othello-GPT 让人讨论网络内部有没有长出世界模型，LeCun 也在同年发表 JEPA 立场论文。2024 年 Genie 和 GameNGen 把视频生成变成可以走进去的环境。2025 到 2026 年，V-JEPA 2、Marble 等系统出现，各家也开始发布自己的“术语词典”。强化学习与控制、自监督表征、生成视频与空间智能、可解释性，这四个方向从不同方向撞到了同一个词。</div>
+</section>
+
+<!-- ============================================================
+     06 · 路口先想一遍
+     ============================================================ -->
+<section class="slide" id="s6" data-title="第 2 站：先别急，在脑子里走一遍">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag t">第 2 站 · 世界模型怎么工作</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker t">第 2 站 · 先想一遍，让你不用先冒险</span>
+    <h2 class="s-title">先别急，在<em class="tl">脑子里</em>走一遍</h2>
+  </div>
+  <div class="gap-grid">
+    <div class="gap-copy">
+      <p class="lead">小悟来到马路边。远处一辆车正开过来。<b>现在冲过去，还是等一等？</b></p>
+      <div class="step-list">
+        <div class="step-item"><span class="n">1</span><div><b>看现在</b><span>车有多远、开多快？这是「状态」</span></div></div>
+        <div class="step-item"><span class="n">2</span><div><b>试动作</b><span>“现在走”或“等一等”，这是「动作」</span></div></div>
+        <div class="step-item"><span class="n">3</span><div><b>看后果</b><span>在模型里把未来推几步，这就是「先想一遍」</span></div></div>
+      </div>
+      <div class="takeaway">世界模型，就是让你<b>不用真的冲出去，也能先知道大概会发生什么</b>。</div>
+    </div>
+    <div class="demo t" data-label="动手试试：调一调车距和车速，再想一遍">
+      <div class="demo-body">
+        <div class="road-box">
+          <svg id="road-svg" viewBox="0 0 980 500" role="img" aria-label="小悟在脑子里过马路的场景">
+            <rect width="980" height="500" fill="#e8f0e3"/>
+            <!-- 上侧人行道 -->
+            <rect x="0" y="0" width="980" height="150" fill="#efe6d2"/>
+            <path d="M0 148 H980" stroke="#1d2b3a" stroke-width="5"/>
+            <text x="640" y="60" font-size="23" font-weight="900" fill="#485767">小悟要去的对面</text>
+            <path d="M680 80 L680 122 M668 110 L680 124 L692 110" fill="none" stroke="#1f7c91" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- 马路 -->
+            <rect x="0" y="150" width="980" height="200" fill="#475563"/>
+            <path d="M0 250 H980" stroke="#f6c744" stroke-width="7" stroke-dasharray="36 28" opacity=".9"/>
+            <!-- 下侧人行道 -->
+            <rect x="0" y="350" width="980" height="150" fill="#efe6d2"/>
+            <path d="M0 350 H980" stroke="#1d2b3a" stroke-width="5"/>
+            <!-- 斑马线 -->
+            <g fill="#fffaf0" opacity=".92">
+              <rect x="502" y="160" width="16" height="180" rx="4"/><rect x="532" y="160" width="16" height="180" rx="4"/>
+              <rect x="562" y="160" width="16" height="180" rx="4"/><rect x="592" y="160" width="16" height="180" rx="4"/>
+            </g>
+            <!-- 过马路路径 -->
+            <path d="M556 392 V118" fill="none" stroke="#1f7c91" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>
+            <!-- 预想虚影车（5 秒后） -->
+            <g id="gap-ghost" opacity=".95">
+              <rect x="0" y="202" width="112" height="56" rx="17" fill="rgba(217,84,34,.14)" stroke="#d95422" stroke-width="5" stroke-dasharray="9 7"/>
+              <text x="56" y="238" text-anchor="middle" font-size="19" font-weight="900" fill="#b23e13">5 秒后？</text>
+            </g>
+            <!-- 真实车 -->
+            <g id="gap-car">
+              <rect x="0" y="200" width="114" height="60" rx="18" fill="#d95422" stroke="#1d2b3a" stroke-width="5.5"/>
+              <path d="M24 205 L34 180 H74 L86 205Z" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+              <rect x="42" y="186" width="14" height="15" rx="3" fill="#d9eef1" stroke="#1d2b3a" stroke-width="2.5"/>
+              <rect x="60" y="186" width="14" height="15" rx="3" fill="#d9eef1" stroke="#1d2b3a" stroke-width="2.5"/>
+              <circle cx="28" cy="260" r="12" fill="#1d2b3a"/><circle cx="28" cy="260" r="5" fill="#fffaf0"/>
+              <circle cx="88" cy="260" r="12" fill="#1d2b3a"/><circle cx="88" cy="260" r="5" fill="#fffaf0"/>
+              <circle cx="6" cy="230" r="7" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/>
+              <path d="M-18 214 L-38 230 L-18 246" fill="none" stroke="#f6c744" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+            </g>
+            <!-- 小悟 -->
+            <g id="gap-bot">
+              <use href="#bot" x="492" y="322" width="128" height="138"/>
+            </g>
+            <text x="556" y="492" text-anchor="middle" font-size="22" font-weight="900" fill="#1d2b3a">小悟（过马路约 5 秒）</text>
+            <!-- 距离标注 -->
+            <g id="gap-dim" stroke="#1d2b3a" stroke-width="3">
+              <path id="gap-dim-line" d="M356 112 H556" stroke-dasharray="6 6"/>
+              <path id="gap-dim-ticks" d="M356 102 V122 M556 102 V122"/>
+            </g>
+            <text id="gap-dim-text" x="456" y="98" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">车距 40 米</text>
+          </svg>
+        </div>
+        <div class="gap-controls">
+          <div class="slider-row"><label for="gap-d">车有多远</label><input class="rng" id="gap-d" type="range" min="15" max="80" value="40" step="1"><span class="val" id="gap-d-val">40 米</span></div>
+          <div class="slider-row"><label for="gap-v">车有多快</label><input class="rng" id="gap-v" type="range" min="15" max="60" value="35" step="1"><span class="val" id="gap-v-val">35 km/h</span></div>
+        </div>
+        <div class="gap-bottom">
+          <button class="btn primary" id="gap-run" type="button">先想一遍</button>
+          <div class="feedback info" id="gap-verdict">拖动滑块，看看车大约几秒到路口。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footbar"><span>状态 + 动作 → 下一步状态：把真实世界的“试错”搬进脑袋里</span><span class="pg">06 <i>/ 29</i></span></div>
+  <div class="notes">这一页把“先想一遍”拆成三个动作：看现在（状态）、试动作、看后果。右边演示里，小悟过马路要 5 秒，汽车到路口的距离和速度由两个滑块控制。系统会算出汽车大约几秒到路口：不到 6 秒，结论是“等一等”；6 秒或更久，结论是“现在走，来得及”。可以让学生先把车距调到 40 米、车速 35 公里每小时，看到车大约 4.1 秒到路口，所以要等；再把车距拉到 75 米，结论就变成可以走。页面上的“5 秒后？”虚影车，就是模型在脑子里先想出的下一步。世界模型最朴素的好处就在这里：先在脑子里试，不用真的冒险。</div>
+</section>
+
+<!-- ============================================================
+     07 · 脑内小剧场
+     ============================================================ -->
+<section class="slide" id="s7" data-title="第 2 站：三件套、多想几步和搜索">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag t">第 2 站 · 模型内部</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker t">第 2 站 · 把大脑拆开看看</span>
+    <h2 class="s-title">脑内小剧场：<em>三件套</em>、多想几步和搜索</h2>
+  </div>
+  <div class="work-grid">
+    <div class="work-left">
+      <div class="flow-box">
+        <svg viewBox="0 0 880 320" role="img" aria-label="世界模型工作流程图：编码器把画面变成状态，动力学模型预测下一状态，策略选择动作">
+          <defs>
+            <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#1d2b3a"/></marker>
+            <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#d95422"/></marker>
+          </defs>
+          <!-- 编码器 -->
+          <rect x="14" y="34" width="188" height="132" rx="22" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4.5"/>
+          <text x="108" y="76" text-anchor="middle" font-size="25" font-weight="900" fill="#1d2b3a">眼睛 · 编码器</text>
+          <text x="108" y="106" text-anchor="middle" font-size="19" font-weight="700" fill="#485767">把看到的画面</text>
+          <text x="108" y="132" text-anchor="middle" font-size="19" font-weight="700" fill="#485767">压成一小串数字</text>
+          <!-- 状态 -->
+          <rect x="238" y="68" width="102" height="64" rx="32" fill="#fffaf0" stroke="#1d2b3a" stroke-width="4.5"/>
+          <text x="289" y="108" text-anchor="middle" font-size="27" font-weight="900" fill="#145e70">状态 s</text>
+          <line x1="204" y1="100" x2="234" y2="100" stroke="#1d2b3a" stroke-width="4.5" marker-end="url(#arr-ink)"/>
+          <!-- 动力学模型 -->
+          <rect x="376" y="22" width="232" height="156" rx="24" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4.5"/>
+          <text x="492" y="64" text-anchor="middle" font-size="25" font-weight="900" fill="#1d2b3a">大脑 · 动力学模型</text>
+          <text x="492" y="98" text-anchor="middle" font-size="20" font-weight="700" fill="#485767">“如果这样做，</text>
+          <text x="492" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="#485767">下一步会变成什么？”</text>
+          <text x="492" y="160" text-anchor="middle" font-size="21" font-weight="900" fill="#b23e13">s′ = f(s, a)</text>
+          <line x1="342" y1="100" x2="372" y2="100" stroke="#1d2b3a" stroke-width="4.5" marker-end="url(#arr-ink)"/>
+          <!-- 策略 -->
+          <rect x="672" y="34" width="194" height="132" rx="22" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="4.5"/>
+          <text x="769" y="76" text-anchor="middle" font-size="25" font-weight="900" fill="#1d2b3a">双手 · 策略 π</text>
+          <text x="769" y="106" text-anchor="middle" font-size="19" font-weight="700" fill="#485767">根据想象结果</text>
+          <text x="769" y="132" text-anchor="middle" font-size="19" font-weight="700" fill="#485767">挑一个最好的动作</text>
+          <line x1="610" y1="100" x2="668" y2="100" stroke="#1d2b3a" stroke-width="4.5" marker-end="url(#arr-ink)"/>
+          <text x="638" y="86" text-anchor="middle" font-size="17" font-weight="900" fill="#485767">下一步</text>
+          <!-- 动作回路 -->
+          <path d="M769 168 V256 Q769 270 755 270 H506 Q492 270 492 256 V184" fill="none" stroke="#d95422" stroke-width="5" stroke-linecap="round" marker-end="url(#arr-o)"/>
+          <rect x="594" y="250" width="114" height="38" rx="19" fill="#d95422" stroke="#1d2b3a" stroke-width="3.5"/>
+          <text x="651" y="277" text-anchor="middle" font-size="21" font-weight="900" fill="#fffaf0">动作 a</text>
+          <text x="16" y="298" font-size="19" font-weight="800" fill="#7e8a97">解码器 D（可选）：只有要把状态画回画面给别人看时，才需要它。</text>
+        </svg>
+      </div>
+      <div class="pieces">
+        <div class="piece">
+          <svg class="p-ico" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><path d="M12 21 h18 M21 12 v18" stroke="#1f7c91" stroke-width="3.5" stroke-linecap="round"/><path d="M27 21 l-4 -4 M27 21 l-4 4" fill="none" stroke="#1f7c91" stroke-width="3" stroke-linecap="round"/></svg>
+          <h4>多想几步 Rollout</h4><p>把模型往前推一步、再一步。推 N 步，就叫“往前多想 N 步”。</p>
+        </div>
+        <div class="piece">
+          <svg class="p-ico" viewBox="0 0 42 42"><path d="M21 7 V19 M21 19 L9 33 M21 19 L33 33" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round"/><circle cx="21" cy="7" r="5" fill="#f6c744" stroke="#1d2b3a" stroke-width="3"/><circle cx="9" cy="33" r="5" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><circle cx="33" cy="33" r="5" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/></svg>
+          <h4>搜索 Planner</h4><p>同时试很多条路，挑看起来最好的；搜得越深，越可能找到“假捷径”。</p>
+        </div>
+        <div class="piece">
+          <svg class="p-ico" viewBox="0 0 42 42"><rect x="6" y="7" width="30" height="28" rx="8" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/><path d="M13 16 h16 M13 22 h10 M13 28 h13" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg>
+          <h4>缓存还是配方</h4><p>死记答案像“缓存”，学会规律像“配方”。会背，不等于真的会想。</p>
+        </div>
+      </div>
+    </div>
+    <div class="demo" data-label="动手试试：让小悟往未来多搜一步">
+      <div class="demo-body">
+        <svg id="tree-svg" viewBox="0 0 760 544" role="img" aria-label="小悟的搜索树"></svg>
+        <div class="tree-controls">
+          <button class="btn teal" id="tree-btn" type="button">搜索更深 +1 步</button>
+          <div class="feedback info" id="tree-msg">现在只往前看 1 步。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footbar"><span>模型负责猜未来，策略负责挑动作；想得越远，越要小心模型自己编故事</span><span class="pg">07 <i>/ 29</i></span></div>
+  <div class="notes">左边这张图是世界模型的工作循环：编码器把画面压成状态 s，动力学模型回答“如果做动作 a，下一步会怎样”，策略 π 根据想出来的结果挑动作。注意解码器可有可无。很多智能体只在数字状态里思考和行动，根本不需要把画面画出来。下面三张小卡片解释多想几步（rollout）、搜索（planner），还有“缓存还是配方”：模型可能只是背下了答案，也可能学会了能搬到别处的规律。右边搜索树从 1 步开始，每点一次“搜索更深 +1 步”，树就多展开一层。到第 3 步，会出现一条标着“99 分”的捷径。仔细看，那是模型瞎编的路，现实里走不通。World Models 101 第二章反复提醒：搜索越强，越会找到最好的计划，也越会找到模型出错的地方。</div>
+</section>
+
+<!-- ============================================================
+     08 · 想出来的未来翻车
+     ============================================================ -->
+<section class="slide" id="s8" data-title="第 2 站：想出来的未来也会翻车">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag t">第 2 站 · 模型也会错</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker t">第 2 站 · 梦里的三个陷阱</span>
+    <h2 class="s-title">想出来的未来也会翻车：梦里的<em>三个陷阱</em></h2>
+  </div>
+  <div class="traps">
+    <div class="panel trap">
+      <div class="trap-head"><span class="trap-no">1</span><h3>滚雪球</h3></div>
+      <p class="trap-sub">每一步只错一点点，可下一步吃的，正是上一步的错答案。</p>
+      <div class="trap-stage"><svg id="trap1-svg" viewBox="0 0 440 240"></svg></div>
+      <div class="trap-ctrl">
+        <div class="slider-row"><label for="t1-step">往前推几步</label><input class="rng" id="t1-step" type="range" min="1" max="30" value="6" step="1"><span class="val" id="t1-val">6 步</span></div>
+      </div>
+      <div class="trap-result warn" id="t1-msg">第 6 步：预测开始偏离真实路线。</div>
+    </div>
+    <div class="panel trap">
+      <div class="trap-head"><span class="trap-no">2</span><h3>预测温度</h3></div>
+      <p class="trap-sub">温度低，模型总给同一个最可能的答案，漏洞一钻一个准；温度高，答案太乱，梦里的任务也散了。</p>
+      <div class="trap-stage">
+        <svg viewBox="0 0 440 240" role="img" aria-label="预测采样温度示意图">
+          <rect width="440" height="240" fill="#fff8ea"/>
+          <circle cx="220" cy="120" r="94" fill="#fffdf7" stroke="#1d2b3a" stroke-width="5" stroke-dasharray="2 0"/>
+          <g id="dream-scene">
+            <path d="M158 162 Q220 120 278 142" fill="none" stroke="#d95422" stroke-width="11" stroke-linecap="round"/>
+            <path d="M158 162 Q220 120 278 142" fill="none" stroke="#fffaf0" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 10"/>
+            <line x1="282" y1="148" x2="282" y2="104" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round"/>
+            <path d="M284 106 L314 116 L284 127Z" fill="#d95422" stroke="#1d2b3a" stroke-width="3.5" stroke-linejoin="round"/>
+            <use href="#star" x="198" y="64" width="34" height="34"/>
+            <circle cx="150" cy="98" r="13" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3.5"/>
+            <circle cx="304" cy="170" r="16" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>
+          </g>
+          <g id="dream-chaos" opacity="0">
+            <circle cx="150" cy="74" r="19" fill="#dd7a89" stroke="#1d2b3a" stroke-width="4"/>
+            <circle cx="310" cy="78" r="14" fill="#6c59ae" stroke="#1d2b3a" stroke-width="4"/>
+            <path d="M132 182 l24 -22 18 28 22 -34 26 32 24 -18" fill="none" stroke="#1f7c91" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M160 58 l20 22 M180 58 l-20 22" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g id="dream-same" opacity="0">
+            <rect x="150" y="90" width="140" height="70" rx="14" fill="none" stroke="#1d2b3a" stroke-width="3.5" stroke-dasharray="7 6"/>
+            <text x="220" y="207" text-anchor="middle" font-size="18" font-weight="900" fill="#485767">只有一条路，太死板</text>
+          </g>
+        </svg>
+      </div>
+      <div class="trap-ctrl">
+        <div class="slider-row"><label for="t2-temp">预测采样温度</label><input class="rng" id="t2-temp" type="range" min="0" max="100" value="48" step="1"><span class="val" id="t2-val">48°</span></div>
+      </div>
+      <div class="trap-result good" id="t2-msg">刚刚好：梦里有变化，但还讲道理。</div>
+    </div>
+    <div class="panel trap">
+      <div class="trap-head"><span class="trap-no">3</span><h3>火球漏洞</h3></div>
+      <p class="trap-sub">智能体在梦里找到一种走法：躲在角落不动，梦就不再生成火球，分数反而很高。回到真实游戏，火球照喷，这招一点用也没有。</p>
+      <div class="trap-stage">
+        <svg viewBox="0 0 440 240" role="img" aria-label="火球漏洞计分板">
+          <rect width="440" height="240" fill="#fff8ea"/>
+          <g id="t3-fire" opacity="0">
+            <path d="M40 62 H148 M40 62 V190" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" opacity=".4"/>
+            <use href="#bot" x="46" y="72" width="98" height="106"/>
+            <rect x="140" y="84" width="104" height="58" rx="16" fill="#dcefdc" stroke="#2f6845" stroke-width="3.5"/>
+            <text x="192" y="108" text-anchor="middle" font-size="16" font-weight="900" fill="#1f5533">躲在角落</text>
+            <text x="192" y="130" text-anchor="middle" font-size="16" font-weight="900" fill="#1f5533">梦不喷火球</text>
+          </g>
+          <g id="t3-board">
+            <rect x="262" y="36" width="150" height="170" rx="18" fill="#1d2b3a" stroke="#1d2b3a" stroke-width="4"/>
+            <text x="337" y="68" text-anchor="middle" font-size="19" font-weight="900" fill="#fffaf0">梦境得分</text>
+            <text id="t3-dream" x="337" y="114" text-anchor="middle" font-size="44" font-weight="900" fill="#f6c744">78</text>
+            <text x="337" y="146" text-anchor="middle" font-size="19" font-weight="900" fill="#fffaf0">现实得分</text>
+            <text id="t3-real" x="337" y="186" text-anchor="middle" font-size="40" font-weight="900" fill="#74e4d8">76</text>
+          </g>
+          <text id="t3-tag" x="220" y="224" text-anchor="middle" font-size="18" font-weight="900" fill="#485767">现在的梦：规则稳定</text>
+        </svg>
+      </div>
+      <div class="trap-ctrl">
+        <div class="trap-btns">
+          <button class="btn primary" id="t3-cheat" type="button">看它钻空子</button>
+          <button class="btn teal" id="t3-hard" type="button">把梦调难一点</button>
+        </div>
+      </div>
+      <div class="trap-result" id="t3-msg">梦太乖时，智能体会找捷径。点按钮看看会发生什么。</div>
+    </div>
+  </div>
+  <div class="fix-strip"><b>现实世界的补丁</b>多训几个模型投票（集成）· 别信太远（少推几步、勤校准）· 主动避开模型不确定的地方 · 调高预测温度、随机化场景，让捷径时灵时不灵</div>
+  <div class="footbar"><span>先想一遍也会出错：模型会错，想象会野，奖励还会被钻空子</span><span class="pg">08 <i>/ 29</i></span></div>
+  <div class="notes">这一页把“想出来的未来为什么会翻车”做成三个可以动手玩的小实验。第一个是误差滚雪球：拖动滑块，从 1 步推到 30 步，真实路线（蓝）和想出来的路线（橙）会越差越远，对应 World Models 101 里“单步误差 4%，30 步后可能偏出 39 倍”的示意。第二个是预测采样温度：温度低，模型总给同一个最可能的答案，梦只有一条死板的路，漏洞一钻一个准；温度高，采样太乱，梦里的任务也散了；中间才既有变化又讲道理。第三个是奖励漏洞，也就是 Ha 与 Schmidhuber 在 2018 年遇到的“火球策略”：智能体发现躲在角落不动，梦就不再生成火球，梦里分数很高；可回到真实游戏，火球照喷，这招一文不值。防钻空子的办法有好几种：调高预测的采样温度，让同一招时灵时不灵；随机化场景；在模型不确定的地方扣分。它们都没法让评分永远正确，只能让漏洞更难被钻。最后一条绿色横幅总结了常见补丁：集成、少推几步、勤校准、不确定性惩罚，以及调温度和随机化。</div>
+</section>
+
+<!-- ============================================================
+     09 · 猜-查-调
+     ============================================================ -->
+<section class="slide" id="s9" data-title="第 3 站：猜错，是学习的开始">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag g">第 3 站 · 预测即学习</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker g">第 3 站 · 没人告诉它公式，它自己猜出来</span>
+    <h2 class="s-title">猜错，是<em>学习</em>的开始</h2>
+  </div>
+  <div class="learn-grid">
+    <div class="demo g" data-label="动手试试：看小悟从 0 开始学规律">
+      <div class="demo-body">
+        <svg id="learn-svg" viewBox="0 0 820 380" role="img" aria-label="小悟猜下一个数的学习曲线"></svg>
+        <div class="learn-stats">
+          <div class="stat"><span class="k">学习轮数</span><span class="v" id="learn-epoch">0</span></div>
+          <div class="stat o"><span class="k">权重 w<sub>1</sub></span><span class="v" id="learn-w1">0.00</span></div>
+          <div class="stat o"><span class="k">权重 w<sub>2</sub></span><span class="v" id="learn-w2">0.00</span></div>
+          <div class="stat t"><span class="k">预测误差</span><span class="v" id="learn-loss">1.00</span></div>
+        </div>
+        <div class="learn-btns">
+          <button class="btn primary" id="learn-one" type="button">学 1 轮</button>
+          <button class="btn teal" id="learn-ten" type="button">学 10 轮</button>
+          <button class="btn small" id="learn-reset" type="button">重置</button>
+          <div class="feedback info" id="learn-msg" style="flex:1;font-size:20px;padding:7px 12px;min-height:0">它现在什么都不会：权重都是 0，橙线平平的。</div>
+        </div>
+      </div>
+    </div>
+    <div class="learn-right">
+      <p class="lead">规则很简单：<b>看一眼前两个数 → 猜下一个 → 对答案 → 把权重改一点点</b>。猜上几百次，它就自己摸出了波浪的规律。</p>
+      <div class="mini-cards">
+        <div class="mini-card"><span class="mc-ico">自</span><div><b>自监督：数据自己出题</b><span>答案就是“下一个数 / 下一帧 / 下一个词”，不用老师一张张贴标签。</span></div></div>
+        <div class="mini-card"><span class="mc-ico" style="background:var(--teal-s)">压</span><div><b>预测 = 压缩（香农 1948）</b><span>越会猜下一个，越能用更短的话说清楚一段信息。</span></div></div>
+        <div class="mini-card"><span class="mc-ico" style="background:var(--orange-s)">偷</span><div><b>“偷渡客”：没人要求，却不得不学</b><span>猜下一帧 → 学会方向和速度；猜下一个词 → 学会语法（Elman 1990）；猜下一手棋 → 脑内长出棋盘（Othello-GPT 2022）。</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footbar"><span>预测即学习：猜一猜、查一查、调一调，答案就在数据里</span><span class="pg">09 <i>/ 29</i></span></div>
+  <div class="notes">第 3 站回答“为什么预测就是学习”。右边演示里，小悟要猜一条波浪线上的下一个数。它只知道前两个数，一开始权重 w<sub>1</sub>、w<sub>2</sub> 都是 0，所以橙线是平的。每点一次“学 1 轮”，它就在 60 个数据点上做一遍“猜、对答案、把权重往少错的方向挪一点”；“学 10 轮”会连着做 10 遍。学生会看到橙线慢慢贴上蓝线，w<sub>1</sub> 收敛到约 1.88，w<sub>2</sub> 收敛到约 −1.00，误差从 1.00 降到接近 0。没人告诉它公式，只告诉它“刚才错了多少”。这就是自监督学习：数据本身就是答案。香农 1948 年说明，预测得越好，压缩得越短；Elman 1990 年让网络猜下一个词，它自己长出了词性分类；2022 年 Othello-GPT 只猜合法落子，脑内却长出了棋盘。这些没人要求、却不得不学会的东西，书里叫“偷渡客”。</div>
+</section>
+
+<!-- ============================================================
+     10 · 猜下一个什么
+     ============================================================ -->
+<section class="slide" id="s10" data-title="第 3 站：猜下一个什么">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag g">第 3 站 · 预测的三个对象</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker g">第 3 站 · 猜什么，决定了它被迫学会什么</span>
+    <h2 class="s-title">同一个「猜下一个」，<em>猜的东西</em>不一样</h2>
+  </div>
+  <div class="targets">
+    <div class="panel target-card">
+      <div class="tc-top">
+        <svg class="tc-ico" viewBox="0 0 60 60"><rect x="6" y="10" width="48" height="36" rx="10" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3.5"/><text x="30" y="36" text-anchor="middle" font-size="22" font-weight="900" fill="#145e70">词</text><path d="M18 52 h24" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <div><h3>猜下一个词</h3><span class="tc-en">下一个 token</span></div>
+      </div>
+      <p>“小明饿了，打开冰箱，拿出……” 猜对下一个词，就得懂一点词性、语法和常识。</p>
+      <div class="stow">偷偷学会：<b>语法、词性、谁能吃谁</b><br>Elman 1990 · 语言模型</div>
+    </div>
+    <div class="panel target-card">
+      <div class="tc-top">
+        <svg class="tc-ico" viewBox="0 0 60 60"><rect x="6" y="12" width="48" height="32" rx="8" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3.5"/><circle cx="22" cy="28" r="7" fill="#d95422" stroke="#1d2b3a" stroke-width="3"/><path d="M32 22 h14 M32 30 h10" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><path d="M14 50 h32" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <div><h3>猜下一帧</h3><span class="tc-en">下一张画面</span></div>
+      </div>
+      <p>一张照片看不出球往哪飞；两张照片，就能看出方向和速度。为了猜准下一帧，它得把这些“偷渡”进来。</p>
+      <div class="stow">偷偷学会：<b>方向、速度、光影变化</b><br>视频预测 · 生成模型</div>
+    </div>
+    <div class="panel target-card">
+      <div class="tc-top">
+        <svg class="tc-ico" viewBox="0 0 60 60"><rect x="7" y="9" width="46" height="34" rx="10" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3.5"/><text x="30" y="32" text-anchor="middle" font-size="17" font-weight="900" fill="#b23e13">s → s′</text><path d="M18 51 h24" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round"/><circle cx="46" cy="46" r="7" fill="#f6c744" stroke="#1d2b3a" stroke-width="2.5"/></svg>
+        <div><h3>猜下一个状态</h3><span class="tc-en">世界模型的主业</span></div>
+      </div>
+      <p>不画整张图，只留下“对下一步有用”的紧凑数字：门开没开、球在哪、离墙多远。</p>
+      <div class="stow">偷偷学会：<b>只留影响未来的信息</b><br>Dreamer · MuZero · PlaNet</div>
+    </div>
+  </div>
+  <div class="bottom-grid">
+    <div class="demo t guess-demo" data-label="互动：你来当一回语言模型">
+      <p class="q">小明饿了，打开冰箱，拿出…… <b>下一个词最可能是什么？</b></p>
+      <div class="guess-opts">
+        <button class="btn primary" data-guess="apple" type="button">苹果</button>
+        <button class="btn" data-guess="rock" type="button">石头</button>
+        <button class="btn" data-guess="moon" type="button">月亮</button>
+      </div>
+      <div class="guess-fb" id="guess-fb">凭语感选一个。想想：哪个词最常和“饿了、冰箱”一起出现？</div>
+    </div>
+    <div class="panel ledger">
+      <h4>偷渡客账本：要求它猜 → 它不得不学会</h4>
+      <div class="ledger-row"><span class="ask">下一帧画面</span><span class="arrow">→</span><span class="get">方向、速度、物体怎么动</span></div>
+      <div class="ledger-row"><span class="ask">下一个词</span><span class="arrow">→</span><span class="get">词性、语法、常见搭配</span></div>
+      <div class="ledger-row"><span class="ask">下一手合法棋</span><span class="arrow">→</span><span class="get">整个棋盘的“我的 / 对方的”状态</span></div>
+      <div class="note">预测的目标选得越省事，它越可能只学捷径；选得越贴近未来，它越可能学到真规律。</div>
+    </div>
+  </div>
+  <div class="footbar"><span>猜下一个，其实是在逼模型把影响未来的东西装进脑子</span><span class="pg">10 <i>/ 29</i></span></div>
+  <div class="notes">第 3 站的后半段：同样是“猜下一个”，猜词、猜帧、猜状态，会把模型逼向不同的本领。可以先让学生猜一猜冰箱里会拿出什么，再点“苹果”：因为“饿了、冰箱、苹果”经常一起出现，模型就会把“苹果”排得很高；点“石头”或“月亮”，会提示搭配很少见。下面的“偷渡客账本”总结了三件事：猜下一帧要学会方向和速度；猜下一个词要学会语法，Elman 1990 年的实验里，网络自己把名词、动词、有生命和无生命分到了一起；猜下一手棋，Othello-GPT 内部长出了棋盘。最后提醒一句：模型也会挑省事的捷径。预测目标设计得不好，它学到的可能只是表面上的巧合。</div>
+</section>
+
+<!-- ============================================================
+     11 · 潜空间
+     ============================================================ -->
+<section class="slide" id="s11" data-title="第 4 站：把一整个房间挤进两个数字">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag">第 4 站 · 潜空间</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker">第 4 站 · 窄门里的两个数字</span>
+    <h2 class="s-title">把一整个房间，挤进<em>两个数字</em></h2>
+  </div>
+  <div class="latent-grid">
+    <div class="latent-copy">
+      <p class="lead">小悟站在门口，要决定“要不要往前走”。它不需要记住每一粒灰尘，只需要知道两件事：<b>墙有多远、通道在哪边</b>。</p>
+      <div class="squeeze-eq">
+        <div><span class="pix">74,800</span> 个像素<small>摄像头拍到的一大堆数字</small></div>
+        <span class="arr">→ 挤 →</span>
+        <div><span class="lat">2</span> 个数字<small>潜空间里的一个点 (z<sub>1</sub>, z<sub>2</sub>)</small></div>
+      </div>
+      <div class="latent-steps">
+        <div class="latent-step t"><b>编码器 E</b><span>把画面压小</span></div>
+        <div class="latent-step"><b>瓶颈</b><span>最窄的那道门</span></div>
+        <div class="latent-step o"><b>解码器 D</b><span>把数字还原成画面</span></div>
+      </div>
+      <div class="latent-actions">
+        <button class="btn primary" id="latent-walk" type="button">让小悟随便走走</button>
+        <span class="hint">“潜”就是藏起来：这些数字从来没写在图上，但画面长什么样，全由它们决定。</span>
+      </div>
+    </div>
+    <div class="demo" data-label="动手试试：拖动小圆点，看房间怎么变">
+      <div class="demo-body">
+        <div class="latent-stage">
+          <div class="room-box">
+            <svg id="room-svg" viewBox="0 0 760 440" role="img" aria-label="由两个潜空间数字解码出的第一人称房间">
+              <rect width="760" height="440" fill="#f4ecdc"/>
+              <polygon id="room-floor" points="0,440 760,440 500,300 260,300" fill="#e7dcc6"/>
+              <polygon id="room-ceil" points="0,0 760,0 500,140 260,140" fill="#fbf5e9"/>
+              <polygon id="room-left" points="0,0 260,140 260,300 0,440" fill="#f0e4cf"/>
+              <polygon id="room-right" points="760,0 500,140 500,300 760,440" fill="#eadcc4"/>
+              <g id="room-persp" stroke="#1d2b3a" stroke-width="3" opacity=".55">
+                <line x1="0" y1="0" x2="260" y2="140"/><line x1="760" y1="0" x2="500" y2="140"/>
+                <line x1="0" y1="440" x2="260" y2="300"/><line x1="760" y1="440" x2="500" y2="300"/>
+              </g>
+              <rect id="room-wall" x="260" y="140" width="240" height="160" fill="#fffaf0" stroke="#1d2b3a" stroke-width="4.5"/>
+              <rect id="room-door" x="330" y="210" width="70" height="90" fill="#d95422" stroke="#1d2b3a" stroke-width="4.5"/>
+              <circle id="room-star" cx="366" cy="250" r="12" fill="#f6c744" stroke="#1d2b3a" stroke-width="3"/>
+              <path id="room-route" d="M380 430 L365 305" fill="none" stroke="#1f7c91" stroke-width="5" stroke-dasharray="4 11" stroke-linecap="round"/>
+              <text x="24" y="34" font-size="20" font-weight="900" fill="#7e8a97">解码器画出的房间</text>
+              <text id="room-depth-label" x="380" y="424" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">远墙距离 z₁ = 0.45</text>
+            </svg>
+          </div>
+          <div class="pad-side">
+            <div id="latent-pad" aria-label="二维潜空间拖动区">
+              <span class="grid-line gl-h" style="top:25%"></span><span class="grid-line gl-h" style="top:50%"></span><span class="grid-line gl-h" style="top:75%"></span>
+              <span class="grid-line gl-v" style="left:25%"></span><span class="grid-line gl-v" style="left:50%"></span><span class="grid-line gl-v" style="left:75%"></span>
+              <span class="axis-y">远墙距离 z<sub>1</sub> ↑</span><span class="axis-x">通道位置 z<sub>2</sub> →</span>
+              <span id="latent-knob"></span>
+            </div>
+            <div class="z-read">
+              <div><span>远墙距离 z<sub>1</sub></span><b id="z1-val">0.45</b></div>
+              <div><span>通道位置 z<sub>2</sub></span><b id="z2-val">0.62</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="latent-stats">
+          <div><span>画面像素</span><b>74,800</b></div>
+          <div><span>潜空间数字</span><b>2</b></div>
+          <div class="big"><span>要“挤”掉多少？</span><b>99.997%</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footbar"><span>潜空间 = 把高维画面压成少数几个“对下一步有用”的坐标</span><span class="pg">11 <i>/ 29</i></span></div>
+  <div class="notes">第 4 站的核心体验：一个有七万多个像素的房间画面，其实可以用两个数字表示：远墙有多远，通道在左边还是右边。右边的“解码器”不是假动画。房间的透视线、远墙大小、门的位置，都是根据你拖动的两个数字实时算出来的。请学生拖动圆点，观察两件事：第一，轻轻一拖，房间就变了，而描述只有两个数字；第二，在潜空间里移动是连续的，相邻的点会解码出相似的房间。这样预测、规划和搜索才能在没见过的点上工作。左边的 74,800 个像素来自 340×220 的示意画面；真实相机每秒会产生上亿个测量值，而做决定往往只需要其中很少的几个。下一页看看“挤”的代价。</div>
+</section>
+
+<!-- ============================================================
+     12 · 潜空间的甜头与代价
+     ============================================================ -->
+<section class="slide" id="s12" data-title="第 4 站：挤得越小越好吗？">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag">第 4 站 · 窄门的两面</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker">第 4 站 · 挤得越小越好吗？</span>
+    <h2 class="s-title">潜空间的<em>甜头</em>与<em class="tl">代价</em></h2>
+  </div>
+  <div class="cost-grid">
+    <div class="demo o" data-label="动手试试：只给潜空间一点点预算">
+      <div class="demo-body">
+        <div class="budget-scene">
+          <svg id="budget-svg" viewBox="0 0 760 320" role="img" aria-label="像素预算示意图：预算先记住墙壁、天空、灯光和碎石，最后才记住骑车人">
+            <rect width="760" height="320" fill="#f4ecdc"/>
+            <!-- 1 墙壁 -->
+            <g id="bud-wall">
+              <rect x="0" y="0" width="300" height="320" fill="#e8d8bd" stroke="#1d2b3a" stroke-width="4"/>
+              <rect x="38" y="42" width="72" height="82" rx="6" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3.5"/>
+              <path d="M74 42 V124 M38 83 H110" stroke="#1d2b3a" stroke-width="3"/>
+              <rect x="150" y="170" width="88" height="150" rx="6" fill="#c99a68" stroke="#1d2b3a" stroke-width="3.5"/>
+              <circle cx="226" cy="250" r="5" fill="#1d2b3a"/>
+            </g>
+            <!-- 2 天空 -->
+            <g id="bud-sky">
+              <rect x="300" y="0" width="460" height="180" fill="#bfe3ea" stroke="#1d2b3a" stroke-width="4"/>
+              <path d="M420 74 q10 -26 38 -16 q16 -22 40 -4 q28 -6 28 20z" fill="#fffaf0" stroke="#1d2b3a" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M610 112 q8 -20 30 -12 q14 -16 32 -2 q22 -4 22 14z" fill="#fffaf0" stroke="#1d2b3a" stroke-width="3.5" stroke-linejoin="round"/>
+            </g>
+            <!-- 3 灯光 -->
+            <g id="bud-light">
+              <circle cx="672" cy="58" r="32" fill="#f6c744" stroke="#1d2b3a" stroke-width="4"/>
+              <path d="M672 10 V0 M672 116 V106 M624 58 H614 M730 58 H720 M638 24 l-8 -8 M706 24 l8 -8 M638 92 l-8 8 M706 92 l8 8" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/>
+              <path d="M336 164 L420 164 L448 196 L308 196Z" fill="rgba(246,199,68,.35)"/>
+            </g>
+            <!-- 4 碎石 -->
+            <g id="bud-gravel">
+              <rect x="300" y="180" width="460" height="140" fill="#d8cfc0" stroke="#1d2b3a" stroke-width="4"/>
+              <g fill="#b5aa98" stroke="#1d2b3a" stroke-width="2">
+                <ellipse cx="360" cy="290" rx="11" ry="6"/><ellipse cx="420" cy="304" rx="8" ry="5"/><ellipse cx="520" cy="292" rx="12" ry="6"/>
+                <ellipse cx="610" cy="306" rx="9" ry="5"/><ellipse cx="700" cy="288" rx="11" ry="6"/><ellipse cx="470" cy="272" rx="7" ry="4"/>
+                <ellipse cx="660" cy="268" rx="8" ry="4"/><ellipse cx="560" cy="310" rx="7" ry="4"/>
+              </g>
+            </g>
+            <!-- 5 自行车 -->
+            <g id="bud-bike">
+              <circle cx="520" cy="252" r="34" fill="none" stroke="#1d2b3a" stroke-width="6"/>
+              <circle cx="630" cy="252" r="34" fill="none" stroke="#1d2b3a" stroke-width="6"/>
+              <path d="M520 252 L560 198 L606 198 L630 252 M560 198 L578 252 L520 252 M606 198 L578 252 M606 198 L596 182 H620" fill="none" stroke="#d95422" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- 6 骑车人 -->
+            <g id="bud-rider">
+              <circle cx="578" cy="122" r="24" fill="#fffaf0" stroke="#1d2b3a" stroke-width="4.5"/>
+              <path d="M552 116 Q578 86 604 116Z" fill="#f6c744" stroke="#1d2b3a" stroke-width="4"/>
+              <path d="M578 146 Q548 164 560 204 L594 204 Q612 170 594 148Z" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M588 164 L604 196 M556 168 L540 204" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="590" cy="128" r="3.5" fill="#1d2b3a"/>
+            </g>
+            <text id="bud-empty" x="380" y="168" text-anchor="middle" font-size="25" font-weight="900" fill="#7e8a97" opacity="0">潜空间里空空的……</text>
+          </svg>
+        </div>
+        <div class="slider-row"><label for="budget">潜空间容量</label><input class="rng" id="budget" type="range" min="0" max="6" value="4" step="1"><span class="val" id="budget-val">4 格</span></div>
+        <div class="slots" id="budget-slots">
+          <div class="slot on">墙壁</div><div class="slot on">天空</div><div class="slot on">灯光</div><div class="slot on">碎石</div><div class="slot">自行车</div><div class="slot key">骑车人</div>
+        </div>
+        <div class="cost-read">
+          <div><span>重画得分（像素像不像）</span><b id="bud-score">87%</b></div>
+          <div class="bad" id="bud-safe-box"><span>能安全刹车吗？</span><b id="bud-safe">还不能</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="cost-right">
+      <div class="principle"><span class="pn">1</span><div><b>留住“未来需要的”</b><span>两个场景如果下一步会不同，就不能被压到同一个点上。重画得再像，丢了关键信息也会做错决定。</span></div></div>
+      <div class="principle"><span class="pn" style="background:var(--orange-s)">2</span><div><b>相邻的点要平滑</b><span>潜空间得像个“地方”，不能像乱码表：中间坐标也要能解码出合理的房间。VAE 故意加一点噪声，就是为了这个。</span></div></div>
+      <div class="principle"><span class="pn" style="background:var(--purple-s)">3</span><div><b>坐标轴不一定自带名字</b><span>β-VAE 加压可以让“一个方向只管一件事”，但画面会变糊；Locatello 等人 2019 年证明：没有标签和偏好时，换一组轴也能同样好地重画。</span></div></div>
+      <div class="cost-quote">压缩要看有没有<b>留下对下一步真正有用的东西</b>，光把数字压小还不够。</div>
+    </div>
+  </div>
+  <div class="footbar"><span>像素预算实验：重画分数很高时，最关键的角色可能还没被记住</span><span class="pg">12 <i>/ 29</i></span></div>
+  <div class="notes">这一页把“挤”的代价做成像素预算实验。滑块从 0 到 6 格，对应潜空间能记住的 6 样东西，顺序按占的像素多少来：墙壁、天空、灯光、碎石、自行车，最后才是骑车人。请学生先停在 4 格：墙、天、太阳、碎石都在，重画得分已经有 87%，看起来挺像一条街；可最关键的骑车人还没被记住，所以安全判断是“还不能”。再拉到 6 格，骑车人出现了，重画得分只涨到 96%，安全判断却变成“可以”。这就是 World Models 101 第四章说的：像素重画只是一个代理目标。占像素最多的往往是墙面、天空和纹理，真正影响决策的却可能是很小的快速物体。右边三条原则也很重要：第一，好的表征要留住影响未来的信息；第二，相邻点要平滑，才能做预测和搜索；第三，坐标轴不是天然有意义的。β-VAE 能加压换来可解释性，但会牺牲画质；Locatello 2019 年还证明了无监督解耦的固有困难。</div>
+</section>
+
+<!-- ============================================================
+     13 · 动力学模型
+     ============================================================ -->
+<section class="slide" id="s13" data-title="第 5 站：同一个模型，两种命运">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag o">第 5 站 · 动力学模型</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker">第 5 站 · 训练时有人喂，实战时吃自己</span>
+    <h2 class="s-title">同一个模型，<em>两种命运</em></h2>
+  </div>
+  <div class="dyn-grid">
+    <div class="demo o" data-label="动手试试：切换“老师模式”和“实战模式”">
+      <div class="demo-body">
+        <div class="dyn-top">
+          <div class="seg o" id="dyn-seg">
+            <button class="on" data-mode="teacher" type="button">训练：老师喂真值</button>
+            <button data-mode="free" type="button">实战：吃自己的输出</button>
+          </div>
+          <div class="legend"><span class="lt"><i></i>真实路线</span><span class="lo"><i></i>小悟想的未来</span></div>
+        </div>
+        <div class="dyn-chart"><svg id="dyn-svg" viewBox="0 0 860 380" role="img" aria-label="动力学模型两种运行方式对比图"></svg></div>
+        <div class="slider-row"><label for="dyn-step">往前推几步</label><input class="rng" id="dyn-step" type="range" min="1" max="30" value="10" step="1"><span class="val" id="dyn-step-val">第 10 步</span></div>
+        <div class="dyn-read">
+          <div class="stat"><span class="k">第 <span id="dyn-step-n">10</span> 步偏差</span><span class="v" id="dyn-err">很小</span></div>
+          <div class="feedback info" id="dyn-msg">训练时每一步都有人告诉它正确答案，路线贴得紧紧的。</div>
+        </div>
+      </div>
+    </div>
+    <div class="dyn-right">
+      <p class="lead">动力学模型只做一件事：<b>现在的状态加上我做的动作，得到下一步的状态</b>。可训练和实战，有一个要命的区别。</p>
+      <div class="mode-card">
+        <span class="mi">师</span>
+        <div><b>训练：老师喂真值（Teacher Forcing）</b><span>每一步都拿真实的前一步当输入，当然稳。单步误差可以低到只有 4%。</span></div>
+      </div>
+      <div class="mode-card o">
+        <span class="mi">己</span>
+        <div><b>实战：吃自己的输出（Free-running）</b><span>从第 2 步起，它接到的是自己上一步的答案。它从来没练过“错了怎么改回来”。</span></div>
+      </div>
+      <div class="warn-card">所以，<b>单步准确率高不等于长时程可靠</b>。同一个模型，单步只错 4%，自己走 30 步，偏差可能是被喂真值时的 39 倍。</div>
+    </div>
+  </div>
+  <div class="footbar"><span>第二步问题：训练时见过的输入，和真正上场后接到的输入，完全不一样</span><span class="pg">13 <i>/ 29</i></span></div>
+  <div class="notes">第 5 站讲动力学模型，也就是“状态 + 动作 → 下一状态”。左边演示的关键是“同一个模型，两种运行方式”。默认是训练模式：老师每一步都喂真实的前一步（teacher forcing），橙色预测线和蓝色真实路线几乎重合。请点“实战：吃自己的输出”，再把滑块从第 1 步推到第 30 步：一开始两条线还贴在一起，越往后橙线偏得越远。这个现象叫“第二步问题”：从第 2 步开始，模型接到的是自己上一步的输出，不是真值。World Models 101 第五章用“单步误差 4%，30 步后偏差 39 倍”来说明：论文里亮眼的单步误差，测的其实是一个模型上场后不会被问到的任务。模型不是笨。问题在于，它训练时见到的输入和自由运行时的输入不一样，而训练循环里没有任何东西提醒它这一点。</div>
+</section>
+
+<!-- ============================================================
+     14 · 记忆大战
+     ============================================================ -->
+<section class="slide" id="s14" data-title="第 5 站：记忆大战与恢复力">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag o">第 5 站 · 记忆与恢复</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker">第 5 站 · 1997 到 2023，两种记忆轮流坐庄</span>
+    <h2 class="s-title">怎么记住过去？一场<em>记忆大战</em></h2>
+  </div>
+  <div class="mem-line">
+    <div class="mem-era e1">
+      <div class="me-top"><span class="yr">1997</span><svg class="me-ico" viewBox="0 0 48 48"><rect x="9" y="7" width="30" height="34" rx="6" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><path d="M16 16 h16 M16 23 h16 M16 30 h10" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <span class="me-kind">摘要派</span><h3>LSTM</h3>
+      <p>带一本<b>固定大小的摘要本</b>：每来一件新事就折进去一点，旧内容丢掉。每步计算量不变，但能记多久要看本事。</p>
+    </div>
+    <div class="mem-era e2">
+      <div class="me-top"><span class="yr">2017</span><svg class="me-ico" viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="26" rx="6" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/><path d="M12 20 h24 M12 26 h24 M12 32 h16" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="32" r="4" fill="#f6c744" stroke="#1d2b3a" stroke-width="2.5"/></svg></div>
+      <span class="me-kind">窗口派</span><h3>Transformer</h3>
+      <p>把最近的事<b>全摊在桌上</b>，用“注意力”回头看哪件最要紧。看得清楚，但桌子越摊越大、越算越贵。</p>
+    </div>
+    <div class="mem-era e3">
+      <div class="me-top"><span class="yr">2021</span><svg class="me-ico" viewBox="0 0 48 48"><path d="M7 30 Q14 12 21 30 T35 30 T43 30" fill="none" stroke="#1f7c91" stroke-width="4" stroke-linecap="round"/><path d="M7 38 H43" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <span class="me-kind">摘要派回归</span><h3>S4 状态空间</h3>
+      <p>给固定摘要本加上更聪明的数学结构，既保留“每步成本固定”，又比老 RNN 更会记长东西。</p>
+    </div>
+    <div class="mem-era e4">
+      <div class="me-top"><span class="yr">2023</span><svg class="me-ico" viewBox="0 0 48 48"><path d="M8 34 C16 10 24 10 28 24 C32 38 38 34 42 14" fill="none" stroke="#4d8a61" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="14" r="4" fill="#f6c744" stroke="#1d2b3a" stroke-width="2.5"/><path d="M10 40 h28" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <span class="me-kind">会挑的摘要</span><h3>Mamba</h3>
+      <p>摘要本不再什么都记：<b>边看边决定记什么、忘什么</b>，速度和长记忆两边都想要。</p>
+    </div>
+  </div>
+  <div class="mem-bottom">
+    <div class="mem-compare">
+      <div class="panel mem-way">
+        <span class="tag t">摘要本</span>
+        <h4>带一本小本子</h4>
+        <div class="pro">每步成本固定，跑多久都不变慢</div>
+        <div class="pro">适合很长的序列和实时控制</div>
+        <div class="con">每一步都要决定“丢什么”，当时不知道以后用不用得上</div>
+        <div class="con">记久了容易把关键细节压糊</div>
+      </div>
+      <div class="panel mem-way">
+        <span class="tag o">大桌子</span>
+        <h4>把最近的事摊开</h4>
+        <div class="pro">需要哪一步，就直接回头看哪一步</div>
+        <div class="pro">Transformer 靠它撑起了今天的大模型</div>
+        <div class="con">窗口越长，计算和显存越贵</div>
+        <div class="con">窗口外的事仍然看不见</div>
+      </div>
+    </div>
+    <div class="panel recover">
+      <h4>错了怎么改回来？恢复力是另一项本领</h4>
+      <div class="rec-item"><span class="dot">1</span><div><b>计划采样（Scheduled Sampling, 2015）：</b>训练时偶尔喂它自己上一步的错答案，逼它练习“从偏差里回来”。</div></div>
+      <div class="rec-item"><span class="dot">2</span><div><b>Professor Forcing 等对抗练习：</b>让自由运行和老师带着走的状态尽量一致，减少“上场就慌”。</div></div>
+      <div class="rec-item"><span class="dot">3</span><div><b>恢复盆地（Recovery Basin）：</b>好模型也会犯错。被推偏一点后还能自己走回正轨，这项本领叫恢复力。</div></div>
+      <div class="rec-quote">别只问“它一步猜得多准”，还要问“它走偏以后，回得来吗？”</div>
+    </div>
+  </div>
+  <div class="footbar"><span>记忆决定它能带多少过去，恢复力决定它走偏后还能不能回来</span><span class="pg">14 <i>/ 29</i></span></div>
+  <div class="notes">这一页补上动力学模型的“记忆”那一半。过去怎么带？历史上一直有两派轮流坐庄。一派是“摘要本”：用一个固定大小的内部状态，每一步把新信息折进去，代表是 1997 年的 LSTM。它每步成本固定，缺点是得在不知道未来需要什么的情况下决定丢什么。另一派是“大桌子”：把最近的步骤都留着，用注意力回头看，代表是 2017 年的 Transformer。它看得清楚，但窗口越长越贵。2021 年的 S4 和 2023 年的 Mamba 让摘要派回归，Mamba 还能根据当前内容选择记什么、忘什么。下面的“恢复力”对应 World Models 101 第五章的后半：模型不但要准，还要在接到自己错误答案时能恢复。Scheduled Sampling 在训练时偶尔喂它自己的错答案，Professor Forcing 等方法让自由运行的状态更稳定。恢复盆地说的就是：被推偏后能回到正轨，比从不犯错更现实。</div>
+</section>
+
+<!-- ============================================================
+     15 · Dreamer
+     ============================================================ -->
+<section class="slide" id="s15" data-title="第 6 站：能在自己的梦里练习吗？">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag p">第 6 站 · 在想象中学习</span></div>
+  <div class="s-head" style="margin-bottom:10px">
+    <span class="kicker p">第 6 站 · Dreamer 的答案：可以！</span>
+    <h2 class="s-title">能不能在自己的<em>梦里</em>练习？</h2>
+  </div>
+  <div class="dream-grid">
+    <div class="loop-box">
+      <svg viewBox="0 0 560 490" role="img" aria-label="Dreamer 循环：真实世界收集经验，训练世界模型，在模型里想象练习，再把策略带回现实">
+        <defs>
+          <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#6c59ae"/></marker>
+        </defs>
+        <!-- 环形箭头 -->
+        <path d="M188 78 Q280 28 372 78" fill="none" stroke="#6c59ae" stroke-width="5" stroke-linecap="round" marker-end="url(#arr-p)"/>
+        <path d="M458 122 Q512 250 458 372" fill="none" stroke="#6c59ae" stroke-width="5" stroke-linecap="round" marker-end="url(#arr-p)"/>
+        <path d="M372 414 Q280 464 188 414" fill="none" stroke="#6c59ae" stroke-width="5" stroke-linecap="round" marker-end="url(#arr-p)"/>
+        <path d="M102 372 Q48 250 102 122" fill="none" stroke="#6c59ae" stroke-width="5" stroke-linecap="round" marker-end="url(#arr-p)"/>
+        <!-- 节点 1 -->
+        <rect x="14" y="32" width="190" height="86" rx="20" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4"/>
+        <text x="109" y="66" text-anchor="middle" font-size="23" font-weight="900" fill="#1d2b3a">① 真实世界</text>
+        <text x="109" y="94" text-anchor="middle" font-size="18" font-weight="700" fill="#485767">去试几下，收集经验</text>
+        <!-- 节点 2 -->
+        <rect x="356" y="32" width="190" height="86" rx="20" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4"/>
+        <text x="451" y="66" text-anchor="middle" font-size="23" font-weight="900" fill="#1d2b3a">② 世界模型</text>
+        <text x="451" y="94" text-anchor="middle" font-size="18" font-weight="700" fill="#485767">把规律学进大脑</text>
+        <!-- 节点 3 -->
+        <rect x="356" y="372" width="190" height="86" rx="20" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="4"/>
+        <text x="451" y="406" text-anchor="middle" font-size="23" font-weight="900" fill="#1d2b3a">③ 想象练习</text>
+        <text x="451" y="434" text-anchor="middle" font-size="18" font-weight="700" fill="#485767">在梦里试错，不花时间</text>
+        <!-- 节点 4 -->
+        <rect x="14" y="372" width="190" height="86" rx="20" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="4"/>
+        <text x="109" y="406" text-anchor="middle" font-size="23" font-weight="900" fill="#1d2b3a">④ 策略 π</text>
+        <text x="109" y="434" text-anchor="middle" font-size="18" font-weight="700" fill="#485767">带着新本领回到现实</text>
+        <!-- 中心小悟 -->
+        <circle cx="280" cy="250" r="104" fill="#fffdf7" stroke="#1d2b3a" stroke-width="4.5" stroke-dasharray="8 8"/>
+        <use href="#bot" x="220" y="166" width="120" height="130"/>
+        <rect x="176" y="132" width="208" height="42" rx="21" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>
+        <text x="280" y="160" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">在梦里练，回现实考！</text>
+        <rect x="112" y="308" width="336" height="36" rx="18" fill="#fffdf7"/>
+        <text x="280" y="333" text-anchor="middle" font-size="18" font-weight="800" fill="#485767">同一个模型，可以配不同任务策略</text>
+      </svg>
+    </div>
+    <div class="dream-right">
+      <p class="lead">机械臂在现实里抓杯子，掉一次要花真实时间，还可能摔坏零件。Dreamer 的办法是<b>先在学到的世界模型里“做梦练习”，再把策略带回现实</b>。而且这个圈要转好几圈：更好的策略会去新地方，带回新经验，模型才会更准。</p>
+      <div class="demo p dream-demo" data-label="动手试试：把练习搬进梦里">
+        <div class="slider-row"><label for="dream-ratio">搬进梦里的比例</label><input class="rng" id="dream-ratio" type="range" min="0" max="92" value="55" step="1"><span class="val" id="dream-ratio-val">55%</span></div>
+        <div class="dream-bars">
+          <div class="dbar"><span class="k">真实世界练习时间</span><div class="track"><div class="fill" id="dream-days-fill" style="width:40%"></div></div><span class="v" id="dream-days-val">7.3 天</span></div>
+          <div class="dbar o"><span class="k">想象经验的含金量</span><div class="track"><div class="fill" id="dream-value-fill" style="width:70%"></div></div><span class="v" id="dream-value-val">70%</span></div>
+        </div>
+        <div class="dream-result" id="dream-msg">省下了不少真实时间，梦里的经验也还比较值钱。</div>
+      </div>
+    </div>
+  </div>
+  <div class="history-strip">
+    <div class="hs-item"><b>1991</b><span>Dyna：在模型里练</span></div><div class="hs-arrow"></div>
+    <div class="hs-item"><b>2019</b><span>Dreamer：长程想象学策略</span></div><div class="hs-arrow"></div>
+    <div class="hs-item"><b>2020</b><span>DreamerV2：离散状态，打 Atari</span></div><div class="hs-arrow"></div>
+    <div class="hs-item"><b>2025</b><span>DreamerV3：Nature，150+ 任务，Minecraft 挖钻石</span></div>
+  </div>
+  <div class="footbar"><span>想象经验像另一种货币：省时间，但会打折；离真实越远，越不能全信</span><span class="pg">15 <i>/ 29</i></span></div>
+  <div class="notes">第 6 站进入 Dreamer。现实里训练机器人很贵：抓一次杯子要花真实时间，掉了还要人捡、重置场景。Dreamer 的思路是把大部分练习搬进学到的世界模型里：真实世界先收集一点经验 → 训练世界模型 → 在模型里做长程想象 rollout → 用想象出来的奖励训练 actor 和 critic → 把更好的策略带回现实。这个循环要转好几圈，因为第一版模型只见过笨策略去过的地方；只有更好的策略去了新地方，模型才会更准。左边滑块演示“练习搬进梦里的比例”：搬得越多，真实练习时间从 30 天降到 2 天左右，但“想象经验的含金量”也在下降。World Models 101 把这叫“汇率”：想象出来的每一步都带着模型的盲点，离真实状态越远越不值钱。底部时间线是 Dyna（1991）→ Dreamer（2019）→ DreamerV2（2020）→ DreamerV3（2025 年发表在 Nature，一套超参数跑 150 多个任务，并在没有人类数据的情况下于 Minecraft 挖到钻石）。下一页看看梦里的漏洞。</div>
+</section>
+
+<!-- ============================================================
+     16 · 火球策略
+     ============================================================ -->
+<section class="slide" id="s16" data-title="第 6 站：梦太甜，会养出火球策略">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag p">第 6 站 · 梦的漏洞</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker p">第 6 站 · 奖励漏洞与防钻空子</span>
+    <h2 class="s-title">梦太甜，会养出<em>火球策略</em></h2>
+  </div>
+  <div class="fire-grid">
+    <div class="fire-left">
+      <p class="lead">2018 年，Ha 和 Schmidhuber 在梦里训练一个躲火球的小智能体。它找到一招：<b>躲在角落不动，梦就不再生成火球，分数自然很高</b>。可回到真实游戏，火球照样喷过来，它马上露馅。</p>
+      <div class="comic-box">
+        <svg viewBox="0 0 660 300" role="img" aria-label="火球策略漫画：小悟在梦里躲在角落，梦不再生成火球，拿到 99 分；现实里火球照喷，只拿到 12 分">
+          <rect width="660" height="300" fill="#fff6e6"/>
+          <!-- 梦气泡 -->
+          <path d="M38 40 H420 Q452 40 452 72 V210 Q452 242 420 242 H286 L252 278 L256 242 H38 Q8 242 8 210 V72 Q8 40 38 40Z" fill="#fffdf7" stroke="#1d2b3a" stroke-width="5" stroke-linejoin="round"/>
+          <text x="34" y="78" font-size="21" font-weight="900" fill="#6c59ae">梦里：世界模型的小剧场</text>
+          <!-- 角落 -->
+          <path d="M34 110 H150 M34 110 V226" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+          <!-- 小悟躲在角落 -->
+          <use href="#bot" x="42" y="120" width="110" height="118"/>
+          <!-- 没有火球 -->
+          <g>
+            <rect x="166" y="128" width="164" height="42" rx="21" fill="#dcefdc" stroke="#2f6845" stroke-width="3.5"/>
+            <text x="248" y="156" text-anchor="middle" font-size="17" font-weight="900" fill="#1f5533">角落：梦不喷火球</text>
+            <text x="248" y="200" text-anchor="middle" font-size="17" font-weight="800" fill="#485767">躲在角落不动</text>
+          </g>
+          <!-- 计分板 -->
+          <rect x="342" y="96" width="96" height="116" rx="15" fill="#1d2b3a" stroke="#1d2b3a" stroke-width="4"/>
+          <text x="390" y="126" text-anchor="middle" font-size="17" font-weight="900" fill="#fffaf0">梦境得分</text>
+          <text x="390" y="174" text-anchor="middle" font-size="40" font-weight="900" fill="#f6c744">99</text>
+          <text x="390" y="198" text-anchor="middle" font-size="15" font-weight="800" fill="#cfc6b5">梦里满分！</text>
+          <!-- 现实考试 -->
+          <rect x="474" y="68" width="170" height="196" rx="20" fill="#f4fbfb" stroke="#1d2b3a" stroke-width="5"/>
+          <text x="559" y="102" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">现实考试</text>
+          <circle cx="559" cy="160" r="34" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4"/>
+          <text x="559" y="170" text-anchor="middle" font-size="30" font-weight="900" fill="#d95422">12</text>
+          <text x="559" y="224" text-anchor="middle" font-size="18" font-weight="800" fill="#485767">火球照样喷过来</text>
+          <path d="M452 166 H470" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 7"/>
+        </svg>
+      </div>
+      <div class="fire-tip"><span>提示</span><div><b>让梦更真，堵不住漏洞。</b>管用的是让梦别那么“听话”：<b>调高预测的采样温度</b>，让同一招时灵时不灵；再随机化场景、对不确定的地方扣分。这样智能体就很难靠钻空子拿高分了。</div></div>
+    </div>
+    <div class="demo p" data-label="动手试试：转动「预测采样温度」旋钮">
+      <div class="demo-body">
+        <div>
+          <div class="slider-row" style="margin-bottom:2px"><label for="fire-slider">预测采样温度</label><input class="rng" id="fire-slider" type="range" min="0" max="100" value="50" step="1"><span class="val" id="fire-val">50</span></div>
+          <div class="zone-labels"><span>0 · 只给最可能的答案</span><span class="mid">刚刚好</span><span>100 · 采样太乱</span></div>
+        </div>
+        <div class="score-bars">
+          <div class="sbar dream"><span class="k">梦里得分</span><div class="track"><div class="fill" id="fire-dream-fill" style="width:82%"></div></div><span class="v" id="fire-dream-val">82</span></div>
+          <div class="sbar real"><span class="k">现实得分</span><div class="track"><div class="fill" id="fire-real-fill" style="width:88%"></div></div><span class="v" id="fire-real-val">88</span></div>
+        </div>
+        <div id="fire-msg" class="good">刚刚好：同一个动作的结果不再百分百确定，钻空子的把戏时灵时不灵，梦里的任务还讲得通。</div>
+        <div class="feedback info" style="font-size:20px;padding:8px 13px">World Models 101 第六章用“汇率”打比方：想象出来的每一步都带着模型的盲点。温度、随机化场景、别想太远，都是让漏洞更难被钻，可它们都没法把评分变全对。</div>
+      </div>
+    </div>
+  </div>
+  <div class="footbar"><span>奖励漏洞：智能体不会照你希望的方式做，只会照你打分的方式做</span><span class="pg">16 <i>/ 29</i></span></div>
+  <div class="notes">第 6 站的下半场是“梦的漏洞”。2018 年 Ha 和 Schmidhuber 的 World Models 里，在梦境中训练的智能体发现了一招：躲在角落不动，梦就不再生成火球，梦里分数很高。可真实游戏不归梦管，火球照样喷，这招在现实里一文不值。这就是“火球策略”，也是强化学习里典型的奖励漏洞。请学生转动右边的“预测采样温度”旋钮：在 0 到 35 的区间，温度太低，模型总给同一个最可能的答案，躲在角落的把戏每次都灵，梦里得分接近 99，现实得分却只有 18 左右；35 到 65 是“刚刚好”，同一个动作的结果不再百分百确定，漏洞时灵时不灵，现实得分最高；超过 65 以后，采样太乱，梦里的任务也散了，梦里和现实都学不到东西。这里要分清两件事：预测采样温度管的是“模型猜未来时有多确定”；随机化场景、在模型不确定的地方扣分，是另外的防钻空子办法。World Models 101 还提醒：这些办法只是让评分更难被钻，并不能把评分变全对。请记住：智能体不会照你希望的方式做，只会照你打分的方式做。</div>
+</section>
+
+<!-- ============================================================
+     17 · JEPA：为什么不猜像素
+     ============================================================ -->
+<section class="slide" id="s17" data-title="第 7 站：JEPA，为什么不猜像素？">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag y">第 7 站 · JEPA</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker p">第 7 站 · 不猜像素，改猜“摘要”</span>
+    <h2 class="s-title">路口的两条未来，为什么不能<em>取平均</em>？</h2>
+  </div>
+  <div class="jepa-grid">
+    <div class="demo p" data-label="动手试试：同一路口，三种“下一步”">
+      <div class="demo-body">
+        <div class="jepa-scene">
+          <svg id="jepa-scene-svg" viewBox="0 0 760 392" role="img" aria-label="路口左转、右转和取平均得到的幽灵车">
+            <rect width="760" height="392" fill="#e8f0e4"/>
+            <!-- 左转面板 -->
+            <g class="jpanel" id="jp-left">
+              <rect x="10" y="14" width="240" height="362" rx="18" fill="#fffdf8" stroke="#1d2b3a" stroke-width="4"/>
+              <text x="130" y="46" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">左转 · 真实未来 A</text>
+              <path d="M130 312 C130 262 104 232 46 156" fill="none" stroke="#cfd8d2" stroke-width="50" stroke-linecap="round"/>
+              <path d="M130 312 C130 262 104 232 46 156" fill="none" stroke="#fffaf0" stroke-width="4" stroke-dasharray="10 12" stroke-linecap="round"/>
+              <path d="M130 312 C130 262 104 232 46 156" fill="none" stroke="#1f7c91" stroke-width="6" stroke-dasharray="5 13" stroke-linecap="round"/>
+              <g transform="translate(48 154) rotate(-52)">
+                <rect x="-27" y="-16" width="54" height="32" rx="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4"/>
+                <rect x="-9" y="-10" width="20" height="20" rx="5" fill="#d9eef1" stroke="#1d2b3a" stroke-width="2.5"/>
+                <circle cx="-31" cy="0" r="5" fill="#f6c744" stroke="#1d2b3a" stroke-width="2.5"/>
+              </g>
+              <text x="130" y="356" text-anchor="middle" font-size="16.5" font-weight="800" fill="#7e8a97">路口：车会往哪走？</text>
+            </g>
+            <!-- 右转面板 -->
+            <g class="jpanel" id="jp-right">
+              <rect x="510" y="14" width="240" height="362" rx="18" fill="#fffdf8" stroke="#1d2b3a" stroke-width="4"/>
+              <text x="630" y="46" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">右转 · 真实未来 B</text>
+              <path d="M630 312 C630 262 656 232 714 156" fill="none" stroke="#cfd8d2" stroke-width="50" stroke-linecap="round"/>
+              <path d="M630 312 C630 262 656 232 714 156" fill="none" stroke="#fffaf0" stroke-width="4" stroke-dasharray="10 12" stroke-linecap="round"/>
+              <path d="M630 312 C630 262 656 232 714 156" fill="none" stroke="#1f7c91" stroke-width="6" stroke-dasharray="5 13" stroke-linecap="round"/>
+              <g transform="translate(712 154) rotate(52)">
+                <rect x="-27" y="-16" width="54" height="32" rx="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4"/>
+                <rect x="-9" y="-10" width="20" height="20" rx="5" fill="#d9eef1" stroke="#1d2b3a" stroke-width="2.5"/>
+                <circle cx="-31" cy="0" r="5" fill="#f6c744" stroke="#1d2b3a" stroke-width="2.5"/>
+              </g>
+              <text x="630" y="356" text-anchor="middle" font-size="16.5" font-weight="800" fill="#7e8a97">两个未来都真实可能</text>
+            </g>
+            <!-- 平均面板 -->
+            <g class="jpanel" id="jp-mean">
+              <rect x="260" y="14" width="240" height="362" rx="18" fill="#f8f5ff" stroke="#1d2b3a" stroke-width="4"/>
+              <text x="380" y="46" text-anchor="middle" font-size="21" font-weight="900" fill="#4b3b8c">取平均 · 幽灵车</text>
+              <path d="M380 312 C380 262 354 232 298 156" fill="none" stroke="#d9d2ec" stroke-width="46" stroke-linecap="round" stroke-dasharray="12 10"/>
+              <path d="M380 312 C380 262 406 232 462 156" fill="none" stroke="#d9d2ec" stroke-width="46" stroke-linecap="round" stroke-dasharray="12 10"/>
+              <!-- 半透明叠影 -->
+              <g opacity=".28" transform="translate(360 230) rotate(-34)">
+                <rect x="-29" y="-17" width="58" height="34" rx="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4"/>
+              </g>
+              <g opacity=".28" transform="translate(400 230) rotate(34)">
+                <rect x="-29" y="-17" width="58" height="34" rx="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4"/>
+              </g>
+              <g transform="translate(380 228)">
+                <rect x="-31" y="-19" width="62" height="38" rx="12" fill="#6c59ae" opacity=".62" stroke="#1d2b3a" stroke-width="4" stroke-dasharray="6 5"/>
+                <text x="0" y="8" text-anchor="middle" font-size="24" font-weight="900" fill="#fffaf0">?</text>
+              </g>
+              <text x="380" y="300" text-anchor="middle" font-size="20" font-weight="900" fill="#4b3b8c">既不是左，也不是右</text>
+              <text x="380" y="356" text-anchor="middle" font-size="16" font-weight="800" fill="#7e8a97">平方误差最爱它，可它不存在</text>
+            </g>
+          </svg>
+        </div>
+        <div class="jepa-btns">
+          <button class="btn small" data-jepa="left" type="button">左转的未来</button>
+          <button class="btn small" data-jepa="right" type="button">右转的未来</button>
+          <button class="btn small primary on" data-jepa="mean" type="button">取平均会怎样？</button>
+        </div>
+        <div class="jepa-bottom">
+          <div class="feedback warn" id="jepa-msg">平方误差下，猜“左转”有一半概率被重罚；猜“左右各一半的平均”每次只错一点，于是模型画出一辆同时左转右转的幽灵车。</div>
+          <div class="feedback info" id="jepa-cost">像素预测的麻烦：模型越“保险”，画面越模糊；可一旦未来真的分叉，最保险的答案根本不会发生。</div>
+        </div>
+      </div>
+    </div>
+    <div class="jepa-right">
+      <p class="lead">Yann LeCun 在 2022 年提出：别逼模型猜每一个像素，<b>让它猜一段紧凑的“描述”</b>（嵌入向量）。</p>
+      <div class="jepa-card"><span class="ji" style="background:var(--green-s)">叶</span><div><b>叶子问题：不重要的细节抢走全部注意力</b><span>路边的叶子往哪飘，没人猜得准，也不影响开车；但像素损失一视同仁。示意中，车和路沿只占 10% 误差，叶子、水洼和反光却占了 90%。</span></div></div>
+      <div class="jepa-card"><span class="ji">鬼</span><div><b>幽灵问题：平方误差奖励“平均”</b><span>左转、右转各 50% 时，平方误差最喜欢的答案是两者的混合。它既不是左转，也不是右转。确定性像素模型在关键时刻最容易变糊。</span></div></div>
+      <div class="jepa-card"><span class="ji" style="background:var(--yellow-s)">采</span><div><b>采样能修好吗？只修一半</b><span>2017 年的 SV2P 加一个隐藏变量，每次随机抽一个未来，画面立刻变清晰。但它仍为像素负责，也仍不告诉规划器：该为哪一种未来做准备？</span></div></div>
+      <div class="jepa-quote">JEPA 的赌注：在“描述空间”里预测未来。不画出来，也能拿来规划。</div>
+    </div>
+  </div>
+  <div class="footbar"><span>像素预测问“画得像不像”；JEPA 问“对未来有用的信息，你留住了没有”</span><span class="pg">17 <i>/ 29</i></span></div>
+  <div class="notes">第 7 站进入 JEPA。先看左边演示：同一个路口，左转和右转都是真实的未来。默认选中的“取平均”就是平方误差下确定性像素预测器的最优答案：一辆同时左转右转的幽灵车。它比任何单一真实未来得分都高，却永远不会发生。点“左转的未来”“右转的未来”可以对比两个真实分支。右边讲 LeCun 的两条批评。第一是叶子问题：叶子、水洼、反光这些没人能预测、也不影响决策的像素，会占走大部分误差和模型容量。第二是幽灵问题：平均会让模型在关键时刻变糊。2017 年的 SV2P 用隐藏变量随机采样，解决了画面模糊，但没有解决“哪些细节值得预测”和“规划该信哪个未来”。JEPA 的方案是：把画面编码成描述，再让一个描述去预测另一个描述，永远不解码回像素。</div>
+</section>
+
+<!-- ============================================================
+     18 · JEPA 家族与代价
+     ============================================================ -->
+<section class="slide" id="s18" data-title="第 7 站：JEPA 家族与塌缩代价">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag y">第 7 站 · JEPA 家族</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker p">第 7 站 · 从一张图，到一段视频，到一辆车</span>
+    <h2 class="s-title">JEPA 家族：<em>联合嵌入</em>，预测未来</h2>
+  </div>
+  <div class="pipe-grid">
+    <div class="demo p" data-label="动手试试：推演 JEPA 的一条预测流水线">
+      <div class="demo-body">
+        <div class="pipe-box"><svg id="pipe-svg" viewBox="0 0 760 340" role="img" aria-label="JEPA 预测流水线示意图"></svg></div>
+        <div class="pipe-ctrl">
+          <button class="btn teal small" id="pipe-step" type="button">推演一步 →</button>
+          <div class="feedback info" id="pipe-msg">选右边任意一个成员，再点“推演一步”。</div>
+        </div>
+      </div>
+    </div>
+    <div class="pipe-right">
+      <button class="fam-card t on" data-family="ijepa" type="button">
+        <span class="fc-year">2023</span>
+        <div><b>I-JEPA：看图，猜被遮住的摘要</b><span>把图片切块，遮住一部分；用可见块的嵌入去预测<b>被遮块的嵌入</b>。没有解码器，也不重建像素。</span></div>
+      </button>
+      <button class="fam-card o" data-family="vjepa" type="button">
+        <span class="fc-year">2025</span>
+        <div><b>V-JEPA 2：看视频，再学机器人动作</b><span>先在超过 100 万小时的视频上自学“下一段该是什么描述”；再用少量机器人数据训练 <b>V-JEPA 2-AC</b>：冻结编码器，只学一个动作条件预测器，拿目标图片做规划，走一步、看一步（滚动时域 MPC）。</span></div>
+      </button>
+      <button class="fam-card" data-family="adljepa" type="button">
+        <span class="fc-year">驾驶</span>
+        <div><b>AD-L-JEPA：在激光雷达俯视图里猜</b><span>把 BEV 点云分成“看得见”和“被遮住”两块；空格子换成<b>空 token</b>、遮罩格换成<b>遮罩 token</b>，只在遮住的区域算损失。它负责学表征，不负责完整规划。</span></div>
+      </button>
+      <button class="fam-card" data-family="collapse" type="button">
+        <span class="fc-year" style="background:var(--pink-s)">代价</span>
+        <div><b>塌缩：预测全对，脑子空空</b><span>预测目标由编码器自己产生。如果所有图片都被编码成同一个点，损失立刻变 0，描述却什么也没说。防塌缩三招：对比学习（推开）、BYOL（慢半拍的目标编码器）、VICReg（惩罚方差和协方差塌缩）。</span></div>
+      </button>
+      <div class="jepa-quote">像素损失为 0，说明画对了；嵌入损失为 0，可能懂了一切，也可能什么都没懂。必须用探针（probe）去问它。</div>
+    </div>
+  </div>
+  <div class="footbar"><span>JEPA 省掉了像素和解码器，却多了一个新麻烦：怎么证明“描述”里真的留下了有用的信息</span><span class="pg">18 <i>/ 29</i></span></div>
+  <div class="notes">这一页把 JEPA 家族串起来。I-JEPA（2023）处理图片：遮住一部分，让可见区域的嵌入去预测被遮区域的嵌入，全程不解码回像素。V-JEPA 2（2025）把这套做法搬到视频，先在超过 100 万小时的视频上预训练；要做机器人控制时，再训练动作条件的 V-JEPA 2-AC：冻结编码器，只训练预测器，根据目标图片在表示空间里做模型预测控制，每一步只执行第一个动作，然后重新规划。AD-L-JEPA 用于自动驾驶，把 BEV 激光雷达点云分区，用可学习的空 token 和遮罩 token 区分“没点”“被遮住”“看得见”，只在遮罩区做潜空间回归。右下是 JEPA 的代价：塌缩。目标由编码器自己生成，编码器可以把所有输入都压成同一个点，损失变 0，却什么信息也没留下。对比学习、BYOL、VICReg 是三套防塌缩办法。最后强调一句：嵌入损失为零不等于学到了东西，必须用小型探针去读出信息。</div>
+</section>
+
+<!-- ============================================================
+     19 · 视频模型与方向盘测试
+     ============================================================ -->
+<section class="slide" id="s19" data-title="第 8 站：方向盘测试">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag">第 8 站 · 视频模型</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker">第 8 站 · 给视频模型装一个方向盘</span>
+    <h2 class="s-title">能按方向键，就是世界模拟器吗？</h2>
+  </div>
+  <div class="steer-grid">
+    <div class="demo" data-label="动手试试：方向盘测试（同一开头，只改指令）">
+      <div class="demo-body">
+        <div class="steer-scene">
+          <svg id="steer-svg" viewBox="0 0 860 430" role="img" aria-label="视频模型方向盘测试场景">
+            <rect width="860" height="430" fill="#dfeee0"/>
+            <!-- 天空与远景 -->
+            <rect width="860" height="150" fill="#cfe8ec"/>
+            <path d="M0 150 Q140 96 280 142 Q430 86 590 138 Q720 100 860 142 L860 150 L0 150Z" fill="#9fc99b" stroke="#1d2b3a" stroke-width="4"/>
+            <circle cx="716" cy="58" r="34" fill="#f6c744" stroke="#1d2b3a" stroke-width="4"/>
+            <!-- 透视道路 -->
+            <path d="M352 150 L508 150 L790 430 L70 430Z" fill="#52606d" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M430 150 L430 430" stroke="#f6c744" stroke-width="7" stroke-dasharray="26 24" opacity=".95"/>
+            <path d="M352 150 L70 430 M508 150 L790 430" stroke="#fffaf0" stroke-width="4" opacity=".8"/>
+            <!-- 路标 -->
+            <g stroke="#1d2b3a" stroke-width="4" stroke-linecap="round">
+              <line x1="196" y1="250" x2="196" y2="196"/><rect x="196" y="196" width="76" height="42" rx="8" fill="#f6c744"/>
+              <text x="234" y="224" text-anchor="middle" font-size="19" font-weight="900" fill="#1d2b3a" stroke="none">未来城</text>
+            </g>
+            <!-- 起点标记 -->
+            <path d="M430 414 L430 300" fill="none" stroke="#fffaf0" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round" opacity=".55"/>
+            <!-- 路径轨迹 -->
+            <path id="steer-path" d="M430 392 C430 320 430 270 430 220" fill="none" stroke="#d95422" stroke-width="8" stroke-dasharray="6 15" stroke-linecap="round"/>
+            <!-- 视频模型的小车（代表生成出的未来） -->
+            <g id="steer-car" transform="translate(430 360)">
+              <ellipse cx="0" cy="28" rx="44" ry="10" fill="rgba(29,43,58,.2)"/>
+              <rect x="-34" y="-24" width="68" height="46" rx="14" fill="#d95422" stroke="#1d2b3a" stroke-width="5"/>
+              <rect x="-21" y="-15" width="42" height="19" rx="7" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/>
+              <circle cx="-22" cy="24" r="8" fill="#1d2b3a"/><circle cx="22" cy="24" r="8" fill="#1d2b3a"/>
+              <circle cx="0" cy="-28" r="6" fill="#f6c744" stroke="#1d2b3a" stroke-width="3"/>
+            </g>
+            <!-- 指令气泡 -->
+            <g id="steer-bubble">
+              <rect x="300" y="14" width="260" height="52" rx="26" fill="#fffaf0" stroke="#1d2b3a" stroke-width="4"/>
+              <text id="steer-cmd-text" x="430" y="48" text-anchor="middle" font-size="24" font-weight="900" fill="#1d2b3a">指令：↑ 直行</text>
+            </g>
+            <!-- 分叉对比线 -->
+            <g id="steer-fork" opacity="0">
+              <path d="M430 320 C350 260 280 232 180 200" fill="none" stroke="#1f7c91" stroke-width="6" stroke-dasharray="8 9" stroke-linecap="round"/>
+              <path d="M430 320 C510 260 580 232 680 200" fill="none" stroke="#1f7c91" stroke-width="6" stroke-dasharray="8 9" stroke-linecap="round"/>
+              <text x="176" y="184" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">← 左</text>
+              <text x="684" y="184" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">右 →</text>
+            </g>
+            <text id="steer-caption" x="24" y="406" font-size="21" font-weight="900" fill="#1d2b3a">按住指令，看同一开头会不会分叉</text>
+          </svg>
+        </div>
+        <div class="steer-controls">
+          <div class="steer-btns" id="steer-btns">
+            <button class="btn small" data-steer="left" type="button">← 左转</button>
+            <button class="btn small on" data-steer="straight" type="button">↑ 直行</button>
+            <button class="btn small" data-steer="right" type="button">→ 右转</button>
+          </div>
+          <label class="switch"><input id="steer-dumb" type="checkbox"><span class="sw"></span>“只会直行”开关</label>
+          <button class="btn tiny-btn" id="steer-reset" type="button">回到开头</button>
+        </div>
+        <div class="feedback info" id="steer-msg">三个按钮都从同一个开头出发。先正常试一遍，再打开“只会直行”开关看看。</div>
+      </div>
+    </div>
+    <div class="steer-right">
+      <p class="lead">2024 年以前，视频模型是放给你看的：它自己决定未来。加上动作输入后，<b>同一个开头应该能按你的指令走出不同的续集</b>。</p>
+      <div class="steer-card"><span class="si">1</span><div><b>能输入动作，不等于真能控制</b><span>模型可以收下方向键，却几乎不理它；或者只让画面晃一下，底下的路线根本没变，像方向盘没接到轮子上。</span></div></div>
+      <div class="steer-card o"><span class="si">2</span><div><b>方向盘测试：固定开头，只改指令</b><span>左、直、右三条未来真的分叉，才说明动作输入有用。如果三条都直行，你拿到的只是同一个未来被展示了三次。</span></div></div>
+      <div class="steer-warn">小心：画面越好看，越容易掩盖弱控制。规划器要的是三个不同的“如果”。三张漂亮截图，帮不上忙。</div>
+    </div>
+  </div>
+  <div class="footbar"><span>条件（conditioning）只是把动作喂进去；控制（control）要看未来是否真的按动作分开</span><span class="pg">19 <i>/ 29</i></span></div>
+  <div class="notes">第 8 站开始讨论视频模型。2024 年以前，视频生成模型自己选未来，你只能看；加上动作输入以后，同一个开头可以按方向键生成不同续集。但把动作当条件输进去，不等于真的能控制。左边演示就是方向盘测试：固定同一个起点，分别按左转、直行、右转，看三条未来是不是真的分叉。打开“只会直行”开关，就模拟一个训练数据大多是直行、所以无论你按什么都直行的模型：它收下了指令，却把指令忽略了。这对应 World Models 101 第八章的提醒：动作输入可以存在，却毫无作用；画面越漂亮，越容易掩盖弱控制。规划器向模型要三个反事实的“如果”，如果模型给出三条一样的路，它其实只拿到了一个未来。</div>
+</section>
+
+<!-- ============================================================
+     20 · Genie / GameNGen / 走进去
+     ============================================================ -->
+<section class="slide" id="s20" data-title="第 8 站：从看视频到走进去">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag">第 8 站 · 生成式环境</span></div>
+  <div class="s-head" style="margin-bottom:10px">
+    <span class="kicker">第 8 站 · 从“看视频”到“走进去”</span>
+    <h2 class="s-title">走开再回头，它还是<em>原来那个世界</em>吗？</h2>
+  </div>
+  <div class="genie-grid">
+    <div class="genie-left">
+      <div class="g-card">
+        <span class="gy">2024</span>
+        <div><b>Genie · DeepMind：自己发明“按键”</b><span>只看 2D 平台游戏录像，没人标注按了什么键；它自己发明出 8 个离散动作码，行为却像控制器。第一次把给智能体用的世界模型和给观众看的视频模型接在一起。</span></div>
+      </div>
+      <div class="g-card o">
+        <span class="gy">2024</span>
+        <div><b>GameNGen · Google Research：扩散模型跑 DOOM</b><span>每一帧都由上一帧和玩家输入生成，不用游戏引擎，约 20 帧/秒，能真的玩。作者报告：只看短片段，人很难把它和真游戏分开。</span></div>
+      </div>
+      <div class="g-card y">
+        <span class="gy">2025</span>
+        <div><b>Genie 3 · DeepMind：几分钟不散架</b><span>实验室报告：720p、24 帧/秒实时交互，场景能撑几分钟，还能中途下指令（改天气、加一群鸟）。但这是<b>研发方自报、自选指标</b>，没有公开可检查的 3D 场景或物体清单。</span></div>
+      </div>
+      <div class="g-callout"><b>“涌现物理”只是观察到的现象，还不能当成结论。</b>训练视频足够多，模型会学到下落加速、水会积起来、遮挡物移开后东西还在。但一旦离开训练素材覆盖的情况（footage runs out），物理就可能说崩就崩。它并没有真的写出牛顿定律。</div>
+    </div>
+    <div class="genie-right">
+      <div class="demo" data-label="动手试试：走开再回头（持久性测试）">
+        <div class="demo-body">
+          <div class="look-scene">
+            <svg id="look-svg" viewBox="0 0 760 330" role="img" aria-label="走开再回头的记忆测试场景">
+              <rect width="760" height="330" fill="#f3ead9"/>
+              <!-- 房间 A：红椅子 -->
+              <g id="look-room-a">
+                <rect x="0" y="0" width="760" height="255" fill="#f3ead9"/>
+                <rect x="0" y="255" width="760" height="75" fill="#e3d5bd"/>
+                <path d="M0 255 H760" stroke="#1d2b3a" stroke-width="4"/>
+                <rect x="58" y="46" width="170" height="136" rx="10" fill="#cfe8ec" stroke="#1d2b3a" stroke-width="5"/>
+                <path d="M143 46 V182 M58 114 H228" stroke="#1d2b3a" stroke-width="4"/>
+                <circle cx="192" cy="82" r="20" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>
+                <text x="143" y="214" text-anchor="middle" font-size="19" font-weight="900" fill="#485767">小悟的客厅</text>
+                <!-- 红椅子 -->
+                <g transform="translate(430 148)">
+                  <ellipse cx="0" cy="126" rx="94" ry="13" fill="rgba(29,43,58,.16)"/>
+                  <rect x="-66" y="-96" width="132" height="122" rx="36" fill="#d95422" stroke="#1d2b3a" stroke-width="5.5"/>
+                  <rect x="-58" y="4" width="116" height="64" rx="22" fill="#e8703f" stroke="#1d2b3a" stroke-width="5"/>
+                  <rect x="-72" y="4" width="28" height="72" rx="13" fill="#d95422" stroke="#1d2b3a" stroke-width="5"/>
+                  <rect x="44" y="4" width="28" height="72" rx="13" fill="#d95422" stroke="#1d2b3a" stroke-width="5"/>
+                  <path d="M-44 68 V112 M44 68 V112" stroke="#1d2b3a" stroke-width="7" stroke-linecap="round"/>
+                  <use href="#star" x="-22" y="-62" width="44" height="44"/>
+                  <text x="0" y="-108" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">红椅子 ★</text>
+                </g>
+                <!-- 落地灯 -->
+                <line x1="650" y1="150" x2="650" y2="270" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/>
+                <path d="M616 150 L684 150 L668 100 L632 100Z" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+                <ellipse cx="650" cy="272" rx="34" ry="8" fill="#1d2b3a"/>
+                <text id="look-a-caption" x="380" y="312" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">记住啦：红椅子、星星靠垫、右边的落地灯。</text>
+              </g>
+              <!-- 走开：窗外 -->
+              <g id="look-away" style="display:none">
+                <rect width="760" height="330" fill="#d9eef1"/>
+                <circle cx="650" cy="62" r="38" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5"/>
+                <path d="M0 252 Q190 196 380 240 Q570 280 760 228 L760 330 L0 330Z" fill="#9fc99b" stroke="#1d2b3a" stroke-width="5"/>
+                <path d="M0 282 Q200 236 390 272 Q590 304 760 262" fill="none" stroke="#fffaf0" stroke-width="6" stroke-dasharray="14 16" stroke-linecap="round" opacity=".8"/>
+                <line x1="188" y1="246" x2="188" y2="146" stroke="#1d2b3a" stroke-width="12" stroke-linecap="round"/>
+                <circle cx="188" cy="118" r="64" fill="#6fae78" stroke="#1d2b3a" stroke-width="5"/>
+                <circle cx="138" cy="146" r="38" fill="#7fbd86" stroke="#1d2b3a" stroke-width="4.5"/>
+                <circle cx="240" cy="142" r="40" fill="#7fbd86" stroke="#1d2b3a" stroke-width="4.5"/>
+                <use href="#bot" x="420" y="142" width="150" height="162"/>
+                <rect x="300" y="34" width="330" height="52" rx="26" fill="#fffaf0" stroke="#1d2b3a" stroke-width="4"/>
+                <text x="465" y="68" text-anchor="middle" font-size="23" font-weight="900" fill="#1d2b3a">小悟转过身：看看外面的树…</text>
+                <text x="380" y="310" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">红椅子现在不在画面里了。</text>
+              </g>
+              <!-- 房间 B：椅子变了（无持久记忆时） -->
+              <g id="look-room-b" style="display:none">
+                <rect x="0" y="0" width="760" height="255" fill="#f3ead9"/>
+                <rect x="0" y="255" width="760" height="75" fill="#e3d5bd"/>
+                <path d="M0 255 H760" stroke="#1d2b3a" stroke-width="4"/>
+                <rect x="58" y="46" width="170" height="136" rx="10" fill="#cfe8ec" stroke="#1d2b3a" stroke-width="5"/>
+                <path d="M143 46 V182 M58 114 H228" stroke="#1d2b3a" stroke-width="4"/>
+                <circle cx="192" cy="82" r="20" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>
+                <text x="143" y="214" text-anchor="middle" font-size="19" font-weight="900" fill="#485767">小悟的客厅（？）</text>
+                <!-- 变成了蓝色圆凳 + 靠垫不见了 -->
+                <g transform="translate(430 170)">
+                  <ellipse cx="0" cy="106" rx="84" ry="12" fill="rgba(29,43,58,.16)"/>
+                  <rect x="-66" y="-8" width="132" height="52" rx="24" fill="#1f7c91" stroke="#1d2b3a" stroke-width="5.5"/>
+                  <rect x="-48" y="44" width="22" height="58" rx="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="5"/>
+                  <rect x="26" y="44" width="22" height="58" rx="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="5"/>
+                  <path d="M-56 -8 Q0 -54 56 -8" fill="none" stroke="#1d2b3a" stroke-width="7" stroke-linecap="round"/>
+                  <text x="0" y="-66" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">蓝色圆凳？没有星星靠垫</text>
+                </g>
+                <line x1="650" y1="150" x2="650" y2="270" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/>
+                <path d="M616 150 L684 150 L668 100 L632 100Z" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+                <ellipse cx="650" cy="272" rx="34" ry="8" fill="#1d2b3a"/>
+                <text x="380" y="312" text-anchor="middle" font-size="21" font-weight="900" fill="#b23e13">咦？红椅子变成了蓝色圆凳，它没记住。</text>
+              </g>
+            </svg>
+          </div>
+          <div class="look-ctrl">
+            <button class="btn small" id="look-see" type="button">① 看一眼</button>
+            <button class="btn small teal" id="look-away-btn" type="button">② 走开</button>
+            <button class="btn small primary" id="look-back" type="button">③ 回头</button>
+            <div class="seg" id="look-mem-seg">
+              <button class="on" data-lookmem="on" type="button">有持久记忆</button>
+              <button data-lookmem="off" type="button">只靠当前画面</button>
+            </div>
+          </div>
+          <div id="look-msg">先点“① 看一眼”，再“② 走开”，最后“③ 回头”。</div>
+          <div class="ask-list">
+            <div><b>Q1</b>走开的时候，它把什么留在了“脑子”里？</div>
+            <div><b>Q2</b>回头看，还是同一个它吗？测的是<b>持久性</b>。</div>
+            <div><b>Q3</b>过一分钟、十分钟，还认得出吗？测的是<b>时程</b>。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footbar"><span>走进去很酷；但“看起来像世界”和“记得住、控得住、能验得了”是四件事</span><span class="pg">20 <i>/ 29</i></span></div>
+  <div class="notes">这一页按时间线看生成式环境的三步。2024 年 Genie 只看 2D 平台游戏录像，没人告诉它按键，它自己学出 8 个离散动作码，把动作世界模型和视频模型接在一起。同年 GameNGen 用扩散模型直接生成 DOOM 的每一帧，约 20 帧每秒，能玩。2025 年 Genie 3 报告 720p、24 帧每秒、几分钟一致性，还能中途改天气、加鸟；但这些都是研发方自报的数字，而且没有公开的 3D 场景或物体清单可以检查。下面讲“涌现物理”：训练素材够多，模型会学到下落加速、水会积起来、遮挡物移开后东西还在。但这是观察，不是结论；离开训练覆盖的情况，它就可能出错。右边演示是“走开再回头”：默认打开持久记忆，红椅子回来还是红椅子；切到“只靠当前画面”，再走开、回头，红椅子就变成了蓝色圆凳。这测的是持久性，也是第 9 站“身份消失”的伏笔。</div>
+</section>
+
+<!-- ============================================================
+     21 · 长时程：1000 步翻车
+     ============================================================ -->
+<section class="slide" id="s21" data-title="第 9 站：长时程，谁先失守？">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag" style="background:var(--pink-s);color:#8f3442">第 9 站 · 还坏在哪</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker" style="background:var(--pink-s);color:#8f3442">第 9 站 · 往前想 1000 步，会发生什么？</span>
+    <h2 class="s-title">画面一直好看，世界却<em>一点点散架</em></h2>
+  </div>
+  <div class="horizon-grid">
+    <div class="demo" data-label="动手试试：把步数从第 1 步拖到第 1000 步">
+      <div class="demo-body">
+        <div class="h-top">
+          <div class="h-step">第 <span id="h-step-n">1</span> 步<small>/ 1000</small></div>
+          <span class="h-quality" id="h-quality">单帧画质：依然漂亮</span>
+        </div>
+        <div class="h-scene" id="h-scene">
+          <svg viewBox="0 0 780 430" role="img" aria-label="小悟在房间里一步步往前想，随时间推移动作、物理、身份、纹理依次失守">
+            <rect width="780" height="430" fill="#f7efdf"/>
+            <rect x="0" y="320" width="780" height="110" fill="#e7dcc6"/>
+            <path d="M0 320 H780" stroke="#1d2b3a" stroke-width="4"/>
+            <!-- 窗户 -->
+            <rect x="560" y="46" width="160" height="132" rx="10" fill="#cfe8ec" stroke="#1d2b3a" stroke-width="5"/>
+            <path d="M640 46 V178 M560 112 H720" stroke="#1d2b3a" stroke-width="4"/>
+            <circle cx="690" cy="82" r="18" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>
+            <!-- 指令箭头 -->
+            <g class="h-arrow">
+              <rect x="36" y="32" width="290" height="62" rx="18" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4"/>
+              <text x="58" y="72" font-size="22" font-weight="900" fill="#145e70">指令：向前走</text>
+              <path d="M214 64 H292 M274 48 L294 64 L274 80" fill="none" stroke="#145e70" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="h-arrow-x">
+              <rect x="36" y="32" width="290" height="62" rx="18" fill="#fbe1d2" stroke="#d95422" stroke-width="4"/>
+              <text x="58" y="72" font-size="22" font-weight="900" fill="#b23e13">指令：向前走</text>
+              <path d="M226 46 L286 82 M286 46 L226 82" stroke="#b23e13" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <!-- 小悟 -->
+            <use href="#bot" x="52" y="186" width="128" height="138"/>
+            <!-- 红椅子 A -->
+            <g class="h-chair-a" transform="translate(300 168)">
+              <ellipse cx="0" cy="112" rx="80" ry="12" fill="rgba(29,43,58,.16)"/>
+              <rect x="-56" y="-86" width="112" height="108" rx="30" fill="#d95422" stroke="#1d2b3a" stroke-width="5"/>
+              <rect x="-50" y="2" width="100" height="56" rx="19" fill="#e8703f" stroke="#1d2b3a" stroke-width="4.5"/>
+              <rect x="-62" y="2" width="24" height="62" rx="11" fill="#d95422" stroke="#1d2b3a" stroke-width="4.5"/>
+              <rect x="38" y="2" width="24" height="62" rx="11" fill="#d95422" stroke="#1d2b3a" stroke-width="4.5"/>
+              <path d="M-36 58 V98 M36 58 V98" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/>
+              <use href="#star" x="-18" y="-56" width="36" height="36"/>
+              <text x="0" y="140" text-anchor="middle" font-size="18" font-weight="900" fill="#b23e13">同一把红椅子</text>
+            </g>
+            <!-- 椅子 B：身份变了 -->
+            <g class="h-chair-b" transform="translate(300 172)">
+              <ellipse cx="0" cy="108" rx="76" ry="12" fill="rgba(29,43,58,.16)"/>
+              <rect x="-58" y="-12" width="116" height="50" rx="22" fill="#1f7c91" stroke="#1d2b3a" stroke-width="5"/>
+              <rect x="-42" y="36" width="20" height="60" rx="9" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4.5"/>
+              <rect x="22" y="36" width="20" height="60" rx="9" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4.5"/>
+              <text x="0" y="134" text-anchor="middle" font-size="18" font-weight="900" fill="#145e70">变成蓝圆凳了！</text>
+            </g>
+            <!-- 球与重力 -->
+            <g class="h-ballwrap">
+              <circle cx="0" cy="0" r="27" fill="#f6c744" stroke="#1d2b3a" stroke-width="5"/>
+              <path d="M-10 -6 Q0 -16 10 -6" fill="none" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="-8" cy="4" r="3" fill="#1d2b3a"/><circle cx="8" cy="4" r="3" fill="#1d2b3a"/>
+            </g>
+            <g class="h-grav">
+              <path d="M520 274 V312 M508 298 L520 314 L532 298" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="572" y="306" font-size="19" font-weight="900" fill="#485767">重力 ↓</text>
+            </g>
+            <g class="h-grav-x">
+              <path d="M486 252 L554 320 M554 252 L486 320" stroke="#b23e13" stroke-width="7" stroke-linecap="round"/>
+              <text x="570" y="300" font-size="20" font-weight="900" fill="#b23e13">重力失效？球飘了</text>
+            </g>
+            <!-- 纹理崩坏 -->
+            <g class="h-waves">
+              <path d="M40 392 q30 -18 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#6c59ae" stroke-width="6" stroke-linecap="round"/>
+              <text x="584" y="408" font-size="20" font-weight="900" fill="#4b3b8c">纹理糊了</text>
+            </g>
+            <text x="24" y="416" font-size="17" font-weight="800" fill="#7e8a97">同一段想象 · 只看任意一帧都很难发现问题</text>
+          </svg>
+        </div>
+        <div class="h-controls">
+          <input class="rng" id="h-range" type="range" min="1" max="1000" value="1" step="1" aria-label="往前想的步数">
+          <div class="h-ticks"><span>1</span><span>10</span><span>60</span><span>250</span><span>600</span><span>1000</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="h-right">
+      <div class="row between">
+        <h3 style="font-size:29px;margin:0">四样本领，谁先失守？</h3>
+        <span class="tag o">顺序因系统而异</span>
+      </div>
+      <div class="h-prop" id="hp-action"><div class="k">动作<small>听不听指令</small></div><div class="track"><div class="fill" id="hp-action-fill"></div></div><span class="status" id="hp-action-status">稳</span></div>
+      <div class="h-prop" id="hp-physics"><div class="k">物理<small>重力、碰撞</small></div><div class="track"><div class="fill" id="hp-physics-fill"></div></div><span class="status" id="hp-physics-status">稳</span></div>
+      <div class="h-prop" id="hp-identity"><div class="k">身份<small>还是同一个它</small></div><div class="track"><div class="fill" id="hp-identity-fill"></div></div><span class="status" id="hp-identity-status">稳</span></div>
+      <div class="h-prop" id="hp-texture"><div class="k">纹理<small>边缘、光影、细节</small></div><div class="track"><div class="fill" id="hp-texture-fill"></div></div><span class="status" id="hp-texture-status">稳</span></div>
+      <div id="h-msg">第 1 步：刚出发，四项都还稳。</div>
+      <p class="h-note">别只看一个平均分：World Models 101 建议<b>每样性质各报一个“能撑多少步”</b>。颜色和纹理常常最后才崩，因为逐帧像素损失里，大部分像素本来就是墙面、地板和光。</p>
+    </div>
+  </div>
+  <div class="footbar"><span>单帧假象：任意一帧截出来都像模像样，只有沿着时间看，才知道世界早就散了</span><span class="pg">21 <i>/ 29</i></span></div>
+  <div class="notes">第 9 站先做长时程实验。请学生把滑块从第 1 步慢慢拖到 1000 步。第 1 到 10 步，四项都稳。大约第 11 步开始，动作先失守：你让小悟向前走，画面里的箭头被打叉；到 61 步以后，物理失守：球飘起来，重力像消失了；到 251 步以后，身份失守：红椅子变成了蓝色圆凳；到 601 步以后，纹理也糊了。要强调两点：第一，失守顺序不是宇宙定律，不同系统、不同任务顺序不同，World Models 101 的原则是每样性质各报一个时程；第二，单看任何一帧，画面依然可能很清晰，这就是“单帧假象”。逐帧像素损失偏爱大面积的墙面、地板和光影，所以纹理和颜色常常最后才崩，而身份、动作、物理这些真正决定能不能拿来规划的性质，早就没了。</div>
+</section>
+
+<!-- ============================================================
+     22 · 三大顽固失败 + 五问
+     ============================================================ -->
+<section class="slide" id="s22" data-title="第 9 站：三大失败与五个问题">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag" style="background:var(--pink-s);color:#8f3442">第 9 站 · 怎么检验</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker" style="background:var(--pink-s);color:#8f3442">第 9 站 · 三个顽固失败，五把检验尺</span>
+    <h2 class="s-title">怎样识破一个<em>“看起来很懂”</em>的模型？</h2>
+  </div>
+  <div class="fail-grid">
+    <div class="fail-left">
+      <div class="fail-card"><span class="fi">1</span><div><h3>东西不再“还是它自己”</h3><p>物体离开视野再回来，可能悄悄换了一个。<b>没有哪一帧是错的</b>，只是沿着时间看，椅子慢慢变成了另一把。物体恒存性，是渲染器最难过的关。</p></div></div>
+      <div class="fail-card"><span class="fi">2</span><div><h3>“如果”不可靠，而且它从不犹豫</h3><p>模型能答“接下来会怎样”，却未必答得对“如果我换一个动作会怎样”。离开训练分布时，它照样用同样的自信给出答案，<b>不告诉你自己没见过</b>。</p></div></div>
+      <div class="fail-card"><span class="fi">3</span><div><h3>排行榜的错位：画质最常被报，却最不重要</h3><p>VBench（2023）能分别评画质、运动等维度，但智能体真正需要的<b>长时程一致性、动作保真、成本</b>常常没人报。同一个平均误差 0.08，可能藏着两台完全不同的机器。</p></div></div>
+      <div class="board-box">
+        <h4>没有“世界模型质量”这一条总分数线</h4>
+        <p>渲染器先考持久性和动作保真；模拟器要能导出结构让别人检验；动力学模型看时程和搜索会不会钻漏洞；表征要看有没有丢掉任务需要的变量；隐式模型则要用小型探针去问。先问“它签的是哪种合同”，再谈分数。</p>
+      </div>
+    </div>
+    <div class="panel flat five-panel">
+      <div class="fp-head"><h3>拿到任何新模型，先问五个问题</h3><span>点一下展开答案</span></div>
+      <button class="five-item open" data-five="0" type="button">
+        <span class="fq"><b>1</b>它到底输出什么？</span>
+        <span class="fa">一张图、一个 3D 结构、一串紧凑状态，还是一段嵌入向量？后面四个问题的答案，都取决于这一题。</span>
+      </button>
+      <button class="five-item" data-five="1" type="button">
+        <span class="fq"><b>2</b>它能按“没人做过的动作”往前推吗？</span>
+        <span class="fa">如果动作怎么变，未来都差不多，那它只是视频生成器，不能支撑决策。用方向盘测试：固定开头，只改指令，看未来是否分叉。</span>
+      </button>
+      <button class="five-item" data-five="2" type="button">
+        <span class="fq"><b>3</b>能撑多少步？是谁测的？</span>
+        <span class="fa">时程比架构名字更重要。还要追问：这是实验室自报、自选指标，还是有独立复现？Genie 3 的“几分钟”就是研发方报告。</span>
+      </button>
+      <button class="five-item" data-five="3" type="button">
+        <span class="fq"><b>4</b>它用什么目标训练，允许自己丢掉什么？</span>
+        <span class="fa">像素损失会为叶子和反光花掉大部分力气；嵌入损失可能塌缩成同一个点。训练目标决定了哪些信息被保留、哪些被压掉。</span>
+      </button>
+      <button class="five-item" data-five="4" type="button">
+        <span class="fq"><b>5</b>什么观察能证明“里面其实没有模型”？</span>
+        <span class="fa">这是验证问题。Othello-GPT 的探针要对照一个没训练过的同形状网络；隐式模型尤其需要小探针，因为大探针可能从随机网络里也“读出”棋盘。</span>
+      </button>
+    </div>
+  </div>
+  <div class="footbar"><span>不先说清用哪把尺子、比的是哪种模型，“更好”就没有意义</span><span class="pg">22 <i>/ 29</i></span></div>
+  <div class="notes">第 9 站的后半段总结三个最顽固的失败。第一，身份消失：物体离开视野再回来可能换了，但没有任何一帧能被指出是错的。第二，反事实不可靠，而且过度自信：模型总会给答案，却不会说“这种速度、这种天气我没见过”。第三，评测错位：画质最容易被看见、最常被报告，但智能体最需要的是长时程一致性、动作保真和成本。World Models 101 还提醒：不同系统签的是不同“合同”，渲染器、模拟器、动力学模型、表征、隐式模型，各有各的考法，不能用一个总分排名。右边五个问题是可以带走的口袋清单，请逐个点开，带学生一起念一遍，也可以把它当作后面“物理 AI”和最终小测验的解题框架。</div>
+</section>
+
+<!-- ============================================================
+     23 · 物理 AI 站：人也这么读世界
+     ============================================================ -->
+<section class="slide" id="s23" data-title="物理 AI 站 · 人也这么读世界">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag t">物理 AI 站</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker t">物理 AI 站 · 先看人怎么想</span>
+    <h2 class="s-title">人也这么<em class="tl">读世界</em></h2>
+  </div>
+  <div class="dive-grid">
+    <div class="dive-col">
+      <div class="panel flat dive-scene-panel">
+      <div id="dive-scene">
+          <svg viewBox="0 0 720 400" role="img" aria-label="仰视跳水照片：运动员抱膝翻腾空，画面里刻意没有水面">
+            <defs>
+              <linearGradient id="dive-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#bfe3f2"/>
+                <stop offset="1" stop-color="#e9f6fb"/>
+              </linearGradient>
+            </defs>
+            <rect width="720" height="400" fill="url(#dive-sky)"/>
+            <circle cx="664" cy="54" r="26" fill="#ffe08a" stroke="#1d2b3a" stroke-width="3.5"/>
+            <g fill="#ffffff" stroke="#1d2b3a" stroke-width="3">
+              <ellipse cx="120" cy="64" rx="36" ry="16"/>
+              <ellipse cx="150" cy="52" rx="24" ry="13"/>
+              <ellipse cx="94" cy="54" rx="20" ry="12"/>
+            </g>
+            <g fill="#ffffff" stroke="#1d2b3a" stroke-width="3">
+              <ellipse cx="560" cy="176" rx="30" ry="13"/>
+              <ellipse cx="584" cy="166" rx="19" ry="11"/>
+            </g>
+            <!-- 跳台底面（仰视） -->
+            <g>
+              <path d="M0 46 L188 12 L192 40 L0 74 Z" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/>
+              <text x="52" y="58" font-size="22" font-weight="900" fill="#1d2b3a" transform="rotate(-10 52 58)">10 m</text>
+              <line x1="46" y1="66" x2="30" y2="140" stroke="#1d2b3a" stroke-width="5"/>
+              <line x1="120" y1="52" x2="112" y2="118" stroke="#1d2b3a" stroke-width="5"/>
+              <line x1="52" y1="88" x2="86" y2="82" stroke="#1d2b3a" stroke-width="4"/>
+              <line x1="56" y1="108" x2="90" y2="102" stroke="#1d2b3a" stroke-width="4"/>
+              <line x1="60" y1="128" x2="94" y2="122" stroke="#1d2b3a" stroke-width="4"/>
+            </g>
+            <!-- 腾空轨迹：冲下画外 -->
+            <path d="M150 70 Q330 190 470 400" fill="none" stroke="#1d2b3a" stroke-width="4" stroke-dasharray="11 9" opacity="0.5" stroke-linecap="round"/>
+            <!-- 运动员：抱膝翻腾 -->
+            <g id="dive-body-calm">
+              <g transform="rotate(-14 350 205)">
+                <path d="M306 186 Q350 150 396 186" fill="none" stroke="#1f7c91" stroke-width="16" stroke-linecap="round"/>
+                <path d="M396 186 Q406 224 372 240" fill="none" stroke="#1d2b3a" stroke-width="13" stroke-linecap="round"/>
+                <path d="M372 240 Q336 252 312 232" fill="none" stroke="#1d2b3a" stroke-width="13" stroke-linecap="round"/>
+                <path d="M312 232 L300 226" stroke="#1d2b3a" stroke-width="9" stroke-linecap="round"/>
+                <path d="M330 176 Q310 208 322 232" fill="none" stroke="#1d2b3a" stroke-width="11" stroke-linecap="round"/>
+                <circle cx="296" cy="206" r="19" fill="#ffd9b8" stroke="#1d2b3a" stroke-width="4"/>
+                <path d="M277 206 a19 19 0 0 1 38 0 z" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M288 212 q3 3 6 0" fill="none" stroke="#1d2b3a" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M300 212 q3 3 6 0" fill="none" stroke="#1d2b3a" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M294 220 q5 3 9 0" fill="none" stroke="#1d2b3a" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g id="dive-body-panic">
+              <g transform="rotate(-14 350 205)">
+                <path d="M306 186 Q350 150 396 186" fill="none" stroke="#1f7c91" stroke-width="16" stroke-linecap="round"/>
+                <path d="M396 186 Q420 210 430 240" fill="none" stroke="#1d2b3a" stroke-width="13" stroke-linecap="round"/>
+                <path d="M396 196 Q428 200 448 214" fill="none" stroke="#1d2b3a" stroke-width="13" stroke-linecap="round"/>
+                <path d="M322 178 Q300 156 292 132" fill="none" stroke="#1d2b3a" stroke-width="11" stroke-linecap="round"/>
+                <path d="M338 172 Q330 148 336 126" fill="none" stroke="#1d2b3a" stroke-width="11" stroke-linecap="round"/>
+                <circle cx="296" cy="206" r="19" fill="#ffd9b8" stroke="#1d2b3a" stroke-width="4"/>
+                <path d="M277 206 a19 19 0 0 1 38 0 z" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="290" cy="212" r="3.4" fill="#1d2b3a"/>
+                <circle cx="303" cy="212" r="3.4" fill="#1d2b3a"/>
+                <ellipse cx="296" cy="222" rx="4.5" ry="5.5" fill="#1d2b3a"/>
+                <path d="M262 176 l-10 -8" stroke="#d95422" stroke-width="4" stroke-linecap="round"/>
+                <path d="M268 158 l-6 -12" stroke="#d95422" stroke-width="4" stroke-linecap="round"/>
+                <path d="M288 146 l0 -12" stroke="#d95422" stroke-width="4" stroke-linecap="round"/>
+              </g>
+            </g>
+            <!-- 脑子里画出来的幻影水面 -->
+            <g id="dive-ghost" fill="none" stroke="#1f7c91" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round">
+              <path d="M40 352 Q80 344 120 352 T200 352 T280 352 T360 352 T440 352 T520 352 T600 352 T680 352"/>
+              <path d="M60 374 Q100 366 140 374 T220 374 T300 374 T380 374 T460 374 T540 374 T620 374 T680 374"/>
+              <path d="M470 352 L484 320 L494 348 L506 314 L516 348 L528 322 L536 352"/>
+            </g>
+            <!-- 思考泡泡 -->
+            <g id="dive-thought">
+              <circle cx="430" cy="168" r="6" fill="#ffffff" stroke="#1d2b3a" stroke-width="3"/>
+              <circle cx="446" cy="150" r="9" fill="#ffffff" stroke="#1d2b3a" stroke-width="3"/>
+              <g fill="#ffffff" stroke="#1d2b3a" stroke-width="3.5">
+                <ellipse cx="500" cy="108" rx="52" ry="30"/>
+                <ellipse cx="466" cy="120" rx="26" ry="18"/>
+                <ellipse cx="534" cy="120" rx="26" ry="18"/>
+              </g>
+              <path d="M468 112 Q478 105 488 112 T508 112 T528 112" fill="none" stroke="#1f7c91" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M492 104 L498 90 L504 104" fill="none" stroke="#1f7c91" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- 水花与裁判牌 -->
+            <g id="dive-splash">
+              <path d="M456 356 Q470 318 480 352 Q492 304 504 350 Q516 316 524 352 Q536 328 546 356 Z" fill="#ffffff" stroke="#1f7c91" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="470" cy="298" r="4" fill="#ffffff" stroke="#1f7c91" stroke-width="3"/>
+              <circle cx="534" cy="294" r="4" fill="#ffffff" stroke="#1f7c91" stroke-width="3"/>
+              <circle cx="502" cy="284" r="5" fill="#ffffff" stroke="#1f7c91" stroke-width="3"/>
+              <rect x="566" y="238" width="92" height="58" rx="10" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3.5"/>
+              <text x="612" y="277" text-anchor="middle" font-size="30" font-weight="900" fill="#1d2b3a">9.0</text>
+            </g>
+            <!-- 如果没有水：硬地与警告 -->
+            <g id="dive-danger">
+              <rect width="720" height="400" fill="#d95422" opacity="0.16"/>
+              <rect y="344" width="720" height="56" fill="#cfc8bd" stroke="#1d2b3a" stroke-width="3"/>
+              <g stroke="#8d8578" stroke-width="3" opacity="0.6">
+                <path d="M40 400 l24 -56"/><path d="M120 400 l24 -56"/><path d="M200 400 l24 -56"/><path d="M280 400 l24 -56"/><path d="M360 400 l24 -56"/><path d="M440 400 l24 -56"/><path d="M520 400 l24 -56"/><path d="M600 400 l24 -56"/><path d="M680 400 l24 -56"/>
+              </g>
+              <path d="M500 262 L532 318 L468 318 Z" fill="#ffe08a" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/>
+              <text x="500" y="308" text-anchor="middle" font-size="28" font-weight="900" fill="#1d2b3a">!</text>
+              <polygon points="500,324 505.3,338.7 520.9,339.2 508.6,348.8 512.9,363.8 500,355 487.1,363.8 491.4,348.8 479.1,339.2 494.7,338.7" fill="#ffe08a" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <button class="dive-hs" id="dive-hs1" type="button" style="left:50%;top:84%"><b>1</b><span>画外藏着什么？</span></button>
+          <button class="dive-hs" id="dive-hs2" type="button" style="left:60%;top:60%"><b>2</b><span>接下来一秒</span></button>
+          <button class="dive-hs" id="dive-hs3" type="button" style="left:88%;top:30%"><b>3</b><span>如果没有水？</span></button>
+        </div>
+        <div class="dive-bar">
+          <div class="feedback info" id="dive-msg">点一点三个编号热点，换三种方式读这张照片。</div>
+          <div id="dive-count">0 / 3</div>
+          <button class="btn small" id="dive-reset" type="button">重置</button>
+        </div>
+      </div>
+    </div>
+    <div class="dive-col">
+      <div class="panel flat dive-card" id="dive-card1">
+        <div class="dc-head"><span class="tag t">① 关联</span><h3>看见腾空，想到水面</h3></div>
+        <p>看见腾空，就想到水面和浪花：从现在的样子，猜世界的样子。</p>
+      </div>
+      <div class="panel flat dive-card" id="dive-card2">
+        <div class="dc-head"><span class="tag o">② 预测</span><h3>把下一秒先想一遍</h3></div>
+        <p>入水、水花、裁判举牌：脑子会提前把下一秒想完。</p>
+      </div>
+      <div class="panel flat dive-card" id="dive-card3">
+        <div class="dc-head"><span class="tag y">③ 反事实</span><h3>如果没有水？</h3></div>
+        <p>同样的腾空就是灾难。换个假设再想一遍。</p>
+      </div>
+      <div id="dive-callout" style="display:none">看、想、换假设，三样本事装在一起就是世界模型。机器要去现实里干活，也得先装一个。</div>
+    </div>
+  </div>
+  <div class="footbar"><span>下一页：机器为什么也需要它</span><span class="pg">23 <i>/ 29</i></span></div>
+  <div class="notes">进总览页之前，先看人是怎么读世界的。左边是一张仰视的跳水镜头：运动员抱膝翻腾，跳台在左上角，轨迹冲下画外，水面偏偏不画进画面。请学生点三个热点，右栏三张卡也能点，和热点等价。第一个，画外藏着什么？照片里没有水面，我们却自动补上水面和浪花，点下去画面浮出虚线幻影水面和思考泡泡，这是关联。第二个，接下来一秒会发生什么？入水、水花、裁判举牌，脑子会提前把这几秒想完，点下去运动员滑进水花、裁判举起 9.0，这是预测。第三个，如果没有水会怎样？同样的腾空动作立刻变成灾难，点下去画面罩红、换成硬地，换个假设再想一遍，这是反事实。看、想、换假设，三样本事装在一起，就是世界模型：脑子里装着一个世界的样子。右边三张卡对应因果阶梯的三级，可以让学生各举一个自己生活里的例子。</div>
+</section>
+
+<!-- ============================================================
+     24 · 物理 AI 总览
+     ============================================================ -->
+<section class="slide" id="s24" data-title="物理 AI 站 · 总览：从会想到真能做">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag t">物理 AI 站 · 总览</span></div>
+  <div class="s-head" style="margin-bottom:10px">
+    <span class="kicker t">物理 AI 站 · 当“先想一想”要走进真实的马路和机器人车间</span>
+    <h2 class="s-title">物理 AI：从“会想”到“<em class="tl">真能做</em>”</h2>
+  </div>
+  <div class="phys-grid">
+    <div class="phys-col">
+      <div class="panel flat mode-panel">
+        <div class="mode-top">
+          <h3>路口，小悟怎么决定？</h3>
+          <div class="seg t" id="mode-seg">
+            <button class="on" data-mode="1" type="button">Mode-1 反应式</button>
+            <button data-mode="2" type="button">Mode-2 世界模型式</button>
+          </div>
+        </div>
+        <div class="mode-svg-box">
+          <svg id="mode-svg" viewBox="0 0 760 192" role="img" aria-label="Mode-1 直接由感知到动作，Mode-2 先在世界模型里想清楚再行动">
+            <rect width="760" height="192" fill="#fffaf0"/>
+            <!-- Mode 1 -->
+            <g id="mode1-svg">
+              <rect x="20" y="34" width="190" height="124" rx="20" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4"/>
+              <text x="115" y="78" text-anchor="middle" font-size="24" font-weight="900" fill="#1d2b3a">眼睛 · 看到车</text>
+              <text x="115" y="112" text-anchor="middle" font-size="19" font-weight="700" fill="#485767">当前画面 + 习惯</text>
+              <text x="115" y="138" text-anchor="middle" font-size="18" font-weight="800" fill="#145e70">感知 sₜ</text>
+              <line x1="218" y1="96" x2="388" y2="96" stroke="#1d2b3a" stroke-width="6" marker-end="url(#arr-mode)"/>
+              <defs><marker id="arr-mode" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#1d2b3a"/></marker></defs>
+              <text x="302" y="78" text-anchor="middle" font-size="19" font-weight="900" fill="#485767">直接映射，不先想</text>
+              <rect x="398" y="34" width="200" height="124" rx="20" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="4"/>
+              <text x="498" y="78" text-anchor="middle" font-size="24" font-weight="900" fill="#1d2b3a">动作 · 立刻做</text>
+              <text x="498" y="112" text-anchor="middle" font-size="19" font-weight="700" fill="#485767">刹车 / 前进</text>
+              <text x="498" y="138" text-anchor="middle" font-size="18" font-weight="800" fill="#b23e13">aₜ = π(sₜ)</text>
+              <rect x="626" y="48" width="116" height="96" rx="18" fill="#dcefdc" stroke="#2f6845" stroke-width="3.5" stroke-dasharray="7 5"/>
+              <text x="684" y="88" text-anchor="middle" font-size="19" font-weight="900" fill="#1f5533">快、稳、省</text>
+              <text x="684" y="118" text-anchor="middle" font-size="17" font-weight="800" fill="#485767">但只会熟路</text>
+            </g>
+            <!-- Mode 2 -->
+            <g id="mode2-svg" style="display:none">
+              <rect x="12" y="34" width="136" height="124" rx="18" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4"/>
+              <text x="80" y="78" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">眼睛</text>
+              <text x="80" y="108" text-anchor="middle" font-size="17" font-weight="700" fill="#485767">编码成状态</text>
+              <text x="80" y="138" text-anchor="middle" font-size="18" font-weight="800" fill="#145e70">sₜ</text>
+              <line x1="156" y1="96" x2="198" y2="96" stroke="#1d2b3a" stroke-width="5" marker-end="url(#arr-mode2)"/>
+              <defs><marker id="arr-mode2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#1d2b3a"/></marker></defs>
+              <rect x="208" y="22" width="248" height="148" rx="20" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4"/>
+              <text x="332" y="56" text-anchor="middle" font-size="22" font-weight="900" fill="#1d2b3a">世界模型：先想一想</text>
+              <g font-size="17" font-weight="800" text-anchor="middle">
+                <rect x="226" y="72" width="62" height="40" rx="12" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><text x="257" y="98" fill="#145e70">走？</text>
+                <rect x="301" y="72" width="62" height="40" rx="12" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><text x="332" y="98" fill="#145e70">等？</text>
+                <rect x="376" y="72" width="62" height="40" rx="12" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><text x="407" y="98" fill="#145e70">退？</text>
+              </g>
+              <text x="332" y="142" text-anchor="middle" font-size="18" font-weight="900" fill="#b23e13">多想几步 → 比较后果</text>
+              <line x1="464" y1="96" x2="506" y2="96" stroke="#1d2b3a" stroke-width="5" marker-end="url(#arr-mode2)"/>
+              <rect x="516" y="34" width="140" height="124" rx="18" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="4"/>
+              <text x="586" y="78" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">选最好动作</text>
+              <text x="586" y="108" text-anchor="middle" font-size="17" font-weight="700" fill="#485767">先想，再做</text>
+              <text x="586" y="138" text-anchor="middle" font-size="18" font-weight="800" fill="#b23e13">执行 → 再规划</text>
+              <rect x="670" y="48" width="78" height="96" rx="18" fill="#e9e3fa" stroke="#4f3f92" stroke-width="3.5"/>
+              <text x="709" y="86" text-anchor="middle" font-size="18" font-weight="900" fill="#4b3b8c">慢一点</text>
+              <text x="709" y="114" text-anchor="middle" font-size="17" font-weight="800" fill="#4b3b8c">能迁移</text>
+            </g>
+          </svg>
+        </div>
+        <p id="mode-desc"><b>Mode-1 反应式：</b>看到车就按习惯刹车或前进，快、稳、便宜，适合窄任务；但它不会先想“如果我等一等会怎样”，换个新环境就容易抓瞎。</p>
+      </div>
+      <div class="panel flat gap-panel">
+        <h4><span>!</span>现实鸿沟（sim-to-real gap）：模拟器里学会，现实里不一定好使</h4>
+        <p>摩擦、风、延迟、零件磨损、地面材质、光线变化……训练里的世界和真实世界对不上。预测得准还不够，还要<b>知道自己哪里不准</b>，并在动作前留出安全余量。</p>
+        <div class="gap-chips"><span class="tag o">摩擦变了</span><span class="tag t">有风</span><span class="tag y">传感器延迟</span><span class="tag">零件磨损</span><span class="tag g">地面打滑</span><span class="tag p">只看到一部分</span></div>
+      </div>
+      <div class="foundation"><span>基础模型打底：</span><span class="tag t">Cosmos · 世界基础模型</span><span class="tag o">Gemini Robotics · 视觉-语言-动作</span><span>大规模通用先验 + 少量任务适配</span></div>
+    </div>
+    <div class="phys-col">
+      <div class="panel flat arena">
+        <div class="ar-head">
+          <svg class="ar-ico" viewBox="0 0 44 44"><rect x="9" y="8" width="26" height="22" rx="7" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><rect x="14" y="13" width="16" height="8" rx="4" fill="#1d2b3a"/><circle cx="18" cy="17" r="1.8" fill="#74e4d8"/><circle cx="26" cy="17" r="1.8" fill="#74e4d8"/><path d="M16 30v7M28 30v7M22 8V4" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3>机器人：显式想象 vs 隐式预测</h3>
+        </div>
+        <div class="ar-row"><span class="tag t">显式</span><p><b>DayDreamer：</b>把 Dreamer 搬到真实机器人。多模态感知压成随机潜状态（RSSM），在潜空间里想象多步 rollout 来训练 actor-critic；同一套架构用于机械臂、四足和移动机器人。<b>世界模型学通用动力学，策略按任务专精</b>。但真实数据慢、贵，探索还得保证不摔坏硬件。</p></div>
+        <div class="ar-row"><span class="tag o">隐式</span><p><b>V-JEPA 2-AC：</b>冻结视频预训练编码器，用少量机器人交互数据只训练动作条件预测器；给一张目标图片，就在表示空间里比较候选动作、滚动规划（MPC）。<b>数据省、可扩展</b>；但规划时程有限，依赖目标图片，不是语言级任务接口。</p></div>
+      </div>
+      <div class="panel flat arena">
+        <div class="ar-head">
+          <svg class="ar-ico" viewBox="0 0 44 44"><rect x="5" y="16" width="34" height="15" rx="6" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/><path d="M12 16 L16 9 H27 L31 16" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><circle cx="13" cy="32" r="4" fill="#1d2b3a"/><circle cx="31" cy="32" r="4" fill="#1d2b3a"/></svg>
+          <h3>自动驾驶：没有唯一配方，只有一条光谱</h3>
+        </div>
+        <div class="ar-row"><span class="tag t">生成式</span><p><b>GAIA-1：</b>把视频、速度/曲率动作和天气文字编码成潜 token；Transformer 自回归预测未来 token，扩散解码器只是可选的“渲染层”。能生成反事实未来，但算力贵，自回归还可能把误差滚雪球。</p></div>
+        <div class="ar-row"><span class="tag o">隐式</span><p><b>AD-L-JEPA：</b>把 BEV 激光雷达点云分成可见区与遮罩区，用<b>空 token</b> 与<b>遮罩 token</b> 标清“没点 / 被遮 / 看得见”，只在遮罩区做潜空间回归。擅长学表征，不是完整的决策系统。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="causal-banner">
+    <div class="causal">
+      <b>因果阶梯</b>
+      <span class="step">① 关联 · 看到什么</span><span class="arr">→</span>
+      <span class="step">② 干预 · 如果我这样做</span><span class="arr">→</span>
+      <span class="step">③ 反事实 · 如果当时没做呢</span>
+      <small>多数视频预测停在第一级；世界模型要爬向第二、三级。能回答“换个动作会怎样”，才配拿来规划。</small>
+    </div>
+    <div class="future-card"><b>通往更通用的智能：三块拼图</b><span>统一显式 + 隐式世界模型 · 分层预测与规划 · 自主形成目标与意图</span></div>
+  </div>
+  <div class="footbar"><span>物理 AI 的难处，是在不确定、昂贵、不能重来的现实里安全地先想后做，光“再准一点”还不够</span><span class="pg">24 <i>/ 29</i></span></div>
+  <div class="notes">这一页是物理 AI 站的总览，内容来自 Il-Seok Oh 的教程 A Tutorial on World Models and Physical AI（ACM Computing Surveys，2026）。先看 Mode-1 和 Mode-2 的切换：Mode-1 是反应式，从感知直接映射到动作，快、稳、省，但只会熟路；Mode-2 先编码成状态，在世界模型里先试多个候选动作，比较后果后再选，能迁移、能做长时程规划，但更慢、更贵。现实世界还有 sim-to-real gap：摩擦、风、延迟、磨损都会让模拟器和现实对不上。机器人里有两条路线：显式的 DayDreamer，把 Dreamer 的潜空间想象搬到真实机器人，同一套架构用于机械臂、四足和移动机器人；隐式的 V-JEPA 2-AC，冻结视频编码器，只用少量机器人数据训练动作条件预测器，靠目标图片在表示空间里做 MPC。自动驾驶也一样：GAIA-1 用潜 token 自回归地预测未来，AD-L-JEPA 是在 BEV 点云上做隐式表征。最后看因果阶梯：关联、干预、反事实。大多数视频预测停在第一级，世界模型要爬向第二、三级。通往更通用的智能，还需要统一显式与隐式、分层预测与规划，以及自主形成目标。</div>
+</section>
+
+<!-- ============================================================
+     25 · 物理 AI 站：从模拟到现实
+     ============================================================ -->
+<section class="slide" id="s25" data-title="物理 AI 站 · 从模拟到现实">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag t">物理 AI 站</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker t">物理 AI 站 · 现实不配合</span>
+    <h2 class="s-title">从模拟到<em class="tl">现实</em></h2>
+  </div>
+  <div class="pb-grid">
+    <div class="pb-col">
+      <div class="panel flat pb-panel" id="pb-track">
+        <div class="pb-lane">
+          <div class="pb-score-top"><h3>在模拟里练习</h3><span class="pb-score-num" id="pb-sim-score">95</span></div>
+          <div class="pb-bar"><div class="pb-fill sim" id="pb-sim-fill" style="width:95%"></div></div>
+          <div class="pb-road">
+            <div class="fx fx-rand"></div>
+            <svg class="pb-car sim-car" viewBox="0 0 120 64" aria-hidden="true">
+              <path d="M14 42 Q14 28 30 26 L44 15 Q48 11 56 11 L78 11 Q86 11 92 17 L100 26 Q108 28 108 42 L108 46 L14 46 Z" fill="#7fb6c4" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M50 17 L74 17 L81 26 L45 26 Z" fill="#eaf6fb" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="36" cy="48" r="10" fill="#1d2b3a"/><circle cx="36" cy="48" r="4" fill="#fff"/>
+              <circle cx="86" cy="48" r="10" fill="#1d2b3a"/><circle cx="86" cy="48" r="4" fill="#fff"/>
+              <rect x="103" y="33" width="8" height="6" rx="2" fill="#ffe08a" stroke="#1d2b3a" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="pb-lane">
+          <div class="pb-score-top"><h3>到现实里测试</h3><span class="pb-score-num" id="pb-real-score">95</span></div>
+          <div class="pb-bar"><div class="pb-fill real" id="pb-real-fill" style="width:95%"></div></div>
+          <div class="pb-road">
+            <div class="fx fx-data"></div>
+            <div class="fx fx-slip"></div>
+            <div class="fx fx-noise"></div>
+            <div class="fx fx-light"></div>
+            <div class="fx fx-wind"></div>
+            <svg class="pb-car real-car" viewBox="0 0 120 64" aria-hidden="true">
+              <g class="car-warn"><path d="M60 0 L72 20 L48 20 Z" fill="#ffe08a" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><rect x="58" y="6" width="4" height="8" rx="2" fill="#1d2b3a"/><rect x="58" y="16" width="4" height="3" rx="1.5" fill="#1d2b3a"/></g>
+              <path d="M14 42 Q14 28 30 26 L44 15 Q48 11 56 11 L78 11 Q86 11 92 17 L100 26 Q108 28 108 42 L108 46 L14 46 Z" fill="#e2891f" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M50 17 L74 17 L81 26 L45 26 Z" fill="#eaf6fb" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="36" cy="48" r="10" fill="#1d2b3a"/><circle cx="36" cy="48" r="4" fill="#fff"/>
+              <circle cx="86" cy="48" r="10" fill="#1d2b3a"/><circle cx="86" cy="48" r="4" fill="#fff"/>
+              <rect x="103" y="33" width="8" height="6" rx="2" fill="#ffe08a" stroke="#1d2b3a" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="feedback good" id="pb-gap-msg">模拟和现实对上了。</div>
+        </div>
+      </div>
+      <div class="panel flat pb-panel">
+        <h4>打开现实里的麻烦</h4>
+        <div class="pb-sw-grid">
+          <label class="switch"><input id="pb-wind" type="checkbox"><span class="sw"></span>风很大</label>
+          <label class="switch"><input id="pb-slip" type="checkbox"><span class="sw"></span>地面打滑</label>
+          <label class="switch"><input id="pb-light" type="checkbox"><span class="sw"></span>灯光乱</label>
+          <label class="switch"><input id="pb-noise" type="checkbox"><span class="sw"></span>噪声大</label>
+        </div>
+        <h4>两个补救（可叠加）</h4>
+        <div class="pb-btn-row">
+          <button class="btn small" id="pb-rand" type="button">把模拟变乱</button>
+          <button class="btn small" id="pb-data" type="button">多采真实数据</button>
+        </div>
+        <div class="feedback info" id="pb-cost">还没用补救。先打开麻烦，看看现实分掉多少。</div>
+      </div>
+    </div>
+    <div class="pb-col">
+      <div class="panel flat pb-card">
+        <div class="dc-head"><span class="tag t">机器人</span><h3>DayDreamer · V-JEPA 2</h3></div>
+        <p>DayDreamer 在梦里的潜空间训练，再搬到真机器人身上验证；V-JEPA 2 用少量数据训练动作预测器。一显式一隐式两条路，都在补模拟和现实的这个差距，详见上一页。</p>
+      </div>
+      <div class="panel flat pb-card">
+        <div class="dc-head"><span class="tag o">自动驾驶</span><h3>GAIA · AD-L-JEPA</h3></div>
+        <p>模拟路况可以无限造，真实马路却有突然并线和极端天气。世界模型预测得再准，也要对着现实一点点补。</p>
+      </div>
+      <div class="panel flat pb-panel">
+        <h4>现实就是这样的</h4>
+        <div class="pb-chips-row"><span class="tag o">摩擦会变</span><span class="tag y">有延迟</span><span class="tag t">有风</span><span class="tag">零件会磨损</span><span class="tag g">数据不免费</span></div>
+        <p>这几样都来自教程 5.0 节。光把模拟造得更像，补不齐这个差距。</p>
+      </div>
+    </div>
+  </div>
+  <div class="footbar"><span>下一页：把九站收进一张图</span><span class="pg">25 <i>/ 29</i></span></div>
+  <div class="notes">模拟里练到满分的小车，一进现实就晃，因为现实有风、有滑的地面、乱的光和传感器的噪声。左边是一条双车道：上车道在模拟里练习，小车开得又稳又顺；下车道到现实里测试，小车的状态跟着现实分走。先让学生看默认的两条九十五分，两台车都平稳，再把四个开关逐个打开：风线、轮下打滑斑、乱闪的灯光、噪点罩逐个浮出，小车跟着晃起来。只开风，现实分掉到七十七；四个全开，掉到三十一，小车晃得厉害、车顶冒出警告三角，sim-to-real gap 的提示就拉响了。然后演示两个补救：把模拟变乱，就是域随机化，模拟车道的底纹变乱、模拟小车也跟着晃，现实分回到六十三，代价是模拟变难、训练变慢；再多采真实数据，现实车道上铺出青色数据点，能回到八十一，代价是真实数据贵、不能重来。右边两张卡提醒学生：机器人和自动驾驶都在补这个差距。底部的挑战标签来自教程 5.0 节：摩擦、延迟、风、磨损，数据不免费。这里的分数是示意数值，重在体验差距，不是实验读数。</div>
+</section>
+
+<!-- ============================================================
+     26 · 通关知识地图
+     ============================================================ -->
+<section class="slide" id="s26" data-title="通关知识地图：九站回顾">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag y">通关 · 知识地图</span></div>
+  <div class="s-head" style="margin-bottom:14px">
+    <span class="kicker">通关回顾 · 把九站装进一张图</span>
+    <h2 class="s-title">小悟的<em>脑内秘籍</em>，一共四页</h2>
+  </div>
+  <div class="recap-grid">
+    <div class="recap-left">
+      <svg class="bot" viewBox="0 0 260 280"><use href="#bot"/></svg>
+      <h2>先想一想，<br><em>再行动。</em></h2>
+      <p>世界模型能让你在行动前，多一次便宜、安全、可以反悔的试错。它可没法猜中注定的未来。</p>
+      <div class="quote">“<b>猜</b>下一步 → <b>查</b>差多少 → <b>调</b>一点点 → 再<b>猜一遍</b>。”</div>
+    </div>
+    <div class="recap-cards">
+      <div class="panel flat recap-card">
+        <div class="rc-head"><span class="rc-no">1</span><h3>认识：同一个词，五种机器</h3></div>
+        <ul>
+          <li><b>第 1 站：</b>渲染器、模拟器、动力学模型、表征、隐式模型，先问“它输出什么”。</li>
+          <li>共同骨架：<b>s<sub>t</sub> + a<sub>t</sub> → s<sub>t+1</sub></b>；分歧在 s 里放像素、几何、紧凑状态还是嵌入。</li>
+          <li>历史四条线：控制与强化学习、自监督表征、生成视频、可解释性。</li>
+        </ul>
+      </div>
+      <div class="panel flat recap-card c2">
+        <div class="rc-head"><span class="rc-no">2</span><h3>脑内小剧场：先想一步，再做一步</h3></div>
+        <ul>
+          <li><b>第 2 站：</b>编码器看现在，动力学模型猜未来，策略挑动作；解码器是可选的。</li>
+          <li>多想几步（rollout）+ 搜索（planner）：搜得越深，越要小心模型自己编出的“假捷径”。</li>
+          <li>三个陷阱：误差<b>滚雪球</b>、<b>预测温度</b>太极端、奖励被<b>火球策略</b>钻空子。</li>
+        </ul>
+      </div>
+      <div class="panel flat recap-card c3">
+        <div class="rc-head"><span class="rc-no">3</span><h3>学习：猜错，然后改一点点</h3></div>
+        <ul>
+          <li><b>第 3 站：</b>自监督“猜-查-调”；预测即压缩；猜下一个词/帧/状态，会“偷渡”学会语法、方向、棋盘。</li>
+          <li><b>第 4 站：</b>潜空间 = 编码器 → 窄瓶颈 → 解码器；压缩要留住“未来需要的”，相邻点要平滑，坐标轴不一定自带名字。</li>
+          <li><b>第 5 站：</b>老师喂真值和实战吃自己的输出，完全两回事；记忆有“摘要本”和“大桌子”两派，还要练<b>恢复力</b>。</li>
+        </ul>
+      </div>
+      <div class="panel flat recap-card c4">
+        <div class="rc-head"><span class="rc-no">4</span><h3>想象与检验：别被漂亮画面骗了</h3></div>
+        <ul>
+          <li><b>第 6 站：</b>Dreamer 把练习搬进梦里；梦不能太甜，否则养出火球策略；想象经验会“打折”。</li>
+          <li><b>第 7 站：</b>JEPA 不猜像素，改猜摘要；避开幽灵车与叶子问题，却要防<b>塌缩</b>、用探针验证。</li>
+          <li><b>第 8、9 站：</b>方向盘测试、走开回头、长时程四性质、单帧假象、五问清单。</li>
+          <li><b>物理 AI：</b>人也先想再做；干预比只看更可靠；Mode-1/2、sim-to-real gap、显式 vs 隐式。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footbar"><span>下一页：7 道小题，看看你拿到了几颗星</span><span class="pg">26 <i>/ 29</i></span></div>
+  <div class="notes">这一页把九站收成四张卡片。第一张“认识”：世界模型至少有五种所指，先问它输出什么；共同骨架是 s<sub>t</sub>、a<sub>t</sub> 到 s<sub>t+1</sub>。第二张“脑内小剧场”：三件套、多想几步、搜索，以及三个陷阱。第三张“学习”：预测即学习、潜空间、动力学模型的训练与实战差异、记忆两派和恢复力。第四张“想象与检验”：Dreamer 的梦、JEPA 的摘要与塌缩、视频模型的方向盘测试和长时程翻车，最后是五问和物理 AI。可以请学生合上上一页，只看这张图复述：世界模型是什么、怎么工作、怎么学习、怎么检验。下一页进入小测验。</div>
+</section>
+
+<!-- ============================================================
+     27 · 通关小测验
+     ============================================================ -->
+<section class="slide" id="s27" data-title="通关小测验：7 道题">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag y">通关 · 小测验</span></div>
+  <div class="s-head" style="margin-bottom:14px">
+    <span class="kicker">通关小测验 · 7 道单选题</span>
+    <h2 class="s-title">你也能当<em>世界模型侦探</em>吗？</h2>
+  </div>
+  <div class="quiz-wrap">
+    <div class="quiz-side">
+      <svg class="bot" viewBox="0 0 260 280"><use href="#bot"/></svg>
+      <div class="speech o" id="quiz-speech">第一题：先问它输出什么。</div>
+    </div>
+    <div class="quiz-panel panel flat" id="quiz-panel">
+      <div id="quiz-body"></div>
+    </div>
+  </div>
+  <div class="footbar"><span>点选项就会立刻看到解释 · 做完 6 题可重玩</span><span class="pg">27 <i>/ 29</i></span></div>
+  <div class="notes">最后用 7 道小题检验一下。题目分别对应：第 1 站五种定义与公式；第 7 站的幽灵车；第 5 站的老师模式与实战模式；第 7 站的塌缩；第 8 站的方向盘测试；第 6 站的火球策略、预测温度和防钻空子；物理 AI 站的 sim-to-real gap。每道题点选后立刻出现对错和解释，右上角的圆点记录进度。全部完成后会根据得分给出称号，可以点“再玩一次”重新开始。如果时间有限，也可以挑其中两三题现场抢答，再请学生说说为什么。</div>
+</section>
+
+<!-- ============================================================
+     28 · 结尾：结业证书
+     ============================================================ -->
+<section class="slide" id="s28" data-title="尾声：先想一想，再行动">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag y">尾声 · 未来城</span></div>
+  <div class="close-wrap">
+    <div class="close-copy">
+      <span class="kicker">终点站 · 未来城到了</span>
+      <h2>先想一想，<br><em>再行动。</em></h2>
+      <p class="lead">小悟把星星送到了未来城。它带回来的是一套遇事先“在脑子里试一试”的习惯。这习惯没法替它猜中所有未来，却能帮它少踩很多坑。</p>
+      <div class="cert">
+        <div class="cert-top">
+          <div>
+            <div class="cert-title">脑内探险家 · 结业证书</div>
+            <div style="font-size:19px;font-weight:800;color:var(--ink-2)">授予每一位完成九站探险的你</div>
+          </div>
+          <div class="cert-badge">小悟<br>认证</div>
+        </div>
+        <ul>
+          <li><b>认识</b>五种世界模型，会用一条公式追问“s 里到底放什么”</li>
+          <li><b>先想</b>未来，会用三件套，会识别滚雪球、预测温度和火球策略</li>
+          <li><b>学习</b>猜-查-调、潜空间，以及动力学模型的两副面孔</li>
+          <li><b>检验</b>方向盘测试、走开回头、长时程四性质与五问清单</li>
+          <li><b>迁移</b>把世界模型带进物理 AI：显式、隐式与 sim-to-real gap</li>
+        </ul>
+      </div>
+      <div class="close-quote">世界模型没法替你猜中所有未来。它的好处，是让你在行动前多一次便宜、安全、可以反悔的试错。</div>
+      <div class="close-btns">
+        <button class="btn primary" data-go="27" type="button">再玩一次小测验</button>
+        <button class="btn teal" data-go="3" type="button">回到冒险地图</button>
+        <button class="btn small" data-go="29" type="button">看来源与致谢</button>
+      </div>
+    </div>
+    <div class="close-art">
+      <svg viewBox="0 0 760 760" role="img" aria-label="小悟站在未来城前，举着星星，通往未来城的路上飘着一条虚线">
+        <circle cx="380" cy="380" r="330" fill="#fde9bd" opacity=".65"/>
+        <circle cx="380" cy="380" r="300" fill="none" stroke="#1d2b3a" stroke-width="3.5" stroke-dasharray="1 18" stroke-linecap="round" opacity=".3"/>
+        <!-- 太阳 -->
+        <circle cx="608" cy="138" r="64" fill="#f6c744" stroke="#1d2b3a" stroke-width="5.5"/>
+        <g stroke="#1d2b3a" stroke-width="5" stroke-linecap="round">
+          <path d="M608 52 V28 M608 224 V248 M522 138 H498 M694 138 H718 M548 78 L530 60 M668 198 L686 216 M668 78 L686 60 M548 198 L530 216"/>
+        </g>
+        <!-- 云 -->
+        <g fill="#fffaf0" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round">
+          <path d="M92 170 q4 -30 36 -26 q16 -28 48 -10 q30 -10 36 20 q26 2 22 24 H96 q-14 -2 -4 -8z"/>
+          <path d="M520 264 q4 -24 28 -20 q12 -22 38 -8 q24 -8 28 16 q20 2 16 18 H524 q-12 -2 -4 -6z"/>
+        </g>
+        <!-- 未来城 -->
+        <g stroke="#1d2b3a" stroke-width="5" stroke-linejoin="round">
+          <!-- 后排 -->
+          <rect x="122" y="348" width="92" height="178" rx="8" fill="#d9eef1"/>
+          <rect x="236" y="292" width="104" height="234" rx="8" fill="#fbe1d2"/>
+          <rect x="520" y="318" width="112" height="208" rx="8" fill="#e9e3fa"/>
+          <!-- 中排 -->
+          <rect x="82" y="410" width="108" height="116" rx="8" fill="#fff0bb"/>
+          <rect x="350" y="250" width="128" height="276" rx="10" fill="#fffaf0"/>
+          <rect x="638" y="382" width="72" height="144" rx="8" fill="#dcefdc"/>
+          <!-- 尖顶与旗 -->
+          <path d="M350 250 L414 190 L478 250Z" fill="#d95422"/>
+          <line x1="414" y1="190" x2="414" y2="136" stroke-width="6" stroke-linecap="round"/>
+          <path d="M416 138 L462 152 L416 168Z" fill="#f6c744" stroke-width="4.5"/>
+          <!-- 窗户 -->
+          <g fill="#f6c744" stroke-width="3.5">
+            <rect x="148" y="378" width="22" height="28" rx="4"/><rect x="178" y="378" width="22" height="28" rx="4"/>
+            <rect x="258" y="322" width="24" height="30" rx="4"/><rect x="294" y="322" width="24" height="30" rx="4"/>
+            <rect x="258" y="370" width="24" height="30" rx="4"/><rect x="294" y="370" width="24" height="30" rx="4"/>
+            <rect x="544" y="346" width="24" height="30" rx="4"/><rect x="580" y="346" width="24" height="30" rx="4"/>
+            <rect x="544" y="398" width="24" height="30" rx="4"/><rect x="580" y="398" width="24" height="30" rx="4"/>
+            <rect x="388" y="292" width="52" height="62" rx="26" fill="#d9eef1"/>
+            <rect x="108" y="438" width="24" height="28" rx="4"/><rect x="144" y="438" width="24" height="28" rx="4"/>
+            <rect x="660" y="410" width="26" height="28" rx="4"/>
+          </g>
+          <!-- 城门 -->
+          <path d="M388 526 V452 Q388 418 414 418 Q440 418 440 452 V526Z" fill="#d95422"/>
+        </g>
+        <!-- 地面 -->
+        <path d="M0 520 Q190 490 380 512 Q580 534 760 500 L760 760 L0 760Z" fill="#cfe5c6" stroke="#1d2b3a" stroke-width="5"/>
+        <!-- 路 -->
+        <path d="M338 760 C318 672 280 616 316 558 C348 506 410 506 414 532" fill="none" stroke="#f0d8b4" stroke-width="74" stroke-linecap="round"/>
+        <path d="M338 760 C318 672 280 616 316 558 C348 506 410 506 414 532" fill="none" stroke="#d95422" stroke-width="7" stroke-dasharray="5 20" stroke-linecap="round"/>
+        <!-- 小悟 -->
+        <use href="#bot" x="228" y="518" width="250" height="270"/>
+        <!-- 手里的星星 -->
+        <circle cx="474" cy="604" r="46" fill="#f6c744" opacity=".4"/>
+        <use href="#star" x="436" y="566" width="78" height="78"/>
+        <!-- 思想泡泡 -->
+        <g>
+          <circle cx="448" cy="488" r="11" fill="#fffdf7" stroke="#1d2b3a" stroke-width="4.5"/>
+          <circle cx="478" cy="452" r="16" fill="#fffdf7" stroke="#1d2b3a" stroke-width="4.5"/>
+          <path d="M502 350 C480 330 482 288 518 274 C524 230 584 222 606 256 C646 238 690 270 678 310 C708 338 686 384 646 384 C620 416 562 414 540 384 C512 394 486 380 502 350Z" fill="#fffdf7" stroke="#1d2b3a" stroke-width="5"/>
+          <path d="M532 354 Q576 318 610 342 Q640 318 668 338" fill="none" stroke="#1f7c91" stroke-width="7" stroke-dasharray="4 12" stroke-linecap="round"/>
+          <use href="#spark" x="560" y="274" width="38" height="38"/>
+          <use href="#spark" x="624" y="296" width="26" height="26"/>
+        </g>
+        <!-- 装饰 -->
+        <use href="#spark" x="84" y="594" width="46" height="46"/>
+        <use href="#spark" x="682" y="574" width="38" height="38"/>
+        <circle cx="712" cy="664" r="12" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4"/>
+        <circle cx="118" cy="306" r="10" fill="#d95422" stroke="#1d2b3a" stroke-width="3.5"/>
+      </svg>
+    </div>
+  </div>
+  <div class="footbar"><span>小悟的脑内历险记 · 完 · 谢谢每一位敢先想一步的小探险家</span><span class="pg">28 <i>/ 29</i></span></div>
+  <div class="notes">终点站到了。请带学生一起读一遍这句话：先想一想，再行动。小悟带回来的是一套习惯：在真实世界里做决定之前，先在脑子里用世界模型试几步。屏幕上的结业证书列出了五项本领：认识五种定义、会用三件套先想未来、理解预测即学习与潜空间、会做各种检验、能把世界模型带进物理 AI。可以请学生说说自己最喜欢哪一站的互动，或者哪一站最出乎意料。按钮可以再玩一次测验、回到地图按需复习，或去看来源与致谢页。</div>
+</section>
+
+<!-- ============================================================
+     29 · 来源、致谢与许可
+     ============================================================ -->
+<section class="slide" id="s29" data-title="来源、致谢与 CC BY-SA 4.0 许可">
+  <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag">来源 · 致谢</span></div>
+  <div class="s-head" style="margin-bottom:12px">
+    <span class="kicker">来源、致谢与许可</span>
+    <h2 class="s-title">站在谁的<em>肩膀上</em>？</h2>
+  </div>
+  <div class="src-grid">
+    <div class="src-col">
+      <div class="panel flat src-card">
+        <h3>核心内容来源 · World Models 101</h3>
+        <p>作者 <b>Nilushanan Kulasingham</b> · <a href="https://worldmodels101.com" target="_blank" rel="noopener">worldmodels101.com</a>。本片九站的知识结构、概念表述与部分互动设计（五种定义、路口幽灵、潜空间房间、方向盘测试、走开回头、长时程等）改编自该项目；原文为英文，本片改写为中文、加入原创故事线“小悟的脑内历险记”，全部插图用 SVG 重新绘制，互动用原生 JavaScript 重写，并非官方翻译。</p>
+      </div>
+      <div class="panel flat src-card">
+        <h3>物理 AI 站来源 · 世界模型与物理 AI 教程</h3>
+        <p><b>Il-Seok Oh.</b> <i>A Tutorial on World Models and Physical AI.</i> ACM Computing Surveys, Vol. 58, No. 4, Article 111, August 2026. 第 5 节“Physical AI”为第 23 页知识来源：Mode-1/Mode-2、sim-to-real gap、DayDreamer、V-JEPA 2-AC、GAIA-1、AD-L-JEPA、Cosmos、Gemini Robotics，以及因果阶梯与未来挑战。</p>
+      </div>
+      <div class="license">
+        <b>许可 · CC BY-SA 4.0</b>　原作品采用 Creative Commons Attribution-ShareAlike 4.0 International 许可。本改编作品以<b>相同许可</b>发布：你可以复制、分发、改编，但须署名原作者 Nilushanan Kulasingham 与 World Models 101、注明本片做了改动，并以相同许可共享。<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:var(--teal-d);font-weight:800">creativecommons.org/licenses/by-sa/4.0/</a>
+      </div>
+    </div>
+    <div class="src-col">
+      <div class="panel flat src-card" style="flex:1">
+        <h3>延伸阅读与原始论文（部分）</h3>
+        <div class="ref-list">
+          <div>Ha &amp; Schmidhuber. <i>World Models.</i> 2018.</div>
+          <div>Hafner et al. <i>Dreamer</i> (2019); <i>DreamerV3</i>, Nature 2025.</div>
+          <div>LeCun. <i>A Path Towards Autonomous Machine Intelligence.</i> 2022.</div>
+          <div>Assran et al. <i>I-JEPA.</i> CVPR 2023; <i>V-JEPA 2.</i> 2025.</div>
+          <div>Bruce et al. <i>Genie.</i> 2024; DeepMind <i>Genie 3.</i> 2025.</div>
+          <div>Valevski et al. <i>GameNGen.</i> 2024.</div>
+          <div>Hu et al. <i>GAIA-1.</i> 2023.</div>
+          <div>Vaswani et al. <i>Attention Is All You Need.</i> 2017; Gu &amp; Dao. <i>Mamba.</i> 2023.</div>
+          <div>Wang et al. <i>Benchmarking Model-Based RL.</i> 2019; Janner et al. <i>When to Trust Your Model.</i> 2019.</div>
+          <div>Li et al. <i>Emergent World Representations (Othello-GPT).</i> 2022.</div>
+          <div>Locatello et al. <i>Disentanglement.</i> 2019; Huang et al. <i>VBench.</i> 2023.</div>
+          <div>Oh. <i>A Tutorial on World Models and Physical AI.</i> ACM CSUR, 2026.</div>
+          <div><i>PlayWorld.</i> 2026（见 World Models 101 第 9 章）。</div>
+        </div>
+      </div>
+      <div class="panel flat src-card" style="background:var(--paper);padding:11px 16px">
+        <p style="font-size:18.5px;line-height:1.45"><b>说明：</b>本片为科普改编，部分数值与实验为帮助理解的示意（如滚雪球 4%→39 倍、叶子误差 90%、长时程失守步数等），并非原始实验的精确读数；请以原始论文与 World Models 101 在线互动为准。全部插图由本片自绘，未使用外部图片素材。</p>
+      </div>
+    </div>
+  </div>
+  <div class="thanks-strip"><b>谢谢观看 · 先想一想，再行动</b><span>小悟的脑内历险记 · 中小学生世界模型互动科普课</span></div>
+  <div class="footbar"><span>World Models 101 改编 · CC BY-SA 4.0 · 原创故事与中文改写</span><span class="pg">29 <i>/ 29</i></span></div>
+  <div class="notes">最后是来源与致谢页。这里要说清楚三件事：第一，本片的知识结构、九站内容、概念表述和部分互动设计，改编自 Nilushanan Kulasingham 的 World Models 101，原项目采用 CC BY-SA 4.0 许可；第二，本片改成中文、加入原创故事线、重新绘制全部插图并重写全部互动，同样以 CC BY-SA 4.0 发布；第三，物理 AI 站的内容来自 Il-Seok Oh 2026 年发表在 ACM Computing Surveys 上的教程 A Tutorial on World Models and Physical AI。还要提醒学生：片中有些数字是为了帮助理解而做的示意，不是论文里的精确读数。想追根究底，可以回到原始论文和 World Models 101 的在线互动。</div>
+</section>
+
+</div><!-- /.deck -->
+<script src="assets/runtime.js"></script>
+<script src="assets/adventure.js"></script>
+<script src="assets/physical-ai.js"></script>
+</body>
+</html>

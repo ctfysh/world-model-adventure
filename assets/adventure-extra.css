@@ -1,0 +1,185 @@
+/* ============================================================
+   动态交互补充样式
+   ============================================================ */
+.station-tag.p{background:var(--purple);color:#fff}
+
+/* 2 岔路口：预演虚线流动 */
+@keyframes wm-dash{to{stroke-dashoffset:-38}}
+#s2 #fork-plan.fork-draw{animation:wm-dash .9s linear infinite}
+#s2 #fork-bot{transition:transform .75s cubic-bezier(.4,0,.3,1)}
+#s2 #fork-bot.fork-shake{animation:wm-shake .28s linear 2}
+@keyframes wm-shake{0%,100%{transform:translate(-153px,-104px) rotate(0)}25%{transform:translate(-160px,-110px) rotate(-7deg)}75%{transform:translate(-146px,-102px) rotate(7deg)}}
+#s2 #fork-plan,#s2 #fork-think,#s2 #fork-splash,#s2 #fork-cheer{transition:opacity .3s}
+
+/* 4 五种定义 */
+#s4 .def-tab{animation:wm-pop .28s var(--ease) both}
+@keyframes wm-pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#s4 #def-detail{animation:wm-fade .25s var(--ease) both}
+@keyframes wm-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* 6 路口预演 */
+#s6 #gap-ghost{transition:transform .25s var(--ease)}
+#s6 #gap-ghost.run{animation:wm-ghost .9s var(--ease)}
+@keyframes wm-ghost{0%{opacity:.25}40%{opacity:1}100%{opacity:.95}}
+#s6 #gap-car{transition:transform .25s var(--ease)}
+
+/* 7 搜索树 */
+#s7 #tree-svg .tree-node{animation:wm-pop .25s var(--ease) both}
+
+/* 8 三个陷阱 */
+#s8 #dream-scene,#s8 #dream-chaos,#s8 #dream-same,#s8 #t3-fire{transition:opacity .3s}
+#s8 #t3-dream,#s8 #t3-real{transition:.2s}
+
+/* 11 潜空间 */
+#s11 #room-svg polygon,#s11 #room-svg rect,#s11 #room-svg line,#s11 #room-svg path{transition:all .08s linear}
+
+/* 12 像素预算 */
+#s12 #budget-svg g{transition:opacity .3s var(--ease)}
+#s12 .slot{transition:.2s var(--ease)}
+
+/* 15 Dreamer */
+#s15 .dbar .fill{transition:width .25s var(--ease)}
+
+/* 17 JEPA 三个未来面板 */
+#s17 .jpanel{opacity:.28;transition:opacity .25s var(--ease)}
+#s17 .jpanel.on{opacity:1}
+
+/* 18 JEPA 家族按钮 */
+#s18 .fam-card{font-family:var(--font-sans);text-align:left;cursor:pointer;width:100%;transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .16s}
+#s18 .fam-card:hover{transform:translateY(-2px)}
+#s18 .fam-card.on{background:var(--yellow-s);box-shadow:5px 6px 0 var(--ink);transform:translateY(-2px)}
+#s18 .fam-card.on .fc-year{background:var(--ink);color:#fffaf0}
+
+/* 19 方向盘 */
+#s19 #steer-car{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+#s19 #steer-bubble{transition:opacity .2s}
+#s19 #steer-fork{transition:opacity .3s}
+#s19 #steer-path{transition:opacity .2s}
+
+/* 20 走开回头 */
+#s20 #look-room-a,#s20 #look-away,#s20 #look-room-b{transition:opacity .25s}
+
+/* 21 长时程 */
+#s21 .h-ballwrap{transform:translate(520px,240px);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+#s21 .h-scene.stage-3 .h-ballwrap,#s21 .h-scene.stage-4 .h-ballwrap,#s21 .h-scene.stage-5 .h-ballwrap{transform:translate(520px,182px) rotate(-8deg)}
+#s21 .h-prop .fill{min-width:6px}
+
+/* 23 物理 AI */
+#s24 #mode-desc{transition:background .2s}
+
+/* 25 测验 */
+#s27 .quiz-final .close-btns{justify-content:center;margin-top:4px}
+#s27 .quiz-final .btn{font-size:23px;padding:10px 22px}
+#s27 .quiz-opts .quiz-opt{width:100%}
+#s27 .quiz-next-wrap{display:flex;justify-content:flex-end}
+#s27 .quiz-next-wrap .btn{font-size:22px;padding:9px 22px}
+
+/* 26 结尾 */
+#s28 .close-btns .btn{font-size:22px;padding:10px 20px}
+#s28 .cert li{font-size:22px}
+
+/* 4 五种定义：图标与信息栏 */
+#s4 .def-tab .dt-ico{display:grid;place-items:center}
+#s4 .def-tab .dt-ico svg{width:100%;height:100%;display:block}
+#s4 .def-copy .dc-meta div:last-child{grid-column:1/-1}
+
+/* 25 测验结算按钮行 */
+#s27 .quiz-final .close-btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ============ 截图复查后的版式微调 ============ */
+
+/* 1 封面徽章：放大一点，文字不挤 */
+#s1 .cover-stamp{width:164px;height:164px;right:52px;top:42px;font-size:16px}
+#s1 .cover-stamp b{font-size:25px;margin:2px 0}
+
+/* 4 五种定义：详情垂直居中、插图放大 */
+#s4 #def-detail{align-items:center}
+#s4 .def-visual svg{max-height:450px}
+
+/* 5 时间线：标签不挤、详情字更大 */
+#s5 .tl-node .lbl{max-width:196px;font-size:20px}
+#s5 #tl-detail h3{font-size:36px}
+#s5 #tl-detail p{font-size:25px}
+
+/* 6 路口预演：数值不换行 */
+.slider-row .val{white-space:nowrap}
+#s6 .gap-controls{gap:12px 16px}
+#s6 .gap-controls .slider-row{gap:10px}
+#s6 .gap-controls .slider-row .val{font-size:21px;min-width:84px}
+
+/* 7 搜索树：放大、卡片文字垂直居中 */
+#s7 #tree-svg{max-height:none}
+#s7 .piece{justify-content:center;gap:8px}
+#s7 .piece p{font-size:21px}
+
+/* 10 猜下一个：底部两栏内容居中、字号加大 */
+#s10 .target-card{min-height:300px}
+#s10 .guess-demo{justify-content:center;gap:16px}
+#s10 .guess-demo .q{font-size:29px}
+#s10 .guess-fb{font-size:23px;min-height:78px}
+#s10 .ledger{justify-content:center;gap:11px}
+#s10 .ledger-row{font-size:23px;padding:5px 0}
+#s10 .ledger-row .get{padding:6px 12px}
+#s10 .ledger .note{font-size:20px}
+
+/* 13 第 10 步不换行 */
+#s13 .slider-row .val{min-width:118px}
+
+/* 14 记忆大战：下排两栏内容居中 */
+#s14 .mem-way{justify-content:center;gap:10px}
+#s14 .mem-way .pro,#s14 .mem-way .con{font-size:22px}
+#s14 .recover{justify-content:center;gap:10px}
+#s14 .recover .rec-item{font-size:22px}
+#s14 .recover .rec-quote{margin-top:6px;font-size:22px}
+
+/* 15 Dreamer：填满高度、标签不换行 */
+#s15 .dream-grid{flex:1;align-items:stretch}
+#s15 .loop-box svg{max-height:620px}
+#s15 .dream-demo{justify-content:center;gap:16px}
+#s15 .dbar{grid-template-columns:190px 1fr 116px}
+#s15 .dbar .k{white-space:nowrap;font-size:21px}
+#s15 .dream-right .lead{font-size:26px}
+
+/* 18 JEPA 家族卡：正文内加粗保持行内；左侧演示居中 */
+#s18 .fam-card div > b{display:block}
+#s18 .fam-card span b{display:inline;font-size:inherit;line-height:inherit;margin:0;color:var(--ink);font-weight:900}
+#s18 .pipe-grid > .demo{display:flex;flex-direction:column}
+#s18 .pipe-grid > .demo > .demo-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px}
+
+/* 20 生成式环境卡：正文内加粗保持行内 */
+#s20 .g-card div > b{display:block}
+#s20 .g-card span b{display:inline;font-size:inherit;line-height:inherit;color:var(--ink);font-weight:900}
+
+/* 25 小测验：反馈与选项拉开距离 */
+#s27 .quiz-panel{gap:14px}
+#s27 #quiz-fb{margin-top:6px}
+
+/* 26 结尾：kicker 不拉伸 */
+#s28 .close-copy .kicker{align-self:flex-start}
+
+/* ============ 第二轮微调 ============ */
+#s1 .cover-stamp{width:172px;height:172px;font-size:15px;line-height:1.3}
+#s1 .cover-stamp b{font-size:23px;line-height:1.28;margin:3px 0}
+
+#s5 .tl-node .lbl{max-width:230px;font-size:20px}
+
+#s6 .gap-controls{gap:12px 22px}
+#s6 .gap-controls .slider-row .val{font-size:20px;min-width:92px}
+
+#s16 .demo-body{justify-content:center;gap:16px}
+#s16 .zone-labels{font-size:18px}
+#s16 .sbar{grid-template-columns:150px 1fr 92px;gap:12px}
+#s16 .sbar .k{font-size:24px}
+#s16 .sbar .track{height:42px}
+#s16 .sbar .v{font-size:30px}
+#s16 .demo .feedback{font-size:23px}
+
+#s17 .jpanel{opacity:.4}
+
+#s20 .genie-left{justify-content:center;gap:14px}
+#s20 .g-card{padding:13px 16px}
+#s20 .g-card b{font-size:25px}
+#s20 .g-card span{font-size:21px}
+#s20 .g-callout{font-size:22px;padding:12px 16px}
+#s5 .tl-node:last-child .lbl{max-width:256px}
+#s6 .gap-controls .slider-row .val{font-size:19.5px}

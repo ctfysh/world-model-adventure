@@ -1,0 +1,1632 @@
+/* ============================================================
+   小悟的脑内历险记 · 全部互动逻辑（原生 JS，无外部依赖）
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- 小工具 ---------- */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const setText = (sel, text) => { const el = typeof sel === 'string' ? $(sel) : sel; if (el) el.textContent = text; };
+  const setHTML = (sel, html) => { const el = typeof sel === 'string' ? $(sel) : sel; if (el) el.innerHTML = html; };
+  const on = (el, ev, fn, opt) => { if (el) el.addEventListener(ev, fn, opt); };
+  const n1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
+
+  function setFeedback(el, kind, html) {
+    if (!el) return;
+    el.classList.remove('good', 'warn', 'info', 'bad');
+    if (kind) el.classList.add(kind);
+    if (html !== undefined) el.innerHTML = html;
+  }
+
+  /* 滑块 / 开关 / 按钮获得焦点时，别让 runtime 的快捷键抢走按键 */
+  document.addEventListener('keydown', function (e) {
+    const t = e.target;
+    if (!t || !t.matches) return;
+    if (t.matches('input[type=range], input[type=checkbox], select, textarea') &&
+        ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', ' '].indexOf(e.key) >= 0) {
+      e.stopPropagation();
+    } else if (t.matches('button, a, [role=tab]') && e.key === ' ') {
+      e.stopPropagation();
+    }
+  }, true);
+
+  /* data-go 统一跳转（runtime.js 监听 hashchange） */
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    const n = parseInt(btn.getAttribute('data-go'), 10);
+    if (n >= 1) location.hash = '#/' + n;
+  });
+
+  /* ============================================================
+     02 · 岔路口
+     ============================================================ */
+  (function initFork() {
+    const bot = $('#fork-bot');
+    if (!bot) return;
+    const plan = $('#fork-plan'), think = $('#fork-think'), splash = $('#fork-splash'),
+          cheer = $('#fork-cheer'), msg = $('#fork-msg');
+    let timers = [];
+    const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+    const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+
+    function reset() {
+      clearTimers();
+      bot.classList.remove('fork-shake');
+      bot.style.transform = 'translate(0px, 0px)';
+      plan.style.opacity = '0'; plan.classList.remove('fork-draw');
+      think.style.opacity = '0'; splash.style.opacity = '0'; cheer.style.opacity = '0';
+      setFeedback(msg, 'info', '小悟站在路口，还没迈步。你想让它怎么选？');
+    }
+
+    on($('#fork-rush'), 'click', function () {
+      clearTimers();
+      bot.classList.remove('fork-shake');
+      plan.style.opacity = '0'; plan.classList.remove('fork-draw');
+      think.style.opacity = '0'; cheer.style.opacity = '0'; splash.style.opacity = '0';
+      bot.style.transform = 'translate(-153px, -104px)';
+      setFeedback(msg, 'info', '小悟没先想一遍，直接朝近路冲了过去……');
+      later(function () {
+        splash.style.opacity = '1';
+        bot.classList.add('fork-shake');
+        setFeedback(msg, 'warn', '扑通！近路藏着水坑和大石头。只凭感觉冲，小悟掉坑里了。先别急着冒险，先在脑子里试一试。');
+      }, 780);
+    });
+
+    on($('#fork-preview'), 'click', function () {
+      clearTimers();
+      bot.classList.remove('fork-shake');
+      splash.style.opacity = '0'; cheer.style.opacity = '0';
+      bot.style.transform = 'translate(0px, 0px)';
+      plan.style.opacity = '1'; plan.classList.add('fork-draw');
+      think.style.opacity = '1';
+      setFeedback(msg, 'info', '小悟闭上眼：左边有水坑，右边绕一点但安全……先在脑袋里走一遍。');
+      later(function () {
+        bot.style.transform = 'translate(228px, -146px)';
+      }, 900);
+      later(function () {
+        think.style.opacity = '0';
+        cheer.style.opacity = '1';
+        setFeedback(msg, 'good', '安全到达！先想一想、再行动：小悟没花一滴真实的“眼泪”，就避开了水坑，还找到了更稳的路。');
+      }, 1750);
+    });
+
+    on($('#fork-reset'), 'click', reset);
+    reset();
+  })();
+
+  /* ============================================================
+     04 · 五种定义
+     ============================================================ */
+  (function initDefs() {
+    const tabs = $('#def-tabs');
+    if (!tabs) return;
+
+    const DEFS = [
+      {
+        id: 'renderer', name: '渲染器', cls: '',
+        what: '画出下一帧画面', pred: '预测像素',
+        ico: '<svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="27" rx="7" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/><path d="M19 17l11 6-11 6z" fill="#d95422" stroke="#1d2b3a" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 42h16" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg>',
+        title: '渲染器', en: 'The Renderer',
+        lead: '给它前一帧和动作，它就画出下一帧。房间看起来一直没变，是因为它每一帧都画得一样。',
+        whatFull: '像素画面、视频帧：看起来像什么',
+        examples: 'GameNGen、Genie 3、Sora',
+        how: '交出来的直接就是能看的画面，不用再解码',
+        test: '先看它交出来的是不是一帧帧能看的画面。再问一句：东西离开视野又回来，它还画得出同一个房间吗？',
+        visual: `<svg viewBox="0 0 420 300" role="img" aria-label="渲染器：连续画出下一帧像素画面">
+          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#b23e13">给前一帧 + 动作 → 画出下一帧</text>
+          <g stroke="#1d2b3a" stroke-width="4">
+            <rect x="14" y="70" width="112" height="92" rx="14" fill="#fffaf0"/>
+            <rect x="154" y="70" width="112" height="92" rx="14" fill="#fffaf0"/>
+            <rect x="294" y="70" width="112" height="92" rx="14" fill="#fbe1d2"/>
+          </g>
+          <g fill="#8ccfd8" stroke="#1d2b3a" stroke-width="2.5">
+            <rect x="28" y="84" width="24" height="20" rx="4"/><rect x="58" y="84" width="24" height="20" rx="4"/><rect x="88" y="84" width="24" height="20" rx="4"/>
+            <rect x="168" y="84" width="24" height="20" rx="4"/><rect x="198" y="84" width="24" height="20" rx="4"/><rect x="228" y="84" width="24" height="20" rx="4"/>
+            <rect x="308" y="84" width="24" height="20" rx="4"/><rect x="338" y="84" width="24" height="20" rx="4"/><rect x="368" y="84" width="24" height="20" rx="4"/>
+          </g>
+          <g fill="#f6c744" stroke="#1d2b3a" stroke-width="2.5">
+            <rect x="58" y="112" width="24" height="20" rx="4"/><rect x="88" y="112" width="24" height="20" rx="4"/>
+            <rect x="198" y="112" width="24" height="20" rx="4"/><rect x="228" y="112" width="24" height="20" rx="4"/>
+            <rect x="338" y="112" width="24" height="20" rx="4"/><rect x="368" y="112" width="24" height="20" rx="4"/>
+          </g>
+          <g fill="#d95422" stroke="#1d2b3a" stroke-width="2.5">
+            <circle cx="70" cy="144" r="9"/><circle cx="210" cy="144" r="9"/><circle cx="350" cy="144" r="9"/>
+          </g>
+          <g fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M132 116 H146 M140 108 L148 116 L140 124"/>
+            <path d="M272 116 H286 M280 108 L288 116 L280 124"/>
+          </g>
+          <text x="70" y="190" text-anchor="middle" font-size="16" font-weight="800" fill="#485767">第 1 帧</text>
+          <text x="210" y="190" text-anchor="middle" font-size="16" font-weight="800" fill="#485767">第 2 帧</text>
+          <text x="350" y="190" text-anchor="middle" font-size="16" font-weight="800" fill="#b23e13">下一帧</text>
+          <rect x="58" y="214" width="304" height="48" rx="16" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/>
+          <text x="210" y="245" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">它交出的，是一张张能看的画面</text>
+        </svg>`
+      },
+      {
+        id: 'simulator', name: '模拟器', cls: '',
+        what: '交出一个 3D 世界', pred: '预测几何与物理',
+        ico: '<svg viewBox="0 0 48 48"><path d="M24 5 L41 14 V33 L24 43 L7 33 V14Z" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M7 14 L24 23 L41 14 M24 23 V43" fill="none" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M24 23 L41 14 V33 L24 43Z" fill="#fff0bb" opacity=".85"/></svg>',
+        title: '模拟器', en: 'The Simulator',
+        lead: '它交出的是一整个 3D 结构：有表面，有碰撞体。别的程序能打开它，在里面走、撞、摆东西。',
+        whatFull: '3D 几何、材质、碰撞：世界长什么样',
+        examples: 'Marble、NVIDIA Cosmos（模拟部分）',
+        how: '看它能不能把场景导出成 3D 结构，交给另一个程序用',
+        test: '请它交出一个别人能打开、还能撞上去的场景。要是只能给视频、导不出结构，那还是渲染器。',
+        visual: `<svg viewBox="0 0 420 300" role="img" aria-label="模拟器：交出一个带几何与碰撞的3D房间">
+          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">交出一个能走进去的 3D 结构</text>
+          <path d="M44 96 L210 48 L376 96 L210 148Z" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M44 96 V222 L210 270 V148Z" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M376 96 V222 L210 270 V148Z" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M86 210 V142 L132 128 V196Z" fill="#d95422" stroke="#1d2b3a" stroke-width="3.5" stroke-linejoin="round"/>
+          <g stroke="#1d2b3a" stroke-width="3" stroke-linecap="round" opacity=".65">
+            <path d="M210 148 V270 M44 96 L210 148 L376 96"/>
+          </g>
+          <g fill="#1d2b3a"><circle cx="210" cy="148" r="5"/><circle cx="210" cy="270" r="5"/><circle cx="44" cy="96" r="5"/><circle cx="376" cy="96" r="5"/></g>
+          <g transform="translate(292 188)">
+            <rect x="-54" y="-34" width="108" height="60" rx="14" fill="#fffaf0" stroke="#1d2b3a" stroke-width="3.5"/>
+            <text x="0" y="-6" text-anchor="middle" font-size="16" font-weight="900" fill="#1d2b3a">碰撞体</text>
+            <text x="0" y="16" text-anchor="middle" font-size="15" font-weight="800" fill="#485767">网格 · 材质</text>
+          </g>
+          <rect x="36" y="258" width="348" height="34" rx="17" fill="#dcefdc" stroke="#2f6845" stroke-width="3"/>
+          <text x="210" y="281" text-anchor="middle" font-size="17.5" font-weight="900" fill="#1f5533">导出 .glb 场景 → 别的程序能打开</text>
+        </svg>`
+      },
+      {
+        id: 'dynamics', name: '动力学模型', cls: '',
+        what: '只记对下一步有用的数字', pred: '预测紧凑状态',
+        ico: '<svg viewBox="0 0 48 48"><circle cx="11" cy="24" r="8" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><circle cx="37" cy="24" r="8" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/><path d="M20 24 H28 M24 19 L29 24 L24 29" fill="none" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 8 V14" stroke="#d95422" stroke-width="3.5" stroke-linecap="round"/></svg>',
+        title: '动力学模型', en: 'The Dynamics Model',
+        lead: '把世界压成一串紧凑的数字，回答“现在的状态加上动作，下一步是什么状态”，常常还带上奖励，直接交给规划器和策略。',
+        whatFull: '紧凑状态（一串数字，常带奖励）',
+        examples: 'Dreamer、PlaNet、World Models (2018)',
+        how: '不画图，也能在数字状态里往前想、比较动作',
+        test: '看它能不能只靠状态向量和动作往前推演，还能给候选计划打分。没人要求它画出一帧画面。',
+        visual: `<svg viewBox="0 0 420 300" role="img" aria-label="动力学模型：状态加动作得到下一状态">
+          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#b23e13">不画图，只在数字状态里往前推</text>
+          <rect x="16" y="94" width="118" height="76" rx="22" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4.5"/>
+          <text x="75" y="128" text-anchor="middle" font-size="25" font-weight="900" fill="#145e70">状态 sₜ</text>
+          <text x="75" y="154" text-anchor="middle" font-size="14.5" font-weight="800" fill="#485767">(0.3, 1.2, -0.4…)</text>
+          <rect x="286" y="94" width="118" height="76" rx="22" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="4.5"/>
+          <text x="345" y="128" text-anchor="middle" font-size="25" font-weight="900" fill="#b23e13">状态 sₜ₊₁</text>
+          <text x="345" y="154" text-anchor="middle" font-size="14.5" font-weight="800" fill="#485767">(0.5, 1.1, -0.2…)</text>
+          <path d="M140 132 H276 M260 116 L278 132 L260 148" fill="none" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="160" y="60" width="100" height="44" rx="22" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>
+          <text x="210" y="89" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">动作 aₜ</text>
+          <path d="M210 104 V120" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/>
+          <g transform="translate(24 198)">
+            <rect x="0" y="0" width="372" height="78" rx="20" fill="#fffaf0" stroke="#1d2b3a" stroke-width="3.5"/>
+            <text x="18" y="29" font-size="18" font-weight="900" fill="#1d2b3a">s′ = f(s, a)</text>
+            <text x="18" y="56" font-size="16" font-weight="800" fill="#485767">输入小、输出小：能快速试很多步</text>
+            <g fill="#1f7c91"><rect x="294" y="34" width="12" height="26" rx="4"/><rect x="312" y="42" width="12" height="18" rx="4"/><rect x="330" y="26" width="12" height="34" rx="4"/><rect x="348" y="38" width="12" height="22" rx="4"/></g>
+          </g>
+        </svg>`
+      },
+      {
+        id: 'representation', name: '表征', cls: '',
+        what: '在嵌入空间猜摘要', pred: '预测嵌入向量',
+        ico: '<svg viewBox="0 0 48 48"><rect x="5" y="7" width="17" height="17" rx="4" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><rect x="26" y="7" width="17" height="17" rx="4" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3" stroke-dasharray="4 3"/><rect x="5" y="28" width="17" height="14" rx="4" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/><path d="M26 35h6M35 35h7M31 30v10" stroke="#d95422" stroke-width="3.2" stroke-linecap="round"/></svg>',
+        title: '表征模型', en: 'The Representation',
+        lead: '它不重建像素，只让一个“描述”去猜另一个“描述”。猜得对不对，要拿小探针去读一读，看里面有没有留下信息。',
+        whatFull: '嵌入向量（紧凑描述），不是像素',
+        examples: 'I-JEPA、V-JEPA 2、AD-L-JEPA',
+        how: '输出是一段向量，后面接的是探针或规划器，不用解码器',
+        test: '用线性探针问一问：它的嵌入里有没有留住位置、动作和物体？别只看损失有多低。',
+        visual: `<svg viewBox="0 0 420 300" role="img" aria-label="表征模型：把画面编码成嵌入向量并预测另一段嵌入">
+          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#4b3b8c">不猜像素，改猜“摘要”</text>
+          <g stroke="#1d2b3a" stroke-width="3">
+            <rect x="22" y="76" width="76" height="76" rx="10" fill="#d9eef1"/><rect x="106" y="76" width="76" height="76" rx="10" fill="#fbe1d2" stroke-dasharray="7 5"/>
+            <path d="M22 114 H182 M60 76 V152 M144 76 V152" stroke-width="2.5" opacity=".65"/>
+          </g>
+          <text x="60" y="122" text-anchor="middle" font-size="18" font-weight="900" fill="#145e70">可见块</text>
+          <text x="144" y="122" text-anchor="middle" font-size="18" font-weight="900" fill="#b23e13">遮住块</text>
+          <path d="M190 114 H226 M216 104 L228 114 L216 124" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(236 76)">
+            <rect x="0" y="0" width="164" height="76" rx="16" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="4"/>
+            <text x="82" y="24" text-anchor="middle" font-size="16" font-weight="900" fill="#4b3b8c">嵌入向量（摘要）</text>
+            <g fill="#6c59ae"><rect x="18" y="40" width="14" height="22" rx="4"/><rect x="40" y="48" width="14" height="14" rx="4"/><rect x="62" y="34" width="14" height="28" rx="4"/><rect x="84" y="44" width="14" height="18" rx="4"/><rect x="106" y="38" width="14" height="24" rx="4"/><rect x="128" y="50" width="14" height="12" rx="4"/></g>
+          </g>
+          <path d="M318 160 V192 M310 182 L318 194 L326 182" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="200" y="198" width="200" height="66" rx="18" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4"/>
+          <text x="300" y="225" text-anchor="middle" font-size="18" font-weight="900" fill="#1d2b3a">用“可见摘要”预测</text>
+          <text x="300" y="250" text-anchor="middle" font-size="18" font-weight="900" fill="#b23e13">“遮住摘要”</text>
+          <path d="M180 230 H194 M186 222 L196 230 L186 238" fill="none" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(26 196)">
+            <circle cx="26" cy="26" r="24" fill="#dcefdc" stroke="#2f6845" stroke-width="4"/>
+            <path d="M44 44 L66 66" stroke="#2f6845" stroke-width="7" stroke-linecap="round"/>
+            <text x="26" y="33" text-anchor="middle" font-size="19" font-weight="900" fill="#1f5533">探针</text>
+          </g>
+          <text x="98" y="282" font-size="16" font-weight="800" fill="#485767">损失为 0 还不够，要探针读出信息</text>
+        </svg>`
+      },
+      {
+        id: 'implicit', name: '隐式模型', cls: 'implicit',
+        what: '对网络内部的发现', pred: '发现：内部表征',
+        ico: '<svg viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="34" rx="8" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="3" stroke-dasharray="5 4"/><circle cx="16" cy="19" r="4" fill="#1d2b3a"/><circle cx="32" cy="19" r="4" fill="#fffaf0" stroke="#1d2b3a" stroke-width="2"/><circle cx="24" cy="29" r="4" fill="#1d2b3a"/><circle cx="16" cy="35" r="4" fill="#fffaf0" stroke="#1d2b3a" stroke-width="2"/><circle cx="32" cy="35" r="4" fill="#1d2b3a"/></svg>',
+        title: '隐式模型', en: 'The Implicit Model',
+        lead: '它没法拿来运行。它是一种发现：一个只被训练猜合法落子的网络，里面可能自己长出了一张棋盘。想知道有没有，得拿探针去问。',
+        whatFull: '对训练后网络的发现（没有现成输出可运行）',
+        examples: 'Othello-GPT（2022）',
+        how: '没有现成输出可测，要靠探针和对照网络来证明',
+        test: '训练一个形状一样的随机网络做对照，用同样的小探针去读。两边读出差别，才算证据。',
+        visual: `<svg viewBox="0 0 420 300" role="img" aria-label="隐式模型：探针从语言模型内部读出棋盘">
+          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#4b3b8c">用探针问问网络：“你里面藏着什么？”</text>
+          <g stroke="#1d2b3a" stroke-width="3.5">
+            <rect x="18" y="100" width="128" height="104" rx="20" fill="#fff0bb"/>
+            <rect x="184" y="100" width="100" height="104" rx="20" fill="#d9eef1"/>
+          </g>
+          <text x="82" y="134" text-anchor="middle" font-size="18" font-weight="900" fill="#1d2b3a">Othello-GPT</text>
+          <text x="82" y="160" text-anchor="middle" font-size="15" font-weight="800" fill="#485767">只猜合法落子</text>
+          <text x="82" y="184" text-anchor="middle" font-size="15" font-weight="800" fill="#485767">从没见过棋盘</text>
+          <g stroke="#1d2b3a" stroke-width="2.5">
+            <rect x="32" y="194" width="100" height="0" fill="none"/>
+          </g>
+          <g stroke="#1d2b3a" stroke-width="3">
+            <circle cx="212" cy="126" r="11" fill="#fffaf0"/><circle cx="246" cy="126" r="11" fill="#fffaf0"/><circle cx="212" cy="164" r="11" fill="#fffaf0"/><circle cx="246" cy="164" r="11" fill="#fffaf0"/>
+          </g>
+          <path d="M150 152 H180 M170 142 L182 152 L170 162" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M288 152 H326 M314 142 L328 152 L314 162" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(332 94)">
+            <rect x="0" y="0" width="74" height="74" rx="10" fill="#dcefdc" stroke="#2f6845" stroke-width="4"/>
+            <g fill="#1d2b3a"><circle cx="19" cy="19" r="7"/><circle cx="55" cy="19" r="7"/><circle cx="37" cy="37" r="7"/><circle cx="19" cy="55" r="7"/><circle cx="55" cy="55" r="7"/></g>
+            <g fill="#fffaf0" stroke="#1d2b3a" stroke-width="2.5"><circle cx="37" cy="19" r="6"/><circle cx="19" cy="37" r="6"/><circle cx="55" cy="37" r="6"/><circle cx="37" cy="55" r="6"/></g>
+          </g>
+          <text x="369" y="190" text-anchor="middle" font-size="16" font-weight="900" fill="#1f5533">内部棋盘</text>
+          <rect x="22" y="230" width="376" height="52" rx="17" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="3.5"/>
+          <text x="210" y="262" text-anchor="middle" font-size="18" font-weight="900" fill="#4b3b8c">还要对照一个随机网络：差异才算证据</text>
+        </svg>`
+      }
+    ];
+
+    tabs.innerHTML = DEFS.map((d, i) => `
+      <button class="def-tab ${d.cls}" data-def="${i}" type="button" role="tab" aria-selected="false">
+        <div class="dt-top"><span class="dt-ico">${d.ico}</span><span class="dt-name">${d.name}</span></div>
+        <div class="dt-what">${d.what}</div>
+        <span class="dt-pred">${d.pred}</span>
+      </button>`).join('');
+
+    function showDef(i) {
+      const d = DEFS[i];
+      $$('.def-tab', tabs).forEach((b, j) => {
+        b.classList.toggle('on', j === i);
+        b.setAttribute('aria-selected', j === i ? 'true' : 'false');
+      });
+      const vis = $('#def-visual'), copy = $('#def-copy'), detail = $('#def-detail');
+      if (vis) vis.innerHTML = d.visual;
+      if (copy) copy.innerHTML = `
+        <div class="dc-title"><h3>${d.title}</h3><span>${d.en}</span></div>
+        <p class="dc-lead">${d.lead}</p>
+        <div class="dc-meta">
+          <div><span class="k">它预测什么</span><span class="v">${d.whatFull}</span></div>
+          <div><span class="k">代表系统</span><span class="v">${d.examples}</span></div>
+          <div><span class="k">怎么分辨</span><span class="v">${d.how}</span></div>
+        </div>
+        <div class="dc-test"><b>动手问一句</b>${d.test}</div>`;
+      if (detail) {
+        detail.style.animation = 'none';
+        void detail.offsetWidth;
+        detail.style.animation = '';
+      }
+    }
+
+    tabs.addEventListener('click', function (e) {
+      const b = e.target.closest('.def-tab');
+      if (b) showDef(parseInt(b.getAttribute('data-def'), 10));
+    });
+    showDef(0);
+  })();
+
+  /* ============================================================
+     05 · 一条公式，六十年
+     ============================================================ */
+  (function initTimeline() {
+    const line = $('#tl-line');
+    if (!line) return;
+    const TL = [
+      { year: '1960', tag: '控制论', title: '卡尔曼滤波：从噪声里猜出真实状态', text: '雷达有噪声，物理预测也不完美。卡尔曼滤波把“物理预测”和“雷达观测”揉在一起，估计飞机的位置和速度。它是“从观测里估计隐藏状态”的祖先，后来飞进了阿波罗制导计算机，也住进了今天的 GPS。' },
+      { year: '1991', tag: '强化学习', title: 'Dyna：第一次在学到的模型里练习', text: 'Richard Sutton 提出 Dyna：智能体一边在真实世界行动，一边用学到的模型生成“想象中的经验”，在梦里多练几遍。真实经验 + 模型想象，这个循环后来成了 Dreamer 的骨架。' },
+      { year: '2018', tag: '潜空间动力学', title: 'World Models 与 PlaNet：把想象搬进潜空间', text: 'Ha 与 Schmidhuber 的 World Models 用 VAE 把画面压进潜空间，在小梦里训练策略；Hafner 的 PlaNet 用潜空间动力学模型做规划。世界模型从此有了深度学习版本。' },
+      { year: '2019', tag: '想象中学习', title: 'Dreamer：直接在梦里学策略', text: 'Dreamer 不再只把模型当规划器：它在想象出来的长程 rollout 里训练 actor 和 critic，再把策略带回现实。之后的 DreamerV2、DreamerV3 把这套思路越做越强，2025 年登上 Nature。' },
+      { year: '2022', tag: '可解释性与表征', title: 'Othello-GPT 与 JEPA：两种“内部世界”', text: 'Othello-GPT 只被训练猜合法落子，探针却从它内部读出了棋盘；LeCun 发表 JEPA 立场论文，主张别猜像素，改在嵌入空间里预测未来摘要。两条线都在问：模型里面到底有什么？' },
+      { year: '2024', tag: '生成式环境', title: 'Genie 与 GameNGen：能走进去的视频', text: 'Genie 从 2D 游戏录像里自己学出 8 个动作码，把动作世界模型和视频模型接起来；GameNGen 用扩散模型逐帧生成 DOOM，约 20 帧/秒，能真的玩。视频模型开始变成可交互的环境。' },
+      { year: '2025-26', tag: '词典时代', title: 'V-JEPA 2、Marble 与各家“词典”', text: 'V-JEPA 2 用超过 100 万小时视频预训练，再学机器人动作；World Labs 的 Marble 交出可以走进去探索的 3D 场景；到 2026 年，各家开始发布自己的术语词典。同一个词，还是得问清是哪一种机器。' }
+    ];
+    const nodes = $$('.tl-node', line);
+    function show(i) {
+      const d = TL[i];
+      nodes.forEach((b, j) => b.classList.toggle('on', j === i));
+      setText('#tl-year', d.year);
+      setText('#tl-tag', d.tag);
+      setText('#tl-title', d.title);
+      setHTML('#tl-text', d.text);
+      const det = $('#tl-detail');
+      if (det) { det.style.animation = 'none'; void det.offsetWidth; det.style.animation = ''; }
+    }
+    line.addEventListener('click', function (e) {
+      const b = e.target.closest('.tl-node');
+      if (b) show(parseInt(b.getAttribute('data-tl'), 10));
+    });
+    show(0);
+  })();
+
+  /* ============================================================
+     06 · 路口先想一遍
+     ============================================================ */
+  (function initGap() {
+    const dEl = $('#gap-d'), vEl = $('#gap-v');
+    if (!dEl || !vEl) return;
+    const car = $('#gap-car'), ghost = $('#gap-ghost');
+    const verdict = $('#gap-verdict');
+    const PX_PER_M = 5;          // 1 米画成 5 像素
+    const CROSS_X = 556;         // 斑马线中心
+    const CAR_W = 114;
+    const WALK_SEC = 5;          // 小悟过马路约 5 秒
+
+    function geometry() {
+      const d = +dEl.value, v = +vEl.value;
+      const carX = CROSS_X - d * PX_PER_M - CAR_W;
+      const ghostX = carX + (v / 3.6) * PX_PER_M * WALK_SEC;
+      const arrive = d / (v / 3.6);
+      return { d, v, carX, ghostX, arrive };
+    }
+
+    function update(resetVerdict) {
+      const g = geometry();
+      setText('#gap-d-val', g.d + ' 米');
+      setText('#gap-v-val', g.v + ' km/h');
+      car.setAttribute('transform', 'translate(' + g.carX.toFixed(1) + ' 0)');
+      ghost.setAttribute('transform', 'translate(' + g.ghostX.toFixed(1) + ' 0)');
+      const front = g.carX + CAR_W;
+      const dimLine = $('#gap-dim-line');
+      if (dimLine) dimLine.setAttribute('d', 'M' + front.toFixed(1) + ' 112 H' + CROSS_X);
+      const dimTicks = $('#gap-dim-ticks');
+      if (dimTicks) dimTicks.setAttribute('d', 'M' + front.toFixed(1) + ' 102 V122 M' + CROSS_X + ' 102 V122');
+      const dimText = $('#gap-dim-text');
+      if (dimText) {
+        dimText.setAttribute('x', ((front + CROSS_X) / 2).toFixed(1));
+        dimText.textContent = '车距 ' + g.d + ' 米';
+      }
+      if (resetVerdict) {
+        setFeedback(verdict, 'info', '车距 ' + g.d + ' 米、车速 ' + g.v + ' km/h。点「先想一遍」，看看车几秒到路口。');
+      }
+    }
+
+    function run() {
+      const g = geometry();
+      const t = g.arrive;
+      const safe = t >= 6;
+      ghost.classList.remove('run');
+      void ghost.getBoundingClientRect();
+      ghost.classList.add('run');
+      if (safe) {
+        setFeedback(verdict, 'good', '<span>车大约 <b>' + t.toFixed(1) + '</b> 秒才到路口，小悟 5 秒就能过去，<b>现在走，来得及！</b></span>');
+      } else {
+        setFeedback(verdict, 'warn', '<span>车大约 <b>' + t.toFixed(1) + '</b> 秒就到路口，小悟过马路要 5 秒。<b>等一等！</b>别拿真实世界去赌。</span>');
+      }
+    }
+
+    on(dEl, 'input', function () { update(true); });
+    on(vEl, 'input', function () { update(true); });
+    on($('#gap-run'), 'click', run);
+    update(true);
+  })();
+
+  /* ============================================================
+     07 · 搜索树
+     ============================================================ */
+  (function initTree() {
+    const svg = $('#tree-svg');
+    if (!svg) return;
+    let depth = 2;
+    const btn = $('#tree-btn'), msg = $('#tree-msg');
+
+    const ROOT = { x: 380, y: 468, w: 112, h: 48, label: '现在' };
+    const L1 = [{ x: 212.5, y: 356, label: '向左' }, { x: 587.5, y: 356, label: '向右' }];
+    const L2 = [{ x: 117.5, y: 240, label: '直行' }, { x: 307.5, y: 240, label: '转弯' }, { x: 497.5, y: 240, label: '直行' }, { x: 677.5, y: 240, label: '转弯' }];
+    const LEAF_X = [70, 165, 260, 355, 450, 545, 640, 715];
+    const LEAF_Y = 108;
+    const LEAF_LABELS = ['72', '68', '65', '74', '70', '66', '76', '99分'];
+    const FAKE = 7;
+
+    function line(x1, y1, x2, y2, fake) {
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' +
+        (fake ? '#d95422' : '#1d2b3a') + '" stroke-width="' + (fake ? 4.5 : 3.5) +
+        '" stroke-linecap="round" opacity="' + (fake ? '.9' : '.32') + '"' +
+        (fake ? ' stroke-dasharray="7 7"' : '') + '/>';
+    }
+    function node(x, y, w, h, label, kind) {
+      const fill = kind === 'root' ? '#1d2b3a' : kind === 'fake' ? '#fbe1d2' : kind === 'good' ? '#dcefdc' : '#fffaf0';
+      const color = kind === 'root' ? '#fffaf0' : kind === 'fake' ? '#b23e13' : '#1d2b3a';
+      const stroke = kind === 'fake' ? '#d95422' : '#1d2b3a';
+      const fs = kind === 'root' ? 24 : kind === 'fake' ? 20 : 18;
+      const r = Math.min(h / 2, 18);
+      return '<g class="tree-node">' +
+        '<rect x="' + (x - w / 2) + '" y="' + (y - h / 2) + '" width="' + w + '" height="' + h + '" rx="' + r +
+        '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (kind === 'fake' ? 4 : 3.5) + '"' +
+        (kind === 'fake' ? ' stroke-dasharray="7 5"' : '') + '/>' +
+        '<text x="' + x + '" y="' + (y + fs * 0.36) + '" text-anchor="middle" font-size="' + fs + '" font-weight="900" fill="' + color + '">' + label + '</text>' +
+        '</g>';
+    }
+
+    function render() {
+      let s = '';
+      // 背景淡网格
+      s += '<g opacity=".18">';
+      for (let gy = 70; gy <= 500; gy += 86) s += '<line x1="20" y1="' + gy + '" x2="740" y2="' + gy + '" stroke="#1d2b3a" stroke-width="1.5" stroke-dasharray="3 9"/>';
+      s += '</g>';
+
+      // 第 1 层
+      L1.forEach(function (n, i) {
+        s += line(ROOT.x, ROOT.y - 23, n.x, n.y + 20, false);
+      });
+      // 第 2 层
+      if (depth >= 2) {
+        L1.forEach(function (p, i) {
+          [0, 1].forEach(function (k) {
+            const c = L2[i * 2 + k];
+            s += line(p.x, p.y - 20, c.x, c.y + 20, false);
+          });
+        });
+      }
+      // 第 3 层
+      if (depth >= 3) {
+        L2.forEach(function (p, j) {
+          [0, 1].forEach(function (k) {
+            const idx = j * 2 + k;
+            s += line(p.x, p.y - 20, LEAF_X[idx], LEAF_Y + 19, idx === FAKE);
+          });
+        });
+      }
+
+      s += node(ROOT.x, ROOT.y, ROOT.w, ROOT.h, ROOT.label, 'root');
+      L1.forEach(function (n) { s += node(n.x, n.y, 82, 40, n.label, 'good'); });
+      if (depth >= 2) {
+        L2.forEach(function (n) { s += node(n.x, n.y, 74, 38, n.label, ''); });
+      }
+      if (depth >= 3) {
+        LEAF_X.forEach(function (x, i) {
+          const fake = i === FAKE;
+          s += node(x, LEAF_Y, fake ? 78 : 62, 38, LEAF_LABELS[i], fake ? 'fake' : '');
+        });
+        s += '<text x="742" y="30" text-anchor="end" font-size="19" font-weight="900" fill="#b23e13">模型瞎编的“99 分”捷径</text>';
+      }
+
+      // 图例
+      s += '<circle cx="36" cy="522" r="7" fill="#dcefdc" stroke="#1d2b3a" stroke-width="2.5"/>';
+      s += '<text x="50" y="527" font-size="16" font-weight="800" fill="#485767">真实可能</text>';
+      s += '<line x1="150" y1="522" x2="186" y2="522" stroke="#d95422" stroke-width="4.5" stroke-dasharray="6 6" stroke-linecap="round"/>';
+      s += '<text x="196" y="527" font-size="16" font-weight="800" fill="#b23e13">模型瞎编的分支（现实里走不通）</text>';
+      s += '<text x="740" y="527" text-anchor="end" font-size="16" font-weight="800" fill="#7e8a97">当前：往前看 ' + depth + ' 步</text>';
+      svg.innerHTML = s;
+    }
+
+    function apply() {
+      render();
+      if (depth === 1) {
+        btn.textContent = '搜索更深 +1 步';
+        setFeedback(msg, 'info', '往前看 1 步：只看到眼前两条路，还看不出哪条更好。');
+      } else if (depth === 2) {
+        btn.textContent = '搜索更深 +1 步';
+        setFeedback(msg, 'info', '往前看 2 步：展开成 4 条可能，选择变多了，但还得多看一步。');
+      } else {
+        btn.textContent = '从 1 步重新搜索';
+        setFeedback(msg, 'warn', '往前看 3 步：8 条分支里，模型最爱那条「99 分」的捷径。可那是模型自己瞎编的，现实里根本走不通！搜索越深，越要小心模型钻自己的漏洞。');
+      }
+    }
+
+    on(btn, 'click', function () {
+      depth = depth >= 3 ? 1 : depth + 1;
+      apply();
+    });
+    apply();
+  })();
+
+  /* ============================================================
+     08 · 想未来的三个陷阱
+     ============================================================ */
+  (function initTraps() {
+    /* 陷阱 1：滚雪球 */
+    const t1svg = $('#trap1-svg');
+    if (t1svg) {
+      const stepEl = $('#t1-step');
+      function truePoint(i) {
+        return { x: 34 + i * (372 / 30), y: 142 + 28 * Math.sin(i * 0.36) };
+      }
+      function predPoint(i) {
+        const t = truePoint(i);
+        return { x: t.x, y: Math.max(20, t.y - 0.95 * Math.pow(i, 1.25)) };
+      }
+      function pathOf(fn, n) {
+        let d = '';
+        for (let i = 0; i <= n; i++) {
+          const p = fn(i);
+          d += (i === 0 ? 'M' : ' L') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+        }
+        return d;
+      }
+      function drawT1() {
+        const n = +stepEl.value;
+        const full = pathOf(truePoint, 30), tr = pathOf(truePoint, n), pr = pathOf(predPoint, n);
+        const e = truePoint(n), p = predPoint(n);
+        let s = '<rect width="440" height="240" fill="#fff8ea"/>';
+        s += '<g opacity=".2">';
+        for (let gx = 34; gx <= 406; gx += 62) s += '<line x1="' + gx + '" y1="24" x2="' + gx + '" y2="202" stroke="#1d2b3a" stroke-width="1.5"/>';
+        for (let gy = 40; gy <= 200; gy += 40) s += '<line x1="24" y1="' + gy + '" x2="416" y2="' + gy + '" stroke="#1d2b3a" stroke-width="1.5"/>';
+        s += '</g>';
+        s += '<line x1="24" y1="202" x2="420" y2="202" stroke="#1d2b3a" stroke-width="3"/><line x1="24" y1="24" x2="24" y2="202" stroke="#1d2b3a" stroke-width="3"/>';
+        s += '<path d="' + full + '" fill="none" stroke="#1f7c91" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".22"/>';
+        s += '<path d="' + tr + '" fill="none" stroke="#1f7c91" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+        s += '<path d="' + pr + '" fill="none" stroke="#d95422" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>';
+        s += '<circle cx="' + e.x.toFixed(1) + '" cy="' + e.y.toFixed(1) + '" r="7" fill="#1f7c91" stroke="#fffaf0" stroke-width="3"/>';
+        s += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="7" fill="#d95422" stroke="#fffaf0" stroke-width="3"/>';
+        s += '<text x="36" y="18" font-size="16" font-weight="900" fill="#145e70">真实路线</text>';
+        s += '<line x1="116" y1="12" x2="152" y2="12" stroke="#d95422" stroke-width="6" stroke-dasharray="7 5" stroke-linecap="round"/>';
+        s += '<text x="160" y="18" font-size="16" font-weight="900" fill="#b23e13">小悟想的未来</text>';
+        s += '<text x="220" y="232" text-anchor="middle" font-size="16" font-weight="800" fill="#485767">往前推 ' + n + ' 步（越往右越远）</text>';
+        t1svg.innerHTML = s;
+        setText('#t1-val', n + ' 步');
+        const m = $('#t1-msg');
+        if (n <= 1) setFeedback(m, 'good', '第 1 步：两条线几乎重合，单步误差很小。');
+        else if (n <= 8) setFeedback(m, 'info', '第 ' + n + ' 步：开始出现小偏差，下一步吃的正是这个错答案。');
+        else if (n <= 20) setFeedback(m, 'warn', '第 ' + n + ' 步：偏差越滚越大，橙线明显偏离蓝线。');
+        else setFeedback(m, 'warn', '第 ' + n + ' 步：已经偏出很远！每一步的小错，都被下一步当成了真输入。');
+      }
+      on(stepEl, 'input', drawT1);
+      drawT1();
+    }
+
+    /* 陷阱 2：预测采样温度 */
+    const t2 = $('#t2-temp');
+    if (t2) {
+      const scene = $('#dream-scene'), chaos = $('#dream-chaos'), same = $('#dream-same');
+      function drawT2() {
+        const v = +t2.value;
+        setText('#t2-val', v + '°');
+        let ch = 0, sa = 0;
+        if (v > 62) ch = clamp((v - 62) / 26, 0, 1);
+        if (v < 38) sa = clamp((38 - v) / 26, 0, 1);
+        const sc = 1 - Math.max(ch, sa) * 0.88;
+        scene.style.opacity = sc.toFixed(2);
+        chaos.style.opacity = ch.toFixed(2);
+        same.style.opacity = sa.toFixed(2);
+        const m = $('#t2-msg');
+        if (v < 30) setFeedback(m, 'warn', '温度太低：模型每次都交出最可能的那个答案，梦只有一条死板的路。躲在角落的把戏每次都灵，智能体很容易钻空子。');
+        else if (v <= 70) setFeedback(m, 'good', '刚刚好：同一个动作的结果不再百分百确定，钻空子的把戏时灵时不灵，梦里的任务还讲得通。');
+        else setFeedback(m, 'warn', '温度太高：采样太乱，梦里的规则也散了，连正常任务都学不到。');
+      }
+      on(t2, 'input', drawT2);
+      drawT2();
+    }
+
+    /* 陷阱 3：火球漏洞 */
+    const t3cheat = $('#t3-cheat');
+    if (t3cheat) {
+      const fire = $('#t3-fire'), t3msg = $('#t3-msg');
+      function drawT3(mode) {
+        if (mode === 'cheat') {
+          fire.style.opacity = '1';
+          setText('#t3-dream', '99'); setText('#t3-real', '12');
+          setText('#t3-tag', '现在的梦：规则太稳，被钻了空子');
+          setFeedback(t3msg, 'warn', '火球策略：智能体发现躲在角落不动，梦就不再生成火球，梦里拿到 99 分。回到真实游戏，火球照喷，只拿 12 分。');
+        } else if (mode === 'hard') {
+          fire.style.opacity = '.12';
+          setText('#t3-dream', '86'); setText('#t3-real', '92');
+          setText('#t3-tag', '现在的梦：调高温度，加了随机化');
+          setFeedback(t3msg, 'good', '调高预测温度、随机化场景以后：躲在角落时灵时不灵，梦里的捷径不好使了。梦里只有 86 分，现实反而拿到 92 分。');
+        } else {
+          fire.style.opacity = '0';
+          setText('#t3-dream', '78'); setText('#t3-real', '76');
+          setText('#t3-tag', '现在的梦：规则稳定');
+          setFeedback(t3msg, '', '梦太乖的时候，智能体会找捷径。点按钮看看会发生什么。');
+        }
+      }
+      on(t3cheat, 'click', function () { drawT3('cheat'); });
+      on($('#t3-hard'), 'click', function () { drawT3('hard'); });
+      drawT3('base');
+    }
+  })();
+
+  /* ============================================================
+     09 · 猜-查-调训练器
+     ============================================================ */
+  (function initLearn() {
+    const svg = $('#learn-svg');
+    if (!svg) return;
+    const DATA = [];
+    for (let i = 0; i < 60; i++) {
+      const a = Math.sin(i * 0.22), c = Math.cos(i * 0.22);
+      DATA.push({
+        x1: 1.2934 * (0.6 * a + 0.21 * c),
+        x2: 1.2934 * (0.6 * a - 0.54 * c),
+        y: 1.2934 * (0.528 * a + 0.9348 * c)
+      });
+    }
+    const LR = 0.27, MAX_EPOCH = 120;
+    let w1 = 0, w2 = 0, epoch = 0;
+
+    function loss() {
+      let s = 0;
+      for (const d of DATA) { const r = w1 * d.x1 + w2 * d.x2 - d.y; s += r * r; }
+      return s / DATA.length;
+    }
+    function train(steps) {
+      let n = 0;
+      while (n < steps && epoch < MAX_EPOCH) {
+        let g1 = 0, g2 = 0;
+        for (const d of DATA) {
+          const r = w1 * d.x1 + w2 * d.x2 - d.y;
+          g1 += 2 * r * d.x1 / DATA.length;
+          g2 += 2 * r * d.x2 / DATA.length;
+        }
+        w1 -= LR * g1; w2 -= LR * g2;
+        epoch++; n++;
+      }
+    }
+    function fmtW(v) { return (Math.abs(v) < 0.005 ? 0 : v).toFixed(2); }
+    function fmtLoss(l) { return l >= 0.1 ? l.toFixed(2) : l >= 0.001 ? l.toFixed(3) : '≈0'; }
+
+    function draw() {
+      const L = loss();
+      const X = (i) => 66 + i * (704 / 59);
+      const Y = (v) => 190 - v * (132 / 1.75);
+      let s = '<rect width="820" height="380" fill="#fffdf8"/>';
+      // 网格与坐标轴
+      s += '<g stroke="#1d2b3a" stroke-width="1.5" opacity=".16">';
+      [-1, 0, 1].forEach(function (v) { s += '<line x1="60" y1="' + Y(v) + '" x2="790" y2="' + Y(v) + '"/>'; });
+      for (let i = 0; i <= 50; i += 10) s += '<line x1="' + X(i) + '" y1="42" x2="' + X(i) + '" y2="330"/>';
+      s += '</g>';
+      s += '<line x1="56" y1="190" x2="794" y2="190" stroke="#1d2b3a" stroke-width="2.5" opacity=".45"/>';
+      s += '<line x1="56" y1="38" x2="56" y2="332" stroke="#1d2b3a" stroke-width="3"/>';
+      s += '<line x1="56" y1="332" x2="796" y2="332" stroke="#1d2b3a" stroke-width="3"/>';
+      [-1, 0, 1].forEach(function (v) {
+        s += '<text x="46" y="' + (Y(v) + 6) + '" text-anchor="end" font-size="16" font-weight="800" fill="#7e8a97">' + (v > 0 ? '+1' : v) + '</text>';
+      });
+      for (let i = 0; i <= 50; i += 10) {
+        s += '<text x="' + X(i) + '" y="354" text-anchor="middle" font-size="15" font-weight="800" fill="#7e8a97">' + i + '</text>';
+      }
+      s += '<text x="780" y="354" text-anchor="end" font-size="15" font-weight="800" fill="#7e8a97">样本序号</text>';
+      // 图例与公式
+      s += '<circle cx="76" cy="20" r="6" fill="#1f7c91" stroke="#1d2b3a" stroke-width="2.5"/><text x="90" y="26" font-size="17" font-weight="900" fill="#145e70">真实答案</text>';
+      s += '<line x1="202" y1="20" x2="236" y2="20" stroke="#d95422" stroke-width="6" stroke-linecap="round"/><text x="246" y="26" font-size="17" font-weight="900" fill="#b23e13">小悟的猜测</text>';
+      s += '<text x="792" y="26" text-anchor="end" font-size="18" font-weight="900" fill="#1d2b3a">ŷ = ' + fmtW(w1) + '·x₁ + ' + (w2 < 0 ? '− ' + Math.abs(w2).toFixed(2) : fmtW(w2)) + '·x₂</text>';
+      // 真实答案
+      DATA.forEach(function (d, i) {
+        s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(d.y).toFixed(1) + '" r="5" fill="#1f7c91" opacity=".82"/>';
+      });
+      // 预测折线
+      let pd = '';
+      DATA.forEach(function (d, i) {
+        const y = Y(w1 * d.x1 + w2 * d.x2);
+        pd += (i === 0 ? 'M' : ' L') + X(i).toFixed(1) + ' ' + y.toFixed(1);
+      });
+      s += '<path d="' + pd + '" fill="none" stroke="#d95422" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+      svg.innerHTML = s;
+
+      setText('#learn-epoch', String(epoch));
+      setText('#learn-w1', fmtW(w1));
+      setText('#learn-w2', fmtW(w2));
+      setText('#learn-loss', fmtLoss(L));
+      const m = $('#learn-msg');
+      if (epoch === 0) setFeedback(m, 'info', '它现在什么都不会：权重都是 0，橙线平平的。');
+      else if (epoch < 8) setFeedback(m, 'info', '猜错一次，就顺着“少错一点”的方向把权重挪一小步……');
+      else if (epoch < 20) setFeedback(m, 'info', '橙线开始抬头，慢慢跟上蓝线了！');
+      else if (epoch < 45) setFeedback(m, 'good', '误差已经很小，波浪的规律快被它自己摸出来了。');
+      else setFeedback(m, 'good', '没人告诉它公式，它自己学出了 w<sub>1</sub>≈1.88、w<sub>2</sub>≈−1.00！');
+    }
+
+    on($('#learn-one'), 'click', function () { train(1); draw(); });
+    on($('#learn-ten'), 'click', function () { train(10); draw(); });
+    on($('#learn-reset'), 'click', function () { w1 = 0; w2 = 0; epoch = 0; draw(); });
+    draw();
+  })();
+
+  /* ============================================================
+     10 · 猜下一个什么
+     ============================================================ */
+  (function initGuess() {
+    const fb = $('#guess-fb');
+    if (!fb) return;
+    const TEXT = {
+      apple: ['good', '答对了！「饿了 → 打开冰箱 → 拿出苹果」经常一起出现，所以模型把“苹果”排得很高。猜下一个词，逼它学会常见搭配和常识。'],
+      rock: ['warn', '“石头”也能放进冰箱，可“饿了、冰箱、石头”几乎不一起出现，语言模型会把它排得很低。'],
+      moon: ['warn', '“月亮”和「饿了、冰箱」搭不上边，模型几乎不会猜它。词与词之间的常见关系，就是它偷偷学到的常识。']
+    };
+    $$('[data-guess]').forEach(function (b) {
+      on(b, 'click', function () {
+        const d = TEXT[b.getAttribute('data-guess')];
+        if (d) setFeedback(fb, d[0], d[1]);
+      });
+    });
+  })();
+
+  /* ============================================================
+     11 · 两个数字造房间
+     ============================================================ */
+  (function initLatent() {
+    const pad = $('#latent-pad');
+    if (!pad) return;
+    const knob = $('#latent-knob');
+    const wall = $('#room-wall'), door = $('#room-door'), star = $('#room-star'), route = $('#room-route');
+    const floor = $('#room-floor'), ceil = $('#room-ceil'), left = $('#room-left'), right = $('#room-right');
+    const persp = $$('#room-persp line');
+    const depthLabel = $('#room-depth-label');
+    const W = 760, H = 440;
+    let z1 = 0.45, z2 = 0.62;
+    let dragging = false, walkTimer = null;
+
+    function updateRoom() {
+      const k = 0.16 + z1 * 0.5;
+      const w = W * (1 - k) * 0.5;
+      const h = H * (1 - k) * 0.5;
+      const cx = W / 2, cy = H / 2;
+      const L = cx - w / 2, R = cx + w / 2, T = cy - h / 2, B = cy + h / 2;
+
+      wall.setAttribute('x', L.toFixed(1)); wall.setAttribute('y', T.toFixed(1));
+      wall.setAttribute('width', w.toFixed(1)); wall.setAttribute('height', h.toFixed(1));
+      floor.setAttribute('points', '0,' + H + ' ' + W + ',' + H + ' ' + R.toFixed(1) + ',' + B.toFixed(1) + ' ' + L.toFixed(1) + ',' + B.toFixed(1));
+      ceil.setAttribute('points', '0,0 ' + W + ',0 ' + R.toFixed(1) + ',' + T.toFixed(1) + ' ' + L.toFixed(1) + ',' + T.toFixed(1));
+      left.setAttribute('points', '0,0 ' + L.toFixed(1) + ',' + T.toFixed(1) + ' ' + L.toFixed(1) + ',' + B.toFixed(1) + ' 0,' + H);
+      right.setAttribute('points', W + ',0 ' + R.toFixed(1) + ',' + T.toFixed(1) + ' ' + R.toFixed(1) + ',' + B.toFixed(1) + ' ' + W + ',' + H);
+      const corners = [[0, 0, L, T], [W, 0, R, T], [0, H, L, B], [W, H, R, B]];
+      persp.forEach(function (ln, i) {
+        const c = corners[i];
+        ln.setAttribute('x1', c[0]); ln.setAttribute('y1', c[1]);
+        ln.setAttribute('x2', c[2].toFixed(1)); ln.setAttribute('y2', c[3].toFixed(1));
+      });
+
+      const gapW = w * 0.26;
+      const gapH = h * 0.46;
+      const gapX = L + z2 * (w - gapW);
+      const gapY = B - gapH;
+      door.setAttribute('x', gapX.toFixed(1)); door.setAttribute('y', gapY.toFixed(1));
+      door.setAttribute('width', gapW.toFixed(1)); door.setAttribute('height', gapH.toFixed(1));
+      const dcx = gapX + gapW / 2;
+      star.setAttribute('cx', dcx.toFixed(1));
+      star.setAttribute('cy', (gapY + gapH * 0.4).toFixed(1));
+      star.setAttribute('r', clamp(gapW * 0.2, 4.5, 12).toFixed(1));
+      route.setAttribute('d', 'M380 432 Q ' + ((380 + dcx) / 2).toFixed(1) + ' ' + (432 - (432 - B) * 0.18).toFixed(1) + ' ' + dcx.toFixed(1) + ' ' + B.toFixed(1));
+
+      depthLabel.textContent = '远墙距离 z₁ = ' + z1.toFixed(2);
+      setText('#z1-val', z1.toFixed(2));
+      setText('#z2-val', z2.toFixed(2));
+      knob.style.left = (z2 * 100).toFixed(1) + '%';
+      knob.style.top = ((1 - z1) * 100).toFixed(1) + '%';
+    }
+
+    function stopWalk() {
+      if (walkTimer) { clearInterval(walkTimer); walkTimer = null; }
+    }
+    function setFromPointer(e) {
+      const r = pad.getBoundingClientRect();
+      const x = clamp((e.clientX - r.left) / r.width, 0, 1);
+      const y = clamp((e.clientY - r.top) / r.height, 0, 1);
+      z1 = 1 - y; z2 = x;
+      updateRoom();
+    }
+
+    on(pad, 'pointerdown', function (e) {
+      stopWalk(); dragging = true;
+      try { pad.setPointerCapture(e.pointerId); } catch (err) {}
+      setFromPointer(e); e.preventDefault();
+    });
+    on(pad, 'pointermove', function (e) { if (dragging) setFromPointer(e); });
+    on(pad, 'pointerup', function () { dragging = false; });
+    on(pad, 'pointercancel', function () { dragging = false; });
+
+    on($('#latent-walk'), 'click', function () {
+      stopWalk();
+      let target = [0.2 + Math.random() * 0.6, 0.15 + Math.random() * 0.7];
+      let tick = 0;
+      walkTimer = setInterval(function () {
+        tick++;
+        z1 += (target[0] - z1) * 0.16;
+        z2 += (target[1] - z2) * 0.16;
+        updateRoom();
+        if (tick >= 26) {
+          stopWalk();
+          z1 = target[0]; z2 = target[1]; updateRoom();
+        }
+      }, 70);
+    });
+
+    updateRoom();
+  })();
+
+  /* ============================================================
+     12 · 像素预算
+     ============================================================ */
+  (function initBudget() {
+    const range = $('#budget');
+    if (!range) return;
+    const slots = $$('#budget-slots .slot');
+    const layers = ['#bud-wall', '#bud-sky', '#bud-light', '#bud-gravel', '#bud-bike', '#bud-rider'].map(function (s) { return $(s); });
+    const SCORES = [0, 38, 58, 72, 87, 92, 96];
+    function draw() {
+      const b = +range.value;
+      setText('#budget-val', b + ' 格');
+      slots.forEach(function (s, i) { s.classList.toggle('on', i < b); });
+      layers.forEach(function (g, i) { if (g) g.style.opacity = i < b ? '1' : '0'; });
+      const empty = $('#bud-empty');
+      if (empty) empty.style.opacity = b === 0 ? '1' : '0';
+      setText('#bud-score', SCORES[b] + '%');
+      const box = $('#bud-safe-box');
+      const safe = b >= 6;
+      if (box) {
+        box.classList.toggle('bad', !safe);
+        box.classList.toggle('good', safe);
+      }
+      setText('#bud-safe', safe ? '可以' : '还不能');
+    }
+    on(range, 'input', draw);
+    draw();
+  })();
+
+  /* ============================================================
+     13 · 动力学模型：老师模式 vs 实战模式
+     ============================================================ */
+  (function initDyn() {
+    const svg = $('#dyn-svg');
+    if (!svg) return;
+    let mode = 'teacher';
+    const seg = $('#dyn-seg'), stepEl = $('#dyn-step');
+    const BASE_ERR = 4; // 单步误差 4%
+
+    function truePoint(i) {
+      return {
+        x: 62 + i * (736 / 30),
+        y: 196 + 50 * Math.sin(i * 0.24) + 15 * Math.sin(i * 0.11 + 0.5)
+      };
+    }
+    function factorAt(i) { return i <= 1 ? 1 : Math.pow(1.135, i - 1); }
+    function predPoint(i) {
+      const t = truePoint(i);
+      if (i === 0) return { x: t.x, y: t.y };
+      if (mode === 'teacher') {
+        return { x: t.x, y: t.y - 5 + 1.5 * Math.sin(i * 0.8) };
+      }
+      const f = factorAt(i);
+      return {
+        x: t.x + Math.min(26, (f - 1) * 0.7),
+        y: clamp(t.y - 5 - (f - 1) * 2.1, 26, 346)
+      };
+    }
+    function pathOf(fn, n) {
+      let d = '';
+      for (let i = 0; i <= n; i++) {
+        const p = fn(i);
+        d += (i === 0 ? 'M' : ' L') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+      }
+      return d;
+    }
+
+    function draw() {
+      const n = +stepEl.value;
+      const full = pathOf(truePoint, 30);
+      const tr = pathOf(truePoint, n);
+      const pr = pathOf(predPoint, n);
+      const te = truePoint(n), pe = predPoint(n);
+      const f = factorAt(n);
+      let s = '<rect width="860" height="380" fill="#fffdf8"/>';
+      s += '<g opacity=".18">';
+      for (let gx = 62; gx <= 800; gx += 73.6) s += '<line x1="' + gx.toFixed(1) + '" y1="28" x2="' + gx.toFixed(1) + '" y2="338" stroke="#1d2b3a" stroke-width="1.5"/>';
+      for (let gy = 60; gy <= 340; gy += 56) s += '<line x1="46" y1="' + gy + '" x2="822" y2="' + gy + '" stroke="#1d2b3a" stroke-width="1.5"/>';
+      s += '</g>';
+      s += '<line x1="46" y1="338" x2="824" y2="338" stroke="#1d2b3a" stroke-width="3"/><line x1="46" y1="28" x2="46" y2="338" stroke="#1d2b3a" stroke-width="3"/>';
+      s += '<text x="56" y="26" font-size="17" font-weight="900" fill="#145e70">真实路线</text>';
+      s += '<line x1="140" y1="20" x2="174" y2="20" stroke="#d95422" stroke-width="6" stroke-dasharray="7 5" stroke-linecap="round"/>';
+      s += '<text x="182" y="26" font-size="17" font-weight="900" fill="#b23e13">小悟想的未来</text>';
+      s += '<text x="818" y="26" text-anchor="end" font-size="18" font-weight="900" fill="' + (mode === 'teacher' ? '#145e70' : '#b23e13') + '">' +
+           (mode === 'teacher' ? '训练：老师每一步都喂真值' : '实战：从第 2 步起吃自己的输出') + '</text>';
+      // 全部真实路线淡影
+      s += '<path d="' + full + '" fill="none" stroke="#1f7c91" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>';
+      s += '<path d="' + tr + '" fill="none" stroke="#1f7c91" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>';
+      s += '<path d="' + pr + '" fill="none" stroke="#d95422" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 8"/>';
+      if (mode === 'free' && n >= 3) {
+        s += '<line x1="' + pe.x.toFixed(1) + '" y1="' + pe.y.toFixed(1) + '" x2="' + te.x.toFixed(1) + '" y2="' + te.y.toFixed(1) + '" stroke="#b23e13" stroke-width="3.5" stroke-dasharray="4 5"/>';
+        const my = (pe.y + te.y) / 2;
+        s += '<rect x="' + Math.min(pe.x + 12, 742).toFixed(1) + '" y="' + (my - 18).toFixed(1) + '" width="72" height="32" rx="12" fill="#fbe1d2" stroke="#d95422" stroke-width="2.5"/>';
+        s += '<text x="' + Math.min(pe.x + 48, 778).toFixed(1) + '" y="' + (my + 5).toFixed(1) + '" text-anchor="middle" font-size="17" font-weight="900" fill="#b23e13">偏差</text>';
+      }
+      s += '<circle cx="' + te.x.toFixed(1) + '" cy="' + te.y.toFixed(1) + '" r="8" fill="#1f7c91" stroke="#fffaf0" stroke-width="3"/>';
+      s += '<circle cx="' + pe.x.toFixed(1) + '" cy="' + pe.y.toFixed(1) + '" r="8" fill="#d95422" stroke="#fffaf0" stroke-width="3"/>';
+      [0, 10, 20, 30].forEach(function (i) {
+        const p = truePoint(i);
+        s += '<text x="' + p.x.toFixed(1) + '" y="360" text-anchor="middle" font-size="16" font-weight="800" fill="#7e8a97">第 ' + (i === 0 ? 1 : i) + ' 步</text>';
+      });
+      svg.innerHTML = s;
+
+      setText('#dyn-step-val', '第 ' + n + ' 步');
+      setText('#dyn-step-n', String(n));
+      const errEl = $('#dyn-err'), msg = $('#dyn-msg');
+      if (mode === 'teacher') {
+        setText(errEl, '约 4%');
+        setFeedback(msg, 'info', '训练时每一步都有人告诉它正确答案，路线贴得紧紧的，单步误差只有约 4%。');
+      } else if (n === 1) {
+        setText(errEl, '约 4%');
+        setFeedback(msg, 'info', '第 1 步：输入还是真值，和老师模式一样稳。再往后拖一步看看。');
+      } else {
+        const factorTxt = f >= 35 ? Math.round(f) + ' 倍' : f.toFixed(1) + ' 倍';
+        setText(errEl, factorTxt);
+        if (n <= 8) setFeedback(msg, 'warn', '第 ' + n + ' 步：从第 2 步起，它接到的是自己上一步的输出，小偏差开始积累。');
+        else if (n <= 20) setFeedback(msg, 'warn', '第 ' + n + ' 步：误差滚起来了！它从来没练过“错了怎么改回来”。');
+        else if (n < 30) setFeedback(msg, 'warn', '第 ' + n + ' 步：越推越偏！同一个模型，自由运行时的偏差已是老师模式的 ' + factorTxt + '。');
+        else setFeedback(msg, 'warn', '第 30 步：偏差约 39 倍！单步准确率高，不等于长时程可靠。这就是“第二步问题”。');
+      }
+    }
+
+    seg.addEventListener('click', function (e) {
+      const b = e.target.closest('button[data-mode]');
+      if (!b) return;
+      mode = b.getAttribute('data-mode');
+      $$('button', seg).forEach(function (x) { x.classList.toggle('on', x === b); });
+      draw();
+    });
+    on(stepEl, 'input', draw);
+    draw();
+  })();
+
+  /* ============================================================
+     15 · Dreamer：把练习搬进梦里
+     ============================================================ */
+  (function initDream() {
+    const range = $('#dream-ratio');
+    if (!range) return;
+    function draw() {
+      const r = +range.value;
+      const days = 30 - 0.5738 * r + 0.002929 * r * r;
+      const value = 100 - 0.55 * r;
+      setText('#dream-ratio-val', r + '%');
+      setText('#dream-days-val', n1(days) + ' 天');
+      setText('#dream-value-val', Math.round(value) + '%');
+      const df = $('#dream-days-fill'), vf = $('#dream-value-fill');
+      if (df) df.style.width = clamp(days / 30 * 100, 2, 100).toFixed(1) + '%';
+      if (vf) vf.style.width = clamp(value, 2, 100).toFixed(1) + '%';
+      const m = $('#dream-msg');
+      if (r <= 30) setFeedback(m, '', '只把一小部分练习搬进梦里：真实时间省得不多，但想象经验很值钱。');
+      else if (r <= 70) setFeedback(m, '', '省下了不少真实时间，梦里的经验也还比较值钱。');
+      else setFeedback(m, 'warn', '搬进梦里的比例太高：真实练习只剩约 ' + n1(days) + ' 天，想象经验的含金量却打折到约 ' + Math.round(value) + '%，离真实越远，越不能全信。');
+    }
+    on(range, 'input', draw);
+    draw();
+  })();
+
+  /* ============================================================
+     16 · 梦境不确定性旋钮
+     ============================================================ */
+  (function initFire() {
+    const range = $('#fire-slider');
+    if (!range) return;
+    function scores(s) {
+      let dream, real;
+      if (s <= 35) {
+        dream = 99 - 0.08 * s;
+        real = 16 + 0.12 * s;
+      } else if (s < 50) {
+        const t = (s - 35) / 15;
+        dream = 96.2 + (82 - 96.2) * t;
+        real = 20.2 + (88 - 20.2) * t;
+      } else if (s <= 65) {
+        const t = (s - 50) / 15;
+        dream = 82 + 3 * Math.sin(Math.PI * t);
+        real = 88 + 2 * Math.sin(Math.PI * t);
+      } else {
+        const t = (s - 65) / 35;
+        dream = 82 - 46 * t;
+        real = 88 - 56 * t;
+      }
+      return { dream: clamp(dream, 0, 100), real: clamp(real, 0, 100) };
+    }
+    function draw() {
+      const s = +range.value;
+      const sc = scores(s);
+      const d = Math.round(sc.dream), r = Math.round(sc.real);
+      setText('#fire-val', String(s));
+      setText('#fire-dream-val', String(d));
+      setText('#fire-real-val', String(r));
+      const df = $('#fire-dream-fill'), rf = $('#fire-real-fill');
+      if (df) df.style.width = d + '%';
+      if (rf) rf.style.width = r + '%';
+      const m = $('#fire-msg');
+      if (s < 35) setFeedback(m, 'warn', '温度太低：模型总给最可能的那个答案，躲在角落的把戏每次都灵。梦里刷到 ' + d + ' 分，现实只有 ' + r + ' 分左右。这就是“火球策略”。');
+      else if (s <= 65) setFeedback(m, 'good', '刚刚好：同一个动作的结果不再百分百确定，钻空子的把戏时灵时不灵，梦里的任务还讲得通。');
+      else setFeedback(m, 'warn', '温度太高：采样太乱，梦里的规则也散了。梦里 ' + d + ' 分、现实 ' + r + ' 分，两边都学不到东西。');
+    }
+    on(range, 'input', draw);
+    draw();
+  })();
+
+  /* ============================================================
+     17 · JEPA 路口：左转、右转与幽灵车
+     ============================================================ */
+  (function initJepa() {
+    const wrap = $('#jepa-msg');
+    if (!wrap) return;
+    const PANELS = { left: '#jp-left', right: '#jp-right', mean: '#jp-mean' };
+    const COPY = {
+      left: {
+        kind: 'good',
+        msg: '左转是真实未来 A。如果模型押注左转、现实却右转，平方误差会狠狠罚它。可它事先并不知道该押哪一边。',
+        cost: '只允许给一个答案时，押左或押右都有一半概率被重罚。模型猜得再好，这道题本身也在逼它“押注”。'
+      },
+      right: {
+        kind: 'good',
+        msg: '右转是真实未来 B，和左转一样真实可能。两个未来都讲得通，确定性预测器却只能交出一个答案。',
+        cost: '平方误差最喜欢的“保险答案”是两者的平均：一辆同时左转右转的幽灵车。它既不是 A，也不是 B。'
+      },
+      mean: {
+        kind: 'warn',
+        msg: '平方误差下，猜“左转”有一半概率被重罚；猜“左右各一半的平均”每次只错一点，于是模型画出一辆同时左转右转的幽灵车。',
+        cost: '像素预测的麻烦：模型越“保险”，画面越模糊；可一旦未来真的分叉，最保险的答案根本不会发生。'
+      }
+    };
+    function show(key) {
+      $$('[data-jepa]').forEach(function (b) {
+        const active = b.getAttribute('data-jepa') === key;
+        b.classList.toggle('primary', active);
+        b.classList.toggle('on', active);
+      });
+      Object.keys(PANELS).forEach(function (k) {
+        const p = $(PANELS[k]);
+        if (p) p.classList.toggle('on', k === key);
+      });
+      const c = COPY[key];
+      setFeedback($('#jepa-msg'), c.kind, c.msg);
+      setFeedback($('#jepa-cost'), 'info', c.cost);
+    }
+    $$('[data-jepa]').forEach(function (b) {
+      on(b, 'click', function () { show(b.getAttribute('data-jepa')); });
+    });
+    show('mean');
+  })();
+
+  /* ============================================================
+     18 · JEPA 家族流水线
+     ============================================================ */
+  (function initPipe() {
+    const svg = $('#pipe-svg');
+    if (!svg) return;
+    const FAMILIES = {
+      ijepa: {
+        name: 'I-JEPA（2023）', tag: '看图：猜被遮住的摘要', accent: '#1f7c91', light: '#d9eef1',
+        steps: [
+          { lines: ['图片', '切成小块'], sub: ['像拼图一样分块'], d: 'I-JEPA 先把一张图切成许多小块（patch），每一块都是一小片画面。' },
+          { lines: ['遮住', '一部分'], sub: ['只留下可见块'], d: '随机遮住一部分小块：被遮住的内容，就是模型要猜的“未来”。' },
+          { lines: ['可见块', '编码成摘要'], sub: ['变成嵌入向量'], d: '编码器把看得见的小块压成嵌入向量。这是描述，不是像素。' },
+          { lines: ['预测', '遮罩的摘要'], sub: ['不画回像素'], d: '预测器根据可见块的嵌入，猜出被遮住小块的嵌入；全程不需要解码器。' },
+          { lines: ['和真摘要', '比一比'], sub: ['只算遮罩区损失'], d: '把预测的嵌入和编码器给出的真嵌入比对，只算被遮住区域的损失。没有解码器，也不重建像素。' }
+        ]
+      },
+      vjepa: {
+        name: 'V-JEPA 2（2025）', tag: '看视频，再学机器人动作', accent: '#d95422', light: '#fbe1d2',
+        steps: [
+          { lines: ['100 万+ 小时', '视频'], sub: ['先看大量视频'], d: 'V-JEPA 2 先在超过 100 万小时的视频上做自监督预训练，学“下一段该是什么描述”。' },
+          { lines: ['冻结', '视频编码器'], sub: ['视频 → 嵌入'], d: '预训练好的视频编码器被冻结：它已经知道视频里的东西该怎么用嵌入表示。' },
+          { lines: ['动作条件', '预测器'], sub: ['V-JEPA 2-AC'], d: '再做 V-JEPA 2-AC：只用少量机器人数据，训练一个“动作条件预测器”，输入当前嵌入和动作，输出下一段嵌入。' },
+          { lines: ['给目标', '图片'], sub: ['在嵌入空间做 MPC'], d: '给一张目标图片，把它也编码成嵌入；预测器比较候选动作会把状态带到哪里，离目标多近。' },
+          { lines: ['走一步', '再规划'], sub: ['滚动时域 MPC'], d: '只执行第一个动作，然后重新观察、重新规划。这就是滚动时域模型预测控制（MPC）。数据省、能扩展，但一次能规划的步数有限。' }
+        ]
+      },
+      adljepa: {
+        name: 'AD-L-JEPA（驾驶）', tag: '在激光雷达俯视图里猜', accent: '#6c59ae', light: '#e9e3fa',
+        steps: [
+          { lines: ['BEV', '激光雷达点云'], sub: ['从上往下看'], d: 'AD-L-JEPA 处理自动驾驶里的 BEV 点云：把激光雷达看到的场景摊成俯视图。' },
+          { lines: ['分成两块'], sub: ['看得见 / 被遮住'], d: '把场景分成“看得见”和“被遮住”的区域，就像把一部分格子盖住。' },
+          { lines: ['空 token', '遮罩 token'], sub: ['分清三种格子'], d: '空格子换成可学习的“空 token”，遮罩格换成“遮罩 token”：没点、被遮、看得见，三种状态分得清清楚楚。' },
+          { lines: ['预测', '遮罩区'], sub: ['潜空间回归'], d: '只在被遮住的区域做潜空间回归：用可见区域的嵌入去预测遮罩区域的嵌入。' },
+          { lines: ['学表征', '不是规划器'], sub: ['下游再接决策'], d: '它是表征学习器，不是完整的决策系统；学到的东西要交给下游规划器去用。' }
+        ]
+      },
+      collapse: {
+        name: '代价：塌缩', tag: '预测全对，脑子空空', accent: '#8f3442', light: '#fbe0e4',
+        steps: [
+          { lines: ['编码器', '输出'], sub: ['处理每一张图'], d: 'JEPA 的目标由编码器自己产生：它既是考生，又参与出题。' },
+          { lines: ['全压成', '同一个点'], sub: ['所有输入都一样'], d: '如果编码器偷懒，把所有图片都压成同一个嵌入向量……' },
+          { lines: ['损失', '变成 0'], sub: ['预测“全对”？'], d: '预测器和目标完全一致，损失立刻变成 0。看起来成绩满分，可描述里没有任何信息。' },
+          { lines: ['探针', '一测'], sub: ['什么也读不出'], d: '拿一个小探针去读：位置、动作、物体全都没有。损失为 0 不等于学到了东西。' },
+          { lines: ['防塌缩', '三招'], sub: ['对比 · BYOL', 'VICReg'], d: '三套防塌缩办法：对比学习（把不同样本推开）、BYOL（慢半拍的目标编码器）、VICReg（惩罚方差和协方差塌缩）。' }
+        ]
+      }
+    };
+    let fam = 'ijepa', step = 0;
+    const btn = $('#pipe-step'), msg = $('#pipe-msg');
+
+    function draw() {
+      const f = FAMILIES[fam];
+      const n = f.steps.length;
+      const startX = 14, gap = 16, bw = 132, by = 112, bh = 124, cy = 84;
+      let s = '<rect width="760" height="340" fill="#fffaf0"/>';
+      s += '<text x="22" y="36" font-size="24" font-weight="900" fill="#1d2b3a">' + f.name + '</text>';
+      s += '<text x="738" y="36" text-anchor="end" font-size="18" font-weight="800" fill="' + f.accent + '">' + f.tag + '</text>';
+      const xs = [];
+      for (let i = 0; i < n; i++) xs.push(startX + i * (bw + gap));
+
+      // 箭头
+      for (let i = 0; i < n - 1; i++) {
+        const x1 = xs[i] + bw + 2, x2 = xs[i + 1] - 3, y = by + bh / 2;
+        const lit = i < step;
+        s += '<line x1="' + x1 + '" y1="' + y + '" x2="' + (x2 - 6) + '" y2="' + y + '" stroke="' + (lit ? f.accent : '#1d2b3a') + '" stroke-width="5" stroke-linecap="round" opacity="' + (lit ? '1' : '.28') + '"/>';
+        s += '<path d="M' + x2 + ' ' + y + ' l-10 -7 v14 z" fill="' + (lit ? f.accent : '#1d2b3a') + '" opacity="' + (lit ? '1' : '.28') + '"/>';
+      }
+
+      f.steps.forEach(function (st, i) {
+        const active = i === step, done = i < step;
+        const cx = xs[i] + bw / 2;
+        const fill = active ? f.light : done ? '#fffdf8' : '#f2eadb';
+        const op = active ? '1' : done ? '.82' : '.48';
+        s += '<g opacity="' + op + '">';
+        if (active) {
+          s += '<rect x="' + (xs[i] - 4) + '" y="' + (by - 4) + '" width="' + (bw + 8) + '" height="' + (bh + 8) + '" rx="22" fill="none" stroke="' + f.accent + '" stroke-width="3" stroke-dasharray="7 6"/>';
+        }
+        s += '<rect x="' + xs[i] + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="18" fill="' + fill + '" stroke="#1d2b3a" stroke-width="' + (active ? 5 : 3.5) + '"/>';
+        s += '<circle cx="' + cx + '" cy="' + cy + '" r="22" fill="' + (active ? f.accent : done ? '#fffaf0' : '#e7dcc6') + '" stroke="#1d2b3a" stroke-width="3.5"/>';
+        s += '<text x="' + cx + '" y="' + (cy + 7) + '" text-anchor="middle" font-size="21" font-weight="900" fill="' + (active ? '#fffaf0' : '#1d2b3a') + '">' + (i + 1) + '</text>';
+        if (st.lines.length === 2) {
+          s += '<text x="' + cx + '" y="' + (by + 42) + '" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">' + st.lines[0] + '</text>';
+          s += '<text x="' + cx + '" y="' + (by + 68) + '" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">' + st.lines[1] + '</text>';
+        } else {
+          s += '<text x="' + cx + '" y="' + (by + 52) + '" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">' + st.lines[0] + '</text>';
+        }
+        st.sub.forEach(function (line, j) {
+          s += '<text x="' + cx + '" y="' + (by + 94 + j * 19) + '" text-anchor="middle" font-size="15.5" font-weight="800" fill="#485767">' + line + '</text>';
+        });
+        s += '</g>';
+      });
+      s += '<text x="22" y="272" font-size="17" font-weight="900" fill="' + f.accent + '">当前第 ' + (step + 1) + ' / ' + n + ' 步</text>';
+      // 底部进度小点
+      for (let i = 0; i < n; i++) {
+        s += '<circle cx="' + (620 + i * 26) + '" cy="266" r="8" fill="' + (i === step ? f.accent : i < step ? '#1d2b3a' : '#e7dcc6') + '" stroke="#1d2b3a" stroke-width="2.5"/>';
+      }
+      s += '<text x="380" y="318" text-anchor="middle" font-size="17" font-weight="800" fill="#7e8a97">' + (fam === 'collapse' ? '嵌入损失为 0，可能懂了一切，也可能什么都没懂，必须用探针去问。' : '全程不解码回像素：只在“描述空间”里预测下一段描述。') + '</text>';
+      svg.innerHTML = s;
+
+      setFeedback(msg, 'info', f.steps[step].d);
+      btn.textContent = step < n - 1 ? '推演一步 →' : '再推演一遍 ↺';
+    }
+
+    function selectFam(key) {
+      fam = key; step = 0;
+      $$('.fam-card').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-family') === key); });
+      draw();
+    }
+    $$('.fam-card').forEach(function (b) {
+      on(b, 'click', function () { selectFam(b.getAttribute('data-family')); });
+    });
+    on(btn, 'click', function () {
+      const n = FAMILIES[fam].steps.length;
+      step = step < n - 1 ? step + 1 : 0;
+      draw();
+    });
+    selectFam('ijepa');
+  })();
+
+  /* ============================================================
+     19 · 方向盘测试
+     ============================================================ */
+  (function initSteer() {
+    const car = $('#steer-car');
+    if (!car) return;
+    const pathEl = $('#steer-path'), bubble = $('#steer-cmd-text'), fork = $('#steer-fork');
+    const caption = $('#steer-caption'), msg = $('#steer-msg');
+    const dumbEl = $('#steer-dumb'), btns = $$('#steer-btns [data-steer]');
+    const P = {
+      left: { path: 'M430 392 C410 330 330 280 206 226', car: 'translate(206px, 224px) rotate(-28deg)', cmd: '指令：← 左转', name: '左转' },
+      straight: { path: 'M430 392 C430 330 430 280 430 206', car: 'translate(430px, 206px)', cmd: '指令：↑ 直行', name: '直行' },
+      right: { path: 'M430 392 C450 330 530 280 654 226', car: 'translate(654px, 224px) rotate(28deg)', cmd: '指令：→ 右转', name: '右转' }
+    };
+    const INIT_PATH = 'M430 392 C430 320 430 270 430 220';
+    const INIT_MSG = '三个按钮都从同一个开头出发。先正常试一遍，再打开“只会直行”开关看看。';
+    let active = 'straight';
+
+    function setActiveBtn() {
+      btns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-steer') === active); });
+    }
+    function apply(initial) {
+      const dumb = !!dumbEl.checked;
+      const d = P[active];
+      setActiveBtn();
+      if (dumb) {
+        const straight = P.straight;
+        pathEl.setAttribute('d', straight.path);
+        car.style.transform = straight.car;
+        fork.style.opacity = '0';
+        bubble.textContent = d.cmd + '（被无视）';
+        caption.textContent = '三条指令都走同一条直路：它收下了按键，却没学会控制';
+        if (active === 'straight') {
+          setFeedback(msg, 'warn', '“只会直行”开关打开时，按直行当然还是直行。试试按左转或右转，看看指令是不是被无视了。');
+        } else {
+          setFeedback(msg, 'warn', '指令被无视：你按了「' + d.name + '」，画面却还是直行。同一个未来被展示了三次，这可不是能听指令的世界模拟器。');
+        }
+        return;
+      }
+      pathEl.setAttribute('d', d.path);
+      car.style.transform = d.car;
+      bubble.textContent = d.cmd;
+      if (initial) {
+        fork.style.opacity = '0';
+        caption.textContent = '按住指令，看同一开头会不会分叉';
+        setFeedback(msg, 'info', INIT_MSG);
+      } else {
+        fork.style.opacity = '1';
+        caption.textContent = '同一开头，真的分叉了：左 / 直 / 右 三条不同的未来';
+        setFeedback(msg, 'good', d.name + '成功：固定同一个开头，只改指令，未来真的分叉了。这说明动作输入真的接到了轮子上。');
+      }
+    }
+
+    btns.forEach(function (b) {
+      on(b, 'click', function () {
+        active = b.getAttribute('data-steer');
+        apply(false);
+      });
+    });
+    on(dumbEl, 'change', function () { apply(false); });
+    on($('#steer-reset'), 'click', function () {
+      active = 'straight';
+      dumbEl.checked = false;
+      pathEl.setAttribute('d', INIT_PATH);
+      car.style.transform = 'translate(430px, 360px)';
+      fork.style.opacity = '0';
+      bubble.textContent = '指令：↑ 直行';
+      caption.textContent = '按住指令，看同一开头会不会分叉';
+      setActiveBtn();
+      setFeedback(msg, 'info', INIT_MSG);
+    });
+    car.style.transform = 'translate(430px, 360px)';
+    setActiveBtn();
+    setFeedback(msg, 'info', INIT_MSG);
+  })();
+
+  /* ============================================================
+     20 · 走开再回头
+     ============================================================ */
+  (function initLook() {
+    const roomA = $('#look-room-a'), away = $('#look-away'), roomB = $('#look-room-b');
+    if (!roomA) return;
+    const msg = $('#look-msg'), seg = $('#look-mem-seg');
+    let memory = true, view = 'a';
+
+    function show(next) {
+      view = next;
+      roomA.style.display = next === 'a' ? '' : 'none';
+      away.style.display = next === 'away' ? '' : 'none';
+      roomB.style.display = next === 'b' ? '' : 'none';
+    }
+    on($('#look-see'), 'click', function () {
+      show('a');
+      setFeedback(msg, '', '小悟看到了：红椅子、星星靠垫、右边的落地灯。记住这些细节。');
+    });
+    on($('#look-away-btn'), 'click', function () {
+      show('away');
+      setFeedback(msg, '', '小悟转过身去看树。红椅子现在不在画面里了，它还留在“脑子”里吗？');
+    });
+    on($('#look-back'), 'click', function () {
+      if (memory) {
+        show('a');
+        setFeedback(msg, 'good', '回头：还是那把红椅子、星星靠垫和落地灯。有持久记忆，世界没有散架。');
+      } else {
+        show('b');
+        setFeedback(msg, 'warn', '回头：红椅子变成了蓝色圆凳，星星靠垫也不见了。只靠当前画面，它没记住。');
+      }
+    });
+    seg.addEventListener('click', function (e) {
+      const b = e.target.closest('button[data-lookmem]');
+      if (!b) return;
+      memory = b.getAttribute('data-lookmem') === 'on';
+      $$('button', seg).forEach(function (x) { x.classList.toggle('on', x === b); });
+      setFeedback(msg, '', memory ? '已切换为「有持久记忆」。按 ① 看一眼 → ② 走开 → ③ 回头，看看还是不是原来那个房间。' : '已切换为「只靠当前画面」。按 ① 看一眼 → ② 走开 → ③ 回头，看看会发生什么。');
+    });
+    show('a');
+  })();
+
+  /* ============================================================
+     21 · 长时程：谁先失守
+     ============================================================ */
+  (function initHorizon() {
+    const range = $('#h-range');
+    if (!range) return;
+    const scene = $('#h-scene'), msg = $('#h-msg'), quality = $('#h-quality');
+    const PROPS = [
+      { key: 'action', breakAt: 11, fail: '不听' },
+      { key: 'physics', breakAt: 61, fail: '飘了' },
+      { key: 'identity', breakAt: 251, fail: '换了' },
+      { key: 'texture', breakAt: 601, fail: '糊了' }
+    ];
+    function draw() {
+      const n = +range.value;
+      let stage = 0;
+      if (n >= 601) stage = 5;
+      else if (n >= 251) stage = 4;
+      else if (n >= 61) stage = 3;
+      else if (n >= 11) stage = 2;
+      for (let s = 1; s <= 5; s++) scene.classList.toggle('stage-' + s, s === stage);
+
+      setText('#h-step-n', String(n));
+      if (n >= 601) setText('#h-quality', '单帧画质：开始发糊');
+      else if (n >= 251) setText('#h-quality', '单帧画质：仍清晰');
+      else setText('#h-quality', '单帧画质：依然漂亮');
+
+      PROPS.forEach(function (p) {
+        const wrap = $('#hp-' + p.key);
+        const fill = $('#hp-' + p.key + '-fill');
+        const status = $('#hp-' + p.key + '-status');
+        const broken = n >= p.breakAt;
+        if (wrap) wrap.classList.toggle('broken', broken);
+        if (fill) {
+          const w = broken ? clamp(90 - ((n - p.breakAt) / (1000 - p.breakAt)) * 78, 12, 90) : 100;
+          fill.style.width = w.toFixed(1) + '%';
+        }
+        if (status) status.textContent = broken ? p.fail : '稳';
+      });
+
+      if (n <= 10) {
+        setFeedback(msg, '', '第 ' + n + ' 步：刚出发，动作、物理、身份、纹理四项都还稳。');
+      } else if (n <= 60) {
+        setFeedback(msg, 'warn', '第 ' + n + ' 步：动作先失守！你让它“向前走”，画面里的指令却开始被打叉、不听使唤。');
+      } else if (n <= 250) {
+        setFeedback(msg, 'warn', '第 ' + n + ' 步：物理也失守了！球飘起来，重力像消失了一样，碰撞和下落都不再讲道理。');
+      } else if (n <= 600) {
+        setFeedback(msg, 'warn', '第 ' + n + ' 步：身份失守！同一把红椅子，沿着时间慢慢变成了蓝色圆凳。');
+      } else {
+        setFeedback(msg, 'warn', '第 ' + n + ' 步：纹理也糊了、画面发虚。可单看任意一帧，还是很难发现世界早就散了。');
+      }
+    }
+    on(range, 'input', draw);
+    draw();
+  })();
+
+  /* ============================================================
+     22 · 五问清单
+     ============================================================ */
+  (function initFive() {
+    const items = $$('.five-item');
+    if (!items.length) return;
+    items.forEach(function (it) {
+      on(it, 'click', function () {
+        const wasOpen = it.classList.contains('open');
+        items.forEach(function (x) { x.classList.remove('open'); });
+        if (!wasOpen) it.classList.add('open');
+      });
+    });
+  })();
+
+  /* ============================================================
+     23 · 物理 AI：Mode-1 vs Mode-2
+     ============================================================ */
+  (function initMode() {
+    const seg = $('#mode-seg');
+    if (!seg) return;
+    const m1 = $('#mode1-svg'), m2 = $('#mode2-svg'), desc = $('#mode-desc');
+    const TEXT = {
+      '1': '<b>Mode-1 反应式：</b>看到车就按习惯刹车或前进，快、稳、便宜，适合窄任务；但它不会先想“如果我等一等会怎样”，换个新环境就容易抓瞎。',
+      '2': '<b>Mode-2 世界模型式：</b>先把画面编码成状态，再在世界模型里先试“走？等？退？”几个候选动作，比较后果后选最好的执行，然后滚动规划。慢一点、贵一点，但能迁移到新情况，也能回答“如果我这样做会怎样”。'
+    };
+    function show(m) {
+      $$('button', seg).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === m); });
+      if (m1) m1.style.display = m === '1' ? '' : 'none';
+      if (m2) m2.style.display = m === '2' ? '' : 'none';
+      if (desc) desc.innerHTML = TEXT[m];
+    }
+    seg.addEventListener('click', function (e) {
+      const b = e.target.closest('button[data-mode]');
+      if (b) show(b.getAttribute('data-mode'));
+    });
+    show('1');
+  })();
+
+  /* ============================================================
+     25 · 通关小测验
+     ============================================================ */
+  (function initQuiz() {
+    const body = $('#quiz-body');
+    if (!body) return;
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const QUIZ = [
+      {
+        q: '公式 s<sub>t</sub>, a<sub>t</sub> → s<sub>t+1</sub> 看起来一样，五种“世界模型”最大的分歧是什么？',
+        opts: [
+          '用不用神经网络',
+          '拿什么放进 s：像素、3D 几何、紧凑状态，还是嵌入向量',
+          '训练时用不用显卡',
+          '能不能画出漂亮的图'
+        ],
+        a: 1,
+        speech: '第一题：先问它输出什么。',
+        explain: '公式骨架相同，真正的分歧是 s 里放什么。先问“它输出什么”，就能分清渲染器、模拟器、动力学模型、表征和隐式模型这五种机器。'
+      },
+      {
+        q: '路口左转、右转各有一半可能。用平方误差训练的确定性像素预测器，最“保险”的输出是什么？',
+        opts: [
+          '一定左转',
+          '一定右转',
+          '左右各一半的平均，一辆不存在的“幽灵车”',
+          '每次随机猜一个'
+        ],
+        a: 2,
+        speech: '第二题：两个未来取平均，会得到什么？',
+        explain: '平方误差奖励“平均”：猜混合答案每次只错一点，比押注单边被重罚更划算。可这辆幽灵车既不是左转也不是右转，永远不会发生。'
+      },
+      {
+        q: '训练时老师每一步都喂真值，单步误差只有 4%；为什么一上场自己走 30 步，偏差可能变成 39 倍？',
+        opts: [
+          '模型参数在实战时偷偷变了',
+          '从第 2 步起，它吃的是自己上一步的输出，小误差会滚雪球',
+          '实战时电脑运行得更慢',
+          '老师忘了把正确答案关掉'
+        ],
+        a: 1,
+        speech: '第三题：老师喂真值，和吃自己的输出，差在哪？',
+        explain: '这叫“第二步问题”：训练时见到的输入，和自由运行时接到的输入根本不是一回事。它从来没练过“错了怎么改回来”。'
+      },
+      {
+        q: 'JEPA 里的“塌缩（collapse）”指的是什么？',
+        opts: [
+          '图片被压得太小，看不清了',
+          '预测器把未来想得太悲观',
+          '编码器把所有输入都压成同一个点：损失变成 0，描述里却什么信息都没有',
+          '解码器画不出像素'
+        ],
+        a: 2,
+        speech: '第四题：损失为 0，一定是学好了吗？',
+        explain: '预测目标由编码器自己产生，所以它可能“作弊”把所有输入变成同一个点。嵌入损失为 0 不等于学到了东西，必须用探针去读出信息。'
+      },
+      {
+        q: '给视频模型加上方向键，为什么还要做“方向盘测试”？',
+        opts: [
+          '看生成的画面够不够清晰',
+          '固定同一个开头，只改左 / 直 / 右指令，看未来是否真的分叉',
+          '测试模型生成视频有多快',
+          '看它能不能背下训练视频'
+        ],
+        a: 1,
+        speech: '第五题：能按方向键，就等于能控制吗？',
+        explain: '能收下动作输入，不等于真的能控制。如果三条指令都走同一条路，你拿到的只是同一个未来被展示了三次，并没有拿到三个不同的“如果”。'
+      },
+      {
+        q: '在梦里训练时，为什么 Ha 和 Schmidhuber 要调高预测温度、给场景加随机化？',
+        opts: [
+          '为了让智能体在梦里更舒服',
+          '为了让梦境画面更好看',
+          '让躲在角落之类的奖励漏洞时灵时不灵，逼它学出现实里也管用的本领',
+          '因为模型算不动太完美的梦'
+        ],
+        a: 2,
+        speech: '第六题：梦太甜，会养出什么策略？',
+        explain: '梦太甜、太确定时，智能体容易找到捷径，比如躲在角落让梦不再生成火球。调高预测温度、随机化场景，都是让这种把戏时灵时不灵。练习场更严格，学到的策略才更经得起现实考验。'
+      },
+      {
+        q: '小车在模拟器里练到满分，一进场就晃。把模拟里的风调大、地面调糙、灯光调乱再来练，主要在补什么？',
+        opts: [
+          '让模拟画面更好看',
+          '缩小模拟和现实的差距，让模拟里练出的本领现实里也管用',
+          '让小车记住模拟器的路线',
+          '给小车省电'
+        ],
+        a: 1,
+        speech: '第七题：模拟里满分、现实里翻车，怎么办？',
+        explain: '模拟和现实之间的差距叫 sim-to-real gap。把模拟变乱，小车就得见招拆招，学出对现实也管用的本领；多采真实数据更稳但更贵。'
+      }
+    ];
+    let idx = 0, answers = [], locked = false;
+    const speech = $('#quiz-speech');
+
+    function dotsHTML() {
+      let s = '<div class="quiz-dots">';
+      for (let i = 0; i < QUIZ.length; i++) {
+        let cls = '';
+        if (answers[i]) cls += answers[i].correct ? 'ok ' : 'no ';
+        if (i === idx) cls += 'now';
+        s += '<i class="' + cls.trim() + '"></i>';
+      }
+      return s + '</div>';
+    }
+
+    function renderQuestion() {
+      const q = QUIZ[idx];
+      locked = false;
+      body.innerHTML =
+        '<div class="quiz-top">' + dotsHTML() + '<span class="quiz-count">第 ' + (idx + 1) + ' / ' + QUIZ.length + ' 题</span></div>' +
+        '<h3 id="quiz-q">' + q.q + '</h3>' +
+        '<div class="quiz-opts">' + q.opts.map(function (o, i) {
+          return '<button class="quiz-opt" data-opt="' + i + '" type="button"><span class="ol">' + LETTERS[i] + '</span><span>' + o + '</span></button>';
+        }).join('') + '</div>' +
+        '<div id="quiz-fb">选一个答案，看看会发生什么。</div>' +
+        '<div class="quiz-foot"><span class="hint">点选项立刻看解释</span><div class="quiz-next-wrap"></div></div>';
+      if (speech) speech.textContent = q.speech;
+    }
+
+    function choose(i) {
+      if (locked || answers[idx]) return;
+      const q = QUIZ[idx];
+      const correct = i === q.a;
+      locked = true;
+      answers[idx] = { chosen: i, correct: correct };
+      $$('.quiz-opt', body).forEach(function (b, j) {
+        b.disabled = true;
+        b.classList.remove('dim');
+        if (j === q.a) b.classList.add('correct');
+        else if (j === i) b.classList.add('wrong');
+        else b.classList.add('dim');
+      });
+      const fb = $('#quiz-fb');
+      if (correct) {
+        setFeedback(fb, 'good', '<span><b>答对了！</b>' + q.explain + '</span>');
+      } else {
+        setFeedback(fb, 'warn', '<span><b>再想想，正确答案是 ' + LETTERS[q.a] + '。</b>' + q.explain + '</span>');
+      }
+      // 更新圆点
+      const top = $('.quiz-top', body);
+      if (top) top.innerHTML = dotsHTML() + '<span class="quiz-count">第 ' + (idx + 1) + ' / ' + QUIZ.length + ' 题</span>';
+      const wrap = $('.quiz-next-wrap', body);
+      if (wrap) wrap.innerHTML = '<button class="btn primary" id="quiz-next" type="button">' + (idx === QUIZ.length - 1 ? '看成绩 →' : '下一题 →') + '</button>';
+      if (speech) speech.textContent = correct ? '答对了！继续下一题。' : '没关系，记住这个解释。';
+    }
+
+    function renderFinal() {
+      const score = answers.filter(function (a) { return a.correct; }).length;
+      let rank, note, sp;
+      if (score === 7) {
+        rank = '世界模型侦探 · 金牌';
+        note = '七题全对！你已经会用“先问它输出什么”的眼光，看穿五种世界模型和它们的陷阱了。';
+        sp = '满分！你就是世界模型侦探！';
+      } else if (score >= 5) {
+        rank = '脑内探险家 · 银牌';
+        note = '只差一点点！回九站地图再逛一圈，把错题背后的实验亲手玩一遍，下次就是金牌。';
+        sp = '很接近了！再想一遍吧。';
+      } else {
+        rank = '好奇学徒 · 铜牌';
+        note = '别灰心！世界模型本来就有五副面孔、好几个陷阱，再玩一次，你会看得更清楚。';
+        sp = '没关系，先想一想，再行动！';
+      }
+      if (speech) speech.textContent = sp;
+      body.innerHTML =
+        '<div class="quiz-final">' +
+          '<div class="score">' + score + ' / ' + QUIZ.length + '</div>' +
+          '<div class="rank">' + rank + '</div>' +
+          '<p>' + note + '</p>' +
+          '<div class="close-btns">' +
+            '<button class="btn primary" id="quiz-retry" type="button">再玩一次</button>' +
+            '<button class="btn teal" data-go="26" type="button">回到知识地图</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function next() {
+      if (idx < QUIZ.length - 1) {
+        idx++;
+        renderQuestion();
+      } else {
+        renderFinal();
+      }
+    }
+
+    function resetQuiz() {
+      idx = 0; answers = []; locked = false;
+      renderQuestion();
+    }
+
+    body.addEventListener('click', function (e) {
+      const opt = e.target.closest('.quiz-opt');
+      if (opt) { choose(parseInt(opt.getAttribute('data-opt'), 10)); return; }
+      if (e.target.closest('#quiz-next')) { next(); return; }
+      if (e.target.closest('#quiz-retry')) { resetQuiz(); }
+    });
+
+    resetQuiz();
+
+    // 每次进入第 25 页（例如从结尾页点“再玩一次小测验”）都重置
+    const slide = $('#s27');
+    if (slide) {
+      let wasActive = slide.classList.contains('is-active');
+      const obs = new MutationObserver(function () {
+        const now = slide.classList.contains('is-active');
+        if (now && !wasActive) resetQuiz();
+        wasActive = now;
+      });
+      obs.observe(slide, { attributes: true, attributeFilter: ['class'] });
+    }
+  })();
+
+})();
