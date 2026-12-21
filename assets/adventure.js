@@ -207,14 +207,14 @@
         visual: `<svg viewBox="0 0 420 300" role="img" aria-label="动力学模型：状态加动作得到下一状态">
           <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#b23e13">不画图，只在数字状态里往前推</text>
           <rect x="16" y="94" width="118" height="76" rx="22" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4.5"/>
-          <text x="75" y="128" text-anchor="middle" font-size="25" font-weight="900" fill="#145e70">状态 sₜ</text>
+          <text x="75" y="128" text-anchor="middle" font-size="25" font-weight="900" fill="#145e70">状态 s<tspan font-size="16" dy="6">t</tspan></text>
           <text x="75" y="154" text-anchor="middle" font-size="14.5" font-weight="800" fill="#485767">(0.3, 1.2, -0.4…)</text>
           <rect x="286" y="94" width="118" height="76" rx="22" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="4.5"/>
-          <text x="345" y="128" text-anchor="middle" font-size="25" font-weight="900" fill="#b23e13">状态 sₜ₊₁</text>
+          <text x="345" y="128" text-anchor="middle" font-size="25" font-weight="900" fill="#b23e13">状态 s<tspan font-size="16" dy="6">t+1</tspan></text>
           <text x="345" y="154" text-anchor="middle" font-size="14.5" font-weight="800" fill="#485767">(0.5, 1.1, -0.2…)</text>
           <path d="M140 132 H276 M260 116 L278 132 L260 148" fill="none" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
           <rect x="160" y="60" width="100" height="44" rx="22" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>
-          <text x="210" y="89" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">动作 aₜ</text>
+          <text x="210" y="89" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">动作 a<tspan font-size="14" dy="5">t</tspan></text>
           <path d="M210 104 V120" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/>
           <g transform="translate(24 198)">
             <rect x="0" y="0" width="372" height="78" rx="20" fill="#fffaf0" stroke="#1d2b3a" stroke-width="3.5"/>
@@ -710,7 +710,7 @@
       // 图例与公式
       s += '<circle cx="76" cy="20" r="6" fill="#1f7c91" stroke="#1d2b3a" stroke-width="2.5"/><text x="90" y="26" font-size="17" font-weight="900" fill="#145e70">真实答案</text>';
       s += '<line x1="202" y1="20" x2="236" y2="20" stroke="#d95422" stroke-width="6" stroke-linecap="round"/><text x="246" y="26" font-size="17" font-weight="900" fill="#b23e13">小悟的猜测</text>';
-      s += '<text x="792" y="26" text-anchor="end" font-size="18" font-weight="900" fill="#1d2b3a">ŷ = ' + fmtW(w1) + '·x₁ + ' + (w2 < 0 ? '− ' + Math.abs(w2).toFixed(2) : fmtW(w2)) + '·x₂</text>';
+      s += '<text x="792" y="26" text-anchor="end" font-size="18" font-weight="900" fill="#1d2b3a">ŷ = ' + fmtW(w1) + '·x<tspan font-size="12" dy="4">1</tspan> + ' + (w2 < 0 ? '− ' + Math.abs(w2).toFixed(2) : fmtW(w2)) + '·x<tspan font-size="12" dy="4">2</tspan></text>';
       // 真实答案
       DATA.forEach(function (d, i) {
         s += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(d.y).toFixed(1) + '" r="5" fill="#1f7c91" opacity=".82"/>';
@@ -808,7 +808,7 @@
       star.setAttribute('r', clamp(gapW * 0.2, 4.5, 12).toFixed(1));
       route.setAttribute('d', 'M380 432 Q ' + ((380 + dcx) / 2).toFixed(1) + ' ' + (432 - (432 - B) * 0.18).toFixed(1) + ' ' + dcx.toFixed(1) + ' ' + B.toFixed(1));
 
-      depthLabel.textContent = '远墙距离 z₁ = ' + z1.toFixed(2);
+      depthLabel.innerHTML = '远墙距离 z<tspan font-size="13" dy="5">1</tspan> = ' + z1.toFixed(2);
       setText('#z1-val', z1.toFixed(2));
       setText('#z2-val', z2.toFixed(2));
       knob.style.left = (z2 * 100).toFixed(1) + '%';
