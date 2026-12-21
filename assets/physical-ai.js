@@ -46,7 +46,7 @@
       setStep(i);
       const id = 'dive-hs' + i;
       if (lit[id]) {
-        setFeedback(msg, 'info', '这个热点已经点过啦。' + MSG[i]);
+        setFeedback(msg, 'info', '这个圆点已经点过啦。' + MSG[i]);
         return;
       }
       lit[id] = true;
@@ -113,7 +113,7 @@
       const parts = [];
       if (state.rand) parts.push('把模拟变乱：模拟变难、训练变慢');
       if (state.data) parts.push('多采真实数据：真实数据贵、不能重来');
-      setFeedback(cost, 'info', parts.length ? parts.join('；') + '。' : '还没用补救。先打开麻烦，看看现实分掉多少。');
+      setFeedback(cost, 'info', parts.length ? parts.join('；') + '。' : '还没用补救。先打开麻烦，看看现实分会掉到几分。');
       syncScene(real);
     }
 

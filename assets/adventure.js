@@ -263,7 +263,7 @@
       },
       {
         id: 'implicit', name: '隐式模型', cls: 'implicit',
-        what: '对网络内部的发现', pred: '发现：内部表征',
+        what: '网络内部的新发现', pred: '发现：内部表征',
         ico: '<svg viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="34" rx="8" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="3" stroke-dasharray="5 4"/><circle cx="16" cy="19" r="4" fill="#1d2b3a"/><circle cx="32" cy="19" r="4" fill="#fffaf0" stroke="#1d2b3a" stroke-width="2"/><circle cx="24" cy="29" r="4" fill="#1d2b3a"/><circle cx="16" cy="35" r="4" fill="#fffaf0" stroke="#1d2b3a" stroke-width="2"/><circle cx="32" cy="35" r="4" fill="#1d2b3a"/></svg>',
         title: '隐式模型', en: 'The Implicit Model',
         lead: '它没法拿来运行。它是一种发现：一个只被训练猜合法落子的网络，里面可能自己长出了一张棋盘。想知道有没有，得拿探针去问。',
@@ -1452,7 +1452,7 @@
         ],
         a: 1,
         speech: '第一题：先问它输出什么。',
-        explain: '公式骨架相同，真正的分歧是 s 里放什么。先问“它输出什么”，就能分清渲染器、模拟器、动力学模型、表征和隐式模型这五种机器。'
+        explain: '公式骨架相同，分歧就在 s 里放什么。先问“它输出什么”，就能分清渲染器、模拟器、动力学模型、表征和隐式模型这五种机器。'
       },
       {
         q: '路口左转、右转各有一半可能。用平方误差训练的确定性像素预测器，最“保险”的输出是什么？',
