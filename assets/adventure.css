@@ -276,7 +276,10 @@ input[type=range].rng::-moz-range-thumb{width:30px;height:30px;border-radius:50%
 #s5 .eq-token.n{background:var(--orange);color:#fff}
 #s5 .eq-op{font-size:44px;color:var(--ink-2)}
 #s5 .eq-explain{font-size:23px;line-height:1.5;font-weight:700;color:var(--ink-2)}
-#s5 .eq-explain .eq-line{font-size:27px;color:var(--ink);margin-bottom:6px;line-height:1.4}
+#s5 .eq-token{flex-direction:column;gap:4px}
+#s5 .eq-token i{font-style:normal;line-height:1}
+#s5 .eq-token em{font-style:normal;font-size:17px;font-weight:800;letter-spacing:0;line-height:1;opacity:.88}
+#s5 .eq-explain .eq-hint{font-size:17px;font-weight:600;color:var(--ink-2);line-height:1.45;margin-top:6px}
 #s5 .eq-explain .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 #s5 .eq-explain .chips span{font-size:18px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;background:var(--paper-2)}
 #s5 .tl-wrap{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}

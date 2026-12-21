@@ -170,12 +170,12 @@
         what: '交出一个 3D 世界', pred: '预测几何与物理',
         ico: '<svg viewBox="0 0 48 48"><path d="M24 5 L41 14 V33 L24 43 L7 33 V14Z" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M7 14 L24 23 L41 14 M24 23 V43" fill="none" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M24 23 L41 14 V33 L24 43Z" fill="#fff0bb" opacity=".85"/></svg>',
         title: '模拟器', en: 'The Simulator',
-        lead: '它交出的是一整个 3D 结构：有表面，有碰撞体。别的程序能打开它，在里面走、撞、摆东西。',
+        lead: '它交出的是一整个 3D 结构：有表面，还给每个物体套了一层看不见的“碰撞壳”（程序靠它判断谁撞到谁）。别的程序能打开它，在里面走、撞、摆东西。',
         whatFull: '3D 几何、材质、碰撞：世界长什么样',
         examples: 'Marble、NVIDIA Cosmos（模拟部分）',
         how: '看它能不能把场景导出成 3D 结构，交给另一个程序用',
         test: '请它交出一个别人能打开、还能撞上去的场景。要是只能给视频、导不出结构，那还是渲染器。',
-        visual: `<svg viewBox="0 0 420 300" role="img" aria-label="模拟器：交出一个带几何与碰撞的3D房间">
+        visual: `<svg viewBox="0 0 420 300" role="img" aria-label="模拟器：交出一个带碰撞壳的3D房间">
           <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">交出一个能走进去的 3D 结构</text>
           <path d="M44 96 L210 48 L376 96 L210 148Z" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
           <path d="M44 96 V222 L210 270 V148Z" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
@@ -187,7 +187,7 @@
           <g fill="#1d2b3a"><circle cx="210" cy="148" r="5"/><circle cx="210" cy="270" r="5"/><circle cx="44" cy="96" r="5"/><circle cx="376" cy="96" r="5"/></g>
           <g transform="translate(292 188)">
             <rect x="-54" y="-34" width="108" height="60" rx="14" fill="#fffaf0" stroke="#1d2b3a" stroke-width="3.5"/>
-            <text x="0" y="-6" text-anchor="middle" font-size="16" font-weight="900" fill="#1d2b3a">碰撞体</text>
+            <text x="0" y="-6" text-anchor="middle" font-size="16" font-weight="900" fill="#1d2b3a">碰撞壳</text>
             <text x="0" y="16" text-anchor="middle" font-size="15" font-weight="800" fill="#485767">网格 · 材质</text>
           </g>
           <rect x="36" y="258" width="348" height="34" rx="17" fill="#dcefdc" stroke="#2f6845" stroke-width="3"/>

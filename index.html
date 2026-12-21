@@ -325,14 +325,14 @@
   </div>
   <div class="panel flat eq-card">
     <div class="eq-formula">
-      <span class="eq-token s">s<sub>t</sub></span><span class="eq-op">,</span>
-      <span class="eq-token a">a<sub>t</sub></span><span class="eq-op">→</span>
-      <span class="eq-token n">s<sub>t+1</sub></span>
+      <span class="eq-token s"><i>s<sub>t</sub></i><em>现在的状态</em></span><span class="eq-op">,</span>
+      <span class="eq-token a"><i>a<sub>t</sub></i><em>我做的动作</em></span><span class="eq-op">→</span>
+      <span class="eq-token n"><i>s<sub>t+1</sub></i><em>下一步的状态</em></span>
     </div>
     <div class="eq-explain">
-      <div class="eq-line">现在的状态 <b>＋</b> 我做的动作 <b>→</b> 下一步的状态</div>
       <div>各家的分歧，说白了就一件事：拿什么放进 <b>s</b>：</div>
       <div class="chips"><span>像素画面</span><span>3D 几何</span><span>紧凑数字</span><span>嵌入向量</span></div>
+      <div class="eq-hint">嵌（qiàn）入向量：把画面或一句话揉成一串数字，让机器能比较谁跟谁像；紧凑数字就是存成一小串数。</div>
     </div>
   </div>
   <div class="tl-wrap">
@@ -351,7 +351,7 @@
     </div>
   </div>
   <div class="footbar"><span>点任意年份，看世界模型这条线是怎么长出来的</span><span class="pg">05 <i>/ 29</i></span></div>
-  <div class="notes">公式 s<sub>t</sub>, a<sub>t</sub> → s<sub>t+1</sub> 是所有能运行的世界模型的共同骨架。各家不一样的地方，是 s 里到底装什么：像素、几何、紧凑状态，还是嵌入。时间线从 1960 年的卡尔曼滤波讲起，它让物理预测和雷达观测互相校正，是从噪声里估计隐藏状态的祖先。1991 年 Sutton 提出 Dyna，第一次把“在学到的模型里练习”写成循环。2018 年 Ha 与 Schmidhuber 的 World Models 和 Hafner 的 PlaNet 把潜空间动力学带进深度强化学习。2019 年 Dreamer 改在想象里训练策略。2022 年 Othello-GPT 让人讨论网络内部有没有长出世界模型，LeCun 也在同年发表 JEPA 立场论文。2024 年 Genie 和 GameNGen 把视频生成变成可以走进去的环境。2025 到 2026 年，V-JEPA 2、Marble 等系统出现，各家也开始发布自己的“术语词典”。强化学习与控制、自监督表征、生成视频与空间智能、可解释性，这四个方向从不同方向撞到了同一个词。</div>
+  <div class="notes">公式 s<sub>t</sub>, a<sub>t</sub> → s<sub>t+1</sub>（读作：s t，a t，指向 s t 加 1）是所有能运行的世界模型的共同骨架。各家不一样的地方，是 s 里到底装什么：像素、几何、紧凑状态，还是嵌入。时间线从 1960 年的卡尔曼滤波讲起，它让物理预测和雷达观测互相校正，是从噪声里估计隐藏状态的祖先。1991 年 Sutton 提出 Dyna，第一次把“在学到的模型里练习”写成循环。2018 年 Ha 与 Schmidhuber 的 World Models 和 Hafner 的 PlaNet 把潜空间动力学带进深度强化学习。2019 年 Dreamer 改在想象里训练策略。2022 年 Othello-GPT 让人讨论网络内部有没有长出世界模型，LeCun 也在同年发表 JEPA 立场论文。2024 年 Genie 和 GameNGen 把视频生成变成可以走进去的环境。2025 到 2026 年，V-JEPA 2、Marble 等系统出现，各家也开始发布自己的“术语词典”。强化学习与控制、自监督表征、生成视频与空间智能、可解释性，这四个方向从不同方向撞到了同一个词。</div>
 </section>
 
 <!-- ============================================================
@@ -600,7 +600,7 @@
       <div class="trap-result" id="t3-msg">梦太乖时，智能体会找捷径。点按钮看看会发生什么。</div>
     </div>
   </div>
-  <div class="fix-strip"><b>现实世界的补丁</b>多训几个模型投票（集成）· 别信太远（少推几步、勤校准）· 主动避开模型不确定的地方 · 调高预测温度、随机化场景，让捷径时灵时不灵</div>
+  <div class="fix-strip"><b>现实世界的补丁（就是对付它的办法）</b>多训几个模型投票（集成）· 别信太远（少推几步、勤校准）· 主动避开模型不确定的地方 · 调高预测温度、随机化场景，让捷径时灵时不灵</div>
   <div class="footbar"><span>先想一遍也会出错：模型会错，想象会野，奖励还会被钻空子</span><span class="pg">08 <i>/ 29</i></span></div>
   <div class="notes">这一页把“想出来的未来为什么会翻车”做成三个可以动手玩的小实验。第一个是误差滚雪球：拖动滑块，从 1 步推到 30 步，真实路线（蓝）和想出来的路线（橙）会越差越远，对应 World Models 101 里“单步误差 4%，30 步后可能偏出 39 倍”的示意。第二个是预测采样温度：温度低，模型总给同一个最可能的答案，梦只有一条死板的路，漏洞一钻一个准；温度高，采样太乱，梦里的任务也散了；中间才既有变化又讲道理。第三个是奖励漏洞，也就是 Ha 与 Schmidhuber 在 2018 年遇到的“火球策略”：智能体发现躲在角落不动，梦就不再生成火球，梦里分数很高；可回到真实游戏，火球照喷，这招一文不值。防钻空子的办法有好几种：调高预测的采样温度，让同一招时灵时不灵；随机化场景；在模型不确定的地方扣分。它们都没法让评分永远正确，只能让漏洞更难被钻。最后一条绿色横幅总结了常见补丁：集成、少推几步、勤校准、不确定性惩罚，以及调温度和随机化。</div>
 </section>
@@ -658,7 +658,7 @@
     <div class="panel target-card">
       <div class="tc-top">
         <svg class="tc-ico" viewBox="0 0 60 60"><rect x="6" y="10" width="48" height="36" rx="10" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3.5"/><text x="30" y="36" text-anchor="middle" font-size="22" font-weight="900" fill="#145e70">词</text><path d="M18 52 h24" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round"/></svg>
-        <div><h3>猜下一个词</h3><span class="tc-en">下一个 token</span></div>
+        <div><h3>猜下一个词</h3><span class="tc-en">词语的小零件</span></div>
       </div>
       <p>“小明饿了，打开冰箱，拿出……” 猜对下一个词，就得懂一点词性、语法和常识。</p>
       <div class="stow">偷偷学会：<b>语法、词性、谁能吃谁</b><br>Elman 1990 · 语言模型</div>
@@ -849,7 +849,7 @@
     </div>
     <div class="cost-right">
       <div class="principle"><span class="pn">1</span><div><b>留住“未来需要的”</b><span>两个场景如果下一步会不同，就不能被压到同一个点上。重画得再像，丢了关键信息也会做错决定。</span></div></div>
-      <div class="principle"><span class="pn" style="background:var(--orange-s)">2</span><div><b>相邻的点要平滑</b><span>潜空间得像个“地方”，不能像乱码表：中间坐标也要能解码出合理的房间。VAE 故意加一点噪声，就是为了这个。</span></div></div>
+      <div class="principle"><span class="pn" style="background:var(--orange-s)">2</span><div><b>相邻的点要平滑</b><span>潜空间得像个“地方”，不能像乱码表：中间坐标也要能解码出合理的房间。VAE（一种会“压缩再还原”的压缩器）故意加一点噪声，就是为了这个。</span></div></div>
       <div class="principle"><span class="pn" style="background:var(--purple-s)">3</span><div><b>坐标轴不一定自带名字</b><span>β-VAE 加压可以让“一个方向只管一件事”，但画面会变糊；Locatello 等人 2019 年证明：没有标签和偏好时，换一组轴也能同样好地重画。</span></div></div>
       <div class="cost-quote">压缩要看有没有<b>留下对下一步真正有用的东西</b>，光把数字压小还不够。</div>
     </div>
@@ -1172,7 +1172,7 @@
     </div>
     <div class="jepa-right">
       <p class="lead">Yann LeCun 在 2022 年提出：别逼模型猜每一个像素，<b>让它猜一段紧凑的“描述”</b>（嵌入向量）。</p>
-      <div class="jepa-card"><span class="ji" style="background:var(--green-s)">叶</span><div><b>叶子问题：不重要的细节抢走全部注意力</b><span>路边的叶子往哪飘，没人猜得准，也不影响开车；但像素损失一视同仁。示意中，车和路沿只占 10% 误差，叶子、水洼和反光却占了 90%。</span></div></div>
+      <div class="jepa-card"><span class="ji" style="background:var(--green-s)">叶</span><div><b>叶子问题：不重要的细节抢走全部注意力</b><span>路边的叶子往哪飘，没人猜得准，也不影响开车；但像素损失（逐格核对画面的打分）一视同仁。示意中，车和路沿只占 10% 误差，叶子、水洼和反光却占了 90%。</span></div></div>
       <div class="jepa-card"><span class="ji">鬼</span><div><b>幽灵问题：平方误差奖励“平均”</b><span>左转、右转各 50% 时，平方误差最喜欢的答案是两者的混合。它既不是左转，也不是右转。确定性像素模型在关键时刻最容易变糊。</span></div></div>
       <div class="jepa-card"><span class="ji" style="background:var(--yellow-s)">采</span><div><b>采样能修好吗？只修一半</b><span>2017 年的 SV2P 加一个隐藏变量，每次随机抽一个未来，画面立刻变清晰。但它仍为像素负责，也仍不告诉规划器：该为哪一种未来做准备？</span></div></div>
       <div class="jepa-quote">JEPA 的赌注：在“描述空间”里预测未来。不画出来，也能拿来规划。</div>
@@ -1212,13 +1212,13 @@
       </button>
       <button class="fam-card" data-family="adljepa" type="button">
         <span class="fc-year">驾驶</span>
-        <div><b>AD-L-JEPA：在激光雷达俯视图里猜</b><span>把 BEV 点云分成“看得见”和“被遮住”两块；空格子换成<b>空 token</b>、遮罩格换成<b>遮罩 token</b>，只在遮住的区域算损失。它负责学表征，不负责完整规划。</span></div>
+        <div><b>AD-L-JEPA：在激光雷达俯视图里猜</b><span>把 BEV 点云（激光雷达从上方扫出的点阵图）分成“看得见”和“被遮住”两块；空格子换成<b>空 token（“空格子”的暗号）</b>、遮罩格换成<b>遮罩 token（“被遮住”的暗号）</b>，只在遮住的区域算损失。它负责学表征，不负责完整规划。</span></div>
       </button>
       <button class="fam-card" data-family="collapse" type="button">
         <span class="fc-year" style="background:var(--pink-s)">代价</span>
         <div><b>塌缩：预测全对，脑子空空</b><span>预测目标由编码器自己产生。如果所有图片都被编码成同一个点，损失立刻变 0，描述却什么也没说。防塌缩三招：对比学习（推开）、BYOL（慢半拍的目标编码器）、VICReg（惩罚方差和协方差塌缩）。</span></div>
       </button>
-      <div class="jepa-quote">像素损失为 0，说明画对了；嵌入损失为 0，可能懂了一切，也可能什么都没懂。必须用探针（probe）去问它。</div>
+      <div class="jepa-quote">像素损失为 0，说明画对了；嵌入损失为 0，可能懂了一切，也可能什么都没懂。必须派个小侦探（探针 probe）去问它。</div>
     </div>
   </div>
   <div class="footbar"><span>JEPA 省掉了像素和解码器，却多了一个新麻烦：怎么证明“描述”里真的留下了有用的信息</span><span class="pg">18 <i>/ 29</i></span></div>
@@ -1714,7 +1714,7 @@
     </div>
   </div>
   <div class="footbar"><span>下一页：机器为什么也需要它</span><span class="pg">23 <i>/ 29</i></span></div>
-  <div class="notes">进总览页之前，先看人是怎么读世界的。左边是一张仰视的跳水镜头：运动员抱膝翻腾，跳台在左上角，轨迹冲下画外，水面偏偏不画进画面。请学生点三个热点，右栏三张卡也能点，和热点等价。第一个，画外藏着什么？照片里没有水面，我们却自动补上水面和浪花，点下去画面浮出虚线幻影水面和思考泡泡，这是关联。第二个，接下来一秒会发生什么？入水、水花、裁判举牌，脑子会提前把这几秒想完，点下去运动员滑进水花、裁判举起 9.0，这是预测。第三个，如果没有水会怎样？同样的腾空动作立刻变成灾难，点下去画面罩红、换成硬地，换个假设再想一遍，这是反事实。看、想、换假设，三样本事装在一起，就是世界模型：脑子里装着一个世界的样子。右边三张卡对应因果阶梯的三级，可以让学生各举一个自己生活里的例子。</div>
+  <div class="notes">进总览页之前，先看人是怎么读世界的。左边是一张仰视的跳水镜头：运动员抱膝翻腾，跳台在左上角，轨迹冲下画外，水面偏偏不画进画面。请学生点三个带编号的小圆点，右栏三张卡也能点，和小圆点等价。第一个，画外藏着什么？照片里没有水面，我们却自动补上水面和浪花，点下去画面浮出虚线幻影水面和思考泡泡，这是关联。第二个，接下来一秒会发生什么？入水、水花、裁判举牌，脑子会提前把这几秒想完，点下去运动员滑进水花、裁判举起 9.0，这是预测。第三个，如果没有水会怎样？同样的腾空动作立刻变成灾难，点下去画面罩红、换成硬地，换个假设再想一遍，这是反事实。看、想、换假设，三样本事装在一起，就是世界模型：脑子里装着一个世界的样子。右边三张卡对应因果阶梯的三级，可以让学生各举一个自己生活里的例子。</div>
 </section>
 
 <!-- ============================================================
@@ -1798,7 +1798,7 @@
           <svg class="ar-ico" viewBox="0 0 44 44"><rect x="9" y="8" width="26" height="22" rx="7" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><rect x="14" y="13" width="16" height="8" rx="4" fill="#1d2b3a"/><circle cx="18" cy="17" r="1.8" fill="#74e4d8"/><circle cx="26" cy="17" r="1.8" fill="#74e4d8"/><path d="M16 30v7M28 30v7M22 8V4" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg>
           <h3>机器人：显式想象 vs 隐式预测</h3>
         </div>
-        <div class="ar-row"><span class="tag t">显式</span><p><b>DayDreamer：</b>把 Dreamer 搬到真实机器人。多模态感知压成随机潜状态（RSSM），在潜空间里想象多步 rollout 来训练 actor-critic；同一套架构用于机械臂、四足和移动机器人。<b>世界模型学通用动力学，策略按任务专精</b>。但真实数据慢、贵，探索还得保证不摔坏硬件。</p></div>
+        <div class="ar-row"><span class="tag t">显式</span><p><b>DayDreamer：</b>把 Dreamer 搬到真实机器人。多模态感知（同时看画面、听声音等多种感官）压成随机隐藏状态（RSSM），在潜空间里想象多步 rollout（连着脑补好多步）来训练 actor-critic（一个出招、一个打分）；同一套架构用于机械臂、四足和移动机器人。<b>世界模型学通用动力学，策略按任务专精</b>。但真实数据慢、贵，探索还得保证不摔坏硬件。</p></div>
         <div class="ar-row"><span class="tag o">隐式</span><p><b>V-JEPA 2-AC：</b>冻结视频预训练编码器，用少量机器人交互数据只训练动作条件预测器；给一张目标图片，就在表示空间里比较候选动作、滚动规划（MPC）。<b>数据省、可扩展</b>；但规划时程有限，依赖目标图片，不是语言级任务接口。</p></div>
       </div>
       <div class="panel flat arena">
@@ -1806,7 +1806,7 @@
           <svg class="ar-ico" viewBox="0 0 44 44"><rect x="5" y="16" width="34" height="15" rx="6" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/><path d="M12 16 L16 9 H27 L31 16" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><circle cx="13" cy="32" r="4" fill="#1d2b3a"/><circle cx="31" cy="32" r="4" fill="#1d2b3a"/></svg>
           <h3>自动驾驶：没有唯一配方，只有一条光谱</h3>
         </div>
-        <div class="ar-row"><span class="tag t">生成式</span><p><b>GAIA-1：</b>把视频、速度/曲率动作和天气文字编码成潜 token；Transformer 自回归预测未来 token，扩散解码器只是可选的“渲染层”。能生成反事实未来，但算力贵，自回归还可能把误差滚雪球。</p></div>
+        <div class="ar-row"><span class="tag t">生成式</span><p><b>GAIA-1：</b>把视频、速度/曲率动作和天气文字编码成潜 token（藏着用的暗号码）；Transformer 自回归（猜完一个，拿刚猜的接着猜下一个）预测未来 token，扩散解码器只是可选的“渲染层”。能生成反事实未来，但算力贵，自回归还可能把误差滚雪球。</p></div>
         <div class="ar-row"><span class="tag o">隐式</span><p><b>AD-L-JEPA：</b>把 BEV 激光雷达点云分成可见区与遮罩区，用<b>空 token</b> 与<b>遮罩 token</b> 标清“没点 / 被遮 / 看得见”，只在遮罩区做潜空间回归。擅长学表征，不是完整的决策系统。</p></div>
       </div>
     </div>
