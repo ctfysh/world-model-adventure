@@ -226,7 +226,7 @@
       },
       {
         id: 'representation', name: '表征', cls: '',
-        what: '在嵌入空间猜摘要', pred: '预测嵌入向量',
+        what: '在嵌入空间预测描述', pred: '预测嵌入向量',
         ico: '<svg viewBox="0 0 48 48"><rect x="5" y="7" width="17" height="17" rx="4" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><rect x="26" y="7" width="17" height="17" rx="4" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3" stroke-dasharray="4 3"/><rect x="5" y="28" width="17" height="14" rx="4" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/><path d="M26 35h6M35 35h7M31 30v10" stroke="#d95422" stroke-width="3.2" stroke-linecap="round"/></svg>',
         title: '表征模型', en: 'The Representation',
         lead: '它不重建像素，只让一个“描述”去猜另一个“描述”。猜得对不对，要拿小探针去读一读，看里面有没有留下信息。',
@@ -235,7 +235,7 @@
         how: '输出是一段向量，后面接的是探针或规划器，不用解码器',
         test: '用线性探针问一问：它的嵌入里有没有留住位置、动作和物体？别只看损失有多低。',
         visual: `<svg viewBox="0 0 420 300" role="img" aria-label="表征模型：把画面编码成嵌入向量并预测另一段嵌入">
-          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#4b3b8c">不猜像素，改猜“摘要”</text>
+          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#4b3b8c">不猜像素，改猜“描述”</text>
           <g stroke="#1d2b3a" stroke-width="3">
             <rect x="22" y="76" width="76" height="76" rx="10" fill="#d9eef1"/><rect x="106" y="76" width="76" height="76" rx="10" fill="#fbe1d2" stroke-dasharray="7 5"/>
             <path d="M22 114 H182 M60 76 V152 M144 76 V152" stroke-width="2.5" opacity=".65"/>
@@ -245,13 +245,13 @@
           <path d="M190 114 H226 M216 104 L228 114 L216 124" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           <g transform="translate(236 76)">
             <rect x="0" y="0" width="164" height="76" rx="16" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="4"/>
-            <text x="82" y="24" text-anchor="middle" font-size="16" font-weight="900" fill="#4b3b8c">嵌入向量（摘要）</text>
+            <text x="82" y="24" text-anchor="middle" font-size="16" font-weight="900" fill="#4b3b8c">嵌入向量（描述）</text>
             <g fill="#6c59ae"><rect x="18" y="40" width="14" height="22" rx="4"/><rect x="40" y="48" width="14" height="14" rx="4"/><rect x="62" y="34" width="14" height="28" rx="4"/><rect x="84" y="44" width="14" height="18" rx="4"/><rect x="106" y="38" width="14" height="24" rx="4"/><rect x="128" y="50" width="14" height="12" rx="4"/></g>
           </g>
           <path d="M318 160 V192 M310 182 L318 194 L326 182" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           <rect x="200" y="198" width="200" height="66" rx="18" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4"/>
-          <text x="300" y="225" text-anchor="middle" font-size="18" font-weight="900" fill="#1d2b3a">用“可见摘要”预测</text>
-          <text x="300" y="250" text-anchor="middle" font-size="18" font-weight="900" fill="#b23e13">“遮住摘要”</text>
+          <text x="300" y="225" text-anchor="middle" font-size="18" font-weight="900" fill="#1d2b3a">用可见块的嵌入</text>
+          <text x="300" y="250" text-anchor="middle" font-size="18" font-weight="900" fill="#b23e13">猜被遮住块的嵌入</text>
           <path d="M180 230 H194 M186 222 L196 230 L186 238" fill="none" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
           <g transform="translate(26 196)">
             <circle cx="26" cy="26" r="24" fill="#dcefdc" stroke="#2f6845" stroke-width="4"/>
@@ -349,7 +349,7 @@
       { year: '1990', tag: '强化学习', title: 'Dyna：第一次在学到的模型里练习', text: 'Richard Sutton 提出 Dyna：智能体一边在真实世界行动，一边用学到的模型生成“想象中的经验”，在梦里多练几遍。真实经验 + 模型想象，这个循环后来成了 Dreamer 的骨架。' },
       { year: '2018', tag: '潜空间动力学', title: 'World Models 与 PlaNet：把想象搬进潜空间', text: 'Ha 与 Schmidhuber 的 World Models 用 VAE 把画面压进潜空间，在小梦里训练策略；Hafner 的 PlaNet 用潜空间动力学模型做规划。世界模型从此有了深度学习版本。' },
       { year: '2019', tag: '想象中学习', title: 'Dreamer：直接在梦里学策略', text: 'Dreamer 不再只把模型当规划器：它在想象出来的长程 rollout 里训练 actor 和 critic，再把策略带回现实。之后的 DreamerV2、DreamerV3 把这套思路越做越强，2025 年登上 Nature。' },
-      { year: '2022', tag: '可解释性与表征', title: 'Othello-GPT 与 JEPA：两种“内部世界”', text: 'Othello-GPT 只被训练猜合法落子，探针却从它内部读出了棋盘；LeCun 发表 JEPA 立场论文，主张别猜像素，改在嵌入空间里预测未来摘要。两条线都在问：模型里面到底有什么？' },
+      { year: '2022', tag: '可解释性与表征', title: 'Othello-GPT 与 JEPA：两种“内部世界”', text: 'Othello-GPT 只被训练猜合法落子，探针却从它内部读出了棋盘；LeCun 发表 JEPA 立场论文，主张别猜像素，改在嵌入空间里预测未来的描述。两条线都在问：模型里面到底有什么？' },
       { year: '2024', tag: '生成式环境', title: 'Genie 与 GameNGen：能走进去的视频', text: 'Genie 从 2D 游戏录像里自己学出 8 个动作码，把动作世界模型和视频模型接起来；GameNGen 用扩散模型逐帧生成 DOOM，约 20 帧/秒，能真的玩。视频模型开始变成可交互的环境。' },
       { year: '2025-26', tag: '词典时代', title: 'V-JEPA 2、Marble 与各家“词典”', text: 'V-JEPA 2 用超过 100 万小时视频预训练，再学机器人动作；World Labs 的 Marble 交出可以走进去探索的 3D 场景；到 2026 年，各家开始发布自己的术语词典。同一个词，还是得问清是哪一种机器。' }
     ];
@@ -1339,13 +1339,13 @@
     if (!svg) return;
     const FAMILIES = {
       ijepa: {
-        name: 'I-JEPA（2023）', tag: '看图：猜被遮住的摘要', accent: '#1f7c91', light: '#d9eef1',
+        name: 'I-JEPA（2023）', tag: '看图：猜被遮住的那块', accent: '#1f7c91', light: '#d9eef1',
         steps: [
           { lines: ['图片', '切成小块'], sub: ['像拼图一样分块'], d: 'I-JEPA 先把一张图切成许多小块（patch），每一块都是一小片画面。' },
-          { lines: ['遮住', '一部分'], sub: ['只留下可见块'], d: '随机遮住一部分小块：被遮住的内容，就是模型要猜的“未来”。' },
-          { lines: ['可见块', '编码成摘要'], sub: ['变成嵌入向量'], d: '编码器把看得见的小块压成嵌入向量。这是描述，不是像素。' },
-          { lines: ['预测', '遮罩的摘要'], sub: ['不画回像素'], d: '预测器根据可见块的嵌入，猜出被遮住小块的嵌入；全程不需要解码器。' },
-          { lines: ['和真摘要', '比一比'], sub: ['只算遮罩区损失'], d: '把预测的嵌入和编码器给出的真嵌入比对，只算被遮住区域的损失。没有解码器，也不重建像素。' }
+          { lines: ['遮住', '一部分'], sub: ['只留下可见块'], d: '随机遮住一部分小块：被遮住的小块，就是模型要猜的目标。' },
+          { lines: ['看得见块', '编码成嵌入'], sub: ['变成嵌入向量'], d: '编码器把看得见的小块压成嵌入向量：一段紧凑的描述，不是像素。' },
+          { lines: ['预测', '被遮块嵌入'], sub: ['不画回像素'], d: '预测器根据可见块的嵌入，猜出被遮住小块的嵌入；全程不需要解码器，也不把像素画回来。' },
+          { lines: ['和真嵌入', '比一比'], sub: ['只算遮罩区损失'], d: '把猜出来的嵌入和编码器给出的真嵌入比对，只算被遮住区域的损失。没有解码器，也不重建像素。' }
         ]
       },
       vjepa: {
