@@ -80,47 +80,115 @@
   initDiver();
 
   /* ---------- Task 3：模拟到现实沙盒 ---------- */
+  /* ---------- s25 从模拟到现实：随机回合考试（initSandbox） ---------- */
   function initSandbox() {
-    const wind = $('#pb-wind');
-    if (!wind) return;
-    const realEl = $('#pb-real-score'), fill = $('#pb-real-fill');
-    const gapMsg = $('#pb-gap-msg'), cost = $('#pb-cost');
-    const randBtn = $('#pb-rand'), dataBtn = $('#pb-data');
+    const examBtn = $('#pb-exam');
+    if (!examBtn) return;
     const track = $('#pb-track');
-    const state = { rand: false, data: false };
-    const IDS = { 'pb-slip': 20, 'pb-light': 12, 'pb-noise': 14 };
+    const realEl = $('#pb-real-score'), fill = $('#pb-real-fill');
+    const gapMsg = $('#pb-gap-msg');
+    const randBtn = $('#pb-rand'), dataBtn = $('#pb-data');
+    const guessHigh = $('#pb-guess-high'), guessLow = $('#pb-guess-low');
+    const roundChip = $('#pb-round-chip'), hint = $('#pb-hint');
+    const readReal = $('#pb-read-real'), readAvg = $('#pb-read-avg');
+    const readGap = $('#pb-read-gap'), readN = $('#pb-read-n');
+    const SIM = 95, DATA_BONUS = 18, WARN_GAP = 30, HIGH = 80;
+    const TROUBLES = [
+      { id: 'pb-t-wind', name: '风很大', pen: 18 },
+      { id: 'pb-t-slip', name: '地面打滑', pen: 20 },
+      { id: 'pb-t-light', name: '灯光乱', pen: 12 },
+      { id: 'pb-t-noise', name: '噪声大', pen: 14 }
+    ];
+    const state = { rand: false, data: false, guess: null, records: [] };
 
-    /* syncScene(real)：把分数与开关同步成车道场景类 */
-    function syncScene(real) {
-      if (!track) return;
-      const W = { 'w-wind': wind.checked, 'w-slip': $('#pb-slip').checked, 'w-light': $('#pb-light').checked, 'w-noise': $('#pb-noise').checked, 'w-rand': state.rand, 'w-data': state.data };
-      Object.keys(W).forEach(function (c) { track.classList.toggle(c, W[c]); });
-      track.classList.remove('c-steady', 'c-wobble', 'c-fail');
-      track.classList.add(real >= 80 ? 'c-steady' : (real >= 50 ? 'c-wobble' : 'c-fail'));
+    /* realOf(pen)：按当前补救算真实分 */
+    function realOf(pen) {
+      let p = pen;
+      if (state.rand) p = p * 0.5;
+      return Math.round(clamp(SIM - p + (state.data ? DATA_BONUS : 0), 3, SIM));
     }
 
-    function recalc() {
-      let penalty = wind.checked ? 18 : 0;
-      Object.keys(IDS).forEach(function (id) { penalty += ($('#' + id).checked) ? IDS[id] : 0; });
-      if (state.rand) penalty = penalty * 0.5;
-      const real = Math.round(clamp(95 - penalty + (state.data ? 18 : 0), 3, 95));
-      setText(realEl, String(real));
-      if (fill) fill.style.width = real + '%';
-      const gap = 95 - real;
-      if (gap >= 30) setFeedback(gapMsg, 'warn', 'sim-to-real gap 出现：模拟里满分，现实里翻车。');
-      else if (gap > 0) setFeedback(gapMsg, 'info', '现实比模拟低一点，还能应付。');
-      else setFeedback(gapMsg, 'good', '模拟和现实对上了。');
+    /* 抽一组麻烦：k 随机 1 到 4，部分洗牌从 4 样里挑 k 样 */
+    function drawTroubles() {
+      const k = 1 + Math.floor(Math.random() * 4);
+      const pool = TROUBLES.slice();
+      for (let i = 0; i < k; i++) {
+        const j = i + Math.floor(Math.random() * (pool.length - i));
+        const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+      }
+      return pool.slice(0, k);
+    }
+
+    /* render()：把状态同步成画面与读数 */
+    function render() {
+      const rec = state.records.length ? state.records[state.records.length - 1] : null;
+      const real = rec ? rec.real : null;
+      TROUBLES.forEach(function (t) {
+        const el = document.getElementById(t.id);
+        if (el) el.classList.toggle('on', !!(rec && rec.drawn.indexOf(t) >= 0));
+      });
+      if (track) {
+        const drawn = rec ? rec.drawn : [];
+        const W = { 'w-wind': drawn.indexOf(TROUBLES[0]) >= 0, 'w-slip': drawn.indexOf(TROUBLES[1]) >= 0, 'w-light': drawn.indexOf(TROUBLES[2]) >= 0, 'w-noise': drawn.indexOf(TROUBLES[3]) >= 0, 'w-rand': state.rand, 'w-data': state.data };
+        Object.keys(W).forEach(function (c) { track.classList.toggle(c, W[c]); });
+        track.classList.remove('c-steady', 'c-wobble', 'c-fail');
+        if (real !== null) track.classList.add(real >= 80 ? 'c-steady' : (real >= 50 ? 'c-wobble' : 'c-fail'));
+      }
+      setText(realEl, real === null ? '？' : String(real));
+      if (fill) fill.style.width = (real === null ? 0 : real) + '%';
+      setText(roundChip, rec ? '本轮：' + rec.drawn.map(function (t) { return t.name; }).join(' · ') : '麻烦：还没抽');
+      const n = state.records.length;
+      setText(readReal, rec ? rec.real + ' 分' : '还没考');
+      setText(readN, n + ' 轮');
+      if (n) {
+        const avg = Math.round(state.records.reduce(function (s, r) { return s + r.real; }, 0) / n);
+        setText(readAvg, avg + ' 分');
+        setText(readGap, (SIM - avg) + ' 分');
+      } else {
+        setText(readAvg, '还没考');
+        setText(readGap, '还没考');
+      }
+      if (!rec) {
+        setFeedback(gapMsg, 'info', state.guess ? '<span>猜好了，按「去现实考一次」验证。</span>' : '<span>先猜现实里能得几分，再按「去现实考一次」。</span>');
+      } else {
+        const gap = SIM - rec.real;
+        let html = '';
+        if (state.guess === 'high') html += rec.real >= HIGH ? '<span>你猜对了，现实还撑得住。</span>' : '<span>你猜错了，现实掉得比你想的多。</span>';
+        else if (state.guess === 'low') html += rec.real >= HIGH ? '<span>你猜错了，现实没那么差。</span>' : '<span>你猜对了，现实真的会掉。</span>';
+        if (gap >= WARN_GAP) html += '<span>sim-to-real gap 出现：模拟里满分，现实里翻车。</span>';
+        else if (gap > 0) html += '<span>现实比模拟低一点，还能应付。</span>';
+        else html += '<span>模拟和现实对上了。</span>';
+        setFeedback(gapMsg, gap >= WARN_GAP ? 'warn' : (gap > 0 ? 'info' : 'good'), html);
+      }
       const parts = [];
-      if (state.rand) parts.push('把模拟变乱：模拟变难、训练变慢');
-      if (state.data) parts.push('多采真实数据：真实数据贵、不能重来');
-      setFeedback(cost, 'info', parts.length ? parts.join('；') + '。' : '还没用补救。先打开麻烦，看看现实分会掉到几分。');
-      syncScene(real);
+      if (state.rand) parts.push('模拟变乱：训练变慢');
+      if (state.data) parts.push('已采真实数据：贵、不能重来');
+      setText(hint, parts.length ? parts.join('；') + '。' : '变乱把麻烦减半；真实数据加分但贵。');
+      if (randBtn) randBtn.classList.toggle('active', state.rand);
+      if (dataBtn) dataBtn.classList.toggle('active', state.data);
+      if (guessHigh) guessHigh.classList.toggle('active', state.guess === 'high');
+      if (guessLow) guessLow.classList.toggle('active', state.guess === 'low');
     }
 
-    [wind, $('#pb-slip'), $('#pb-light'), $('#pb-noise')].forEach(function (el) { on(el, 'change', recalc); });
-    on(randBtn, 'click', function () { state.rand = !state.rand; randBtn.classList.toggle('active', state.rand); recalc(); });
-    on(dataBtn, 'click', function () { state.data = !state.data; dataBtn.classList.toggle('active', state.data); recalc(); });
-    recalc();
+    /* 补救回写当前这一轮的分，之后的新轮按新补救算 */
+    function recomputeLast() {
+      if (state.records.length) {
+        const r = state.records[state.records.length - 1];
+        r.real = realOf(r.pen);
+      }
+    }
+
+    on(examBtn, 'click', function () {
+      const drawn = drawTroubles();
+      const pen = drawn.reduce(function (s, t) { return s + t.pen; }, 0);
+      state.records.push({ drawn: drawn, pen: pen, real: realOf(pen) });
+      render();
+    });
+    on(randBtn, 'click', function () { state.rand = !state.rand; recomputeLast(); render(); });
+    on(dataBtn, 'click', function () { state.data = !state.data; recomputeLast(); render(); });
+    on(guessHigh, 'click', function () { state.guess = 'high'; render(); });
+    on(guessLow, 'click', function () { state.guess = 'low'; render(); });
+    render();
   }
   initSandbox();
 })();

@@ -41,34 +41,42 @@
 
 /* ---------- s25 · 从模拟到现实 ---------- */
 #s25 .pb-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;flex:1;min-height:0}
-#s25 .pb-col{display:flex;flex-direction:column;gap:14px;min-height:0}
-#s25 .pb-panel{padding:13px 18px;display:flex;flex-direction:column;gap:6px}
+#s25 .pb-col{display:flex;flex-direction:column;gap:16px;min-height:0}
+#s25 .pb-panel{padding:15px 20px;display:flex;flex-direction:column;gap:8px}
+#s25 #pb-track{flex:1}
 #s25 .pb-score-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#s25 .pb-score-top h3{margin:0;font-size:25px}
-#s25 .pb-score-num{font-family:var(--font-num);font-size:32px;font-weight:900;background:var(--paper-3);border:2.5px solid var(--ink);border-radius:14px;padding:2px 16px}
-#s25 .pb-bar{height:22px;border-radius:999px;border:2.5px solid var(--ink);background:var(--paper-3);overflow:hidden;margin:6px 0}
+#s25 .pb-score-top h3{margin:0;font-size:26px}
+#s25 .pb-score-num{font-family:var(--font-num);font-size:34px;font-weight:900;background:var(--paper-3);border:2.5px solid var(--ink);border-radius:14px;padding:2px 16px}
+#s25 .pb-bar{height:24px;border-radius:999px;border:2.5px solid var(--ink);background:var(--paper-3);overflow:hidden;margin:6px 0}
 #s25 .pb-fill{height:100%;border-radius:999px;transition:width .3s}
 #s25 .pb-fill.sim{background:var(--teal)}
 #s25 .pb-fill.real{background:var(--orange)}
 #s25 .pb-panel p{font-size:19px;line-height:1.4;margin:0;color:var(--ink-2)}
-#s25 .pb-panel h4{margin:0 0 4px}
-#s25 .pb-sw-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
-#s25 .switch{display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:800;color:var(--ink-2);cursor:pointer;position:relative}
-#s25 .switch input{position:absolute;opacity:0;pointer-events:none}
-#s25 .switch .sw{width:48px;height:27px;flex:none;border-radius:999px;border:2.5px solid var(--ink);background:var(--paper-3);position:relative;transition:background .2s}
-#s25 .switch .sw::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);transition:left .2s}
-#s25 .switch input:checked + .sw{background:var(--orange)}
-#s25 .switch input:checked + .sw::after{left:21px;background:#fff}
-#s25 .pb-btn-row{display:flex;gap:12px;flex-wrap:wrap}
-#s25 .pb-card{padding:13px 18px}
-#s25 .pb-card p{font-size:19.5px;line-height:1.45;margin:0;color:var(--ink-2)}
-#s25 .pb-chips-row{display:flex;gap:8px;flex-wrap:wrap}
+/* s25 随机回合考试：控制行、麻烦指示、结论与实验卡 */
+#s25 .pb-ctrl-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#s25 .pb-ctrl-row .btn{font-size:20px}
+#s25 .pb-lab{font-size:18px;font-weight:900;color:var(--ink-2);flex:none}
+#s25 .pb-round-chip{font-size:19px;font-weight:900;background:var(--teal-s);border:2.5px solid var(--ink);border-radius:999px;padding:5px 14px;white-space:nowrap}
+#s25 .pb-trouble{font-size:18px;font-weight:900;color:var(--ink-2);background:var(--paper-3);border:2.5px solid var(--ink);border-radius:999px;padding:4px 12px;opacity:.55;transition:opacity .2s,background .2s}
+#s25 .pb-trouble.on{background:var(--orange-s);color:var(--ink);opacity:1}
+#s25 .pb-hint{font-size:16.5px;font-weight:800;color:var(--ink-2);line-height:1.3}
+#s25 .pb-card{padding:15px 20px}
+#s25 .pb-card h3{margin:0 0 4px;font-size:25px}
+#s25 .pb-card p{font-size:20px;line-height:1.45;margin:0;color:var(--ink-2)}
+#s25 .pb-takeaway{font-size:23px;line-height:1.4;font-weight:800;color:#145e70;background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:11px 15px}
+#s25 .pb-exp{margin-top:22px;padding:20px 24px 18px;flex:1;display:flex;flex-direction:column}
+#s25 .pb-exp .demo-body{gap:12px;flex:1}
+#s25 .pb-exp .feedback{margin-top:auto}
+#s25 .pb-q{font-size:22px;font-weight:800;line-height:1.35;margin:0;color:var(--ink)}
+#s25 .exp-read{grid-template-columns:1fr 1fr}
+#s25 .er-item{min-height:42px;padding:5px 11px;font-size:17.5px}
+#s25 .er-item b{font-size:19px}
 /* s25 双车道小车场景：车道、车态、效果层 */
-#s25 #pb-track{gap:6px}
-#s25 .pb-lane{display:flex;flex-direction:column;gap:2px}
-#s25 .pb-road{position:relative;height:60px;border:2.5px solid var(--ink);border-radius:12px;background:repeating-linear-gradient(90deg,#efece4 0 30px,#e3ded2 30px 60px);overflow:hidden;margin-top:4px}
+#s25 #pb-track{gap:8px}
+#s25 .pb-lane{display:flex;flex-direction:column;gap:2px;flex:1;min-height:0}
+#s25 .pb-road{position:relative;flex:1;min-height:64px;border:2.5px solid var(--ink);border-radius:12px;background:repeating-linear-gradient(90deg,#efece4 0 30px,#e3ded2 30px 60px);overflow:hidden;margin-top:4px}
 #s25 .pb-road::after{content:"";position:absolute;left:0;right:0;top:52%;border-top:3px dashed #b9b2a4}
-#s25 .pb-car{position:absolute;left:10px;bottom:4px;width:92px;z-index:2}
+#s25 .pb-car{position:absolute;left:12px;bottom:6px;width:108px;z-index:2}
 #s25 .pb-car svg{display:block;width:100%}
 #s25 .car-warn{opacity:0;transition:opacity .25s}
 #s25 #pb-track.c-fail .car-warn{opacity:1}

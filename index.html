@@ -150,16 +150,16 @@
   </div>
   <div class="story-grid">
     <div class="story-copy">
-      <p class="lead">小悟要去<b>未来城</b>送一颗星星。可刚出家门，它就遇到了两条路：</p>
-      <p>左边是<b>近路</b>，看起来很快，前面却藏着一个水坑和一块大石头；右边是<b>远路</b>，绕了一点，但稳稳当当。</p>
-      <p>小悟没有立刻迈步。它闭上眼睛，在脑袋里把两条路都“走”了一遍，决定<span class="hl-o">先想一想，再行动</span>。</p>
-      <div class="bot-row">
-        <svg class="bot" viewBox="0 0 260 280"><use href="#bot"/></svg>
-        <div class="speech o">如果我先在脑子里走一遍，是不是就不会掉进坑里啦？</div>
+      <p class="lead">小悟要去<b>未来城</b>送星星，却卡在岔路口：左边近路看着快，路况是个谜；右边远路绕一点，但稳稳当当。</p>
+      <div class="step-list">
+        <div class="step-item"><span class="n">1</span><div><b>凭感觉冲</b><span>直奔近路，后果全靠运气</span></div></div>
+        <div class="step-item"><span class="n">2</span><div><b>先想一遍</b><span>在脑子里走一遍，再选安全侧</span></div></div>
       </div>
+      <div class="takeaway">先想一遍再行动，世界模型让你<b>只在脑子里掉坑</b>。</div>
     </div>
-    <div class="demo o" data-label="动手试试：帮小悟选一条路">
+    <div class="demo o" data-label="随机实验：这一轮怎么走？">
       <div class="demo-body">
+        <div class="exp-purpose"><b>实验目的</b>为了在随机路况里测一测，先想一遍是不是比凭感觉冲更稳。</div>
         <div class="scene-box">
           <svg id="fork-svg" viewBox="0 0 900 520" role="img" aria-label="迷雾森林岔路口，左边是近路，右边是远路">
             <rect width="900" height="520" fill="#e8f3e7"/>
@@ -178,11 +178,18 @@
             <!-- 右路：远路 -->
             <path d="M450 440 C530 390 560 342 612 302 C654 270 676 250 700 236" fill="none" stroke="#f0d8b4" stroke-width="58" stroke-linecap="round"/>
             <path d="M450 440 C530 390 560 342 612 302 C654 270 676 250 700 236" fill="none" stroke="#1d2b3a" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round" opacity=".55"/>
-            <!-- 水坑 + 石头 -->
-            <g id="fork-hazard">
+            <!-- 水坑 + 石头（随机路况分别显隐） -->
+            <g id="fork-puddle" opacity="1">
               <ellipse cx="286" cy="318" rx="62" ry="27" fill="#8ccfd8" stroke="#1d2b3a" stroke-width="5"/>
               <ellipse cx="270" cy="312" rx="20" ry="6" fill="#d9eef1"/>
+            </g>
+            <g id="fork-rock" opacity="1">
               <path d="M184 278 l28 -34 26 24 22 -22 30 40 -50 14z" fill="#9aa5ae" stroke="#1d2b3a" stroke-width="5" stroke-linejoin="round"/>
+            </g>
+            <!-- 本轮路况标签 -->
+            <g id="fork-cond-label">
+              <rect x="16" y="16" width="360" height="48" rx="24" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4"/>
+              <text id="fork-cond-text" x="196" y="48" text-anchor="middle" font-size="24" font-weight="900" fill="#1d2b3a">本轮近路：?</text>
             </g>
             <!-- 终点旗 -->
             <g id="fork-goal">
@@ -202,7 +209,7 @@
               <circle cx="510" cy="326" r="13" fill="#fffdf7" stroke="#1d2b3a" stroke-width="4"/>
               <ellipse cx="548" cy="282" rx="76" ry="48" fill="#fffdf7" stroke="#1d2b3a" stroke-width="5"/>
               <path d="M492 300 C520 278 536 292 558 276 C580 262 602 280 612 268" fill="none" stroke="#d95422" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 12"/>
-              <text x="548" y="290" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">先想一遍…</text>
+              <text id="fork-think-note" x="548" y="290" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">先想一遍…</text>
             </g>
             <!-- 结果特效 -->
             <g id="fork-splash" opacity="0">
@@ -217,16 +224,21 @@
           </svg>
         </div>
         <div class="demo-actions">
+          <div class="fork-score" id="fork-score" aria-live="polite">
+            <div class="fs-item" id="fs-rush"><span>凭感觉冲</span><b>还没试</b></div>
+            <div class="fs-item" id="fs-think"><span>先想一遍再走</span><b>还没试</b></div>
+            <div class="fs-verdict" id="fork-verdict">判定：比谁的安全到达率高</div>
+          </div>
           <button class="btn primary" id="fork-rush" type="button">凭感觉冲过去</button>
           <button class="btn teal" id="fork-preview" type="button">先想一遍，再走</button>
-          <button class="btn small" id="fork-reset" type="button">重置</button>
-          <div class="feedback" id="fork-msg">小悟站在路口，还没迈步。你想让它怎么选？</div>
+          <button class="btn small" id="fork-new" type="button">换一个路况</button>
+          <div class="feedback info" id="fork-msg">先选一种走法：凭感觉冲，还是先想一遍再走？点「换一个路况」换一轮。</div>
         </div>
       </div>
     </div>
   </div>
   <div class="footbar"><span>世界模型科普探险 · 中小学生版</span><span class="pg">02 <i>/ 29</i></span></div>
-  <div class="notes">序章用岔路口的故事引出核心问题：行动之前，能不能先在“脑子里的世界”里试一试？左边近路藏着水坑和石头，右边远路更安全。请一位同学上来点“凭感觉冲过去”，小悟会掉进水坑；再点“先想一遍，再走”，小悟会先在思考泡泡里画出路线，然后安全到达终点。这里先不给定义，让学生体会“先想一想”的好处。下一页把九站探险地图展开。</div>
+  <div class="notes">序章用岔路口引出核心问题：行动之前，能不能先在脑子里试一试？右边是随机路况实验：每轮随机生成近路的状况（无障碍、水坑、水坑加石头），远路总安全，页面左上角标出本轮状况。学生选“凭感觉冲过去”或“先想一遍再走”。冲＝盲走近路，遇障扑通失败；先想＝在思考泡泡里画出本轮路况，再走安全一侧，安全到达。记分卡累计试了几轮、两种走法各安全到达几次，判定比两者的安全到达率：先想几乎总是 100%，凭感觉冲只在近路无障碍时才成功。结论：先想一遍再行动，世界模型让你只在脑子里掉坑。这里先不给定义，让学生跑几轮体会“先想一想”的好处。下一页把九站探险地图展开。</div>
 </section>
 
 <!-- ============================================================
@@ -498,33 +510,29 @@
           <text x="16" y="298" font-size="19" font-weight="800" fill="#7e8a97">解码器 D（可选）：只有要把状态画回画面给别人看时，才需要它。</text>
         </svg>
       </div>
-      <div class="pieces">
-        <div class="piece">
-          <svg class="p-ico" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><path d="M12 21 h18 M21 12 v18" stroke="#1f7c91" stroke-width="3.5" stroke-linecap="round"/><path d="M27 21 l-4 -4 M27 21 l-4 4" fill="none" stroke="#1f7c91" stroke-width="3" stroke-linecap="round"/></svg>
-          <h4>多想几步 Rollout</h4><p>把模型往前推一步、再一步。推 N 步，就叫“往前多想 N 步”。</p>
-        </div>
-        <div class="piece">
-          <svg class="p-ico" viewBox="0 0 42 42"><path d="M21 7 V19 M21 19 L9 33 M21 19 L33 33" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round"/><circle cx="21" cy="7" r="5" fill="#f6c744" stroke="#1d2b3a" stroke-width="3"/><circle cx="9" cy="33" r="5" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><circle cx="33" cy="33" r="5" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/></svg>
-          <h4>搜索 Planner</h4><p>同时试很多条路，挑看起来最好的；搜得越深，越可能找到“假捷径”。</p>
-        </div>
-        <div class="piece">
-          <svg class="p-ico" viewBox="0 0 42 42"><rect x="6" y="7" width="30" height="28" rx="8" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/><path d="M13 16 h16 M13 22 h10 M13 28 h13" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg>
-          <h4>缓存还是配方</h4><p>死记答案像“缓存”，学会规律像“配方”。会背，不等于真的会想。</p>
-        </div>
-      </div>
+      <div class="pieces-slim">多想几步是把模型往前推 N 步；搜索是同时试很多条路、挑看起来最好的；但模型可能只是背答案，也可能编故事。</div>
     </div>
-    <div class="demo" data-label="动手试试：让小悟往未来多搜一步">
+    <div class="demo t" data-label="随机实验：搜得更深一定更好吗？">
       <div class="demo-body">
-        <svg id="tree-svg" viewBox="0 0 760 544" role="img" aria-label="小悟的搜索树"></svg>
-        <div class="tree-controls">
-          <button class="btn teal" id="tree-btn" type="button">搜索更深 +1 步</button>
-          <div class="feedback info" id="tree-msg">现在只往前看 1 步。</div>
+        <div class="exp-purpose"><b>实验目的</b>为了测一测搜索更深是不是一定找到更好的路，还是会踩上假捷径。</div>
+        <svg id="tree-svg" viewBox="0 0 760 544" role="img" aria-label="小悟的搜索树，分支奖励每轮随机"></svg>
+        <div class="exp-read tree-read">
+          <div class="er-item"><span>看 1 步 · 真实平均</span><b id="tree-r1">? 分</b></div>
+          <div class="er-item"><span>看 2 步 · 真实平均</span><b id="tree-r2">? 分</b></div>
+          <div class="er-item"><span>看 3 步 · 真实平均</span><b id="tree-r3">? 分</b></div>
         </div>
+        <div class="tree-controls">
+          <button class="btn small" data-tree-depth="1" type="button">看 1 步</button>
+          <button class="btn small" data-tree-depth="2" type="button">看 2 步</button>
+          <button class="btn teal" data-tree-depth="3" type="button">看 3 步</button>
+          <button class="btn small" id="tree-new" type="button">再来一轮</button>
+        </div>
+        <div class="feedback info" id="tree-msg">判定：比三个深度的真实平均分。选一个深度，试一轮。</div>
       </div>
     </div>
   </div>
   <div class="footbar"><span>模型负责猜未来，策略负责挑动作；想得越远，越要小心模型自己编故事</span><span class="pg">07 <i>/ 29</i></span></div>
-  <div class="notes">左边这张图是世界模型的工作循环：编码器把画面压成状态 s，动力学模型回答“如果做动作 a，下一步会怎样”，策略 π 根据想出来的结果挑动作。注意解码器可有可无。很多智能体只在数字状态里思考和行动，根本不需要把画面画出来。下面三张小卡片解释多想几步（rollout）、搜索（planner），还有“缓存还是配方”：模型可能只是背下了答案，也可能学会了能搬到别处的规律。右边搜索树从 1 步开始，每点一次“搜索更深 +1 步”，树就多展开一层。到第 3 步，会出现一条标着“99 分”的捷径。仔细看，那是模型瞎编的路，现实里走不通。World Models 101 第二章反复提醒：搜索越强，越会找到最好的计划，也越会找到模型出错的地方。</div>
+  <div class="notes">左边这张图是世界模型的工作循环：编码器把画面压成状态 s，动力学模型回答“如果做动作 a，下一步会怎样”，策略 π 根据想出来的结果挑动作。注意解码器可有可无。下面一句带过三个词：多想几步是把模型往前推 N 步；搜索是同时试很多条路、挑看起来最好的；缓存还是配方指模型可能只是背答案。右边是随机实验：每轮随机生成 8 条分支的真实奖励（3 到 9 分），并随机指定一条为“假捷径”（模型打 90 多分、真实 0 分）。选“看 1 步 / 2 步 / 3 步”各试一轮，模型按该深度的估计挑路，读数累计每个深度的真实平均分。看 1、2 步时模型用接近真实的信息挑，平均高；看 3 步时模型爱上自己编的 99 分假捷径，真实平均掉到 0。判定：模型有误差时，深不一定好。World Models 101 第二章反复提醒：搜索越强，越会找到最好的计划，也越会找到模型出错的地方。</div>
 </section>
 
 <!-- ============================================================
@@ -544,11 +552,11 @@
       <div class="trap-ctrl">
         <div class="slider-row"><label for="t1-step">往前推几步</label><input class="rng" id="t1-step" type="range" min="1" max="30" value="6" step="1"><span class="val" id="t1-val">6 步</span></div>
       </div>
-      <div class="trap-result warn" id="t1-msg">第 6 步：预测开始偏离真实路线。</div>
+      <div class="trap-result warn" id="t1-msg">第 6 步：开始出现小偏差。</div>
     </div>
     <div class="panel trap">
       <div class="trap-head"><span class="trap-no">2</span><h3>火球漏洞</h3></div>
-      <p class="trap-sub">Ha 和 Schmidhuber 2018 年的躲火球小游戏：每回合一个火球从右边飞来，左右挪动躲开，20 回合里躲过一回合得 1 分。先在梦里练，再回真实游戏考一次。</p>
+      <p class="trap-sub">先在梦里练，再回真实游戏考一次：躲过一回合得 1 分，一共 20 回合。</p>
       <div class="trap-stage">
         <svg viewBox="0 0 440 240" role="img" aria-label="躲火球游戏：梦里躲在角落不再生成火球拿 20 分，真实游戏火球照喷只拿 2 分">
           <rect width="440" height="240" fill="#fff8ea"/>
@@ -566,7 +574,7 @@
     </div>
     <div class="panel trap">
       <div class="trap-head"><span class="trap-no">3</span><h3>预测温度</h3></div>
-      <p class="trap-sub">梦里的模型猜下一步时按概率抽签，温度管抽签有多随机。同一个开头连抽 4 次：温度太低，4 次都一样；太高，抽出来的梦不成世界。</p>
+      <p class="trap-sub">温度管梦里的抽签有多随机。同一个开头抽 4 次：太低全一样，太高梦不成世界。</p>
       <div class="trap-stage">
         <svg viewBox="0 0 440 240" role="img" aria-label="预测温度抽签：温度太低 4 次抽到同一个未来，温度合适有变化但都讲得通，温度太高梦不成世界">
           <rect width="440" height="240" fill="#fff8ea"/>
@@ -576,10 +584,10 @@
       <div class="trap-ctrl">
         <div class="slider-row"><label for="t3-temp">预测采样温度</label><input class="rng" id="t3-temp" type="range" min="0" max="100" value="50" step="1"><span class="val" id="t3-val">50°</span></div>
       </div>
-      <div class="trap-result good" id="t3-msg">温度合适：4 次里漏洞得逞 2 次、火球照来 2 次。漏洞时灵时不灵，智能体只好认真练躲火球。</div>
+      <div class="trap-result good" id="t3-msg">温度合适：漏洞得逞 2 次、火球照来 2 次，时灵时不灵，只好认真练。</div>
     </div>
   </div>
-  <div class="fix-strip"><b>现实世界的补丁（就是对付它的办法）</b>多训几个模型投票（集成）· 别信太远（少推几步、勤校准）· 主动避开模型不确定的地方 · 调高预测温度、随机化场景，让捷径时灵时不灵</div>
+  <div class="fix-strip"><b>现实世界的补丁</b>集成投票 · 少推几步、勤校准 · 避开模型不确定的地方 · 调高温度、随机化场景</div>
   <div class="footbar"><span>先想一遍也会出错：模型会错，想象会野，奖励还会被钻空子</span><span class="pg">08 <i>/ 29</i></span></div>
   <div class="notes">这一页把“想出来的未来为什么会翻车”做成三个可以动手玩的小实验。第一个是误差滚雪球：拖动滑块，从 1 步推到 30 步，真实路线（蓝）和想出来的路线（橙）会越差越远，对应 World Models 101 里“单步误差 4%，30 步后可能偏出 39 倍”的示意。第二个是火球漏洞，也就是 Ha 与 Schmidhuber 在 2018 年遇到的“火球策略”：游戏一共 20 回合，每回合从右边飞来一个火球，左右挪动躲开，躲过一回合得 1 分。点“在梦里练一练”，智能体发现躲在角落不动，梦就不再生成火球，梦里 20 回合拿满 20 分；回到真实游戏，火球照喷了 20 个，只躲过 2 个。点“把梦调难一点”，梦里也有 9 个火球会飞到角落，躲角落只拿 11 分，可智能体只好认真练躲火球，真实游戏升到 17 分。第三个是预测采样温度：同一个开头抽 4 次，温度低时 4 次全抽到同一个未来（漏洞每次都灵），温度合适时 4 次里有漏洞得逞也有火球照来、都讲得通（漏洞时灵时不灵），温度太高时梦不成世界（任务散了）。防钻空子的办法还有随机化场景、在模型不确定的地方扣分；它们都没法让评分永远正确，只能让漏洞更难被钻。最后一条绿色横幅总结了常见补丁：集成、少推几步、勤校准、不确定性惩罚，以及调温度和随机化。</div>
 </section>
@@ -633,52 +641,36 @@
     <span class="kicker g">第 3 站 · 猜什么，就会偷偷学会什么</span>
     <h2 class="s-title">同一个「猜下一个」，<em>猜的东西</em>不一样</h2>
   </div>
-  <div class="targets">
-    <div class="panel target-card">
-      <div class="tc-top">
-        <svg class="tc-ico" viewBox="0 0 60 60"><rect x="6" y="10" width="48" height="36" rx="10" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3.5"/><text x="30" y="36" text-anchor="middle" font-size="22" font-weight="900" fill="#145e70">词</text><path d="M18 52 h24" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round"/></svg>
-        <div><h3>猜下一个词</h3><span class="tc-en">词语的小零件</span></div>
-      </div>
-      <p>“小明饿了，打开冰箱，拿出……” 猜对下一个词，就得懂一点词性、语法和常识。</p>
-      <div class="stow">偷偷学会：<b>语法、词性、谁能吃谁</b><br>Elman 1990 · 语言模型</div>
-    </div>
-    <div class="panel target-card">
-      <div class="tc-top">
-        <svg class="tc-ico" viewBox="0 0 60 60"><rect x="6" y="12" width="48" height="32" rx="8" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3.5"/><circle cx="22" cy="28" r="7" fill="#d95422" stroke="#1d2b3a" stroke-width="3"/><path d="M32 22 h14 M32 30 h10" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><path d="M14 50 h32" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round"/></svg>
-        <div><h3>猜下一帧</h3><span class="tc-en">下一张画面</span></div>
-      </div>
-      <p>一张照片看不出球往哪飞；两张照片，就能看出方向和速度。为了猜准下一帧，它得把这些“偷渡”进来。</p>
-      <div class="stow">偷偷学会：<b>方向、速度、光影变化</b><br>视频预测 · 生成模型</div>
-    </div>
-    <div class="panel target-card">
-      <div class="tc-top">
-        <svg class="tc-ico" viewBox="0 0 60 60"><rect x="7" y="9" width="46" height="34" rx="10" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3.5"/><text x="30" y="32" text-anchor="middle" font-size="17" font-weight="900" fill="#b23e13">s → s′</text><path d="M18 51 h24" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round"/><circle cx="46" cy="46" r="7" fill="#f6c744" stroke="#1d2b3a" stroke-width="2.5"/></svg>
-        <div><h3>猜下一个状态</h3><span class="tc-en">世界模型的主业</span></div>
-      </div>
-      <p>不画整张图，只留下“对下一步有用”的紧凑数字：门开没开、球在哪、离墙多远。</p>
-      <div class="stow">偷偷学会：<b>只留影响未来的信息</b><br>Dreamer · MuZero · PlaNet</div>
-    </div>
-  </div>
+  <div class="targets-slim">猜下一个词，逼它学语法和常识；猜下一帧，逼它学方向和速度；猜下一个状态，逼它只留影响未来的信息。</div>
   <div class="bottom-grid">
-    <div class="demo t guess-demo" data-label="互动：你来当一回语言模型">
-      <p class="q">小明饿了，打开冰箱，拿出…… <b>下一个词最可能是什么？</b></p>
+    <div class="demo t guess-demo" data-label="随机实验：模型的首选是常识吗？">
+      <div class="exp-purpose"><b>实验目的</b>为了在随机句子里测一测，模型的首选是不是常识，它偷偷学会了什么。</div>
+      <p class="q"><span id="guess-qtext"></span> <b>下一个词最可能是什么？</b></p>
       <div class="guess-opts">
-        <button class="btn primary" data-guess="apple" type="button">苹果</button>
-        <button class="btn" data-guess="rock" type="button">石头</button>
-        <button class="btn" data-guess="moon" type="button">月亮</button>
+        <button class="btn primary" data-guess="0" type="button">苹果</button>
+        <button class="btn" data-guess="1" type="button">石头</button>
+        <button class="btn" data-guess="2" type="button">月亮</button>
+        <button class="btn small" id="guess-new" type="button">再来一句</button>
       </div>
-      <div class="guess-fb" id="guess-fb">凭语感选一个。想想：哪个词最常和“饿了、冰箱”一起出现？</div>
+      <div class="guess-probs" id="guess-probs" aria-label="语言模型给三个候选词打分，选一个词后揭晓">
+        <div class="gp-title">语言模型给下一个词打分（选一个词后揭晓，词序每轮打乱）</div>
+        <div class="gp-row" data-gp="0"><span class="gp-word">苹果</span><span class="gp-track"><i></i></span><b>?</b></div>
+        <div class="gp-row" data-gp="1"><span class="gp-word">石头</span><span class="gp-track"><i></i></span><b>?</b></div>
+        <div class="gp-row" data-gp="2"><span class="gp-word">月亮</span><span class="gp-track"><i></i></span><b>?</b></div>
+        <div class="gp-note" id="guess-rank">先选一个词，再揭晓模型给每个词打了几分、首选是谁。</div>
+      </div>
+      <div class="exp-record" id="guess-record">累计：首选＝常识 0 / 0 轮</div>
+      <div class="guess-fb" id="guess-fb">判定：看模型首选是不是常识词。选一个词揭晓，再点「再来一句」换一轮。</div>
     </div>
     <div class="panel ledger">
       <h4>偷渡客账本：要求它猜 → 它不得不学会</h4>
       <div class="ledger-row"><span class="ask">下一帧画面</span><span class="arrow">→</span><span class="get">方向、速度、物体怎么动</span></div>
       <div class="ledger-row"><span class="ask">下一个词</span><span class="arrow">→</span><span class="get">词性、语法、常见搭配</span></div>
       <div class="ledger-row"><span class="ask">下一手合法棋</span><span class="arrow">→</span><span class="get">整个棋盘的“我的 / 对方的”状态</span></div>
-      <div class="note">预测的目标选得越省事，它越可能只学捷径；选得越贴近未来，它越可能学到真规律。</div>
     </div>
   </div>
   <div class="footbar"><span>猜下一个，其实是在逼模型把影响未来的东西装进脑子</span><span class="pg">10 <i>/ 29</i></span></div>
-  <div class="notes">第 3 站的后半段：同样是“猜下一个”，猜词、猜帧、猜状态，会把模型逼向不同的本领。可以先让学生猜一猜冰箱里会拿出什么，再点“苹果”：因为“饿了、冰箱、苹果”经常一起出现，模型就会把“苹果”排得很高；点“石头”或“月亮”，会提示搭配很少见。下面的“偷渡客账本”总结了三件事：猜下一帧要学会方向和速度；猜下一个词要学会语法，Elman 1990 年的实验里，网络自己把名词、动词、有生命和无生命分到了一起；猜下一手棋，Othello-GPT 内部长出了棋盘。最后提醒一句：模型也会挑省事的捷径。预测目标设计得不好，它学到的可能只是表面上的巧合。</div>
+  <div class="notes">第 3 站的后半段：同样是“猜下一个”，猜词、猜帧、猜状态，会把模型逼向不同的本领，一句话带过。下面是随机实验：每轮从四句话里随机抽一句（冰箱、草地、天空、杯子），词序打乱，模型给三个候选词打分，其中约八成六到九成四给常识词；但每轮约有五分之一的概率模型失误，把错词排到第 1。学生先选一个词，再揭晓概率和首选，记分卡累计“首选等于常识”的轮数。判定：首选大多是常识词，说明模型偷偷学会了搭配和语法；偶尔失误说明它也会挑省事的捷径。右边的偷渡客账本总结三件事：猜下一帧要学会方向和速度；猜下一个词要学会语法，Elman 1990 年的实验里网络自己把名词、动词、有生命和无生命分到了一起；猜下一手棋，Othello-GPT 内部长出了棋盘。预测目标选得越贴近未来，它越可能学到真规律。</div>
 </section>
 
 <!-- ============================================================
@@ -692,7 +684,6 @@
   </div>
   <div class="latent-grid">
     <div class="latent-copy">
-      <p class="lead">小悟站在门口，要决定“要不要往前走”。它不需要记住每一粒灰尘，只需要知道两件事：<b>墙有多远、通道在哪边</b>。</p>
       <div class="squeeze-eq">
         <div><span class="pix">74,800</span> 个像素<small>摄像头拍到的一大堆数字</small></div>
         <span class="arr">→ 挤 →</span>
@@ -703,15 +694,20 @@
         <div class="latent-step"><b>瓶颈</b><span>最窄的那道门</span></div>
         <div class="latent-step o"><b>解码器 D</b><span>把数字还原成画面</span></div>
       </div>
-      <div class="latent-actions">
-        <button class="btn primary" id="latent-walk" type="button">让小悟随便走走</button>
-        <span class="hint">“潜”就是藏起来：这些数字从来没写在图上，但画面长什么样，全由它们决定。</span>
-      </div>
+      <div class="takeaway">潜空间把房间挤进两个数字。数字要连续，解出来的才是真房间。</div>
     </div>
-    <div class="demo" data-label="动手试试：拖动小圆点，看房间怎么变">
+    <div class="demo" data-label="随机实验：随机抽 10 个点，几个能解出合理房间？">
       <div class="demo-body">
+        <div class="exp-purpose"><b>实验目的</b>为了验证潜空间是不是“像个地方”，相邻的点能不能也解码出合理房间。</div>
+        <p class="q latent-q">随机抽 10 个点，<b>几个能解出合理房间？</b>先猜一猜，再按按钮。</p>
+        <div class="latent-ctrl">
+          <span class="q">我猜 10 个里有</span>
+          <input class="guess-in" id="latent-guess" type="number" min="0" max="10" step="1" value="6" aria-label="猜 10 个点里几个合理">
+          <span class="q">个合理</span>
+          <button class="btn primary" id="latent-draw" type="button">随机抽 10 个点</button>
+        </div>
         <div class="latent-stage">
-          <div class="room-box">
+          <div class="room-box" id="room-box">
             <svg id="room-svg" viewBox="0 0 760 440" role="img" aria-label="由两个潜空间数字解码出的第一人称房间">
               <rect width="760" height="440" fill="#f4ecdc"/>
               <polygon id="room-floor" points="0,440 760,440 500,300 260,300" fill="#e7dcc6"/>
@@ -743,16 +739,16 @@
             </div>
           </div>
         </div>
-        <div class="latent-stats">
-          <div><span>画面像素</span><b>74,800</b></div>
-          <div><span>潜空间数字</span><b>2</b></div>
-          <div class="big"><span>要“挤”掉多少？</span><b>99.997%</b></div>
+        <div class="latent-readrow">
+          <b id="latent-read">已解码：合理 ? / 10 个</b>
+          <span id="latent-record">累计：合理 0 / 0 个 · 0 轮</span>
         </div>
+        <div class="feedback" id="latent-fb">先猜一猜，再按「随机抽 10 个点」，看解码器一个一个画出来。</div>
       </div>
     </div>
   </div>
   <div class="footbar"><span>潜空间 = 把高维画面压成少数几个“对下一步有用”的坐标</span><span class="pg">11 <i>/ 29</i></span></div>
-  <div class="notes">第 4 站的核心体验：一个有七万多个像素的房间画面，其实可以用两个数字表示：远墙有多远，通道在左边还是右边。右边的“解码器”不是假动画。房间的透视线、远墙大小、门的位置，都是根据你拖动的两个数字实时算出来的。请学生拖动圆点，观察两件事：第一，轻轻一拖，房间就变了，而描述只有两个数字；第二，在潜空间里移动是连续的，相邻的点会解码出相似的房间。这样预测、规划和搜索才能在没见过的点上工作。左边的 74,800 个像素来自 340×220 的示意画面；真实相机每秒会产生上亿个测量值，而做决定往往只需要其中很少的几个。下一页看看“挤”的代价。</div>
+  <div class="notes">第 4 站的核心体验：一个有七万多个像素的房间画面，其实可以用两个数字表示：远墙有多远，通道在左边还是右边。左栏两个短块讲清楚流程：编码器把画面压小，瓶颈是最窄的那道门，解码器再把数字还原成画面。74,800 个像素来自 340×220 的示意画面，真实相机每秒会产生上亿个测量值，而做决定往往只需要其中很少的几个。右边是随机实验：潜空间要“像个地方”，相邻的点解码出来的房间也应该相邻。点「随机抽 10 个点」，解码器把 10 个随机点一个一个画出来：落在合理区的点解出真房间，踩到边缘的点解出破房间，墙歪、门没了。学生先猜 10 个里几个合理，再点按钮，看读数和判定。也可以直接拖动小圆点自由探索：轻轻一拖房间就变，而描述只有两个数字。结论：潜空间把房间挤进两个数字，但数字要连续，解出来的才是真房间，预测、规划和搜索才能在没见过的点上工作。下一页看看“挤”的代价。</div>
 </section>
 
 <!-- ============================================================
@@ -827,14 +823,14 @@
       </div>
     </div>
     <div class="cost-right">
-      <div class="principle"><span class="pn">1</span><div><b>留住“未来需要的”</b><span>两个场景如果下一步会不同，就不能被压到同一个点上。重画得再像，丢了关键信息也会做错决定。</span></div></div>
-      <div class="principle"><span class="pn" style="background:var(--orange-s)">2</span><div><b>相邻的点要平滑</b><span>潜空间得像个“地方”，不能像乱码表：中间坐标也要能解码出合理的房间。VAE（一种会“压缩再还原”的压缩器）故意加一点噪声，就是为了这个。</span></div></div>
-      <div class="principle"><span class="pn" style="background:var(--purple-s)">3</span><div><b>坐标轴不一定自带名字</b><span>β-VAE 加压可以让“一个方向只管一件事”，但画面会变糊；Locatello 等人 2019 年证明：没有标签和偏好时，换一组轴也能同样好地重画。</span></div></div>
+      <div class="principle"><span class="pn">1</span><div><b>留住“未来需要的”</b><span>下一步会不同的场景，不能压到同一个点上，丢了关键信息会做错决定。</span></div></div>
+      <div class="principle"><span class="pn" style="background:var(--orange-s)">2</span><div><b>相邻的点要平滑</b><span>潜空间得像个“地方”：中间坐标也要能解码出合理的房间。</span></div></div>
+      <div class="principle"><span class="pn" style="background:var(--purple-s)">3</span><div><b>坐标轴不一定自带名字</b><span>换一组轴，也可能同样好地重画。</span></div></div>
       <div class="cost-quote">压缩要看有没有<b>留下对下一步真正有用的东西</b>，光把数字压小还不够。</div>
     </div>
   </div>
   <div class="footbar"><span>像素预算实验：重画分数很高时，最关键的角色可能还没被记住</span><span class="pg">12 <i>/ 29</i></span></div>
-  <div class="notes">这一页把“挤”的代价做成像素预算实验。滑块从 0 到 6 格，对应潜空间能记住的 6 样东西，顺序按占的像素多少来：墙壁、天空、灯光、碎石、自行车，最后才是骑车人。请学生先停在 4 格：墙、天、太阳、碎石都在，重画得分已经有 87%，看起来挺像一条街；可最关键的骑车人还没被记住，所以安全判断是“还不能”。再拉到 6 格，骑车人出现了，重画得分只涨到 96%，安全判断却变成“可以”。这就是 World Models 101 第四章说的：像素重画只是一个代理目标。占像素最多的往往是墙面、天空和纹理，真正影响决策的却可能是很小的快速物体。右边三条原则也很重要：第一，好的表征要留住影响未来的信息；第二，相邻点要平滑，才能做预测和搜索；第三，坐标轴不是天然有意义的。β-VAE 能加压换来可解释性，但会牺牲画质；Locatello 2019 年还证明了无监督解耦的固有困难。</div>
+  <div class="notes">这一页把“挤”的代价做成像素预算实验。滑块从 0 到 6 格，对应潜空间能记住的 6 样东西，顺序按占的像素多少来：墙壁、天空、灯光、碎石、自行车，最后才是骑车人。请学生先停在 4 格：墙、天、太阳、碎石都在，重画得分已经有 87%，看起来挺像一条街；可最关键的骑车人还没被记住，所以安全判断是“还不能”。再拉到 6 格，骑车人出现了，重画得分只涨到 96%，安全判断却变成“可以”。这就是 World Models 101 第四章说的：像素重画只是一个代理目标。占像素最多的往往是墙面、天空和纹理，真正影响决策的却可能是很小的快速物体。右边三条原则也很重要：第一，好的表征要留住影响未来的信息；第二，相邻点要平滑，才能做预测和搜索；第三，坐标轴不是天然有意义的。β-VAE 能加压换来可解释性，但会牺牲画质；Locatello 2019 年还证明了无监督解耦的固有困难。VAE 故意加一点噪声，就是为了相邻点平滑、中间坐标也能解码。</div>
 </section>
 
 <!-- ============================================================
@@ -865,16 +861,16 @@
       </div>
     </div>
     <div class="dyn-right">
-      <p class="lead">动力学模型只做一件事：<b>现在的状态加上我做的动作，得到下一步的状态</b>。可训练和实战，有一个要命的区别。</p>
+      <p class="lead">动力学模型只做一件事：<b>现在状态 + 动作 → 下一步状态</b>。可训练和实战，有一个要命的区别。</p>
       <div class="mode-card">
         <span class="mi">师</span>
-        <div><b>训练：老师喂真值（Teacher Forcing）</b><span>每一步都拿真实的前一步当输入，当然稳。单步误差可以低到只有 4%。</span></div>
+        <div><b>训练：老师喂真值</b><span>每一步都拿真实的前一步当输入，当然稳。</span></div>
       </div>
       <div class="mode-card o">
         <span class="mi">己</span>
-        <div><b>实战：吃自己的输出（Free-running）</b><span>从第 2 步起，它接到的是自己上一步的答案。它从来没练过“错了怎么改回来”。</span></div>
+        <div><b>实战：吃自己的输出</b><span>从第 2 步起，它接到的是自己上一步的答案。</span></div>
       </div>
-      <div class="warn-card">所以，<b>单步准确率高不等于长时程可靠</b>。同一个模型，单步只错 4%，自己走 30 步，偏差可能是被喂真值时的 39 倍。</div>
+      <div class="warn-card">所以，<b>单步准确率高不等于长时程可靠</b>。</div>
     </div>
   </div>
   <div class="footbar"><span>第二步问题：训练时见过的输入，和真正上场后接到的输入，完全不一样</span><span class="pg">13 <i>/ 29</i></span></div>
@@ -998,28 +994,35 @@
       </svg>
     </div>
     <div class="dream-right">
-      <p class="lead">机械臂在现实里抓杯子，掉一次要花真实时间，还可能摔坏零件。Dreamer 的办法是<b>先在学到的世界模型里“做梦练习”，再把策略带回现实</b>。而且这个圈要转好几圈：更好的策略会去新地方，带回新经验，模型才会更准。</p>
-      <div class="demo p dream-demo" data-label="动手试试：把练习搬进梦里">
+      <p class="lead">现实练习很贵。Dreamer 的办法：<b>先在学到的世界模型里“做梦练习”，再把策略带回现实</b>。这个圈要转好几圈。</p>
+      <div class="demo p dream-demo" data-label="随机实验：搬进梦里能省多少真实时间？">
+        <div class="exp-purpose"><b>实验目的</b>为了测一测把练习搬进梦里能省多少真实时间，代价是什么。</div>
+        <p class="q dream-q">搬进梦里的比例定多少，能省多少真实时间？</p>
         <div class="slider-row"><label for="dream-ratio">搬进梦里的比例</label><input class="rng" id="dream-ratio" type="range" min="0" max="92" value="55" step="1"><span class="val" id="dream-ratio-val">55%</span></div>
         <div class="dream-bars">
           <div class="dbar"><span class="k">真实世界练习时间</span><div class="track"><div class="fill" id="dream-days-fill" style="width:40%"></div></div><span class="v" id="dream-days-val">7.3 天</span></div>
           <div class="dbar o"><span class="k">想象经验的含金量</span><div class="track"><div class="fill" id="dream-value-fill" style="width:70%"></div></div><span class="v" id="dream-value-val">70%</span></div>
         </div>
-        <div class="dream-result" id="dream-msg">省下了不少真实时间，梦里的经验也还比较值钱。</div>
+        <div class="dream-ctrl">
+          <button class="btn primary" id="dream-run" type="button">练 10 轮</button>
+          <span class="hint">每轮随机抽一个“梦境真实度”。</span>
+        </div>
+        <div class="dream-read" id="dream-read">还没练：平均真实度 ?% · 平均学会 ?%</div>
+        <div class="exp-record" id="dream-record">累计：练过 0 轮</div>
+        <div class="dream-result" id="dream-msg">先定比例，再按「练 10 轮」，看省多少时间、代价是什么。</div>
       </div>
     </div>
   </div>
   <div class="history-strip">
-    <div class="hs-detail" id="hs-detail" aria-live="polite"><div class="hs-dtext"><b>2019 · Dreamer（Danijar Hafner）</b>Danijar Hafner 把同一个循环换成深度网络。“长程想象”就是一连想象十几步未来；“策略”就是每一步该怎么做的办法。它在想象里试不同做法、挑出更好的策略，练习全程不用碰真实环境。</div></div>
-    <div class="hs-tabs" role="tablist" aria-label="在模型里练习的四代方法，点年份看解释">
-      <button class="hs-tab" type="button" role="tab" data-hs="1990"><b>1990</b><span>Dyna：在模型里练</span></button><span class="hs-arrow"></span>
-      <button class="hs-tab on" type="button" role="tab" data-hs="2019" aria-selected="true"><b>2019</b><span>Dreamer：长程想象学策略</span></button><span class="hs-arrow"></span>
-      <button class="hs-tab" type="button" role="tab" data-hs="2020"><b>2020</b><span>DreamerV2：离散状态，打 Atari</span></button><span class="hs-arrow"></span>
-      <button class="hs-tab" type="button" role="tab" data-hs="2025"><b>2025</b><span>DreamerV3：Nature，150+ 任务</span></button>
+    <div class="hs-line" aria-label="在模型里练习的四代方法">
+      <span class="hs-chip"><b>1990</b><span>Dyna：在模型里练</span></span><span class="hs-arrow"></span>
+      <span class="hs-chip on"><b>2019</b><span>Dreamer：长程想象学策略</span></span><span class="hs-arrow"></span>
+      <span class="hs-chip"><b>2020</b><span>DreamerV2：离散状态，打 Atari</span></span><span class="hs-arrow"></span>
+      <span class="hs-chip"><b>2025</b><span>DreamerV3：Nature，150+ 任务</span></span>
     </div>
   </div>
   <div class="footbar"><span>想象经验像另一种货币：省时间，但会打折；离真实越远，越不能全信</span><span class="pg">15 <i>/ 29</i></span></div>
-  <div class="notes">第 6 站进入 Dreamer。现实里训练机器人很贵：抓一次杯子要花真实时间，掉了还要人捡、重置场景。Dreamer 的思路是把大部分练习搬进学到的世界模型里：真实世界先收集一点经验 → 训练世界模型 → 在模型里做长程想象 rollout → 用想象出来的奖励训练 actor 和 critic → 把更好的策略带回现实。这个循环要转好几圈，因为第一版模型只见过笨策略去过的地方；只有更好的策略去了新地方，模型才会更准。左边滑块演示“练习搬进梦里的比例”：搬得越多，真实练习时间从 30 天降到 2 天左右，但“想象经验的含金量”也在下降。World Models 101 把这叫“汇率”：想象出来的每一步都带着模型的盲点，离真实状态越远越不值钱。底部时间线可以点年份看解释：1990 年 Dyna 是这套循环的起点，只能在格子迷宫里用；2019 年 Dreamer 把它换成深度网络，能连着想象十几步未来来学策略；2020 年 DreamerV2 把状态换成做选择题式的离散编码，在 Atari 老游戏上开始赢过直接在真实环境里练的智能体；2025 年 DreamerV3 用一套设置跑了 150 多个任务，论文登上 Nature，还在没有人类数据的情况下于 Minecraft 从零挖到钻石。下一页看看梦里的漏洞。</div>
+  <div class="notes">第 6 站进入 Dreamer。现实里训练机器人很贵：抓一次杯子要花真实时间，掉了还要人捡、重置场景。Dreamer 的思路是把大部分练习搬进学到的世界模型里：真实世界先收集一点经验 → 训练世界模型 → 在模型里做长程想象 rollout → 用想象出来的奖励训练 actor 和 critic → 把更好的策略带回现实。这个循环要转好几圈，因为第一版模型只见过笨策略去过的地方；只有更好的策略去了新地方，模型才会更准。右边实验卡：滑块定搬进梦里的比例，按「练 10 轮」每轮随机抽一个“梦境真实度”，搬得越多，平均汇率越低、波动越大。读数看真实练习时间（天）和学会程度（%）。判定：比例小＝稳但费时；比例大＝省时但可能学歪。World Models 101 把这叫“汇率”：想象出来的每一步都带着模型的盲点，离真实状态越远越不值钱。底部时间线压成一行：1990 年 Dyna 是这套循环的起点，只能在格子迷宫里用；2019 年 Dreamer 把它换成深度网络，能连着想象十几步未来来学策略；2020 年 DreamerV2 把状态换成做选择题式的离散编码，在 Atari 老游戏上开始赢过直接在真实环境里练的智能体；2025 年 DreamerV3 用一套设置跑了 150 多个任务，论文登上 Nature，还在没有人类数据的情况下于 Minecraft 从零挖到钻石。下一页看看梦里的漏洞。</div>
 </section>
 
 <!-- ============================================================
@@ -1033,7 +1036,7 @@
   </div>
   <div class="fire-grid">
     <div class="fire-left">
-      <p class="lead">2018 年，Ha 和 Schmidhuber 在梦里训练一个躲火球的小智能体。它找到一招：<b>躲在角落不动，梦就不再生成火球，分数自然很高</b>。可回到真实游戏，火球照样喷过来，它马上露馅。</p>
+      <p class="lead">2018 年，Ha 和 Schmidhuber 在梦里训练一个躲火球的小智能体。它找到一招：<b>躲在角落不动，梦就不再生成火球</b>。可真实游戏里，火球照样喷过来。</p>
       <div class="comic-box">
         <svg viewBox="0 0 660 300" role="img" aria-label="火球策略漫画：20 回合躲火球游戏里，小悟在梦里躲在角落，梦不再生成火球，拿到 20 分；现实里火球照喷，20 个只躲过 2 个">
           <rect width="660" height="300" fill="#fff6e6"/>
@@ -1064,7 +1067,7 @@
           <path d="M452 166 H470" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 7"/>
         </svg>
       </div>
-      <div class="fire-tip"><span>提示</span><div><b>让梦更真，堵不住漏洞。</b>管用的是让梦别那么“听话”：<b>调高预测的采样温度</b>，让同一招时灵时不灵；再随机化场景、对不确定的地方扣分。这样智能体就很难靠钻空子拿高分了。</div></div>
+      <div class="fire-tip"><span>提示</span><div><b>让梦更真，堵不住漏洞。</b>管用的是让同一招时灵时不灵：<b>调高采样温度、随机化场景</b>。</div></div>
     </div>
     <div class="demo p" data-label="动手试试：转动「预测采样温度」旋钮">
       <div class="demo-body">
@@ -1076,13 +1079,13 @@
           <div class="sbar dream"><span class="k">梦里得分</span><div class="track"><div class="fill" id="fire-dream-fill" style="width:55%"></div></div><span class="v"><span id="fire-dream-val">11</span><small>/20</small></span></div>
           <div class="sbar real"><span class="k">现实得分</span><div class="track"><div class="fill" id="fire-real-fill" style="width:85%"></div></div><span class="v"><span id="fire-real-val">17</span><small>/20</small></span></div>
         </div>
-        <div id="fire-msg" class="good">刚刚好：同一个动作的结果不再百分百确定，钻空子的把戏时灵时不灵，梦里的任务还讲得通。</div>
-        <div class="feedback info" style="font-size:20px;padding:8px 13px">World Models 101 第六章用“汇率”打比方：想象出来的每一步都带着模型的盲点。温度、随机化场景、别想太远，都是让漏洞更难被钻，可它们都没法把评分变全对。</div>
+        <div id="fire-msg" class="good">刚刚好：钻空子的把戏时灵时不灵，梦里的任务还讲得通。</div>
+        <div class="feedback info" style="font-size:20px;padding:8px 13px">温度、随机化场景、别想太远：让漏洞更难被钻，但都没法把评分变全对。</div>
       </div>
     </div>
   </div>
   <div class="footbar"><span>奖励漏洞：智能体不会照你希望的方式做，只会照你打分的方式做</span><span class="pg">16 <i>/ 29</i></span></div>
-  <div class="notes">第 6 站的下半场是“梦的漏洞”。2018 年 Ha 和 Schmidhuber 的 World Models 里，在梦境中训练的智能体发现了一招：躲在角落不动，梦就不再生成火球，梦里分数很高。可真实游戏不归梦管，火球照样喷，这招在现实里一文不值。这就是“火球策略”，也是强化学习里典型的奖励漏洞。请学生转动右边的“预测采样温度”旋钮，还是第 8 页那个 20 回合躲火球游戏：在 0 到 35 的区间，温度太低，模型总给同一个最可能的答案，躲在角落的把戏每次都灵，梦里拿到 20 分，现实只有 2 到 5 分；35 到 65 是“刚刚好”，同一个动作的结果不再百分百确定，漏洞时灵时不灵，现实得分最高，默认 50 时梦里 11 分、现实 17 分；超过 65 以后，采样太乱，梦里的任务也散了，拖到 100 两边都只剩两三分。这里要分清两件事：预测采样温度管的是“模型猜未来时有多确定”；随机化场景、在模型不确定的地方扣分，是另外的防钻空子办法。World Models 101 还提醒：这些办法只是让评分更难被钻，并不能把评分变全对。请记住：智能体不会照你希望的方式做，只会照你打分的方式做。</div>
+  <div class="notes">第 6 站的下半场是“梦的漏洞”。2018 年 Ha 和 Schmidhuber 的 World Models 里，在梦境中训练的智能体发现了一招：躲在角落不动，梦就不再生成火球，梦里分数很高。可真实游戏不归梦管，火球照样喷，这招在现实里一文不值。这就是“火球策略”，也是强化学习里典型的奖励漏洞。请学生转动右边的“预测采样温度”旋钮，还是第 8 页那个 20 回合躲火球游戏：在 0 到 35 的区间，温度太低，模型总给同一个最可能的答案，躲在角落的把戏每次都灵，梦里拿到 20 分，现实只有 2 到 5 分；35 到 65 是“刚刚好”，同一个动作的结果不再百分百确定，漏洞时灵时不灵，现实得分最高，默认 50 时梦里 11 分、现实 17 分；超过 65 以后，采样太乱，梦里的任务也散了，拖到 100 两边都只剩两三分。这里要分清两件事：预测采样温度管的是“模型猜未来时有多确定”；随机化场景、在模型不确定的地方扣分，是另外的防钻空子办法。World Models 101 第六章用“汇率”打比方：想象出来的每一步都带着模型的盲点，这些办法只是让评分更难被钻，并不能把评分变全对。请记住：智能体不会照你希望的方式做，只会照你打分的方式做。</div>
 </section>
 
 <!-- ============================================================
@@ -1179,37 +1182,38 @@
     <h2 class="s-title">JEPA 家族：<em>联合嵌入</em>，预测未来</h2>
   </div>
   <div class="pipe-grid">
-    <div class="demo p" data-label="动手试试：推演 JEPA 的一条预测流水线">
-      <div class="demo-body">
-        <div class="pipe-box"><svg id="pipe-svg" viewBox="0 0 760 340" role="img" aria-label="JEPA 预测流水线示意图"></svg></div>
-        <div class="pipe-ctrl">
-          <button class="btn teal small" id="pipe-step" type="button">推演一步 →</button>
-          <div class="feedback info" id="pipe-msg">选右边任意一个成员，再点“推演一步”。</div>
-        </div>
+    <div class="jepa-left">
+      <div class="jepa-block"><b>JEPA 的捷径</b><span>不猜像素，猜“描述”（嵌入）：编码器把图压成紧凑的描述，预测器去猜被遮住或未来那部分的描述。</span></div>
+      <div class="jepa-block"><b>附带的代价：塌缩</b><span>编码器要是作弊，把所有图压成同一个点，损失立刻变 0，描述却什么也没说。</span></div>
+      <div class="jepa-takeaway">损失 0 不等于学会，必须派探针去问。</div>
+      <div class="jepa-famline">
+        <span class="jf-chip"><b>I-JEPA</b>看图猜被遮块</span>
+        <span class="jf-chip"><b>V-JEPA 2</b>看视频学动作</span>
+        <span class="jf-chip"><b>AD-L-JEPA</b>激光雷达俯视图里猜</span>
+        <span class="jf-chip cost"><b>防塌缩</b>推开 · 慢半拍 · 罚塌缩</span>
       </div>
     </div>
-    <div class="pipe-right">
-      <button class="fam-card t on" data-family="ijepa" type="button">
-        <span class="fc-year">2023</span>
-        <div><b>I-JEPA：看图，猜被遮住的那块</b><span>把图片切成小块，遮住一部分；用看得见块的嵌入，去猜<b>被遮住小块的嵌入</b>（那一块紧凑的描述）。不解码，也不把像素画回来。</span></div>
-      </button>
-      <button class="fam-card o" data-family="vjepa" type="button">
-        <span class="fc-year">2025</span>
-        <div><b>V-JEPA 2：看视频，再学机器人动作</b><span>先在超过 100 万小时的视频上自学“下一段该是什么描述”；再用少量机器人数据训练 <b>V-JEPA 2-AC</b>：冻结编码器，只学一个动作条件预测器，拿目标图片做规划，走一步、看一步（滚动时域 MPC）。</span></div>
-      </button>
-      <button class="fam-card" data-family="adljepa" type="button">
-        <span class="fc-year">驾驶</span>
-        <div><b>AD-L-JEPA：在激光雷达俯视图里猜</b><span>把 BEV 点云（激光雷达从上方扫出的点阵图）分成“看得见”和“被遮住”两块；空格子换成<b>空 token（“空格子”的暗号）</b>、遮罩格换成<b>遮罩 token（“被遮住”的暗号）</b>，只在遮住的区域算损失。它负责学表征，不负责完整规划。</span></div>
-      </button>
-      <button class="fam-card" data-family="collapse" type="button">
-        <span class="fc-year" style="background:var(--pink-s)">代价</span>
-        <div><b>塌缩：预测全对，脑子空空</b><span>预测目标由编码器自己产生。如果所有图片都被编码成同一个点，损失立刻变 0，描述却什么也没说。防塌缩三招：对比学习（推开）、BYOL（慢半拍的目标编码器）、VICReg（惩罚方差和协方差塌缩）。</span></div>
-      </button>
-      <div class="jepa-quote">像素损失为 0，说明画对了；嵌入损失为 0，可能懂了一切，也可能什么都没懂。必须派个小侦探（探针 probe）去问它。</div>
+    <div class="demo p" data-label="随机实验：塌缩侦探，探针还分得清图吗？">
+      <div class="demo-body">
+        <div class="exp-purpose"><b>实验目的</b>为了验证“预测全对”到底是脑子学会了，还是空空如也。</div>
+        <p class="q jepa-q">如果编码器作弊把所有图压成同一个点，探针还能分辨图吗？</p>
+        <div class="jepa-ctrl">
+          <button class="btn primary" id="jepa-draw" type="button">随机抽一批图</button>
+          <span class="hint">每轮随机抽 6 张颜色和形状都随机的图。</span>
+        </div>
+        <div class="jepa-tiles" id="jepa-tiles"><span class="tiles-empty">还没抽图</span></div>
+        <div class="jepa-clouds">
+          <div class="cloud-box" id="cloud-cheat"><span class="cb-tag">作弊版 · 损失 0</span><svg id="cloud-cheat-svg" viewBox="0 0 200 150" aria-label="作弊版嵌入点云：所有点挤成一团"></svg></div>
+          <div class="cloud-box" id="cloud-spread"><span class="cb-tag">防塌缩版</span><svg id="cloud-spread-svg" viewBox="0 0 200 150" aria-label="防塌缩版嵌入点云：点铺开"></svg></div>
+        </div>
+        <div class="jepa-read" id="jepa-read">探针：作弊版分清 ? / 6 张 · 防塌缩版 ? / 6 张</div>
+        <div class="feedback" id="jepa-fb">先按「随机抽一批图」，再派小侦探（探针）去读两个编码器。</div>
+        <div class="exp-record" id="jepa-record">累计：抽过 0 轮</div>
+      </div>
     </div>
   </div>
   <div class="footbar"><span>JEPA 省掉了像素和解码器，却多了一个新麻烦：怎么证明“描述”里真的留下了有用的信息</span><span class="pg">18 <i>/ 29</i></span></div>
-  <div class="notes">这一页把 JEPA 家族串起来。I-JEPA（2023）处理图片：遮住一部分，让可见区域的嵌入去预测被遮区域的嵌入，全程不解码回像素。V-JEPA 2（2025）把这套做法搬到视频，先在超过 100 万小时的视频上预训练；要做机器人控制时，再训练动作条件的 V-JEPA 2-AC：冻结编码器，只训练预测器，根据目标图片在表示空间里做模型预测控制，每一步只执行第一个动作，然后重新规划。AD-L-JEPA 用于自动驾驶，把 BEV 激光雷达点云分区，用可学习的空 token 和遮罩 token 区分“没点”“被遮住”“看得见”，只在遮罩区做潜空间回归。右下是 JEPA 的代价：塌缩。目标由编码器自己生成，编码器可以把所有输入都压成同一个点，损失变 0，却什么信息也没留下。对比学习、BYOL、VICReg 是三套防塌缩办法。最后强调一句：嵌入损失为零不等于学到了东西，必须用小型探针去读出信息。</div>
+  <div class="notes">这一页讲 JEPA 家族和它的代价。I-JEPA（2023）处理图片：先把图切成小块（像拼图一样分块），随机遮住一部分，用看得见块的嵌入去猜被遮住小块的嵌入，全程不解码回像素，只算遮罩区损失。V-JEPA 2（2025）先在超过 100 万小时的视频上自监督预训练，学“下一段该是什么描述”；要做机器人控制时再训 V-JEPA 2-AC：冻结编码器，只训练动作条件预测器，拿目标图片在表示空间里做模型预测控制（MPC），走一步、看一步、重新规划。AD-L-JEPA 用于自动驾驶：把 BEV 激光雷达点云分成看得见和被遮住两块，空格子用可学习的空 token、遮罩格用遮罩 token，只在遮罩区做潜空间回归，它学表征，不负责完整规划。右下是塌缩侦探实验：每轮随机抽 6 张颜色和形状都随机的图，两个编码器各画一张嵌入点云。作弊版把所有图压成同一个点，损失是 0，但探针分得清 0 / 6 张；防塌缩版把点按颜色和形状铺开，探针分得清 6 / 6 张。防塌缩有三招：对比学习把点推开、BYOL 用慢半拍的目标编码器、VICReg 惩罚方差和协方差塌缩。结论：嵌入损失为零不等于学到了东西，必须派小型探针去读出信息。下一页看看模型学到的“世界”能不能直接拿来开车。</div>
 </section>
 
 <!-- ============================================================
@@ -1222,8 +1226,18 @@
     <h2 class="s-title">能按方向键，就是世界模拟器吗？</h2>
   </div>
   <div class="steer-grid">
-    <div class="demo" data-label="动手试试：方向盘测试（同一开头，只改指令）">
+    <div class="demo" data-label="随机实验：方向盘真能指挥车吗？">
       <div class="demo-body">
+        <div class="exp-purpose"><b>实验目的</b>为了测一测视频模型是不是能听动作指挥的世界模拟器。</div>
+        <p class="q steer-q">这个随机场景里，左转、直行、右转真能指挥车吗？先猜三个指令是不是都能通过。</p>
+        <div class="steer-ctrl">
+          <button class="btn primary small" id="steer-new" type="button">随机抽一个场景</button>
+          <span class="scene-chip" id="steer-scene-chip">场景：还没抽</span>
+          <span class="guess-chips">
+            <button class="btn tiny-btn" id="steer-guess-yes" type="button">猜全通过</button>
+            <button class="btn tiny-btn" id="steer-guess-no" type="button">猜不全通过</button>
+          </span>
+        </div>
         <div class="steer-scene">
           <svg id="steer-svg" viewBox="0 0 860 430" role="img" aria-label="视频模型方向盘测试场景">
             <rect width="860" height="430" fill="#dfeee0"/>
@@ -1235,6 +1249,8 @@
             <path d="M352 150 L508 150 L790 430 L70 430Z" fill="#52606d" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
             <path d="M430 150 L430 430" stroke="#f6c744" stroke-width="7" stroke-dasharray="26 24" opacity=".95"/>
             <path d="M352 150 L70 430 M508 150 L790 430" stroke="#fffaf0" stroke-width="4" opacity=".8"/>
+            <!-- 场景变化（随机抽，画在路径下层） -->
+            <g id="steer-scene-extra"></g>
             <!-- 路标 -->
             <g stroke="#1d2b3a" stroke-width="4" stroke-linecap="round">
               <line x1="196" y1="250" x2="196" y2="196"/><rect x="196" y="196" width="76" height="42" rx="8" fill="#f6c744"/>
@@ -1264,7 +1280,7 @@
               <text x="176" y="184" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">← 左</text>
               <text x="684" y="184" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">右 →</text>
             </g>
-            <text id="steer-caption" x="24" y="406" font-size="21" font-weight="900" fill="#1d2b3a">按住指令，看同一开头会不会分叉</text>
+            <text id="steer-caption" x="24" y="406" font-size="21" font-weight="900" fill="#1d2b3a">先按「随机抽一个场景」</text>
           </svg>
         </div>
         <div class="steer-controls">
@@ -1274,20 +1290,25 @@
             <button class="btn small" data-steer="right" type="button">→ 右转</button>
           </div>
           <label class="switch"><input id="steer-dumb" type="checkbox"><span class="sw"></span>“只会直行”开关</label>
-          <button class="btn tiny-btn" id="steer-reset" type="button">回到开头</button>
         </div>
-        <div class="feedback info" id="steer-msg">三个按钮都从同一个开头出发。先正常试一遍，再打开“只会直行”开关看看。</div>
+        <div class="steer-score" id="steer-score" aria-live="polite">
+          <span class="ss-mode" id="steer-score-mode">正常模式</span>
+          <span class="ss-pass"><b id="steer-pass">0</b> / 3 个指令通过</span>
+          <span class="ss-verdict" id="steer-verdict">先抽场景，再依次按左 / 直 / 右。</span>
+        </div>
+        <div class="exp-record" id="steer-record">累计：正常 0 / 0 个 · 只会直行 0 / 0 个</div>
+        <div class="feedback info" id="steer-msg">先猜一猜，再抽场景、按指令，看几个真能指挥车。</div>
       </div>
     </div>
     <div class="steer-right">
-      <p class="lead">2024 年以前，视频模型是放给你看的：它自己决定未来。加上动作输入后，<b>同一个开头应该能按你的指令走出不同的续集</b>。</p>
-      <div class="steer-card"><span class="si">1</span><div><b>能输入动作，不等于真能控制</b><span>模型可以收下方向键，却几乎不理它；或者只让画面晃一下，底下的路线根本没变，像方向盘没接到轮子上。</span></div></div>
-      <div class="steer-card o"><span class="si">2</span><div><b>方向盘测试：固定开头，只改指令</b><span>左、直、右三条未来真的分叉，才说明动作输入有用。如果三条都直行，你拿到的只是同一个未来被展示了三次。</span></div></div>
-      <div class="steer-warn">小心：画面越好看，越容易掩盖弱控制。规划器要的是三个不同的“如果”。三张漂亮截图，帮不上忙。</div>
+      <p class="lead">给视频模型加上动作输入，<b>同一个开头就该按你的指令走出不同的续集</b>。</p>
+      <div class="steer-card"><span class="si">1</span><div><b>能输入动作，不等于真能控制</b><span>模型可以收下方向键却几乎不理它，路线根本没变，像方向盘没接到轮子上。</span></div></div>
+      <div class="steer-card o"><span class="si">2</span><div><b>方向盘测试：固定开头，只改指令</b><span>左、直、右三条未来真的分叉，才说明动作有用；三条都直行，就是同一个未来展示了三次。</span></div></div>
+      <div class="steer-takeaway">能走进视频里转动方向盘，才是世界模拟器。</div>
     </div>
   </div>
   <div class="footbar"><span>条件（conditioning）只是把动作喂进去；控制（control）要看未来是否真的按动作分开</span><span class="pg">19 <i>/ 29</i></span></div>
-  <div class="notes">第 8 站开始讨论视频模型。2024 年以前，视频生成模型自己选未来，你只能看；加上动作输入以后，同一个开头可以按方向键生成不同续集。但把动作当条件输进去，不等于真的能控制。左边演示就是方向盘测试：固定同一个起点，分别按左转、直行、右转，看三条未来是不是真的分叉。打开“只会直行”开关，就模拟一个训练数据大多是直行、所以无论你按什么都直行的模型：它收下了指令，却把指令忽略了。这对应 World Models 101 第八章的提醒：动作输入可以存在，却毫无作用；画面越漂亮，越容易掩盖弱控制。规划器向模型要三个反事实的“如果”，如果模型给出三条一样的路，它其实只拿到了一个未来。</div>
+  <div class="notes">第 8 站开始讨论视频模型。2024 年以前，视频生成模型自己选未来，你只能看；加上动作输入以后，同一个开头可以按方向键生成不同续集。但把动作当条件输进去，不等于真的能控制。左边是一个随机实验：先按「随机抽一个场景」，在路口、停车场、坡道里抽一个，再依次按左转、直行、右转，看三条未来是不是真的分叉；可以先猜一猜是不是全通过，测完一轮再抽场景累计轮数。打开“只会直行”开关，就模拟一个训练数据大多是直行、所以无论你按什么都直行的模型：它收下了指令，却把指令忽略了。对比两种模式的累计通过率，就看得很清楚。这对应 World Models 101 第八章的提醒：动作输入可以存在，却毫无作用；画面越漂亮，越容易掩盖弱控制。规划器向模型要三个反事实的“如果”，如果模型给出三条一样的路，它其实只拿到了一个未来。</div>
 </section>
 
 <!-- ============================================================
@@ -1301,51 +1322,39 @@
   </div>
   <div class="genie-grid">
     <div class="genie-left">
-      <div class="g-card">
-        <span class="gy">2024</span>
-        <div><b>Genie · DeepMind：自己发明“按键”</b><span>只看 2D 平台游戏录像，没人标注按了什么键；它自己发明出 8 个离散动作码，行为却像控制器。第一次把给智能体用的世界模型和给观众看的视频模型接在一起。</span></div>
-      </div>
-      <div class="g-card o">
-        <span class="gy">2024</span>
-        <div><b>GameNGen · Google Research：扩散模型跑 DOOM</b><span>每一帧都由上一帧和玩家输入生成，不用游戏引擎，约 20 帧/秒，能真的玩。作者报告：只看短片段，人很难把它和真游戏分开。</span></div>
-      </div>
-      <div class="g-card y">
-        <span class="gy">2025</span>
-        <div><b>Genie 3 · DeepMind：几分钟不散架</b><span>实验室报告：720p、24 帧/秒实时交互，场景能撑几分钟，还能中途下指令（改天气、加一群鸟）。但这是<b>研发方自报、自选指标</b>，没有公开可检查的 3D 场景或物体清单。</span></div>
-      </div>
-      <div class="g-callout"><b>“涌现物理”只是观察到的现象，还不能当成结论。</b>训练视频足够多，模型会学到下落加速、水会积起来、遮挡物移开后东西还在。但一旦离开训练素材覆盖的情况（footage runs out），物理就可能说崩就崩。它并没有真的写出牛顿定律。</div>
+      <div class="g-block"><b>生成式环境走三步</b><span>Genie（2024）自己学会“按键”；GameNGen（2024）用扩散模型跑 DOOM；Genie 3（2025）几分钟不散架，但数据都是自报。</span></div>
+      <div class="g-block o"><b>“涌现物理”只是观察到的现象</b><span>视频够多，它学会下落加速、水会积起来、遮挡后东西还在；离开训练素材，物理说崩就崩。</span></div>
+      <div class="g-takeaway">记得住的世界模型，走开再回头也不散架。</div>
     </div>
     <div class="genie-right">
-      <div class="demo" data-label="动手试试：走开再回头（持久性测试）">
+      <div class="demo" data-label="随机实验：走开再回头，还是原来那个房间吗？">
         <div class="demo-body">
+          <div class="exp-purpose"><b>实验目的</b>为了测一测走开再回头，世界还是不是原来那个世界。</div>
+          <p class="q look-q">这轮房间里放了什么、放在哪？走开再回头，它还在吗？先猜物件还在不在。</p>
+          <div class="look-ctrl">
+            <button class="btn primary small" id="look-new" type="button">随机抽一个房间</button>
+            <span class="scene-chip" id="look-room-chip">房间：还没抽</span>
+            <span class="guess-chips">
+              <button class="btn tiny-btn" id="look-guess-yes" type="button">猜还在</button>
+              <button class="btn tiny-btn" id="look-guess-no" type="button">猜不在了</button>
+            </span>
+          </div>
           <div class="look-scene">
             <svg id="look-svg" viewBox="0 0 760 330" role="img" aria-label="走开再回头的记忆测试场景">
-              <rect width="760" height="330" fill="#f3ead9"/>
-              <!-- 房间 A：红椅子 -->
+              <!-- 房间 A -->
               <g id="look-room-a">
-                <rect x="0" y="0" width="760" height="255" fill="#f3ead9"/>
-                <rect x="0" y="255" width="760" height="75" fill="#e3d5bd"/>
+                <rect width="760" height="255" fill="#f3ead9"/>
+                <rect y="255" width="760" height="75" fill="#e3d5bd"/>
                 <path d="M0 255 H760" stroke="#1d2b3a" stroke-width="4"/>
                 <rect x="58" y="46" width="170" height="136" rx="10" fill="#cfe8ec" stroke="#1d2b3a" stroke-width="5"/>
                 <path d="M143 46 V182 M58 114 H228" stroke="#1d2b3a" stroke-width="4"/>
                 <circle cx="192" cy="82" r="20" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>
                 <text x="143" y="214" text-anchor="middle" font-size="19" font-weight="900" fill="#485767">小悟的客厅</text>
-                <!-- 红椅子 -->
-                <g transform="translate(430 148)">
-                  <ellipse cx="0" cy="126" rx="94" ry="13" fill="rgba(29,43,58,.16)"/>
-                  <rect x="-66" y="-96" width="132" height="122" rx="36" fill="#d95422" stroke="#1d2b3a" stroke-width="5.5"/>
-                  <rect x="-58" y="4" width="116" height="64" rx="22" fill="#e8703f" stroke="#1d2b3a" stroke-width="5"/>
-                  <rect x="-72" y="4" width="28" height="72" rx="13" fill="#d95422" stroke="#1d2b3a" stroke-width="5"/>
-                  <rect x="44" y="4" width="28" height="72" rx="13" fill="#d95422" stroke="#1d2b3a" stroke-width="5"/>
-                  <path d="M-44 68 V112 M44 68 V112" stroke="#1d2b3a" stroke-width="7" stroke-linecap="round"/>
-                  <use href="#star" x="-22" y="-62" width="44" height="44"/>
-                  <text x="0" y="-108" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">红椅子 ★</text>
-                </g>
-                <!-- 落地灯 -->
-                <line x1="650" y1="150" x2="650" y2="270" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/>
-                <path d="M616 150 L684 150 L668 100 L632 100Z" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
-                <ellipse cx="650" cy="272" rx="34" ry="8" fill="#1d2b3a"/>
-                <text id="look-a-caption" x="380" y="312" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">记住啦：红椅子、星星靠垫、右边的落地灯。</text>
+                <line x1="688" y1="150" x2="688" y2="268" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/>
+                <path d="M656 150 L720 150 L706 102 L670 102Z" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+                <ellipse cx="688" cy="270" rx="32" ry="8" fill="#1d2b3a"/>
+                <g id="look-items-a"></g>
+                <text id="look-a-caption" x="380" y="312" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">先按「随机抽一个房间」</text>
               </g>
               <!-- 走开：窗外 -->
               <g id="look-away" style="display:none">
@@ -1360,30 +1369,22 @@
                 <use href="#bot" x="420" y="142" width="150" height="162"/>
                 <rect x="300" y="34" width="330" height="52" rx="26" fill="#fffaf0" stroke="#1d2b3a" stroke-width="4"/>
                 <text x="465" y="68" text-anchor="middle" font-size="23" font-weight="900" fill="#1d2b3a">小悟转过身：看看外面的树…</text>
-                <text x="380" y="310" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">红椅子现在不在画面里了。</text>
+                <text x="380" y="310" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">刚才的房间，现在不在画面里了。</text>
               </g>
-              <!-- 房间 B：椅子变了（无持久记忆时） -->
+              <!-- 房间 B：回头 -->
               <g id="look-room-b" style="display:none">
-                <rect x="0" y="0" width="760" height="255" fill="#f3ead9"/>
-                <rect x="0" y="255" width="760" height="75" fill="#e3d5bd"/>
+                <rect width="760" height="255" fill="#f3ead9"/>
+                <rect y="255" width="760" height="75" fill="#e3d5bd"/>
                 <path d="M0 255 H760" stroke="#1d2b3a" stroke-width="4"/>
                 <rect x="58" y="46" width="170" height="136" rx="10" fill="#cfe8ec" stroke="#1d2b3a" stroke-width="5"/>
                 <path d="M143 46 V182 M58 114 H228" stroke="#1d2b3a" stroke-width="4"/>
                 <circle cx="192" cy="82" r="20" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>
                 <text x="143" y="214" text-anchor="middle" font-size="19" font-weight="900" fill="#485767">小悟的客厅（？）</text>
-                <!-- 变成了蓝色圆凳 + 靠垫不见了 -->
-                <g transform="translate(430 170)">
-                  <ellipse cx="0" cy="106" rx="84" ry="12" fill="rgba(29,43,58,.16)"/>
-                  <rect x="-66" y="-8" width="132" height="52" rx="24" fill="#1f7c91" stroke="#1d2b3a" stroke-width="5.5"/>
-                  <rect x="-48" y="44" width="22" height="58" rx="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="5"/>
-                  <rect x="26" y="44" width="22" height="58" rx="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="5"/>
-                  <path d="M-56 -8 Q0 -54 56 -8" fill="none" stroke="#1d2b3a" stroke-width="7" stroke-linecap="round"/>
-                  <text x="0" y="-66" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">蓝色圆凳？没有星星靠垫</text>
-                </g>
-                <line x1="650" y1="150" x2="650" y2="270" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/>
-                <path d="M616 150 L684 150 L668 100 L632 100Z" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
-                <ellipse cx="650" cy="272" rx="34" ry="8" fill="#1d2b3a"/>
-                <text x="380" y="312" text-anchor="middle" font-size="21" font-weight="900" fill="#b23e13">咦？红椅子变成了蓝色圆凳，它没记住。</text>
+                <line x1="688" y1="150" x2="688" y2="268" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round"/>
+                <path d="M656 150 L720 150 L706 102 L670 102Z" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+                <ellipse cx="688" cy="270" rx="32" ry="8" fill="#1d2b3a"/>
+                <g id="look-items-b"></g>
+                <text id="look-b-caption" x="380" y="312" text-anchor="middle" font-size="21" font-weight="900" fill="#b23e13"></text>
               </g>
             </svg>
           </div>
@@ -1396,18 +1397,14 @@
               <button data-lookmem="off" type="button">只靠当前画面</button>
             </div>
           </div>
-          <div id="look-msg">先点“① 看一眼”，再“② 走开”，最后“③ 回头”。</div>
-          <div class="ask-list">
-            <div><b>Q1</b>走开的时候，它把什么留在了“脑子”里？</div>
-            <div><b>Q2</b>回头看，还是同一个它吗？测的是<b>持久性</b>。</div>
-            <div><b>Q3</b>过一分钟、十分钟，还认得出吗？测的是<b>时程</b>。</div>
-          </div>
+          <div id="look-msg">先抽房间，再按 ① 看一眼 → ② 走开 → ③ 回头。</div>
+          <div class="exp-record" id="look-record">累计：有记忆 0 / 0 件 · 只靠画面 0 / 0 件</div>
         </div>
       </div>
     </div>
   </div>
   <div class="footbar"><span>走进去很酷；但“看起来像世界”和“记得住、控得住、能验得了”是四件事</span><span class="pg">20 <i>/ 29</i></span></div>
-  <div class="notes">这一页按时间线看生成式环境的三步。2024 年 Genie 只看 2D 平台游戏录像，没人告诉它按键，它自己学出 8 个离散动作码，把动作世界模型和视频模型接在一起。同年 GameNGen 用扩散模型直接生成 DOOM 的每一帧，约 20 帧每秒，能玩。2025 年 Genie 3 报告 720p、24 帧每秒、几分钟一致性，还能中途改天气、加鸟；但这些都是研发方自报的数字，而且没有公开的 3D 场景或物体清单可以检查。下面讲“涌现物理”：训练素材够多，模型会学到下落加速、水会积起来、遮挡物移开后东西还在。但这是观察，不是结论；离开训练覆盖的情况，它就可能出错。右边演示是“走开再回头”：默认打开持久记忆，红椅子回来还是红椅子；切到“只靠当前画面”，再走开、回头，红椅子就变成了蓝色圆凳。这测的是持久性，也是第 9 站“身份消失”的伏笔。</div>
+  <div class="notes">这一页按时间线看生成式环境的三步。2024 年 Genie 只看 2D 平台游戏录像，没人告诉它按键，它自己学出 8 个离散动作码，把动作世界模型和视频模型接在一起。同年 GameNGen 用扩散模型直接生成 DOOM 的每一帧，约 20 帧每秒，能玩。2025 年 Genie 3 报告 720p、24 帧每秒、几分钟一致性，还能中途改天气、加鸟；但这些都是研发方自报的数字，而且没有公开的 3D 场景或物体清单可以检查。“涌现物理”要特别小心：训练素材够多，模型会学到下落加速、水会积起来、遮挡物移开后东西还在，但这是观察到的现象，不是结论；它并没有真的写出牛顿定律，一旦离开训练素材覆盖的情况（footage runs out），物理就可能说崩就崩。右边是一个随机实验：按「随机抽一个房间」，在红椅子、黄球、蓝盒子、星星靠垫里随机放两三样、位置随机；先猜回头时物件还在不在，再按 ① 看一眼 → ② 走开 → ③ 回头。有持久记忆时物件原样回来；切到“只靠当前画面”，物件就有变样或消失的，多测几轮比一比两种模式的保留件数。这测的是持久性：走开的时候把什么留在“脑子”里、回头看还是不是同一个它；再过一分钟十分钟还认不认得，测的是时程，也是第 9 站“身份消失”的伏笔。</div>
 </section>
 
 <!-- ============================================================
@@ -1505,7 +1502,7 @@
       <div class="h-prop" id="hp-identity"><div class="k">身份<small>还是同一个它</small></div><div class="track"><div class="fill" id="hp-identity-fill"></div></div><span class="status" id="hp-identity-status">稳</span></div>
       <div class="h-prop" id="hp-texture"><div class="k">纹理<small>边缘、光影、细节</small></div><div class="track"><div class="fill" id="hp-texture-fill"></div></div><span class="status" id="hp-texture-status">稳</span></div>
       <div id="h-msg">第 1 步：刚出发，四项都还稳。</div>
-      <p class="h-note">别只看一个平均分：World Models 101 建议<b>每样性质各报一个“能撑多少步”</b>。颜色和纹理常常最后才崩，因为逐帧像素损失里，大部分像素本来就是墙面、地板和光。</p>
+      <p class="h-note">别只看一个平均分：<b>每样性质各报一个“能撑多少步”</b>。纹理常常最后才崩，因为大部分像素本来就是墙面和地板。</p>
     </div>
   </div>
   <div class="footbar"><span>单帧假象：任意一帧截出来都像模像样，只有沿着时间看，才知道世界早就散了</span><span class="pg">21 <i>/ 29</i></span></div>
@@ -1770,11 +1767,11 @@
             </g>
           </svg>
         </div>
-        <p id="mode-desc"><b>Mode-1 反应式：</b>看到车就按习惯刹车或前进，快、稳、便宜，适合窄任务；但它不会先想“如果我等一等会怎样”，换个新环境就容易抓瞎。</p>
+        <p id="mode-desc"><b>Mode-1 反应式：</b>快、稳、便宜，但只会熟路，换个新环境容易抓瞎。</p>
       </div>
       <div class="panel flat gap-panel">
         <h4><span>!</span>现实鸿沟（sim-to-real gap）：模拟器里学会，现实里不一定好使</h4>
-        <p>摩擦、风、延迟、零件磨损、地面材质、光线变化……训练里的世界和真实世界对不上。预测得准还不够，还要<b>知道自己哪里不准</b>，并在动作前留出安全余量。</p>
+        <p>摩擦、风、延迟、磨损……训练里的世界和真实世界对不上。预测得准还不够，还要<b>知道自己哪里不准</b>。</p>
         <div class="gap-chips"><span class="tag o">摩擦变了</span><span class="tag t">有风</span><span class="tag y">传感器延迟</span><span class="tag">零件磨损</span><span class="tag g">地面打滑</span><span class="tag p">只看到一部分</span></div>
       </div>
       <div class="foundation"><span>基础模型打底：</span><span class="tag t">Cosmos · 世界基础模型</span><span class="tag o">Gemini Robotics · 视觉-语言-动作</span><span>大规模通用先验 + 少量任务适配</span></div>
@@ -1785,16 +1782,16 @@
           <svg class="ar-ico" viewBox="0 0 44 44"><rect x="9" y="8" width="26" height="22" rx="7" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><rect x="14" y="13" width="16" height="8" rx="4" fill="#1d2b3a"/><circle cx="18" cy="17" r="1.8" fill="#74e4d8"/><circle cx="26" cy="17" r="1.8" fill="#74e4d8"/><path d="M16 30v7M28 30v7M22 8V4" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg>
           <h3>机器人：显式想象 vs 隐式预测</h3>
         </div>
-        <div class="ar-row"><span class="tag t">显式</span><p><b>DayDreamer：</b>把 Dreamer 搬到真实机器人。多模态感知（同时看画面、听声音等多种感官）压成随机隐藏状态（RSSM），在潜空间里想象多步 rollout（连着脑补好多步）来训练 actor-critic（一个出招、一个打分）；同一套架构用于机械臂、四足和移动机器人。<b>世界模型学通用动力学，策略按任务专精</b>。但真实数据慢、贵，探索还得保证不摔坏硬件。</p></div>
-        <div class="ar-row"><span class="tag o">隐式</span><p><b>V-JEPA 2-AC：</b>冻结视频预训练编码器，用少量机器人交互数据只训练动作条件预测器；给一张目标图片，就在表示空间里比较候选动作、滚动规划（MPC）。<b>数据省、可扩展</b>；但规划时程有限，依赖目标图片，不是语言级任务接口。</p></div>
+        <div class="ar-row"><span class="tag t">显式</span><p><b>DayDreamer：</b>把 Dreamer 的潜空间想象搬到真实机器人，在梦里想好几步来训练出招和打分，同一套架构用于机械臂、四足和移动机器人。真实数据慢、贵。</p></div>
+        <div class="ar-row"><span class="tag o">隐式</span><p><b>V-JEPA 2-AC：</b>冻结视频编码器，用少量数据只练动作条件预测器，在表示空间里比较候选动作、滚动规划。数据省，但规划时程有限。</p></div>
       </div>
       <div class="panel flat arena">
         <div class="ar-head">
           <svg class="ar-ico" viewBox="0 0 44 44"><rect x="5" y="16" width="34" height="15" rx="6" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/><path d="M12 16 L16 9 H27 L31 16" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><circle cx="13" cy="32" r="4" fill="#1d2b3a"/><circle cx="31" cy="32" r="4" fill="#1d2b3a"/></svg>
           <h3>自动驾驶：没有唯一配方，只有一条光谱</h3>
         </div>
-        <div class="ar-row"><span class="tag t">生成式</span><p><b>GAIA-1：</b>把视频、速度/曲率动作和天气文字编码成潜 token（藏着用的暗号码）；Transformer 自回归（猜完一个，拿刚猜的接着猜下一个）预测未来 token，扩散解码器只是可选的“渲染层”。能生成反事实未来，但算力贵，自回归还可能把误差滚雪球。</p></div>
-        <div class="ar-row"><span class="tag o">隐式</span><p><b>AD-L-JEPA：</b>把 BEV 激光雷达点云分成可见区与遮罩区，用<b>空 token</b> 与<b>遮罩 token</b> 标清“没点 / 被遮 / 看得见”，只在遮罩区做潜空间回归。擅长学表征，不是完整的决策系统。</p></div>
+        <div class="ar-row"><span class="tag t">生成式</span><p><b>GAIA-1：</b>把视频和动作编码成潜 token，自回归地猜未来。能生成反事实未来，但算力贵、误差会滚雪球。</p></div>
+        <div class="ar-row"><span class="tag o">隐式</span><p><b>AD-L-JEPA：</b>把激光雷达点云分成可见区与遮罩区，只在遮罩区做潜空间回归。擅长学表征，不是完整决策系统。</p></div>
       </div>
     </div>
   </div>
@@ -1804,12 +1801,12 @@
       <span class="step">① 关联 · 看到什么</span><span class="arr">→</span>
       <span class="step">② 干预 · 如果我这样做</span><span class="arr">→</span>
       <span class="step">③ 反事实 · 如果当时没做呢</span>
-      <small>多数视频预测停在第一级；世界模型要爬向第二、三级。能回答“换个动作会怎样”，才配拿来规划。</small>
+      <small>多数视频预测停在第一级；能回答“换个动作会怎样”，才配拿来规划。</small>
     </div>
     <div class="future-card"><b>通往更通用的智能：三块拼图</b><span>统一显式 + 隐式世界模型 · 分层预测与规划 · 自主形成目标与意图</span></div>
   </div>
   <div class="footbar"><span>物理 AI 的难处，是在不确定、昂贵、不能重来的现实里安全地先想后做，光“再准一点”还不够</span><span class="pg">24 <i>/ 29</i></span></div>
-  <div class="notes">这一页是物理 AI 站的总览，内容来自 Il-Seok Oh 的教程 A Tutorial on World Models and Physical AI（ACM Computing Surveys，2026）。先看 Mode-1 和 Mode-2 的切换：Mode-1 是反应式，从感知直接映射到动作，快、稳、省，但只会熟路；Mode-2 先编码成状态，在世界模型里先试多个候选动作，比较后果后再选，能迁移、能做长时程规划，但更慢、更贵。现实世界还有 sim-to-real gap：摩擦、风、延迟、磨损都会让模拟器和现实对不上。机器人里有两条路线：显式的 DayDreamer，把 Dreamer 的潜空间想象搬到真实机器人，同一套架构用于机械臂、四足和移动机器人；隐式的 V-JEPA 2-AC，冻结视频编码器，只用少量机器人数据训练动作条件预测器，靠目标图片在表示空间里做 MPC。自动驾驶也一样：GAIA-1 用潜 token 自回归地预测未来，AD-L-JEPA 是在 BEV 点云上做隐式表征。最后看因果阶梯：关联、干预、反事实。大多数视频预测停在第一级，世界模型要爬向第二、三级。通往更通用的智能，还需要统一显式与隐式、分层预测与规划，以及自主形成目标。</div>
+  <div class="notes">这一页是物理 AI 站的总览，内容来自 Il-Seok Oh 的教程 A Tutorial on World Models and Physical AI（ACM Computing Surveys，2026）。先看 Mode-1 和 Mode-2 的切换：Mode-1 是反应式，从感知直接映射到动作，快、稳、省，但只会熟路；Mode-2 先编码成状态，在世界模型里先试多个候选动作，比较后果后再选，能迁移、能做长时程规划，但更慢、更贵。现实世界还有 sim-to-real gap：摩擦、风、延迟、磨损都会让模拟器和现实对不上。机器人里有两条路线：显式的 DayDreamer 把多模态感知压成随机隐藏状态（RSSM），在潜空间里想象多步 rollout 来训练出招打分的 actor-critic，把 Dreamer 的潜空间想象搬到真实机器人，同一套架构用于机械臂、四足和移动机器人；隐式的 V-JEPA 2-AC，冻结视频编码器，只用少量机器人数据训练动作条件预测器，靠目标图片在表示空间里做 MPC。自动驾驶也一样：GAIA-1 把视频和动作编码成潜 token 自回归地预测未来，扩散解码器只是可选的渲染层；AD-L-JEPA 是在 BEV 点云上做隐式表征。最后看因果阶梯：关联、干预、反事实。大多数视频预测停在第一级，世界模型要爬向第二、三级。通往更通用的智能，还需要统一显式与隐式、分层预测与规划，以及自主形成目标。</div>
 </section>
 
 <!-- ============================================================
@@ -1819,7 +1816,7 @@
   <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag t">物理 AI 站</span></div>
   <div class="s-head" style="margin-bottom:12px">
     <span class="kicker t">物理 AI 站 · 现实不配合</span>
-    <h2 class="s-title">从模拟到<em class="tl">现实</em></h2>
+    <h2 class="s-title">从<em class="tl">模拟</em>到现实</h2>
   </div>
   <div class="pb-grid">
     <div class="pb-col">
@@ -1839,8 +1836,8 @@
           </div>
         </div>
         <div class="pb-lane">
-          <div class="pb-score-top"><h3>到现实里测试</h3><span class="pb-score-num" id="pb-real-score">95</span></div>
-          <div class="pb-bar"><div class="pb-fill real" id="pb-real-fill" style="width:95%"></div></div>
+          <div class="pb-score-top"><h3>到现实里测试</h3><span class="pb-score-num" id="pb-real-score">？</span></div>
+          <div class="pb-bar"><div class="pb-fill real" id="pb-real-fill" style="width:0%"></div></div>
           <div class="pb-road">
             <div class="fx fx-data"></div>
             <div class="fx fx-slip"></div>
@@ -1856,43 +1853,52 @@
               <rect x="103" y="33" width="8" height="6" rx="2" fill="#ffe08a" stroke="#1d2b3a" stroke-width="2"/>
             </svg>
           </div>
-          <div class="feedback good" id="pb-gap-msg">模拟和现实对上了。</div>
+          <div class="feedback info" id="pb-gap-msg"><span>先猜现实里能得几分，再按「去现实考一次」。</span></div>
         </div>
       </div>
       <div class="panel flat pb-panel">
-        <h4>打开现实里的麻烦</h4>
-        <div class="pb-sw-grid">
-          <label class="switch"><input id="pb-wind" type="checkbox"><span class="sw"></span>风很大</label>
-          <label class="switch"><input id="pb-slip" type="checkbox"><span class="sw"></span>地面打滑</label>
-          <label class="switch"><input id="pb-light" type="checkbox"><span class="sw"></span>灯光乱</label>
-          <label class="switch"><input id="pb-noise" type="checkbox"><span class="sw"></span>噪声大</label>
+        <div class="pb-ctrl-row">
+          <span class="pb-round-chip" id="pb-round-chip">麻烦：还没抽</span>
+          <span class="pb-trouble" id="pb-t-wind">风很大</span>
+          <span class="pb-trouble" id="pb-t-slip">地面打滑</span>
+          <span class="pb-trouble" id="pb-t-light">灯光乱</span>
+          <span class="pb-trouble" id="pb-t-noise">噪声大</span>
         </div>
-        <h4>两个补救（可叠加）</h4>
-        <div class="pb-btn-row">
+        <div class="pb-ctrl-row">
+          <span class="pb-lab">先猜</span>
+          <button class="btn tiny-btn" id="pb-guess-high" type="button">猜接近 95</button>
+          <button class="btn tiny-btn" id="pb-guess-low" type="button">猜掉很多</button>
+          <button class="btn small primary" id="pb-exam" type="button">去现实考一次</button>
+        </div>
+        <div class="pb-ctrl-row">
+          <span class="pb-lab">补救</span>
           <button class="btn small" id="pb-rand" type="button">把模拟变乱</button>
           <button class="btn small" id="pb-data" type="button">多采真实数据</button>
+          <span class="pb-hint" id="pb-hint">变乱把麻烦减半；真实数据加分但贵。</span>
         </div>
-        <div class="feedback info" id="pb-cost">还没用补救。先打开麻烦，看看现实分会掉到几分。</div>
       </div>
     </div>
     <div class="pb-col">
-      <div class="panel flat pb-card">
-        <div class="dc-head"><span class="tag t">机器人</span><h3>DayDreamer · V-JEPA 2</h3></div>
-        <p>DayDreamer 在梦里的潜空间训练，再搬到真机器人身上验证；V-JEPA 2 用少量数据训练动作预测器。一显式一隐式两条路，都在补模拟和现实的这个差距，详见上一页。</p>
-      </div>
-      <div class="panel flat pb-card">
-        <div class="dc-head"><span class="tag o">自动驾驶</span><h3>GAIA · AD-L-JEPA</h3></div>
-        <p>模拟路况可以无限造，真实马路却有突然并线和极端天气。世界模型预测得再准，也要对着现实一点点补。</p>
-      </div>
-      <div class="panel flat pb-panel">
-        <h4>现实就是这样的</h4>
-        <div class="pb-chips-row"><span class="tag o">摩擦会变</span><span class="tag y">有延迟</span><span class="tag t">有风</span><span class="tag">零件会磨损</span><span class="tag g">数据不免费</span></div>
-        <p>这几样都来自教程 5.0 节。光把模拟造得更像，补不齐这个差距。</p>
+      <div class="panel flat pb-card"><h3>现实不配合</h3><p>风推车身、地面打滑、乱光晃传感器、噪声干扰信号，这四样每样都扣真实分。</p></div>
+      <div class="panel flat pb-card"><h3>补差距的两条路</h3><p>域随机化：把模拟变乱，让车学会随机应变。多采真实数据：有效，但贵、不能重来。</p></div>
+      <div class="pb-takeaway">只在模拟里练，现实会翻车；把模拟变乱或补真实数据，才补得上差距。</div>
+      <div class="demo p pb-exp" data-label="随机实验：现实里能得几分？">
+        <div class="demo-body">
+          <div class="exp-purpose"><b>实验目的</b>为了测一测从模拟到现实会掉多少分，把模拟变乱能不能补回差距。</div>
+          <p class="q pb-q">在模拟里练到 95 分，现实里能得几分？每轮随机抽一组现实麻烦，先猜再去考。</p>
+          <div class="exp-read">
+            <div class="er-item"><span>本轮真实分</span><b id="pb-read-real">还没考</b></div>
+            <div class="er-item"><span>累计平均</span><b id="pb-read-avg">还没考</b></div>
+            <div class="er-item"><span>累计 sim-to-real 差距</span><b id="pb-read-gap">还没考</b></div>
+            <div class="er-item"><span>考过</span><b id="pb-read-n">0 轮</b></div>
+          </div>
+          <div class="feedback info" id="pb-verdict">判定标准：差距 30 分以上算翻车；把模拟变乱能把麻烦减半，多采真实数据能加分但贵。</div>
+        </div>
       </div>
     </div>
   </div>
   <div class="footbar"><span>下一页：把九站收进一张图</span><span class="pg">25 <i>/ 29</i></span></div>
-  <div class="notes">模拟里练到满分的小车，一进现实就晃，因为现实有风、有滑的地面、乱的光和传感器的噪声。左边是一条双车道：上车道在模拟里练习，小车开得又稳又顺；下车道到现实里测试，小车的状态跟着现实分走。先让学生看默认的两条九十五分，两台车都平稳，再把四个开关逐个打开：风线、轮下打滑斑、乱闪的灯光、噪点罩逐个浮出，小车跟着晃起来。只开风，现实分掉到七十七；四个全开，掉到三十一，小车晃得厉害、车顶冒出警告三角，sim-to-real gap 的提示就拉响了。然后演示两个补救：把模拟变乱，就是域随机化，模拟车道的底纹变乱、模拟小车也跟着晃，现实分回到六十三，代价是模拟变难、训练变慢；再多采真实数据，现实车道上铺出青色数据点，能回到八十一，代价是真实数据贵、不能重来。右边两张卡提醒学生：机器人和自动驾驶都在补这个差距。底部的挑战标签来自教程 5.0 节：摩擦、延迟、风、磨损，数据不免费。这里的分数是示意数值，重在体验差距，不是实验读数。</div>
+  <div class="notes">这一页是随机回合考试。每轮从风很大、地面打滑、灯光乱、噪声大里随机抽 1 到 4 样，风扣 18 分、滑扣 20 分、乱光扣 12 分、噪声扣 14 分；模拟分固定 95，真实分就是模拟分减去麻烦分。先让学生猜现实分接近 95 还是掉很多，再按「去现实考一次」。四样全开时真实分只剩 31，差距 64 分，小车晃得厉害、车顶冒出警告三角，判定翻车。补救有两个，可叠加：把模拟变乱就是域随机化，麻烦分减半，代价是模拟变难、训练变慢；多采真实数据加 18 分，代价是真实数据贵、不能重来。补救会回写当前这一轮的分，学生能看着差距当场缩小；把补救关掉再考，当前轮又会掉回去，说明差距不是白补的。读数是累计的：真实分平均和 sim-to-real 差距，多考几轮比一比。分数是示意数值，重在体验差距。补充案例：DayDreamer 在梦里的潜空间训练，再搬到真机器人身上验证；V-JEPA 2 用少量数据训练动作预测器，一显式一隐式，都在补模拟到现实的差距。自动驾驶里，模拟路况可以无限造，真实马路却有突然并线和极端天气，GAIA 和 AD-L-JEPA 都要对着现实一点点补。挑战标签来自教程 5.0 节：摩擦会变、有延迟、有风、零件会磨损、数据不免费。光把模拟造得更像，补不齐这个差距。</div>
 </section>
 
 <!-- ============================================================

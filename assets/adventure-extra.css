@@ -29,6 +29,19 @@
 
 /* 11 潜空间 */
 #s11 #room-svg polygon,#s11 #room-svg rect,#s11 #room-svg line,#s11 #room-svg path{transition:all .08s linear}
+#s11 .latent-copy .takeaway{font-size:23px;line-height:1.45;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:9px 13px}
+#s11 .latent-q{font-size:22px;font-weight:800;line-height:1.4;margin:0;color:var(--ink)}
+#s11 .latent-q b{color:var(--orange-d)}
+#s11 .latent-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#s11 .latent-ctrl .q{font-size:20px;font-weight:800;color:var(--ink)}
+#s11 .latent-ctrl .guess-in{width:78px;font-size:24px;font-weight:900;font-family:var(--font-num);text-align:center;border:2.5px solid var(--ink);border-radius:12px;padding:5px 6px;background:var(--paper);color:var(--ink)}
+#s11 .latent-readrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#s11 .latent-readrow b{font-size:24px;font-weight:900;color:var(--teal-d)}
+#s11 .latent-readrow span{font-size:18px;font-weight:800;color:var(--ink-2)}
+#s11 #latent-pad .dot{position:absolute;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);transform:translate(-50%,-50%);z-index:2}
+#s11 #latent-pad .dot.good{background:var(--green)}
+#s11 #latent-pad .dot.edge{background:var(--orange)}
+#s11 .room-box.broken{border-color:var(--orange-d);background:#fbe9dd}
 
 /* 12 像素预算 */
 #s12 #budget-svg g{transition:opacity .3s var(--ease)}
@@ -36,16 +49,6 @@
 
 /* 15 Dreamer */
 #s15 .dbar .fill{transition:width .25s var(--ease)}
-
-/* 17 JEPA 三个未来面板 */
-#s17 .jpanel{opacity:.28;transition:opacity .25s var(--ease)}
-#s17 .jpanel.on{opacity:1}
-
-/* 18 JEPA 家族按钮 */
-#s18 .fam-card{font-family:var(--font-sans);text-align:left;cursor:pointer;width:100%;transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .16s}
-#s18 .fam-card:hover{transform:translateY(-2px)}
-#s18 .fam-card.on{background:var(--yellow-s);box-shadow:5px 6px 0 var(--ink);transform:translateY(-2px)}
-#s18 .fam-card.on .fc-year{background:var(--ink);color:#fffaf0}
 
 /* 19 方向盘 */
 #s19 #steer-car{transition:transform .6s cubic-bezier(.22,1,.36,1)}
@@ -105,12 +108,15 @@
 #s6 .gap-controls .slider-row .val{font-size:21px;min-width:84px}
 
 /* 7 搜索树：放大、卡片文字垂直居中 */
-#s7 #tree-svg{max-height:none}
+#s7 #tree-svg{max-height:440px}
 #s7 .piece{justify-content:center;gap:8px}
 #s7 .piece p{font-size:21px}
 
 /* 10 猜下一个：底部两栏内容居中、字号加大 */
-#s10 .target-card{min-height:300px}
+#s10 .targets-slim{font-size:22px;line-height:1.5;font-weight:800;color:var(--ink);background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:10px 16px;box-shadow:3px 3px 0 rgba(29,43,58,.12);margin-bottom:14px}
+#s10 .gp-row.top .gp-word{color:var(--orange-d)}
+#s10 .gp-row.top .gp-track{border-color:var(--orange-d);background:var(--orange-s)}
+#s10 .guess-demo .exp-record{font-size:18px}
 #s10 .guess-demo{justify-content:center;gap:16px}
 #s10 .guess-demo .q{font-size:29px}
 #s10 .guess-fb{font-size:23px;min-height:78px}
@@ -136,16 +142,14 @@
 #s15 .dbar{grid-template-columns:190px 1fr 116px}
 #s15 .dbar .k{white-space:nowrap;font-size:21px}
 #s15 .dream-right .lead{font-size:26px}
+#s15 .dream-q{font-size:22px;font-weight:800;line-height:1.4;margin:0;color:var(--ink)}
+#s15 .dream-ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#s15 .dream-ctrl .hint{font-size:19px;font-weight:700;color:var(--ink-2)}
+#s15 .dream-read{font-size:22px;font-weight:900;color:var(--teal-d)}
 
-/* 18 JEPA 家族卡：正文内加粗保持行内；左侧演示居中 */
-#s18 .fam-card div > b{display:block}
-#s18 .fam-card span b{display:inline;font-size:inherit;line-height:inherit;margin:0;color:var(--ink);font-weight:900}
+/* 18 JEPA 塌缩侦探：演示卡居中 */
 #s18 .pipe-grid > .demo{display:flex;flex-direction:column}
-#s18 .pipe-grid > .demo > .demo-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px}
-
-/* 20 生成式环境卡：正文内加粗保持行内 */
-#s20 .g-card div > b{display:block}
-#s20 .g-card span b{display:inline;font-size:inherit;line-height:inherit;color:var(--ink);font-weight:900}
+#s18 .pipe-grid > .demo > .demo-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}
 
 /* 25 小测验：反馈与选项拉开距离 */
 #s27 .quiz-panel{gap:14px}
@@ -172,15 +176,87 @@
 #s16 .sbar .v small{font-size:16px;font-weight:800;color:#485767;margin-left:2px}
 #s16 .demo .feedback{font-size:23px}
 
+#s17 .jpanel{opacity:.4}
+
 #s20 .genie-left{justify-content:center;gap:14px}
-#s20 .g-card{padding:13px 16px}
-#s20 .g-card b{font-size:25px}
-#s20 .g-card span{font-size:21px}
-#s20 .g-callout{font-size:22px;padding:12px 16px}
 #s5 .tl-node:last-child .lbl{max-width:256px}
 #s6 .gap-controls .slider-row .val{font-size:19.5px}
 
 /* ============ 全片体检：让每个演示有结果、有判断、有数字 ============ */
+/* 2 岔路口：两种策略的尝试记录 */
+#s2 .fork-score{flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr 1.55fr;gap:8px}
+#s2 .fs-item,#s2 .fs-verdict{display:flex;align-items:center;gap:8px;background:var(--paper-3);border:2px solid var(--ink);border-radius:12px;padding:5px 11px;font-size:17px;line-height:1.25;min-height:42px}
+#s2 .fs-item span{color:var(--ink-2);font-weight:800;white-space:nowrap}
+#s2 .fs-item b{font-family:var(--font-num);font-size:18px;font-weight:900;margin-left:auto;white-space:nowrap}
+#s2 .fs-item.hit{background:var(--orange-s);border-color:var(--orange-d)}
+#s2 .fs-item.hit b{color:var(--orange-d)}
+#s2 #fs-think.hit{background:var(--green-s);border-color:#2f6845}
+#s2 #fs-think.hit b{color:#1f5533}
+#s2 .fs-verdict{font-weight:900;background:var(--teal-s);border-color:var(--teal-d);color:var(--teal-d);font-size:16.5px;line-height:1.25;white-space:nowrap}
+
+/* 10 猜词：模型打分条 */
+#s10 .guess-demo{justify-content:center;gap:12px}
+#s10 .guess-probs{display:flex;flex-direction:column;gap:4px}
+#s10 .gp-title{font-size:18px;font-weight:900;color:var(--ink-3);line-height:1.2}
+#s10 .gp-row{display:grid;grid-template-columns:54px 1fr 62px;align-items:center;gap:10px;font-size:20px;font-weight:900;line-height:1.2}
+#s10 .gp-row .gp-word{color:var(--ink-2)}
+#s10 .gp-track{height:18px;border:2px solid var(--ink);border-radius:999px;background:var(--paper-3);overflow:hidden}
+#s10 .gp-track i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .5s var(--ease)}
+#s10 .gp-row b{font-family:var(--font-num);font-size:20px;text-align:right}
+#s10 .gp-row.picked .gp-word{color:var(--orange-d)}
+#s10 .gp-note{font-size:18px;font-weight:900;color:var(--ink-2);line-height:1.25}
+#s10 .guess-probs.revealed .gp-note{color:var(--teal-d)}
+
 /* 17 JEPA：小球滚动与记分卡 */
 #s17 #jepa-ball{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 #s14 .mem-recover .nw{white-space:nowrap}
+
+/* 19 方向盘：指令通过记分 */
+#s19 .steer-score{display:flex;align-items:center;gap:12px;padding:5px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--paper-3);font-size:19px;line-height:1.25;min-height:44px}
+#s19 .ss-mode{font-weight:900;background:var(--teal-s);border:2px solid var(--teal-d);color:var(--teal-d);border-radius:999px;padding:2px 11px;white-space:nowrap;font-size:17px}
+#s19 .ss-pass{font-weight:900;white-space:nowrap}
+#s19 .ss-pass b{font-family:var(--font-num);font-size:23px;color:var(--teal-d)}
+#s19 .ss-verdict{margin-left:auto;font-weight:800;color:var(--ink-2);font-size:18px;text-align:right}
+#s19 .steer-score.good{background:var(--green-s);border-color:#2f6845}
+#s19 .steer-score.good .ss-verdict{color:#1f5533}
+#s19 .steer-score.bad{background:var(--orange-s);border-color:var(--orange-d)}
+#s19 .steer-score.bad .ss-mode{background:#fff;border-color:var(--orange-d);color:var(--orange-d)}
+#s19 .steer-score.bad .ss-pass b{color:var(--orange-d)}
+#s19 .steer-score.bad .ss-verdict{color:var(--orange-d)}
+
+/* 20 走开回头：演示卡占满右栏 */
+#s20 .genie-right .demo{flex:1}
+
+/* ============ 第二批：可复用实验卡基座类（s2/s7/s10/s11/s15/s18/s19/s20/s25） ============ */
+/* 实验目的行：黄底，黑色圆角徽章 + 一句"为了……" */
+.exp-purpose{display:flex;align-items:center;gap:8px;background:var(--yellow-s);border:2px solid var(--ink);border-radius:12px;padding:5px 12px;font-size:19px;font-weight:800;line-height:1.3;color:var(--ink)}
+.exp-purpose b{flex:none;background:var(--ink);color:#fffaf0;border-radius:999px;padding:1px 10px;font-size:17px}
+/* 读数行：网格容器，内含若干 .er-item */
+.exp-read{display:grid;gap:8px}
+.er-item{display:flex;align-items:center;gap:8px;background:var(--paper-3);border:2px solid var(--ink);border-radius:12px;padding:5px 11px;font-size:17.5px;line-height:1.25;min-height:42px}
+.er-item span{color:var(--ink-2);font-weight:800;white-space:nowrap}
+.er-item b{font-family:var(--font-num);font-size:19px;font-weight:900;margin-left:auto;white-space:nowrap;color:var(--ink)}
+.er-item.hit{background:var(--green-s);border-color:#2f6845}
+.er-item.hit b{color:#1f5533}
+.er-item.warn{background:var(--orange-s);border-color:var(--orange-d)}
+.er-item.warn b{color:var(--orange-d)}
+/* 累计记录行 */
+.exp-record{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:var(--ink-2);line-height:1.25}
+.exp-record .btn.tiny-btn{margin-left:auto;flex:none}
+
+/* ============ 第二批 s2 岔路口：概念区 step-list / takeaway（复用 s6 外观） ============ */
+#s2 .story-copy .step-list{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+#s2 .step-item{display:flex;align-items:center;gap:12px;background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:9px 14px;box-shadow:3px 3px 0 rgba(29,43,58,.13)}
+#s2 .step-item .n{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--ink);font-family:var(--font-num);font-size:21px;font-weight:900}
+#s2 .step-item b{font-size:23px;display:block;line-height:1.25}
+#s2 .step-item div>span{font-size:20px;color:var(--ink-2);line-height:1.3;display:block}
+#s2 .story-copy .takeaway{font-size:24px;line-height:1.5;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:18px;padding:10px 14px}
+
+/* ============ 第二批 s7 搜索树：概念区瘦身 + 随机实验读数 ============ */
+#s7 .pieces-slim{font-size:22px;line-height:1.55;font-weight:700;color:var(--ink);background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:12px 16px;box-shadow:3px 3px 0 rgba(29,43,58,.12)}
+#s7 .tree-controls{flex-wrap:wrap}
+#s7 .tree-controls + .feedback{margin-top:10px;font-size:21px}
+#s7 .exp-read.tree-read{margin-top:10px}
+#s7 .tree-read{grid-template-columns:repeat(3,1fr)}
+#s7 .tree-read .er-item{flex-direction:column;align-items:flex-start;gap:0;min-height:0;padding:4px 10px}
+#s7 .tree-read .er-item b{margin-left:0}

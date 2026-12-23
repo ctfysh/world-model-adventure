@@ -65,55 +65,99 @@
   (function initFork() {
     const bot = $('#fork-bot');
     if (!bot) return;
-    const plan = $('#fork-plan'), think = $('#fork-think'), splash = $('#fork-splash'),
-          cheer = $('#fork-cheer'), msg = $('#fork-msg');
+    const think = $('#fork-think'), splash = $('#fork-splash'), cheer = $('#fork-cheer'), msg = $('#fork-msg');
+    const rushRes = $('#fs-rush'), thinkRes = $('#fs-think'), verdictEl = $('#fork-verdict');
+    const puddle = $('#fork-puddle'), rock = $('#fork-rock'), condText = $('#fork-cond-text');
+    const thinkNote = $('#fork-think-note');
+    const LEFT = 'translate(-153px, -104px)';
+    const RIGHT = 'translate(228px, -146px)';
+    const CONDS = [
+      { label: '无障碍', puddle: false, rock: false },
+      { label: '水坑', puddle: true, rock: false },
+      { label: '水坑加石头', puddle: true, rock: true }
+    ];
     let timers = [];
+    let cond = CONDS[0];
+    let stat = { rushTry: 0, rushSafe: 0, thinkTry: 0, thinkSafe: 0 };
     const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
     const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+    const hasHazard = () => cond.puddle || cond.rock;
 
-    function reset() {
+    function renderCond() {
+      if (puddle) puddle.setAttribute('opacity', cond.puddle ? '1' : '0');
+      if (rock) rock.setAttribute('opacity', cond.rock ? '1' : '0');
+      if (condText) condText.textContent = '本轮近路：' + cond.label;
+    }
+
+    function renderScore() {
+      if (rushRes) {
+        $('b', rushRes).textContent = stat.rushTry ? '安全 ' + stat.rushSafe + ' / ' + stat.rushTry : '还没试';
+      }
+      if (thinkRes) {
+        $('b', thinkRes).textContent = stat.thinkTry ? '安全 ' + stat.thinkSafe + ' / ' + stat.thinkTry : '还没试';
+        thinkRes.classList.toggle('hit', stat.thinkTry > 0);
+      }
+      if (verdictEl) {
+        if (!stat.rushTry && !stat.thinkTry) {
+          verdictEl.textContent = '判定：比谁的安全到达率高';
+        } else {
+          const rr = stat.rushTry ? stat.rushSafe / stat.rushTry : 0;
+          const tr = stat.thinkTry ? stat.thinkSafe / stat.thinkTry : 0;
+          verdictEl.textContent = tr > rr ? '判定：先想一遍更稳' : (tr === rr ? '判定：打成平手，多试几轮' : '判定：这次凭感觉冲更稳（运气也在起作用）');
+        }
+      }
+    }
+
+    function resetAnim() {
       clearTimers();
       bot.classList.remove('fork-shake');
       bot.style.transform = 'translate(0px, 0px)';
-      plan.style.opacity = '0'; plan.classList.remove('fork-draw');
       think.style.opacity = '0'; splash.style.opacity = '0'; cheer.style.opacity = '0';
-      setFeedback(msg, 'info', '小悟站在路口，还没迈步。你想让它怎么选？');
+    }
+
+    function newRound() {
+      cond = CONDS[Math.floor(Math.random() * CONDS.length)];
+      renderCond();
+      resetAnim();
+      setFeedback(msg, 'info', '新路况已生成。这一轮怎么走：凭感觉冲，还是先想一遍？');
     }
 
     on($('#fork-rush'), 'click', function () {
-      clearTimers();
-      bot.classList.remove('fork-shake');
-      plan.style.opacity = '0'; plan.classList.remove('fork-draw');
-      think.style.opacity = '0'; cheer.style.opacity = '0'; splash.style.opacity = '0';
-      bot.style.transform = 'translate(-153px, -104px)';
+      resetAnim();
+      bot.style.transform = LEFT;
       setFeedback(msg, 'info', '小悟没先想一遍，直接朝近路冲了过去……');
       later(function () {
-        splash.style.opacity = '1';
-        bot.classList.add('fork-shake');
-        setFeedback(msg, 'warn', '扑通！近路藏着水坑和大石头。只凭感觉冲，小悟掉坑里了。先别急着冒险，先在脑子里试一试。');
+        if (hasHazard()) {
+          splash.style.opacity = '1';
+          bot.classList.add('fork-shake');
+          stat.rushTry++; renderScore();
+          setFeedback(msg, 'warn', '扑通！近路有' + cond.label + '，凭感觉冲就栽进去了。先想一遍再行动。');
+        } else {
+          cheer.style.opacity = '1';
+          stat.rushTry++; stat.rushSafe++; renderScore();
+          setFeedback(msg, 'good', '这轮近路碰巧没障碍。可这只是运气，凭感觉冲仍在赌。');
+        }
       }, 780);
     });
 
     on($('#fork-preview'), 'click', function () {
-      clearTimers();
-      bot.classList.remove('fork-shake');
-      splash.style.opacity = '0'; cheer.style.opacity = '0';
-      bot.style.transform = 'translate(0px, 0px)';
-      plan.style.opacity = '1'; plan.classList.add('fork-draw');
+      resetAnim();
       think.style.opacity = '1';
-      setFeedback(msg, 'info', '小悟闭上眼：左边有水坑，右边绕一点但安全……先在脑袋里走一遍。');
+      if (thinkNote) thinkNote.textContent = hasHazard() ? cond.label + '！绕远路' : '无障碍！走近路';
+      setFeedback(msg, 'info', '小悟闭上眼：在思考泡泡里画出本轮路况，再选安全的一侧。');
       later(function () {
-        bot.style.transform = 'translate(228px, -146px)';
+        bot.style.transform = hasHazard() ? RIGHT : LEFT;
       }, 900);
       later(function () {
         think.style.opacity = '0';
         cheer.style.opacity = '1';
-        setFeedback(msg, 'good', '安全到达！先想一想、再行动：小悟没花一滴真实的“眼泪”，就避开了水坑，还找到了更稳的路。');
+        stat.thinkTry++; stat.thinkSafe++; renderScore();
+        setFeedback(msg, 'good', '安全到达！先想一遍再行动：只在脑子里绕了绕，没花一滴真实的“眼泪”。');
       }, 1750);
     });
 
-    on($('#fork-reset'), 'click', reset);
-    reset();
+    on($('#fork-new'), 'click', newRound);
+    newRound();
   })();
 
   /* ============================================================
@@ -520,16 +564,27 @@
   (function initTree() {
     const svg = $('#tree-svg');
     if (!svg) return;
-    let depth = 2;
-    const btn = $('#tree-btn'), msg = $('#tree-msg');
+    let depth = 1;
+    const msg = $('#tree-msg');
+    const readEls = { 1: $('#tree-r1'), 2: $('#tree-r2'), 3: $('#tree-r3') };
+    const depthBtns = Array.prototype.slice.call(document.querySelectorAll('[data-tree-depth]'));
+    let rewards = [], fakeIdx = 0, fakeVal = 0;
+    const rec = { 1: { n: 0, sum: 0 }, 2: { n: 0, sum: 0 }, 3: { n: 0, sum: 0 } };
+
+    function newRound() {
+      rewards = [];
+      for (let i = 0; i < 8; i++) rewards.push(3 + Math.floor(Math.random() * 7));
+      fakeIdx = Math.floor(Math.random() * 8);
+      fakeVal = 90 + Math.floor(Math.random() * 8);
+      render();
+    }
 
     const ROOT = { x: 380, y: 468, w: 112, h: 48, label: '现在' };
     const L1 = [{ x: 212.5, y: 356, label: '向左' }, { x: 587.5, y: 356, label: '向右' }];
     const L2 = [{ x: 117.5, y: 240, label: '直行' }, { x: 307.5, y: 240, label: '转弯' }, { x: 497.5, y: 240, label: '直行' }, { x: 677.5, y: 240, label: '转弯' }];
     const LEAF_X = [70, 165, 260, 355, 450, 545, 640, 715];
     const LEAF_Y = 108;
-    const LEAF_LABELS = ['72', '68', '65', '74', '70', '66', '76', '99分'];
-    const FAKE = 7;
+    function leafLabel(i) { return i === fakeIdx ? fakeVal + '分' : String(rewards[i]); }
 
     function line(x1, y1, x2, y2, fake) {
       return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' +
@@ -576,7 +631,7 @@
         L2.forEach(function (p, j) {
           [0, 1].forEach(function (k) {
             const idx = j * 2 + k;
-            s += line(p.x, p.y - 20, LEAF_X[idx], LEAF_Y + 19, idx === FAKE);
+            s += line(p.x, p.y - 20, LEAF_X[idx], LEAF_Y + 19, idx === fakeIdx);
           });
         });
       }
@@ -588,10 +643,10 @@
       }
       if (depth >= 3) {
         LEAF_X.forEach(function (x, i) {
-          const fake = i === FAKE;
-          s += node(x, LEAF_Y, fake ? 78 : 62, 38, LEAF_LABELS[i], fake ? 'fake' : '');
+          const fake = i === fakeIdx;
+          s += node(x, LEAF_Y, fake ? 86 : 56, 38, leafLabel(i), fake ? 'fake' : '');
         });
-        s += '<text x="742" y="30" text-anchor="end" font-size="19" font-weight="900" fill="#b23e13">模型瞎编的“99 分”捷径</text>';
+        s += '<text x="742" y="30" text-anchor="end" font-size="19" font-weight="900" fill="#b23e13">模型瞎编的“' + fakeVal + ' 分”捷径（真实 0 分）</text>';
       }
 
       // 图例
@@ -603,25 +658,57 @@
       svg.innerHTML = s;
     }
 
-    function apply() {
-      render();
-      if (depth === 1) {
-        btn.textContent = '搜索更深 +1 步';
-        setFeedback(msg, 'info', '往前看 1 步：只看到眼前两条路，还看不出哪条更好。');
-      } else if (depth === 2) {
-        btn.textContent = '搜索更深 +1 步';
-        setFeedback(msg, 'info', '往前看 2 步：展开成 4 条可能，选择变多了，但还得多看一步。');
-      } else {
-        btn.textContent = '从 1 步重新搜索';
-        setFeedback(msg, 'warn', '往前看 3 步：8 条分支里，模型最爱那条「99 分」的捷径。可那是模型自己瞎编的，现实里根本走不通！搜索越深，越要小心模型钻自己的漏洞。');
-      }
+    function subtreeAvg(a, b) {
+      let s = 0;
+      for (let i = a; i < b; i++) s += rewards[i];
+      return s / (b - a);
     }
 
-    on(btn, 'click', function () {
-      depth = depth >= 3 ? 1 : depth + 1;
-      apply();
+    function renderRead() {
+      [1, 2, 3].forEach(function (d) {
+        const el = readEls[d];
+        if (!el) return;
+        el.textContent = rec[d].n ? (rec[d].sum / rec[d].n).toFixed(1) + ' 分 · ' + rec[d].n + ' 轮' : '? 分';
+      });
+    }
+
+    function play(d) {
+      depth = d;
+      render();
+      let real, desc;
+      if (d === 1) {
+        const a0 = subtreeAvg(0, 4), a1 = subtreeAvg(4, 8);
+        const left = a0 >= a1;
+        real = left ? a0 : a1;
+        desc = '看 1 步：模型挑了' + (left ? '左' : '右') + '边，真实平均 ' + real.toFixed(1) + ' 分。';
+      } else if (d === 2) {
+        let best = -1, bi = 0;
+        for (let j = 0; j < 4; j++) {
+          const a = subtreeAvg(j * 2, j * 2 + 2);
+          if (a > best) { best = a; bi = j; }
+        }
+        real = best;
+        desc = '看 2 步：模型挑中第 ' + (bi + 1) + ' 条分支，真实平均 ' + real.toFixed(1) + ' 分。';
+      } else {
+        real = 0;
+        desc = '看 3 步：模型扑向自己编的“' + fakeVal + ' 分”捷径，真实却是 0 分。搜索越深，越容易找到模型出错的地方。';
+      }
+      rec[d].n++; rec[d].sum += real;
+      renderRead();
+      setFeedback(msg, d === 3 ? 'warn' : 'good', desc);
+    }
+
+    depthBtns.forEach(function (b) {
+      on(b, 'click', function () {
+        play(parseInt(b.getAttribute('data-tree-depth'), 10));
+      });
     });
-    apply();
+    on($('#tree-new'), 'click', function () {
+      newRound();
+      setFeedback(msg, 'info', '新一轮奖励已生成。再选一个深度试试。');
+    });
+    newRound();
+    renderRead();
   })();
 
   /* ============================================================
@@ -693,9 +780,9 @@
         setText('#t1-val', n + ' 步');
         const m = $('#t1-msg');
         if (n <= 1) setFeedback(m, 'good', '第 1 步：两条线几乎重合，单步误差很小。');
-        else if (n <= 8) setFeedback(m, 'info', '第 ' + n + ' 步：开始出现小偏差，下一步吃的正是这个错答案。');
-        else if (n <= 20) setFeedback(m, 'warn', '第 ' + n + ' 步：偏差越滚越大，橙线明显偏离蓝线。');
-        else setFeedback(m, 'warn', '第 ' + n + ' 步：已经偏出很远！每一步的小错，都被下一步当成了真输入。');
+        else if (n <= 8) setFeedback(m, 'info', '第 ' + n + ' 步：开始出现小偏差。');
+        else if (n <= 20) setFeedback(m, 'warn', '第 ' + n + ' 步：偏差越滚越大。');
+        else setFeedback(m, 'warn', '第 ' + n + ' 步：已经偏出很远！小错都被下一步当成真输入。');
       }
       on(stepEl, 'input', drawT1);
       drawT1();
@@ -775,8 +862,8 @@
       };
       const MSG = {
         base: ['', '点「在梦里练一练」，看看它在梦里会学出什么招。'],
-        cheat: ['warn', '它学会了躲角落：梦里 20 回合一个火球都不生成，拿满 20 分。回到真实游戏，火球照样喷了 20 个，只躲过 2 个。梦里满分，现实垫底，这就是火球漏洞。'],
-        hard: ['good', '把梦调难以后：梦里也有 9 个火球会飞到角落，躲角落只拿 11 分。它只好认真练躲火球，真实游戏从 2 分升到 17 分。']
+        cheat: ['warn', '它学会了躲角落：梦里拿满 20 分。回到真实游戏，火球照样喷了 20 个，只躲过 2 个。'],
+        hard: ['good', '把梦调难以后：躲角落只拿 11 分，它只好认真练，真实游戏从 2 分升到 17 分。']
       };
       function drawT2(state) {
         const st = VIEW[state];
@@ -852,9 +939,9 @@
         s += '<text x="220" y="231" text-anchor="middle" font-size="13" font-weight="700" fill="#8a7f6c">温度低：只抽最可能的答案 · 温度高：连离谱的答案也抽</text>';
         svg.innerHTML = s;
         setText('#t3-val', v + '°');
-        if (v < 35) setFeedback(msg, 'warn', '温度太低：4 次抽签全抽到同一个未来，梦里都没有火球。漏洞每次都灵，智能体根本不用练真本事。');
-        else if (v <= 65) setFeedback(msg, 'good', '温度合适：4 次里漏洞得逞 ' + nP + ' 次、火球照来 ' + nF + ' 次。漏洞时灵时不灵，智能体只好认真练躲火球。');
-        else setFeedback(msg, 'warn', '温度太高：4 次里 ' + nW + ' 次梦不成世界。梦连规则都乱套了，什么任务也学不到。');
+        if (v < 35) setFeedback(msg, 'warn', '温度太低：4 次全抽到同一个未来，漏洞每次都灵。');
+        else if (v <= 65) setFeedback(msg, 'good', '温度合适：漏洞得逞 ' + nP + ' 次、火球照来 ' + nF + ' 次，时灵时不灵，只好认真练。');
+        else setFeedback(msg, 'warn', '温度太高：梦连规则都乱套了，什么任务也学不到。');
       }
       on(slider, 'input', drawT3);
       drawT3();
@@ -1032,17 +1119,96 @@
   (function initGuess() {
     const fb = $('#guess-fb');
     if (!fb) return;
-    const TEXT = {
-      apple: ['good', '答对了！「饿了 → 打开冰箱 → 拿出苹果」经常一起出现，所以模型把“苹果”排得很高。猜下一个词，逼它学会常见搭配和常识。'],
-      rock: ['warn', '“石头”也能放进冰箱，可“饿了、冰箱、石头”几乎不一起出现，语言模型会把它排得很低。'],
-      moon: ['warn', '“月亮”和「饿了、冰箱」搭不上边，模型几乎不会猜它。词与词之间的常见关系，就是它偷偷学到的常识。']
-    };
-    $$('[data-guess]').forEach(function (b) {
+    const POOL = [
+      { text: '小明饿了，打开冰箱，拿出……', words: ['苹果', '石头', '月亮'] },
+      { text: '远远看去，草地是……色', words: ['绿', '蓝', '紫'] },
+      { text: '抬头望，天空是……色', words: ['蓝', '红', '黑'] },
+      { text: '小红渴了，拿起杯子，倒进……', words: ['水', '石头', '云朵'] }
+    ];
+    const qtext = $('#guess-qtext'), probs = $('#guess-probs'), rank = $('#guess-rank'), record = $('#guess-record');
+    const gpRows = $$('.gp-row', probs);
+    const optBtns = $$('[data-guess]');
+    let cur = null;
+    const rec = { hit: 0, n: 0 };
+
+    function renderRec() {
+      if (!record) return;
+      record.textContent = '累计：首选＝常识 ' + rec.hit + ' / ' + rec.n + ' 轮' +
+        (rec.n ? (rec.hit / rec.n >= 0.6 ? '：首选大多是常识，它偷偷学会了搭配和语法。' : '：再多试几轮看看。') : '。');
+    }
+
+    function newRound() {
+      const s = POOL[Math.floor(Math.random() * POOL.length)];
+      const order = [0, 1, 2];
+      for (let i = 2; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = order[i]; order[i] = order[j]; order[j] = t;
+      }
+      const p0 = 86 + Math.floor(Math.random() * 9);
+      const rest = 100 - p0;
+      const a = 2 + Math.floor(Math.random() * Math.max(1, rest - 6));
+      const b = rest - a;
+      const base = [p0, a, b];
+      const words = order.map(function (i) { return s.words[i]; });
+      let pr = order.map(function (i) { return base[i]; });
+      const commonD = order.indexOf(0);
+      let top = pr.indexOf(Math.max.apply(null, pr));
+      const err = Math.random() < 0.18;
+      if (err) {
+        const others = [0, 1, 2].filter(function (i) { return i !== commonD; });
+        const wrong = others[Math.floor(Math.random() * 2)];
+        const t = pr[commonD]; pr[commonD] = pr[wrong]; pr[wrong] = t;
+        top = wrong;
+      }
+      cur = { s: s, words: words, pr: pr, top: top, commonD: commonD, revealed: false, counted: false };
+      if (qtext) qtext.textContent = s.text;
+      gpRows.forEach(function (row, i) {
+        row.querySelector('.gp-word').textContent = words[i];
+        row.querySelector('.gp-track i').style.width = '0';
+        row.querySelector('b').textContent = '?';
+        row.classList.remove('top', 'picked');
+      });
+      if (probs) probs.classList.remove('revealed');
+      if (rank) rank.textContent = '先选一个词，再揭晓模型给每个词打了几分、首选是谁。';
+      setFeedback(fb, 'info', '新句子已抽好，词序也打乱了。凭语感选一个词。');
+    }
+
+    function reveal(pick) {
+      if (!cur || cur.revealed) {
+        if (cur) gpRows.forEach(function (row, i) { row.classList.toggle('picked', i === pick); });
+        return;
+      }
+      cur.revealed = true;
+      probs.classList.add('revealed');
+      gpRows.forEach(function (row, i) {
+        row.querySelector('.gp-track i').style.width = cur.pr[i] + '%';
+        row.querySelector('b').textContent = cur.pr[i] + '%';
+        row.classList.toggle('top', i === cur.top);
+      });
+      if (rank) rank.textContent = '揭晓：首选「' + cur.words[cur.top] + '」' + cur.pr[cur.top] + '%，常识词是「' + cur.words[cur.commonD] + '」。';
+      if (!cur.counted) {
+        cur.counted = true;
+        rec.n++; if (cur.top === cur.commonD) rec.hit++;
+        renderRec();
+      }
+      gpRows.forEach(function (row, i) { row.classList.toggle('picked', i === pick); });
+      const sorted = cur.pr.map(function (v, i) { return [v, i]; }).sort(function (x, y) { return y[0] - x[0]; });
+      const pickRank = sorted.findIndex(function (p) { return p[1] === pick; }) + 1;
+      if (cur.top === cur.commonD) {
+        setFeedback(fb, 'good', '模型首选「' + cur.words[cur.top] + '」：「' + cur.s.text.replace('……', '') + '」经常一起出现，它偷偷学会了搭配和常识。你选的排第 ' + pickRank + '。');
+      } else {
+        setFeedback(fb, 'warn', '这轮模型失误：把「' + cur.words[cur.top] + '」排第 1，常识词「' + cur.words[cur.commonD] + '」只排第 ' + (sorted.findIndex(function (p) { return p[1] === cur.commonD; }) + 1) + '。模型也会挑省事的捷径。');
+      }
+    }
+
+    optBtns.forEach(function (b) {
       on(b, 'click', function () {
-        const d = TEXT[b.getAttribute('data-guess')];
-        if (d) setFeedback(fb, d[0], d[1]);
+        reveal(parseInt(b.getAttribute('data-guess'), 10));
       });
     });
+    on($('#guess-new'), 'click', newRound);
+    newRound();
+    renderRec();
   })();
 
   /* ============================================================
@@ -1056,9 +1222,31 @@
     const floor = $('#room-floor'), ceil = $('#room-ceil'), left = $('#room-left'), right = $('#room-right');
     const persp = $$('#room-persp line');
     const depthLabel = $('#room-depth-label');
+    const roomBox = $('#room-box');
+    const fb = $('#latent-fb'), readEl = $('#latent-read'), recEl = $('#latent-record'), guessIn = $('#latent-guess');
     const W = 760, H = 440;
+    const Z1_LO = 0.22, Z1_HI = 0.78, Z2_LO = 0.18, Z2_HI = 0.82;
     let z1 = 0.45, z2 = 0.62;
-    let dragging = false, walkTimer = null;
+    let dragging = false, drawTimer = null;
+    const rec = { good: 0, n: 0, rounds: 0 };
+
+    function isGood(a, b) { return a >= Z1_LO && a <= Z1_HI && b >= Z2_LO && b <= Z2_HI; }
+
+    function applyBroken() {
+      const good = isGood(z1, z2);
+      if (!roomBox) return;
+      roomBox.classList.toggle('broken', !good);
+      if (good) {
+        wall.removeAttribute('transform');
+        door.style.opacity = '1'; star.style.opacity = '1'; route.style.display = '';
+      } else {
+        const tilt = clamp((z2 - 0.5) * 26, -10, 10);
+        const cx = parseFloat(wall.getAttribute('x')) + parseFloat(wall.getAttribute('width')) / 2;
+        const cy = parseFloat(wall.getAttribute('y')) + parseFloat(wall.getAttribute('height')) / 2;
+        wall.setAttribute('transform', 'rotate(' + tilt.toFixed(1) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')');
+        door.style.opacity = '0'; star.style.opacity = '0'; route.style.display = 'none';
+      }
+    }
 
     function updateRoom() {
       const k = 0.16 + z1 * 0.5;
@@ -1099,19 +1287,78 @@
       knob.style.top = ((1 - z1) * 100).toFixed(1) + '%';
     }
 
-    function stopWalk() {
-      if (walkTimer) { clearInterval(walkTimer); walkTimer = null; }
+    function stopDraw() {
+      if (drawTimer) { clearInterval(drawTimer); drawTimer = null; }
+    }
+    function clearDots() {
+      pad.querySelectorAll('.dot').forEach(function (el) { el.remove(); });
+    }
+    function addDot(a, b) {
+      const d = document.createElement('span');
+      d.className = 'dot ' + (isGood(a, b) ? 'good' : 'edge');
+      d.style.left = (b * 100).toFixed(1) + '%';
+      d.style.top = ((1 - a) * 100).toFixed(1) + '%';
+      pad.appendChild(d);
+    }
+    function renderRec() {
+      if (recEl) recEl.textContent = '累计：合理 ' + rec.good + ' / ' + rec.n + ' 个 · ' + rec.rounds + ' 轮';
+    }
+    function finish(good, guess) {
+      rec.good += good; rec.n += 10; rec.rounds++;
+      renderRec();
+      if (readEl) readEl.textContent = '已解码：合理 ' + good + ' / 10 个';
+      let kind, msg;
+      if (good >= 7) {
+        kind = 'good';
+        msg = '多数点都能解出合理房间：潜空间平滑连续，预测和规划可以放心用。';
+      } else if (good >= 4) {
+        kind = 'info';
+        msg = '合理 ' + good + ' / 10：区内的点解出真房间，边缘的点解出破房间，墙歪门没，窄门有极限。';
+      } else {
+        kind = 'warn';
+        msg = '合理的太少：边缘的数字不连续，解码器就乱了。潜空间要保住数字连续。';
+      }
+      if (guess !== null) msg += ' 你猜了 ' + guess + ' 个。';
+      setFeedback(fb, kind, msg);
+    }
+    function drawTen() {
+      stopDraw(); clearDots();
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        pts.push([0.05 + Math.random() * 0.9, 0.05 + Math.random() * 0.9]);
+      }
+      let guess = null;
+      if (guessIn) {
+        const gv = parseInt(guessIn.value, 10);
+        if (!isNaN(gv)) guess = clamp(gv, 0, 10);
+      }
+      let idx = 0, good = 0;
+      if (readEl) readEl.textContent = '解码中：第 0 / 10 个';
+      setFeedback(fb, 'info', '解码器开始一个一个画，绿点是合理区，橙点是边缘。');
+      drawTimer = setInterval(function () {
+        const p = pts[idx];
+        z1 = p[0]; z2 = p[1];
+        const g = isGood(z1, z2);
+        if (g) good++;
+        updateRoom(); applyBroken(); addDot(z1, z2);
+        idx++;
+        if (readEl) readEl.textContent = '解码中：第 ' + idx + ' / 10 个';
+        if (idx >= 10) {
+          stopDraw();
+          finish(good, guess);
+        }
+      }, 220);
     }
     function setFromPointer(e) {
       const r = pad.getBoundingClientRect();
       const x = clamp((e.clientX - r.left) / r.width, 0, 1);
       const y = clamp((e.clientY - r.top) / r.height, 0, 1);
       z1 = 1 - y; z2 = x;
-      updateRoom();
+      updateRoom(); applyBroken();
     }
 
     on(pad, 'pointerdown', function (e) {
-      stopWalk(); dragging = true;
+      stopDraw(); dragging = true;
       try { pad.setPointerCapture(e.pointerId); } catch (err) {}
       setFromPointer(e); e.preventDefault();
     });
@@ -1119,23 +1366,9 @@
     on(pad, 'pointerup', function () { dragging = false; });
     on(pad, 'pointercancel', function () { dragging = false; });
 
-    on($('#latent-walk'), 'click', function () {
-      stopWalk();
-      let target = [0.2 + Math.random() * 0.6, 0.15 + Math.random() * 0.7];
-      let tick = 0;
-      walkTimer = setInterval(function () {
-        tick++;
-        z1 += (target[0] - z1) * 0.16;
-        z2 += (target[1] - z2) * 0.16;
-        updateRoom();
-        if (tick >= 26) {
-          stopWalk();
-          z1 = target[0]; z2 = target[1]; updateRoom();
-        }
-      }, 70);
-    });
+    on($('#latent-draw'), 'click', drawTen);
 
-    updateRoom();
+    updateRoom(); applyBroken(); renderRec();
   })();
 
   /* ============================================================
@@ -1448,9 +1681,16 @@
   (function initDream() {
     const range = $('#dream-ratio');
     if (!range) return;
+    const msg = $('#dream-msg'), readEl = $('#dream-read'), recEl = $('#dream-record');
+    const rec = { runs: 0, best: 0, vsum: 0, vn: 0 };
+    function daysOf(r) { return 30 - 0.5738 * r + 0.002929 * r * r; }
+    function masteryOf(days, v, r) {
+      const eff = days + r * 0.6 * v / 100;
+      return clamp(Math.round(100 * (0.25 + 0.75 * v / 100) * (1 - Math.exp(-eff / 10))), 0, 100);
+    }
     function draw() {
       const r = +range.value;
-      const days = 30 - 0.5738 * r + 0.002929 * r * r;
+      const days = daysOf(r);
       const value = 100 - 0.55 * r;
       setText('#dream-ratio-val', r + '%');
       setText('#dream-days-val', n1(days) + ' 天');
@@ -1458,40 +1698,43 @@
       const df = $('#dream-days-fill'), vf = $('#dream-value-fill');
       if (df) df.style.width = clamp(days / 30 * 100, 2, 100).toFixed(1) + '%';
       if (vf) vf.style.width = clamp(value, 2, 100).toFixed(1) + '%';
-      const m = $('#dream-msg');
-      if (r <= 30) setFeedback(m, '', '只把一小部分练习搬进梦里：真实时间省得不多，但想象经验很值钱。');
-      else if (r <= 70) setFeedback(m, '', '省下了不少真实时间，梦里的经验也还比较值钱。');
-      else setFeedback(m, 'warn', '搬进梦里的比例太高：真实练习只剩约 ' + n1(days) + ' 天，想象经验的含金量却打折到约 ' + Math.round(value) + '%，离真实越远，越不能全信。');
     }
+    function run() {
+      const r = +range.value;
+      const days = daysOf(r);
+      const base = 100 - 0.55 * r;
+      const spread = 6 + 0.3 * r;
+      let vsum = 0, vmin = 100, vmax = 0, msum = 0, mbest = 0;
+      for (let i = 0; i < 10; i++) {
+        const u = Math.random();
+        const v = clamp(Math.round(base + (u - 0.5) * 2 * spread), 5, 100);
+        vsum += v; vmin = Math.min(vmin, v); vmax = Math.max(vmax, v);
+        const m = masteryOf(days, v, r);
+        msum += m; mbest = Math.max(mbest, m);
+      }
+      const vavg = Math.round(vsum / 10), mavg = Math.round(msum / 10);
+      rec.runs++; rec.vsum += vsum; rec.vn += 10; rec.best = Math.max(rec.best, mbest);
+      if (readEl) readEl.textContent = '10 轮：真实度 ' + vmin + '% 到 ' + vmax + '% · 平均真实度 ' + vavg + '% · 平均学会 ' + mavg + '%';
+      let kind = '', m;
+      if (r <= 30) {
+        kind = 'good';
+        m = '比例小：平均学会 ' + mavg + '%，很稳，可真实练习还要 ' + n1(days) + ' 天，稳但费时。';
+      } else if (r <= 70) {
+        m = '比例适中：真实时间只剩 ' + n1(days) + ' 天，学会程度还有 ' + mavg + '%，省时不掉价。';
+      } else {
+        kind = 'warn';
+        m = '比例大：真实时间只剩 ' + n1(days) + ' 天，可梦里打折多、波动大，学会程度掉到 ' + mavg + '%，可能学歪。';
+      }
+      if (vmin < 35) m += ' 有一轮真实度低到 ' + vmin + '%，想象经验不能全信。';
+      setFeedback(msg, kind, m);
+      if (recEl) recEl.textContent = '累计：练过 ' + rec.runs + ' 轮 · 平均真实度 ' + Math.round(rec.vsum / rec.vn) + '% · 最好学会 ' + rec.best + '%';
+    }
+    on($('#dream-run'), 'click', run);
     on(range, 'input', draw);
     draw();
   })();
 
-  /* 15 · 底部时间线：点年份看人话解释 */
-  (function initHistory() {
-    const detail = $('#hs-detail');
-    if (!detail) return;
-    const HS = {
-      '1990': ['1990 · Dyna（Richard Sutton）', 'Richard Sutton 想出这个循环：先在真实世界试几下，学一个简单的模型，再在模型里反复练很多遍，然后回真实世界再试。当时只能在很小的格子迷宫里用，这个主意整整早了快 30 年。'],
-      '2019': ['2019 · Dreamer（Danijar Hafner）', 'Danijar Hafner 把同一个循环换成深度网络。“长程想象”就是一连想象十几步未来；“策略”就是每一步该怎么做的办法。它在想象里试不同做法、挑出更好的策略，练习全程不用碰真实环境。'],
-      '2020': ['2020 · DreamerV2', '“离散状态”是把画面状态从连续数字换成做选择题：每个变量从几类里挑一类，像用有限的小积木描述画面。换成这种记法以后，它在 Atari（雅达利）老游戏上开始赢过直接在真实游戏里练的智能体。'],
-      '2025': ['2025 · DreamerV3（Nature）', '同一套设置不用逐任务调参，就跑了 150 多个不同任务，论文登上了《Nature》。最出名的一项：在 Minecraft 里没有人类示范、没有人类数据，它自己从零学会了挖钻石，中间要连着做对十几步。']
-    };
-    function showHS(year) {
-      const item = HS[year];
-      if (!item) return;
-      $$('.hs-tab').forEach(function (b) {
-        const on = b.getAttribute('data-hs') === year;
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      detail.innerHTML = '<div class="hs-dtext"><b>' + item[0] + '</b>' + item[1] + '</div>';
-    }
-    $$('.hs-tab').forEach(function (b) {
-      on(b, 'click', function () { showHS(b.getAttribute('data-hs')); });
-    });
-    showHS('2019');
-  })();
+
 
   /* ============================================================
      16 · 梦境不确定性旋钮
@@ -1621,123 +1864,66 @@
   })();
 
   /* ============================================================
-     18 · JEPA 家族流水线
+     18 · JEPA 塌缩侦探实验（s18）
      ============================================================ */
-  (function initPipe() {
-    const svg = $('#pipe-svg');
-    if (!svg) return;
-    const FAMILIES = {
-      ijepa: {
-        name: 'I-JEPA（2023）', tag: '看图：猜被遮住的那块', accent: '#1f7c91', light: '#d9eef1',
-        steps: [
-          { lines: ['图片', '切成小块'], sub: ['像拼图一样分块'], d: 'I-JEPA 先把一张图切成许多小块（patch），每一块都是一小片画面。' },
-          { lines: ['遮住', '一部分'], sub: ['只留下可见块'], d: '随机遮住一部分小块：被遮住的小块，就是模型要猜的目标。' },
-          { lines: ['看得见块', '编码成嵌入'], sub: ['变成嵌入向量'], d: '编码器把看得见的小块压成嵌入向量：一段紧凑的描述，不是像素。' },
-          { lines: ['预测', '被遮块嵌入'], sub: ['不画回像素'], d: '预测器根据可见块的嵌入，猜出被遮住小块的嵌入；全程不需要解码器，也不把像素画回来。' },
-          { lines: ['和真嵌入', '比一比'], sub: ['只算遮罩区损失'], d: '把猜出来的嵌入和编码器给出的真嵌入比对，只算被遮住区域的损失。没有解码器，也不重建像素。' }
-        ]
-      },
-      vjepa: {
-        name: 'V-JEPA 2（2025）', tag: '看视频，再学机器人动作', accent: '#d95422', light: '#fbe1d2',
-        steps: [
-          { lines: ['100 万+ 小时', '视频'], sub: ['先看大量视频'], d: 'V-JEPA 2 先在超过 100 万小时的视频上做自监督预训练，学“下一段该是什么描述”。' },
-          { lines: ['冻结', '视频编码器'], sub: ['视频 → 嵌入'], d: '预训练好的视频编码器被冻结：它已经知道视频里的东西该怎么用嵌入表示。' },
-          { lines: ['动作条件', '预测器'], sub: ['V-JEPA 2-AC'], d: '再做 V-JEPA 2-AC：只用少量机器人数据，训练一个“动作条件预测器”，输入当前嵌入和动作，输出下一段嵌入。' },
-          { lines: ['给目标', '图片'], sub: ['在嵌入空间做 MPC'], d: '给一张目标图片，把它也编码成嵌入；预测器比较候选动作会把状态带到哪里，离目标多近。' },
-          { lines: ['走一步', '再规划'], sub: ['滚动时域 MPC'], d: '只执行第一个动作，然后重新观察、重新规划。这就是滚动时域模型预测控制（MPC）。数据省、能扩展，但一次能规划的步数有限。' }
-        ]
-      },
-      adljepa: {
-        name: 'AD-L-JEPA（驾驶）', tag: '在激光雷达俯视图里猜', accent: '#6c59ae', light: '#e9e3fa',
-        steps: [
-          { lines: ['BEV', '激光雷达点云'], sub: ['从上往下看'], d: 'AD-L-JEPA 处理自动驾驶里的 BEV 点云：把激光雷达看到的场景摊成俯视图。' },
-          { lines: ['分成两块'], sub: ['看得见 / 被遮住'], d: '把场景分成“看得见”和“被遮住”的区域，就像把一部分格子盖住。' },
-          { lines: ['空 token', '遮罩 token'], sub: ['分清三种格子'], d: '空格子换成可学习的“空 token”，遮罩格换成“遮罩 token”：没点、被遮、看得见，三种状态分得清清楚楚。' },
-          { lines: ['预测', '遮罩区'], sub: ['潜空间回归'], d: '只在被遮住的区域做潜空间回归：用可见区域的嵌入去预测遮罩区域的嵌入。' },
-          { lines: ['学表征', '不是规划器'], sub: ['下游再接决策'], d: '它是表征学习器，不是完整的决策系统；学到的东西要交给下游规划器去用。' }
-        ]
-      },
-      collapse: {
-        name: '代价：塌缩', tag: '预测全对，脑子空空', accent: '#8f3442', light: '#fbe0e4',
-        steps: [
-          { lines: ['编码器', '输出'], sub: ['处理每一张图'], d: 'JEPA 的目标由编码器自己产生：它既是考生，又参与出题。' },
-          { lines: ['全压成', '同一个点'], sub: ['所有输入都一样'], d: '如果编码器偷懒，把所有图片都压成同一个嵌入向量……' },
-          { lines: ['损失', '变成 0'], sub: ['预测“全对”？'], d: '预测器和目标完全一致，损失立刻变成 0。看起来成绩满分，可描述里没有任何信息。' },
-          { lines: ['探针', '一测'], sub: ['什么也读不出'], d: '拿一个小探针去读：位置、动作、物体全都没有。损失为 0 不等于学到了东西。' },
-          { lines: ['防塌缩', '三招'], sub: ['对比 · BYOL', 'VICReg'], d: '三套防塌缩办法：对比学习（把不同样本推开）、BYOL（慢半拍的目标编码器）、VICReg（惩罚方差和协方差塌缩）。' }
-        ]
-      }
-    };
-    let fam = 'ijepa', step = 0;
-    const btn = $('#pipe-step'), msg = $('#pipe-msg');
+  (function initCollapse() {
+    const btn = $('#jepa-draw');
+    if (!btn) return;
+    const tiles = $('#jepa-tiles'), readEl = $('#jepa-read'), fb = $('#jepa-fb'), recEl = $('#jepa-record');
+    const cheatSvg = $('#cloud-cheat-svg'), spreadSvg = $('#cloud-spread-svg');
+    const COLORS = ['#d95422', '#e9a13b', '#1f7c91', '#6c59ae'];
+    const rec = { runs: 0 };
 
-    function draw() {
-      const f = FAMILIES[fam];
-      const n = f.steps.length;
-      const startX = 14, gap = 16, bw = 132, by = 112, bh = 124, cy = 84;
-      let s = '<rect width="760" height="340" fill="#fffaf0"/>';
-      s += '<text x="22" y="36" font-size="24" font-weight="900" fill="#1d2b3a">' + f.name + '</text>';
-      s += '<text x="738" y="36" text-anchor="end" font-size="18" font-weight="800" fill="' + f.accent + '">' + f.tag + '</text>';
-      const xs = [];
-      for (let i = 0; i < n; i++) xs.push(startX + i * (bw + gap));
-
-      // 箭头
-      for (let i = 0; i < n - 1; i++) {
-        const x1 = xs[i] + bw + 2, x2 = xs[i + 1] - 3, y = by + bh / 2;
-        const lit = i < step;
-        s += '<line x1="' + x1 + '" y1="' + y + '" x2="' + (x2 - 6) + '" y2="' + y + '" stroke="' + (lit ? f.accent : '#1d2b3a') + '" stroke-width="5" stroke-linecap="round" opacity="' + (lit ? '1' : '.28') + '"/>';
-        s += '<path d="M' + x2 + ' ' + y + ' l-10 -7 v14 z" fill="' + (lit ? f.accent : '#1d2b3a') + '" opacity="' + (lit ? '1' : '.28') + '"/>';
-      }
-
-      f.steps.forEach(function (st, i) {
-        const active = i === step, done = i < step;
-        const cx = xs[i] + bw / 2;
-        const fill = active ? f.light : done ? '#fffdf8' : '#f2eadb';
-        const op = active ? '1' : done ? '.82' : '.48';
-        s += '<g opacity="' + op + '">';
-        if (active) {
-          s += '<rect x="' + (xs[i] - 4) + '" y="' + (by - 4) + '" width="' + (bw + 8) + '" height="' + (bh + 8) + '" rx="22" fill="none" stroke="' + f.accent + '" stroke-width="3" stroke-dasharray="7 6"/>';
+    function tileSvg(ci, si) {
+      const c = COLORS[ci];
+      let shape;
+      if (si === 0) shape = '<circle cx="20" cy="20" r="11" fill="' + c + '"/>';
+      else if (si === 1) shape = '<rect x="9" y="9" width="22" height="22" rx="4" fill="' + c + '"/>';
+      else shape = '<path d="M20 8 L31 30 L9 30 Z" fill="' + c + '"/>';
+      return '<svg viewBox="0 0 40 40" aria-hidden="true">' + shape + '</svg>';
+    }
+    function drawCloud(svg, pts) {
+      if (!svg) return;
+      svg.innerHTML = pts.map(function (p) {
+        return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6" fill="#6c59ae" stroke="#1d2b3a" stroke-width="2"/>';
+      }).join('');
+    }
+    /* 探针：离别的点太近的算“分不清” */
+    function probeHits(pts) {
+      let n = 0;
+      for (let i = 0; i < pts.length; i++) {
+        let alone = true;
+        for (let j = 0; j < pts.length; j++) {
+          if (i === j) continue;
+          const dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1];
+          if (Math.sqrt(dx * dx + dy * dy) < 14) { alone = false; break; }
         }
-        s += '<rect x="' + xs[i] + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="18" fill="' + fill + '" stroke="#1d2b3a" stroke-width="' + (active ? 5 : 3.5) + '"/>';
-        s += '<circle cx="' + cx + '" cy="' + cy + '" r="22" fill="' + (active ? f.accent : done ? '#fffaf0' : '#e7dcc6') + '" stroke="#1d2b3a" stroke-width="3.5"/>';
-        s += '<text x="' + cx + '" y="' + (cy + 7) + '" text-anchor="middle" font-size="21" font-weight="900" fill="' + (active ? '#fffaf0' : '#1d2b3a') + '">' + (i + 1) + '</text>';
-        if (st.lines.length === 2) {
-          s += '<text x="' + cx + '" y="' + (by + 42) + '" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">' + st.lines[0] + '</text>';
-          s += '<text x="' + cx + '" y="' + (by + 68) + '" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">' + st.lines[1] + '</text>';
-        } else {
-          s += '<text x="' + cx + '" y="' + (by + 52) + '" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">' + st.lines[0] + '</text>';
-        }
-        st.sub.forEach(function (line, j) {
-          s += '<text x="' + cx + '" y="' + (by + 94 + j * 19) + '" text-anchor="middle" font-size="15.5" font-weight="800" fill="#485767">' + line + '</text>';
-        });
-        s += '</g>';
+        if (alone) n++;
+      }
+      return n;
+    }
+    function run() {
+      const combos = [];
+      for (let ci = 0; ci < 4; ci++) for (let si = 0; si < 3; si++) combos.push([ci, si]);
+      const picked = [];
+      for (let i = 0; i < 6; i++) {
+        const idx = Math.floor(Math.random() * combos.length);
+        picked.push(combos.splice(idx, 1)[0]);
+      }
+      if (tiles) tiles.innerHTML = picked.map(function (p) { return '<span class="tile">' + tileSvg(p[0], p[1]) + '</span>'; }).join('');
+      const cheatPts = picked.map(function () { return [100, 75]; });
+      const spreadPts = picked.map(function (p) {
+        return [35 + p[0] * 40 + (Math.random() - 0.5) * 12, 40 + p[1] * 35 + (Math.random() - 0.5) * 12];
       });
-      s += '<text x="22" y="272" font-size="17" font-weight="900" fill="' + f.accent + '">当前第 ' + (step + 1) + ' / ' + n + ' 步</text>';
-      // 底部进度小点
-      for (let i = 0; i < n; i++) {
-        s += '<circle cx="' + (620 + i * 26) + '" cy="266" r="8" fill="' + (i === step ? f.accent : i < step ? '#1d2b3a' : '#e7dcc6') + '" stroke="#1d2b3a" stroke-width="2.5"/>';
-      }
-      s += '<text x="380" y="318" text-anchor="middle" font-size="17" font-weight="800" fill="#7e8a97">' + (fam === 'collapse' ? '嵌入损失为 0，可能懂了一切，也可能什么都没懂，必须用探针去问。' : '全程不解码回像素：只在“描述空间”里预测下一段描述。') + '</text>';
-      svg.innerHTML = s;
-
-      setFeedback(msg, 'info', f.steps[step].d);
-      btn.textContent = step < n - 1 ? '推演一步 →' : '再推演一遍 ↺';
+      drawCloud(cheatSvg, cheatPts);
+      drawCloud(spreadSvg, spreadPts);
+      const cheatHits = probeHits(cheatPts), spreadHits = probeHits(spreadPts);
+      rec.runs++;
+      if (readEl) readEl.textContent = '探针：作弊版分清 ' + cheatHits + ' / 6 张 · 防塌缩版 ' + spreadHits + ' / 6 张';
+      setFeedback(fb, 'warn', '<span>作弊版损失是 0，探针却只分清 ' + cheatHits + ' / 6 张；防塌缩版点铺开，探针分清 ' + spreadHits + ' / 6 张。损失 0 不等于学会，必须派探针去问。</span>');
+      if (recEl) recEl.textContent = '累计：抽过 ' + rec.runs + ' 轮';
     }
-
-    function selectFam(key) {
-      fam = key; step = 0;
-      $$('.fam-card').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-family') === key); });
-      draw();
-    }
-    $$('.fam-card').forEach(function (b) {
-      on(b, 'click', function () { selectFam(b.getAttribute('data-family')); });
-    });
-    on(btn, 'click', function () {
-      const n = FAMILIES[fam].steps.length;
-      step = step < n - 1 ? step + 1 : 0;
-      draw();
-    });
-    selectFam('ijepa');
+    on(btn, 'click', run);
   })();
 
   /* ============================================================
@@ -1749,19 +1935,102 @@
     const pathEl = $('#steer-path'), bubble = $('#steer-cmd-text'), fork = $('#steer-fork');
     const caption = $('#steer-caption'), msg = $('#steer-msg');
     const dumbEl = $('#steer-dumb'), btns = $$('#steer-btns [data-steer]');
+    const newBtn = $('#steer-new'), sceneChip = $('#steer-scene-chip'), sceneExtra = $('#steer-scene-extra');
+    const guessYes = $('#steer-guess-yes'), guessNo = $('#steer-guess-no'), recEl = $('#steer-record');
     const P = {
       left: { path: 'M430 392 C410 330 330 280 206 226', car: 'translate(206px, 224px) rotate(-28deg)', cmd: '指令：← 左转', name: '左转' },
       straight: { path: 'M430 392 C430 330 430 280 430 206', car: 'translate(430px, 206px)', cmd: '指令：↑ 直行', name: '直行' },
       right: { path: 'M430 392 C450 330 530 280 654 226', car: 'translate(654px, 224px) rotate(28deg)', cmd: '指令：→ 右转', name: '右转' }
     };
+    const SCENES = [
+      {
+        name: '路口', chip: '场景：路口', caption: '随机场景：路口，三条路都通',
+        extra: '<rect x="0" y="186" width="330" height="56" fill="#52606d" stroke="#1d2b3a" stroke-width="4"/><rect x="530" y="186" width="330" height="56" fill="#52606d" stroke="#1d2b3a" stroke-width="4"/><path d="M0 214 H330 M530 214 H860" stroke="#f6c744" stroke-width="5" stroke-dasharray="22 18"/><rect x="36" y="160" width="64" height="13" fill="#fffaf0" stroke="#1d2b3a" stroke-width="3"/><rect x="760" y="160" width="64" height="13" fill="#fffaf0" stroke="#1d2b3a" stroke-width="3"/>'
+      },
+      {
+        name: '停车场', chip: '场景：停车场', caption: '随机场景：停车场，小心锥桶',
+        extra: '<path d="M84 330 h190 M84 330 v72 M274 330 v72 M148 330 v72 M212 330 v72" stroke="#fffaf0" stroke-width="5" opacity=".9"/><path d="M596 330 h190 M596 330 v72 M786 330 v72 M660 330 v72 M724 330 v72" stroke="#fffaf0" stroke-width="5" opacity=".9"/><path d="M310 402 l13 -28 l13 28 z" fill="#d95422" stroke="#1d2b3a" stroke-width="3"/><path d="M530 402 l13 -28 l13 28 z" fill="#d95422" stroke="#1d2b3a" stroke-width="3"/>'
+      },
+      {
+        name: '坡道', chip: '场景：坡道', caption: '随机场景：坡道，注意爬坡',
+        extra: '<path d="M60 430 L188 316 L316 430 Z" fill="#8a9b6e" stroke="#1d2b3a" stroke-width="4"/><rect x="600" y="176" width="128" height="64" rx="12" fill="#f6c744" stroke="#1d2b3a" stroke-width="4"/><path d="M664 228 L664 194 M650 208 L664 194 L678 208" fill="none" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="622" y="232" font-size="17" font-weight="900" fill="#1d2b3a">陡坡</text>'
+      }
+    ];
     const INIT_PATH = 'M430 392 C430 320 430 270 430 220';
-    const INIT_MSG = '三个按钮都从同一个开头出发。先正常试一遍，再打开“只会直行”开关看看。';
-    let active = 'straight';
+    let active = 'straight', sceneIdx = -1, guess = null, roundDone = false;
+    const passEl = $('#steer-pass'), modeEl = $('#steer-score-mode'), verdictEl = $('#steer-verdict'), scoreBox = $('#steer-score');
+    let tested = {}, matched = {};
+    const rec = { normal: { p: 0, t: 0 }, dumb: { p: 0, t: 0 } };
+
+    function renderScore(dumbArg) {
+      const dumb = dumbArg === undefined ? !!dumbEl.checked : dumbArg;
+      const keys = Object.keys(P);
+      const tried = keys.filter(function (k) { return tested[k]; }).length;
+      const passed = keys.filter(function (k) { return matched[k]; }).length;
+      if (modeEl) modeEl.textContent = dumb ? '“只会直行”模式' : '正常模式';
+      if (passEl) passEl.textContent = String(passed);
+      if (verdictEl) {
+        if (tried === 0) verdictEl.textContent = '先抽场景，再依次按左 / 直 / 右。';
+        else if (tried < 3) verdictEl.textContent = '已试 ' + tried + ' 个指令：通过 ' + passed + ' 个。';
+      }
+      if (scoreBox) {
+        scoreBox.classList.toggle('good', tried === 3 && passed === 3);
+        scoreBox.classList.toggle('bad', tried === 3 && passed < 3);
+      }
+    }
+    function renderRecord() {
+      if (recEl) recEl.textContent = '累计：正常 ' + rec.normal.p + ' / ' + rec.normal.t + ' 个 · 只会直行 ' + rec.dumb.p + ' / ' + rec.dumb.t + ' 个';
+    }
+    function resetRound() { tested = {}; matched = {}; roundDone = false; renderScore(); }
+    function finishRound() {
+      const dumb = !!dumbEl.checked;
+      const passed = Object.keys(P).filter(function (k) { return matched[k]; }).length;
+      const bucket = dumb ? rec.dumb : rec.normal;
+      bucket.p += passed; bucket.t += 3;
+      renderRecord();
+      let v, m;
+      if (dumb) {
+        v = '“只会直行”模式：本轮 ' + passed + '/3 通过，左右被无视。';
+        m = 'warn';
+      } else if (passed === 3) {
+        v = '本轮 3/3 通过：动作真接到了轮子上。';
+        m = 'good';
+      } else {
+        v = '本轮 ' + passed + '/3 通过。';
+        m = 'warn';
+      }
+      if (verdictEl) verdictEl.textContent = v;
+      let text = v;
+      if (guess === 'yes') text += passed === 3 ? '你猜对了：三个指令真能通过。' : '你猜错了：并非三个指令都能通过。';
+      else if (guess === 'no') text += passed < 3 ? '你猜对了：确实不全通过。' : '你猜错了：其实三个指令都能通过。';
+      else text += '再抽一个场景，继续累计轮数。';
+      setFeedback(msg, m, '<span>' + text + '</span>');
+      roundDone = true;
+    }
+    function record() {
+      if (roundDone) {
+        setFeedback(msg, 'info', '<span>本轮已经测完三个指令了，再抽一个新场景接着测。</span>');
+        return;
+      }
+      tested[active] = true;
+      matched[active] = !dumbEl.checked || active === 'straight';
+      renderScore();
+      if (Object.keys(tested).length === 3) finishRound();
+    }
+    function drawScene() {
+      sceneIdx = Math.floor(Math.random() * SCENES.length);
+      const sc = SCENES[sceneIdx];
+      if (sceneExtra) sceneExtra.innerHTML = sc.extra;
+      if (sceneChip) sceneChip.textContent = sc.chip;
+      caption.textContent = sc.caption;
+      resetRound();
+      setFeedback(msg, 'info', '<span>抽到场景：' + sc.name + '。依次按左转、直行、右转，看几个真能指挥车。</span>');
+    }
 
     function setActiveBtn() {
       btns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-steer') === active); });
     }
-    function apply(initial) {
+    function apply() {
       const dumb = !!dumbEl.checked;
       const d = P[active];
       setActiveBtn();
@@ -1771,49 +2040,49 @@
         car.style.transform = straight.car;
         fork.style.opacity = '0';
         bubble.textContent = d.cmd + '（被无视）';
-        caption.textContent = '三条指令都走同一条直路：它收下了按键，却没学会控制';
+        caption.textContent = SCENES.length && sceneIdx >= 0 ? SCENES[sceneIdx].caption + '：三条指令都走同一条直路' : '三条指令都走同一条直路：它收下了按键，却没学会控制';
         if (active === 'straight') {
-          setFeedback(msg, 'warn', '“只会直行”开关打开时，按直行当然还是直行。试试按左转或右转，看看指令是不是被无视了。');
+          setFeedback(msg, 'warn', '<span>“只会直行”开关打开时，按直行当然还是直行。试试按左转或右转，看看指令是不是被无视了。</span>');
         } else {
-          setFeedback(msg, 'warn', '指令被无视：你按了「' + d.name + '」，画面却还是直行。同一个未来被展示了三次，这可不是能听指令的世界模拟器。');
+          setFeedback(msg, 'warn', '<span>指令被无视：你按了「' + d.name + '」，画面却还是直行。同一个未来被展示了三次，这可不是能听指令的世界模拟器。</span>');
         }
         return;
       }
       pathEl.setAttribute('d', d.path);
       car.style.transform = d.car;
       bubble.textContent = d.cmd;
-      if (initial) {
-        fork.style.opacity = '0';
-        caption.textContent = '按住指令，看同一开头会不会分叉';
-        setFeedback(msg, 'info', INIT_MSG);
-      } else {
-        fork.style.opacity = '1';
-        caption.textContent = '同一开头，真的分叉了：左 / 直 / 右 三条不同的未来';
-        setFeedback(msg, 'good', d.name + '成功：固定同一个开头，只改指令，未来真的分叉了。这说明动作输入真的接到了轮子上。');
-      }
+      fork.style.opacity = '1';
+      caption.textContent = sceneIdx >= 0 ? SCENES[sceneIdx].caption + '：同一开头，真的分叉了' : '同一开头，真的分叉了：左 / 直 / 右 三条不同的未来';
+      if (!roundDone) setFeedback(msg, 'good', '<span>' + d.name + '成功：固定同一个开头，只改指令，未来真的分叉了。</span>');
     }
 
     btns.forEach(function (b) {
       on(b, 'click', function () {
         active = b.getAttribute('data-steer');
-        apply(false);
+        if (sceneIdx < 0) drawScene();
+        apply();
+        record();
       });
     });
-    on(dumbEl, 'change', function () { apply(false); });
-    on($('#steer-reset'), 'click', function () {
-      active = 'straight';
-      dumbEl.checked = false;
-      pathEl.setAttribute('d', INIT_PATH);
-      car.style.transform = 'translate(430px, 360px)';
-      fork.style.opacity = '0';
-      bubble.textContent = '指令：↑ 直行';
-      caption.textContent = '按住指令，看同一开头会不会分叉';
-      setActiveBtn();
-      setFeedback(msg, 'info', INIT_MSG);
+    on(newBtn, 'click', drawScene);
+    on(dumbEl, 'change', function () {
+      resetRound();
+      apply();
+      setFeedback(msg, 'info', '<span>' + (dumbEl.checked ? '打开“只会直行”：指令会被模型忽略，本轮重新记。' : '回到正常模式：本轮重新记，看看三个方向是不是都能通过。') + '</span>');
+    });
+    on(guessYes, 'click', function () {
+      guess = 'yes';
+      setFeedback(msg, 'info', '<span>记下你的猜测：三个指令都能通过。抽场景试一把。</span>');
+    });
+    on(guessNo, 'click', function () {
+      guess = 'no';
+      setFeedback(msg, 'info', '<span>记下你的猜测：不会全都通过。抽场景试一把。</span>');
     });
     car.style.transform = 'translate(430px, 360px)';
     setActiveBtn();
-    setFeedback(msg, 'info', INIT_MSG);
+    renderScore();
+    renderRecord();
+    setFeedback(msg, 'info', '<span>先猜一猜，再抽场景、按指令，看几个真能指挥车。</span>');
   })();
 
   /* ============================================================
@@ -1823,39 +2092,172 @@
     const roomA = $('#look-room-a'), away = $('#look-away'), roomB = $('#look-room-b');
     if (!roomA) return;
     const msg = $('#look-msg'), seg = $('#look-mem-seg');
-    let memory = true, view = 'a';
+    const newBtn = $('#look-new'), chip = $('#look-room-chip'), recEl = $('#look-record');
+    const itemsA = $('#look-items-a'), itemsB = $('#look-items-b');
+    const capA = $('#look-a-caption'), capB = $('#look-b-caption');
+    const guessYes = $('#look-guess-yes'), guessNo = $('#look-guess-no');
+    const SLOTS = [250, 400, 550];
+    const ITEMS = {
+      chair: {
+        name: '红椅子',
+        svg: function (x) {
+          return '<g transform="translate(' + x + ' 168)">' +
+            '<ellipse cx="0" cy="92" rx="60" ry="9" fill="rgba(29,43,58,.16)"/>' +
+            '<rect x="-42" y="-62" width="84" height="80" rx="24" fill="#d95422" stroke="#1d2b3a" stroke-width="4.5"/>' +
+            '<rect x="-36" y="2" width="72" height="42" rx="16" fill="#e8703f" stroke="#1d2b3a" stroke-width="4"/>' +
+            '<path d="M-28 44 V82 M28 44 V82" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round"/>' +
+            '<text x="0" y="-74" text-anchor="middle" font-size="17" font-weight="900" fill="#b23e13">红椅子</text></g>';
+        }
+      },
+      ball: {
+        name: '黄球',
+        svg: function (x) {
+          return '<g transform="translate(' + x + ' 208)">' +
+            '<ellipse cx="0" cy="46" rx="30" ry="6" fill="rgba(29,43,58,.16)"/>' +
+            '<circle cx="0" cy="14" r="30" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5"/>' +
+            '<path d="M-30 14 Q0 2 30 14" fill="none" stroke="#1d2b3a" stroke-width="3.5"/>' +
+            '<text x="0" y="-26" text-anchor="middle" font-size="17" font-weight="900" fill="#8a6d13">黄球</text></g>';
+        }
+      },
+      box: {
+        name: '蓝盒子',
+        svg: function (x) {
+          return '<g transform="translate(' + x + ' 200)">' +
+            '<ellipse cx="0" cy="46" rx="34" ry="6" fill="rgba(29,43,58,.16)"/>' +
+            '<rect x="-30" y="-6" width="60" height="46" rx="6" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4.5"/>' +
+            '<path d="M-30 10 H30 M0 -6 V40" stroke="#1d2b3a" stroke-width="3.5"/>' +
+            '<text x="0" y="-18" text-anchor="middle" font-size="17" font-weight="900" fill="#145e70">蓝盒子</text></g>';
+        }
+      },
+      cushion: {
+        name: '星星靠垫',
+        svg: function (x) {
+          return '<g transform="translate(' + x + ' 206)">' +
+            '<ellipse cx="0" cy="36" rx="38" ry="6" fill="rgba(29,43,58,.16)"/>' +
+            '<rect x="-34" y="-14" width="68" height="44" rx="14" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="4.5"/>' +
+            '<use href="#star" x="-16" y="-6" width="32" height="32"/>' +
+            '<text x="0" y="-24" text-anchor="middle" font-size="17" font-weight="900" fill="#4b3b8c">星星靠垫</text></g>';
+        }
+      }
+    };
+    const KEYS = Object.keys(ITEMS);
+    function stoolSvg(x) {
+      return '<g transform="translate(' + x + ' 178)">' +
+        '<ellipse cx="0" cy="82" rx="52" ry="8" fill="rgba(29,43,58,.16)"/>' +
+        '<rect x="-42" y="-8" width="84" height="36" rx="16" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4.5"/>' +
+        '<rect x="-32" y="28" width="14" height="44" rx="7" fill="#1f7c91" stroke="#1d2b3a" stroke-width="3.5"/>' +
+        '<rect x="18" y="28" width="14" height="44" rx="7" fill="#1f7c91" stroke="#1d2b3a" stroke-width="3.5"/>' +
+        '<path d="M-36 -8 Q0 -44 36 -8" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round"/>' +
+        '<text x="0" y="-52" text-anchor="middle" font-size="17" font-weight="900" fill="#145e70">变成圆凳</text></g>';
+    }
+    function goneSvg(x) {
+      return '<g transform="translate(' + x + ' 190)">' +
+        '<rect x="-34" y="-12" width="68" height="50" rx="10" fill="none" stroke="#8b97a5" stroke-width="4" stroke-dasharray="8 8"/>' +
+        '<text x="0" y="20" text-anchor="middle" font-size="17" font-weight="900" fill="#8b97a5">不见了？</text></g>';
+    }
+
+    let memory = true;
+    let round = null;           /* [{key, x}] */
+    let roundDone = false, guessCompared = false, guess = null;
+    const rec = { on: { kept: 0, total: 0 }, off: { kept: 0, total: 0 } };
 
     function show(next) {
-      view = next;
       roomA.style.display = next === 'a' ? '' : 'none';
       away.style.display = next === 'away' ? '' : 'none';
       roomB.style.display = next === 'b' ? '' : 'none';
     }
+    function renderRecord() {
+      if (recEl) recEl.textContent = '累计：有记忆 ' + rec.on.kept + ' / ' + rec.on.total + ' 件 · 只靠画面 ' + rec.off.kept + ' / ' + rec.off.total + ' 件';
+    }
+    function newRound() {
+      const k = 2 + Math.floor(Math.random() * 2);
+      const keys = KEYS.slice();
+      for (let i = keys.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = keys[i]; keys[i] = keys[j]; keys[j] = t;
+      }
+      const slots = [0, 1, 2];
+      for (let i = slots.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = slots[i]; slots[i] = slots[j]; slots[j] = t;
+      }
+      round = [];
+      for (let i = 0; i < k; i++) round.push({ key: keys[i], x: SLOTS[slots[i]] });
+      if (itemsA) itemsA.innerHTML = round.map(function (it) { return ITEMS[it.key].svg(it.x); }).join('');
+      if (capA) capA.textContent = '记住啦：' + round.map(function (it) { return ITEMS[it.key].name; }).join('、') + '。';
+      if (chip) chip.textContent = '房间：放了 ' + k + ' 件';
+      roundDone = false; guessCompared = false;
+      setFeedback(msg, 'info', '<span>抽到 ' + k + ' 件：' + round.map(function (it) { return ITEMS[it.key].name; }).join('、') + '。按 ① 看一眼 → ② 走开 → ③ 回头。</span>');
+    }
+    function guessLine(kept, total) {
+      if (guess === 'yes') return kept === total ? '你猜对了：还在。' : '你猜错了：不在了。';
+      if (guess === 'no') return kept < total ? '你猜对了：不在了。' : '你猜错了：还在。';
+      return '';
+    }
+    on(newBtn, 'click', newRound);
     on($('#look-see'), 'click', function () {
+      if (!round) newRound();
       show('a');
-      setFeedback(msg, '', '小悟看到了：红椅子、星星靠垫、右边的落地灯。记住这些细节。');
+      setFeedback(msg, '', '<span>小悟看到了：' + round.map(function (it) { return ITEMS[it.key].name; }).join('、') + '。记住这些细节。</span>');
     });
     on($('#look-away-btn'), 'click', function () {
+      if (!round) { setFeedback(msg, '', '<span>先抽一个房间，再按 ① 看一眼。</span>'); return; }
       show('away');
-      setFeedback(msg, '', '小悟转过身去看树。红椅子现在不在画面里了，它还留在“脑子”里吗？');
+      setFeedback(msg, '', '<span>小悟转过身去看树。房间不在画面里了，物件还留在“脑子”里吗？</span>');
     });
     on($('#look-back'), 'click', function () {
+      if (!round) { setFeedback(msg, '', '<span>先抽一个房间，再按 ① 看一眼。</span>'); return; }
+      if (roundDone) { setFeedback(msg, 'info', '<span>这一轮已经测过了，再抽一个新房间接着测。</span>'); return; }
+      const total = round.length;
+      let kept;
       if (memory) {
+        kept = total;
+        if (itemsB) itemsB.innerHTML = round.map(function (it) { return ITEMS[it.key].svg(it.x); }).join('');
+        if (capB) capB.textContent = '回头：还是原来的 ' + total + ' 件，世界没散架。';
         show('a');
-        setFeedback(msg, 'good', '回头：还是那把红椅子、星星靠垫和落地灯。有持久记忆，世界没有散架。');
       } else {
+        kept = 0;
+        const changed = [];
+        const html = round.map(function (it) {
+          if (Math.random() < 0.5) { kept++; return ITEMS[it.key].svg(it.x); }
+          changed.push(ITEMS[it.key].name);
+          return it.key === 'chair' ? stoolSvg(it.x) : goneSvg(it.x);
+        }).join('');
+        if (itemsB) itemsB.innerHTML = html;
+        if (capB) capB.textContent = changed.length ? '咦？' + changed.join('、') + '变样或不见了。' : '咦？这回碰巧都还在。';
         show('b');
-        setFeedback(msg, 'warn', '回头：红椅子变成了蓝色圆凳，星星靠垫也不见了。只靠当前画面，它没记住。');
       }
+      const bucket = memory ? rec.on : rec.off;
+      bucket.kept += kept; bucket.total += total;
+      renderRecord();
+      let text;
+      if (memory) text = '回头：' + total + ' 件全在。有持久记忆，世界没有散架。';
+      else text = '回头：' + kept + ' / ' + total + ' 件还在，有的变样或消失。只靠当前画面，它没记住。';
+      if (!guessCompared && (guess === 'yes' || guess === 'no')) {
+        guessCompared = true;
+        text += guessLine(kept, total);
+      }
+      setFeedback(msg, memory ? 'good' : 'warn', '<span>' + text + '</span>');
+      roundDone = true;
     });
     seg.addEventListener('click', function (e) {
       const b = e.target.closest('button[data-lookmem]');
       if (!b) return;
       memory = b.getAttribute('data-lookmem') === 'on';
       $$('button', seg).forEach(function (x) { x.classList.toggle('on', x === b); });
-      setFeedback(msg, '', memory ? '已切换为「有持久记忆」。按 ① 看一眼 → ② 走开 → ③ 回头，看看还是不是原来那个房间。' : '已切换为「只靠当前画面」。按 ① 看一眼 → ② 走开 → ③ 回头，看看会发生什么。');
+      roundDone = false;
+      setFeedback(msg, '', memory ? '已切换为「有持久记忆」：回头时物件应该原样回来。' : '已切换为「只靠当前画面」：回头时物件可能变样或消失。');
+    });
+    on(guessYes, 'click', function () {
+      guess = 'yes';
+      setFeedback(msg, 'info', '<span>记下你的猜测：回头时物件还在。抽房间试一把。</span>');
+    });
+    on(guessNo, 'click', function () {
+      guess = 'no';
+      setFeedback(msg, 'info', '<span>记下你的猜测：回头时物件不在了。抽房间试一把。</span>');
     });
     show('a');
+    renderRecord();
   })();
 
   /* ============================================================
@@ -1937,8 +2339,8 @@
     if (!seg) return;
     const m1 = $('#mode1-svg'), m2 = $('#mode2-svg'), desc = $('#mode-desc');
     const TEXT = {
-      '1': '<b>Mode-1 反应式：</b>看到车就按习惯刹车或前进，快、稳、便宜，适合窄任务；但它不会先想“如果我等一等会怎样”，换个新环境就容易抓瞎。',
-      '2': '<b>Mode-2 世界模型式：</b>先把画面编码成状态，再在世界模型里先试“走？等？退？”几个候选动作，比较后果后选最好的执行，然后滚动规划。慢一点、贵一点，但能迁移到新情况，也能回答“如果我这样做会怎样”。'
+      '1': '<b>Mode-1 反应式：</b>快、稳、便宜，但只会熟路，换个新环境容易抓瞎。',
+      '2': '<b>Mode-2 世界模型式：</b>先编码成状态，再在世界模型里试候选动作、比较后果后选。慢一点，但能迁移，也能回答“如果我这样做会怎样”。'
     };
     function show(m) {
       $$('button', seg).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-mode') === m); });
