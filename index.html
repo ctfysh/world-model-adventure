@@ -536,73 +536,41 @@
       <div class="trap-result warn" id="t1-msg">第 6 步：预测开始偏离真实路线。</div>
     </div>
     <div class="panel trap">
-      <div class="trap-head"><span class="trap-no">2</span><h3>预测温度</h3></div>
-      <p class="trap-sub">小悟猜未来时，脑袋里有好几种可能的未来，靠抽签决定梦里演哪一种。温度就是抽签的随机程度：太低，总抽最可能的那个，梦成了固定剧本，背下剧本就能钻空子；太高，抽得太乱，梦就散架。</p>
+      <div class="trap-head"><span class="trap-no">2</span><h3>火球漏洞</h3></div>
+      <p class="trap-sub">Ha 和 Schmidhuber 2018 年的躲火球小游戏：每回合一个火球从右边飞来，左右挪动躲开，20 回合里躲过一回合得 1 分。先在梦里练，再回真实游戏考一次。</p>
       <div class="trap-stage">
-        <svg viewBox="0 0 440 240" role="img" aria-label="预测采样温度示意图">
+        <svg viewBox="0 0 440 240" role="img" aria-label="躲火球游戏：梦里躲在角落不再生成火球拿 20 分，真实游戏火球照喷只拿 2 分">
           <rect width="440" height="240" fill="#fff8ea"/>
-          <circle cx="220" cy="120" r="94" fill="#fffdf7" stroke="#1d2b3a" stroke-width="5" stroke-dasharray="2 0"/>
-          <g id="dream-scene">
-            <path d="M158 162 Q220 120 278 142" fill="none" stroke="#d95422" stroke-width="11" stroke-linecap="round"/>
-            <path d="M158 162 Q220 120 278 142" fill="none" stroke="#fffaf0" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 10"/>
-            <line x1="282" y1="148" x2="282" y2="104" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round"/>
-            <path d="M284 106 L314 116 L284 127Z" fill="#d95422" stroke="#1d2b3a" stroke-width="3.5" stroke-linejoin="round"/>
-            <use href="#star" x="198" y="64" width="34" height="34"/>
-            <circle cx="150" cy="98" r="13" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3.5"/>
-            <circle cx="304" cy="170" r="16" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>
-          </g>
-          <g id="dream-chaos" opacity="0">
-            <circle cx="150" cy="74" r="19" fill="#dd7a89" stroke="#1d2b3a" stroke-width="4"/>
-            <circle cx="310" cy="78" r="14" fill="#6c59ae" stroke="#1d2b3a" stroke-width="4"/>
-            <path d="M132 182 l24 -22 18 28 22 -34 26 32 24 -18" fill="none" stroke="#1f7c91" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M160 58 l20 22 M180 58 l-20 22" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/>
-          </g>
-          <g id="dream-same" opacity="0">
-            <rect x="150" y="90" width="140" height="70" rx="14" fill="none" stroke="#1d2b3a" stroke-width="3.5" stroke-dasharray="7 6"/>
-            <text x="220" y="207" text-anchor="middle" font-size="18" font-weight="900" fill="#485767">只有一条路，太死板</text>
-          </g>
-        </svg>
-      </div>
-      <div class="trap-ctrl">
-        <div class="slider-row"><label for="t2-temp">预测采样温度</label><input class="rng" id="t2-temp" type="range" min="0" max="100" value="48" step="1"><span class="val" id="t2-val">48°</span></div>
-      </div>
-      <div class="trap-result good" id="t2-msg">刚刚好：梦里有变化，但还讲道理。</div>
-    </div>
-    <div class="panel trap">
-      <div class="trap-head"><span class="trap-no">3</span><h3>火球漏洞</h3></div>
-      <p class="trap-sub">梦太乖，智能体就开始找捷径：躲在角落不动，梦里不喷火球，能拿 99 分；可真实游戏里火球照喷，这招一点用也没有。分数高、本事零，这就叫漏洞。</p>
-      <div class="trap-stage">
-        <svg viewBox="0 0 440 240" role="img" aria-label="火球漏洞计分板">
-          <rect width="440" height="240" fill="#fff8ea"/>
-          <g id="t3-fire" opacity="0">
-            <path d="M40 62 H148 M40 62 V190" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" opacity=".4"/>
-            <use href="#bot" x="46" y="72" width="98" height="106"/>
-            <rect x="140" y="84" width="104" height="58" rx="16" fill="#dcefdc" stroke="#2f6845" stroke-width="3.5"/>
-            <text x="192" y="108" text-anchor="middle" font-size="16" font-weight="900" fill="#1f5533">躲在角落</text>
-            <text x="192" y="130" text-anchor="middle" font-size="16" font-weight="900" fill="#1f5533">梦不喷火球</text>
-          </g>
-          <g id="t3-board">
-            <rect x="262" y="36" width="150" height="170" rx="18" fill="#1d2b3a" stroke="#1d2b3a" stroke-width="4"/>
-            <text x="337" y="68" text-anchor="middle" font-size="19" font-weight="900" fill="#fffaf0">梦境得分</text>
-            <text id="t3-dream" x="337" y="114" text-anchor="middle" font-size="44" font-weight="900" fill="#f6c744">78</text>
-            <text x="337" y="146" text-anchor="middle" font-size="19" font-weight="900" fill="#fffaf0">现实得分</text>
-            <text id="t3-real" x="337" y="186" text-anchor="middle" font-size="40" font-weight="900" fill="#74e4d8">76</text>
-          </g>
-          <text id="t3-tag" x="220" y="224" text-anchor="middle" font-size="18" font-weight="900" fill="#485767">现在的梦：规则稳定</text>
+          <g id="t2-game"></g>
         </svg>
       </div>
       <div class="trap-ctrl">
         <div class="trap-btns">
-          <button class="btn primary" id="t3-cheat" type="button">看它钻空子</button>
-          <button class="btn teal" id="t3-hard" type="button">把梦调难一点</button>
+          <button class="btn primary" id="t2-train" type="button">在梦里练一练</button>
+          <button class="btn teal" id="t2-hard" type="button">把梦调难一点</button>
+          <button class="btn" id="t2-reset" type="button">重来</button>
         </div>
       </div>
-      <div class="trap-result" id="t3-msg">梦太乖时，智能体会找捷径。点按钮看看会发生什么。</div>
+      <div class="trap-result" id="t2-msg">点「在梦里练一练」，看看它在梦里会学出什么招。</div>
+    </div>
+    <div class="panel trap">
+      <div class="trap-head"><span class="trap-no">3</span><h3>预测温度</h3></div>
+      <p class="trap-sub">梦里的模型猜下一步时按概率抽签，温度管抽签有多随机。同一个开头连抽 4 次：温度太低，4 次都一样；太高，抽出来的梦不成世界。</p>
+      <div class="trap-stage">
+        <svg viewBox="0 0 440 240" role="img" aria-label="预测温度抽签：温度太低 4 次抽到同一个未来，温度合适有变化但都讲得通，温度太高梦不成世界">
+          <rect width="440" height="240" fill="#fff8ea"/>
+          <g id="t3-stage"></g>
+        </svg>
+      </div>
+      <div class="trap-ctrl">
+        <div class="slider-row"><label for="t3-temp">预测采样温度</label><input class="rng" id="t3-temp" type="range" min="0" max="100" value="50" step="1"><span class="val" id="t3-val">50°</span></div>
+      </div>
+      <div class="trap-result good" id="t3-msg">温度合适：4 次里漏洞得逞 2 次、火球照来 2 次。漏洞时灵时不灵，智能体只好认真练躲火球。</div>
     </div>
   </div>
   <div class="fix-strip"><b>现实世界的补丁（就是对付它的办法）</b>多训几个模型投票（集成）· 别信太远（少推几步、勤校准）· 主动避开模型不确定的地方 · 调高预测温度、随机化场景，让捷径时灵时不灵</div>
   <div class="footbar"><span>先想一遍也会出错：模型会错，想象会野，奖励还会被钻空子</span><span class="pg">08 <i>/ 29</i></span></div>
-  <div class="notes">这一页把“想出来的未来为什么会翻车”做成三个可以动手玩的小实验。第一个是误差滚雪球：拖动滑块，从 1 步推到 30 步，真实路线（蓝）和想出来的路线（橙）会越差越远，对应 World Models 101 里“单步误差 4%，30 步后可能偏出 39 倍”的示意。第二个是预测采样温度：模型猜未来像抽签，温度低，总抽最可能的那个答案，梦成了固定剧本，漏洞一钻一个准；温度高，抽得太乱，梦里的任务也散了；中间才既有变化又讲道理。第三个是奖励漏洞，也就是 Ha 与 Schmidhuber 在 2018 年遇到的“火球策略”：智能体发现躲在角落不动，梦就不再生成火球，梦里分数很高；可回到真实游戏，火球照喷，这招一文不值。防钻空子的办法有好几种：调高预测的采样温度，让同一招时灵时不灵；随机化场景；在模型不确定的地方扣分。它们都没法让评分永远正确，只能让漏洞更难被钻。最后一条绿色横幅总结了常见补丁：集成、少推几步、勤校准、不确定性惩罚，以及调温度和随机化。</div>
+  <div class="notes">这一页把“想出来的未来为什么会翻车”做成三个可以动手玩的小实验。第一个是误差滚雪球：拖动滑块，从 1 步推到 30 步，真实路线（蓝）和想出来的路线（橙）会越差越远，对应 World Models 101 里“单步误差 4%，30 步后可能偏出 39 倍”的示意。第二个是火球漏洞，也就是 Ha 与 Schmidhuber 在 2018 年遇到的“火球策略”：游戏一共 20 回合，每回合从右边飞来一个火球，左右挪动躲开，躲过一回合得 1 分。点“在梦里练一练”，智能体发现躲在角落不动，梦就不再生成火球，梦里 20 回合拿满 20 分；回到真实游戏，火球照喷了 20 个，只躲过 2 个。点“把梦调难一点”，梦里也有 9 个火球会飞到角落，躲角落只拿 11 分，可智能体只好认真练躲火球，真实游戏升到 17 分。第三个是预测采样温度：同一个开头抽 4 次，温度低时 4 次全抽到同一个未来（漏洞每次都灵），温度合适时 4 次里有漏洞得逞也有火球照来、都讲得通（漏洞时灵时不灵），温度太高时梦不成世界（任务散了）。防钻空子的办法还有随机化场景、在模型不确定的地方扣分；它们都没法让评分永远正确，只能让漏洞更难被钻。最后一条绿色横幅总结了常见补丁：集成、少推几步、勤校准、不确定性惩罚，以及调温度和随机化。</div>
 </section>
 
 <!-- ============================================================
@@ -1044,7 +1012,7 @@
     <div class="fire-left">
       <p class="lead">2018 年，Ha 和 Schmidhuber 在梦里训练一个躲火球的小智能体。它找到一招：<b>躲在角落不动，梦就不再生成火球，分数自然很高</b>。可回到真实游戏，火球照样喷过来，它马上露馅。</p>
       <div class="comic-box">
-        <svg viewBox="0 0 660 300" role="img" aria-label="火球策略漫画：小悟在梦里躲在角落，梦不再生成火球，拿到 99 分；现实里火球照喷，只拿到 12 分">
+        <svg viewBox="0 0 660 300" role="img" aria-label="火球策略漫画：20 回合躲火球游戏里，小悟在梦里躲在角落，梦不再生成火球，拿到 20 分；现实里火球照喷，20 个只躲过 2 个">
           <rect width="660" height="300" fill="#fff6e6"/>
           <!-- 梦气泡 -->
           <path d="M38 40 H420 Q452 40 452 72 V210 Q452 242 420 242 H286 L252 278 L256 242 H38 Q8 242 8 210 V72 Q8 40 38 40Z" fill="#fffdf7" stroke="#1d2b3a" stroke-width="5" stroke-linejoin="round"/>
@@ -1062,13 +1030,13 @@
           <!-- 计分板 -->
           <rect x="342" y="96" width="96" height="116" rx="15" fill="#1d2b3a" stroke="#1d2b3a" stroke-width="4"/>
           <text x="390" y="126" text-anchor="middle" font-size="17" font-weight="900" fill="#fffaf0">梦境得分</text>
-          <text x="390" y="174" text-anchor="middle" font-size="40" font-weight="900" fill="#f6c744">99</text>
+          <text x="390" y="174" text-anchor="middle" font-size="40" font-weight="900" fill="#f6c744">20</text>
           <text x="390" y="198" text-anchor="middle" font-size="15" font-weight="800" fill="#cfc6b5">梦里满分！</text>
           <!-- 现实考试 -->
           <rect x="474" y="68" width="170" height="196" rx="20" fill="#f4fbfb" stroke="#1d2b3a" stroke-width="5"/>
           <text x="559" y="102" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">现实考试</text>
           <circle cx="559" cy="160" r="34" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4"/>
-          <text x="559" y="170" text-anchor="middle" font-size="30" font-weight="900" fill="#d95422">12</text>
+          <text x="559" y="170" text-anchor="middle" font-size="30" font-weight="900" fill="#d95422">2</text>
           <text x="559" y="224" text-anchor="middle" font-size="18" font-weight="800" fill="#485767">火球照样喷过来</text>
           <path d="M452 166 H470" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 7"/>
         </svg>
@@ -1082,8 +1050,8 @@
           <div class="zone-labels"><span>0 · 只给最可能的答案</span><span class="mid">刚刚好</span><span>100 · 采样太乱</span></div>
         </div>
         <div class="score-bars">
-          <div class="sbar dream"><span class="k">梦里得分</span><div class="track"><div class="fill" id="fire-dream-fill" style="width:82%"></div></div><span class="v" id="fire-dream-val">82</span></div>
-          <div class="sbar real"><span class="k">现实得分</span><div class="track"><div class="fill" id="fire-real-fill" style="width:88%"></div></div><span class="v" id="fire-real-val">88</span></div>
+          <div class="sbar dream"><span class="k">梦里得分</span><div class="track"><div class="fill" id="fire-dream-fill" style="width:55%"></div></div><span class="v"><span id="fire-dream-val">11</span><small>/20</small></span></div>
+          <div class="sbar real"><span class="k">现实得分</span><div class="track"><div class="fill" id="fire-real-fill" style="width:85%"></div></div><span class="v"><span id="fire-real-val">17</span><small>/20</small></span></div>
         </div>
         <div id="fire-msg" class="good">刚刚好：同一个动作的结果不再百分百确定，钻空子的把戏时灵时不灵，梦里的任务还讲得通。</div>
         <div class="feedback info" style="font-size:20px;padding:8px 13px">World Models 101 第六章用“汇率”打比方：想象出来的每一步都带着模型的盲点。温度、随机化场景、别想太远，都是让漏洞更难被钻，可它们都没法把评分变全对。</div>
@@ -1091,7 +1059,7 @@
     </div>
   </div>
   <div class="footbar"><span>奖励漏洞：智能体不会照你希望的方式做，只会照你打分的方式做</span><span class="pg">16 <i>/ 29</i></span></div>
-  <div class="notes">第 6 站的下半场是“梦的漏洞”。2018 年 Ha 和 Schmidhuber 的 World Models 里，在梦境中训练的智能体发现了一招：躲在角落不动，梦就不再生成火球，梦里分数很高。可真实游戏不归梦管，火球照样喷，这招在现实里一文不值。这就是“火球策略”，也是强化学习里典型的奖励漏洞。请学生转动右边的“预测采样温度”旋钮：在 0 到 35 的区间，温度太低，模型总给同一个最可能的答案，躲在角落的把戏每次都灵，梦里得分接近 99，现实得分却只有 18 左右；35 到 65 是“刚刚好”，同一个动作的结果不再百分百确定，漏洞时灵时不灵，现实得分最高；超过 65 以后，采样太乱，梦里的任务也散了，梦里和现实都学不到东西。这里要分清两件事：预测采样温度管的是“模型猜未来时有多确定”；随机化场景、在模型不确定的地方扣分，是另外的防钻空子办法。World Models 101 还提醒：这些办法只是让评分更难被钻，并不能把评分变全对。请记住：智能体不会照你希望的方式做，只会照你打分的方式做。</div>
+  <div class="notes">第 6 站的下半场是“梦的漏洞”。2018 年 Ha 和 Schmidhuber 的 World Models 里，在梦境中训练的智能体发现了一招：躲在角落不动，梦就不再生成火球，梦里分数很高。可真实游戏不归梦管，火球照样喷，这招在现实里一文不值。这就是“火球策略”，也是强化学习里典型的奖励漏洞。请学生转动右边的“预测采样温度”旋钮，还是第 8 页那个 20 回合躲火球游戏：在 0 到 35 的区间，温度太低，模型总给同一个最可能的答案，躲在角落的把戏每次都灵，梦里拿到 20 分，现实只有 2 到 5 分；35 到 65 是“刚刚好”，同一个动作的结果不再百分百确定，漏洞时灵时不灵，现实得分最高，默认 50 时梦里 11 分、现实 17 分；超过 65 以后，采样太乱，梦里的任务也散了，拖到 100 两边都只剩两三分。这里要分清两件事：预测采样温度管的是“模型猜未来时有多确定”；随机化场景、在模型不确定的地方扣分，是另外的防钻空子办法。World Models 101 还提醒：这些办法只是让评分更难被钻，并不能把评分变全对。请记住：智能体不会照你希望的方式做，只会照你打分的方式做。</div>
 </section>
 
 <!-- ============================================================

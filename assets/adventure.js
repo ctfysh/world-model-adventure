@@ -547,6 +547,29 @@
      08 · 想未来的三个陷阱
      ============================================================ */
   (function initTraps() {
+    /* 火球小图标：橙球 + 朝右的火焰尾巴（火球往左飞） */
+    function fireball(x, y, r) {
+      return '<g>' +
+        '<path d="M' + (x + r * 0.45).toFixed(1) + ' ' + (y - r * 0.62).toFixed(1) +
+          ' L' + (x + r * 2.4).toFixed(1) + ' ' + y.toFixed(1) +
+          ' L' + (x + r * 0.45).toFixed(1) + ' ' + (y + r * 0.62).toFixed(1) +
+          ' Z" fill="#f6c744" stroke="#1d2b3a" stroke-width="2" stroke-linejoin="round"/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#d95422" stroke="#1d2b3a" stroke-width="2.4"/>' +
+        '<circle cx="' + (x - r * 0.28).toFixed(1) + '" cy="' + (y - r * 0.22).toFixed(1) + '" r="' + (r * 0.32).toFixed(1) + '" fill="#fff2c9"/>' +
+        '</g>';
+    }
+    /* 被火球打中的小爆炸星 */
+    function burst(x, y, s) {
+      let p = '';
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3 + 0.35;
+        p += '<line x1="' + (x + Math.cos(a) * s * 0.5).toFixed(1) + '" y1="' + (y + Math.sin(a) * s * 0.5).toFixed(1) +
+             '" x2="' + (x + Math.cos(a) * s).toFixed(1) + '" y2="' + (y + Math.sin(a) * s).toFixed(1) +
+             '" stroke="#d95422" stroke-width="3" stroke-linecap="round"/>';
+      }
+      return p;
+    }
+
     /* 陷阱 1：滚雪球 */
     const t1svg = $('#trap1-svg');
     if (t1svg) {
@@ -597,55 +620,164 @@
       drawT1();
     }
 
-    /* 陷阱 2：预测采样温度 */
-    const t2 = $('#t2-temp');
-    if (t2) {
-      const scene = $('#dream-scene'), chaos = $('#dream-chaos'), same = $('#dream-same');
-      function drawT2() {
-        const v = +t2.value;
-        setText('#t2-val', v + '°');
-        let ch = 0, sa = 0;
-        if (v > 62) ch = clamp((v - 62) / 26, 0, 1);
-        if (v < 38) sa = clamp((38 - v) / 26, 0, 1);
-        const sc = 1 - Math.max(ch, sa) * 0.88;
-        scene.style.opacity = sc.toFixed(2);
-        chaos.style.opacity = ch.toFixed(2);
-        same.style.opacity = sa.toFixed(2);
-        const m = $('#t2-msg');
-        if (v < 30) setFeedback(m, 'warn', '温度太低：模型每次都交出最可能的那个答案，梦只有一条死板的路。躲在角落的把戏每次都灵，智能体很容易钻空子。');
-        else if (v <= 70) setFeedback(m, 'good', '刚刚好：同一个动作的结果不再百分百确定，钻空子的把戏时灵时不灵，梦里的任务还讲得通。');
-        else setFeedback(m, 'warn', '温度太高：采样太乱，梦里的规则也散了，连正常任务都学不到。');
-      }
-      on(t2, 'input', drawT2);
-      drawT2();
-    }
+    /* 陷阱 2：火球漏洞（躲火球小游戏：20 回合，梦里 vs 真实游戏） */
+    (function () {
+      const svg = $('#t2-game');
+      if (!svg) return;
+      const msg = $('#t2-msg');
 
-    /* 陷阱 3：火球漏洞 */
-    const t3cheat = $('#t3-cheat');
-    if (t3cheat) {
-      const fire = $('#t3-fire'), t3msg = $('#t3-msg');
-      function drawT3(mode) {
-        if (mode === 'cheat') {
-          fire.style.opacity = '1';
-          setText('#t3-dream', '99'); setText('#t3-real', '12');
-          setText('#t3-tag', '现在的梦：规则太稳，被钻了空子');
-          setFeedback(t3msg, 'warn', '火球策略：智能体发现躲在角落不动，梦就不再生成火球，梦里拿到 99 分。回到真实游戏，火球照喷，只拿 12 分。');
-        } else if (mode === 'hard') {
-          fire.style.opacity = '.12';
-          setText('#t3-dream', '86'); setText('#t3-real', '92');
-          setText('#t3-tag', '现在的梦：调高温度，加了随机化');
-          setFeedback(t3msg, 'good', '调高预测温度、随机化场景以后：躲在角落时灵时不灵，梦里的捷径不好使了。梦里只有 86 分，现实反而拿到 92 分。');
-        } else {
-          fire.style.opacity = '0';
-          setText('#t3-dream', '78'); setText('#t3-real', '76');
-          setText('#t3-tag', '现在的梦：规则稳定');
-          setFeedback(t3msg, '', '梦太乖的时候，智能体会找捷径。点按钮看看会发生什么。');
+      /* 20 个圆点 = 20 回合：绿是躲过，红是被火球打中，灰是还没开始 */
+      function dots(y, pass, started) {
+        let s = '';
+        for (let i = 0; i < 20; i++) {
+          const cx = 15 + i * 20.6;
+          const fill = !started ? '#ded6c6' : (i < pass ? '#2f6845' : '#d95422');
+          s += '<circle cx="' + cx.toFixed(1) + '" cy="' + y + '" r="4.7" fill="' + fill +
+               '" stroke="' + (started ? '#1d2b3a' : '#b3a992') + '" stroke-width="1.5"/>';
         }
+        return s;
       }
-      on(t3cheat, 'click', function () { drawT3('cheat'); });
-      on($('#t3-hard'), 'click', function () { drawT3('hard'); });
-      drawT3('base');
-    }
+
+      /* 一行：标签 + 得分 + 小场地（火球从右往左飞）+ 20 回合记分点 */
+      function row(top, kind, st, state) {
+        const dream = kind === 'dream';
+        const ay = top + 26;
+        let s = '';
+        s += '<text x="12" y="' + (top + 18) + '" font-size="15.5" font-weight="900" fill="' + (dream ? '#6c59ae' : '#145e70') + '">' +
+             (dream ? '梦里（训练场）' : '真实游戏（考试）') + '</text>';
+        const sc = dream ? st.dreamScore : st.realScore;
+        if (sc == null) {
+          s += '<text x="430" y="' + (top + 20) + '" text-anchor="end" font-size="20" font-weight="900" fill="#9a917f">? / 20</text>';
+        } else {
+          const scFill = sc >= 15 ? '#1f5533' : (sc <= 5 ? '#b23e13' : '#1d2b3a');
+          s += '<text x="430" y="' + (top + 21) + '" text-anchor="end" font-size="24" font-weight="900" fill="' + scFill + '">' + sc +
+               '<tspan font-size="15" font-weight="800" fill="#485767"> / 20</tspan></text>';
+        }
+        s += '<rect x="10" y="' + ay + '" width="420" height="62" rx="11" fill="' + (dream ? '#fffdf7' : '#f3fbfa') + '" stroke="#1d2b3a" stroke-width="3"/>';
+        s += '<line x1="18" y1="' + (ay + 54) + '" x2="424" y2="' + (ay + 54) + '" stroke="#1d2b3a" stroke-width="2" opacity=".18"/>';
+        s += '<path d="M18 ' + (ay + 50) + ' V' + (ay + 9) + ' H46" fill="none" stroke="#1d2b3a" stroke-width="3" opacity=".3" stroke-linecap="round"/>';
+        if (!dream && st.botCenter) s += '<use href="#bot" x="192" y="' + (ay + 13) + '" width="35" height="38"/>';
+        else s += '<use href="#bot" x="21" y="' + (ay + 13) + '" width="35" height="38"/>';
+        if (state === 'base') {
+          if (dream) {
+            s += '<text x="245" y="' + (ay + 37) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#8a7f6c">梦里还没开始练</text>';
+          } else {
+            s += fireball(356, ay + 20, 6.5) + fireball(296, ay + 44, 6.2) + fireball(240, ay + 28, 6.2);
+          }
+        } else if (state === 'cheat') {
+          if (dream) {
+            s += '<text x="245" y="' + (ay + 37) + '" text-anchor="middle" font-size="15.5" font-weight="900" fill="#1f5533">20 回合，0 个火球</text>';
+          } else {
+            s += fireball(356, ay + 24, 6.5) + fireball(290, ay + 44, 6.2) + fireball(210, ay + 19, 6.5) +
+                 fireball(140, ay + 38, 6.2) + fireball(80, ay + 34, 6.5) + burst(64, ay + 33, 11);
+          }
+        } else {
+          if (dream) {
+            s += fireball(130, ay + 22, 6.2) + fireball(255, ay + 44, 6.2) + fireball(345, ay + 20, 6.5) +
+                 fireball(80, ay + 34, 6.5) + burst(64, ay + 33, 10);
+          } else {
+            s += fireball(352, ay + 22, 6.5) + fireball(132, ay + 46, 6.2) + fireball(86, ay + 20, 6.2);
+            s += '<text x="290" y="' + (ay + 46) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#1f5533">学会躲了</text>';
+          }
+        }
+        s += dots(top + 100, dream ? st.dreamDots : st.realDots, st.started);
+        return s;
+      }
+
+      const VIEW = {
+        base: { dreamScore: null, realScore: null, dreamDots: 0, realDots: 0, started: false, botCenter: true,
+                caption: '20 回合，每回合右边飞来 1 个火球，躲开 1 回合得 1 分' },
+        cheat: { dreamScore: 20, realScore: 2, dreamDots: 20, realDots: 2, started: true, botCenter: false,
+                 caption: '火球生成：梦里 <tspan fill="#1f5533">0</tspan> 个 · 真实游戏 <tspan fill="#b23e13">20</tspan> 个' },
+        hard: { dreamScore: 11, realScore: 17, dreamDots: 11, realDots: 17, started: true, botCenter: true,
+                caption: '火球生成：梦里 <tspan fill="#6c59ae">9</tspan> 个 · 真实游戏 <tspan fill="#145e70">20</tspan> 个' }
+      };
+      const MSG = {
+        base: ['', '点「在梦里练一练」，看看它在梦里会学出什么招。'],
+        cheat: ['warn', '它学会了躲角落：梦里 20 回合一个火球都不生成，拿满 20 分。回到真实游戏，火球照样喷了 20 个，只躲过 2 个。梦里满分，现实垫底，这就是火球漏洞。'],
+        hard: ['good', '把梦调难以后：梦里也有 9 个火球会飞到角落，躲角落只拿 11 分。它只好认真练躲火球，真实游戏从 2 分升到 17 分。']
+      };
+      function drawT2(state) {
+        const st = VIEW[state];
+        svg.innerHTML = row(0, 'dream', st, state) + row(112, 'real', st, state) +
+          '<text x="220" y="233" text-anchor="middle" font-size="14" font-weight="800" fill="#485767">' + st.caption + '</text>';
+        setFeedback(msg, MSG[state][0], MSG[state][1]);
+      }
+      on($('#t2-train'), 'click', function () { drawT2('cheat'); });
+      on($('#t2-hard'), 'click', function () { drawT2('hard'); });
+      on($('#t2-reset'), 'click', function () { drawT2('base'); });
+      drawT2('base');
+    })();
+
+    /* 陷阱 3：预测温度（同一个开头抽 4 次：P=漏洞得逞，F=火球照来，W=梦不成世界） */
+    (function () {
+      const svg = $('#t3-stage');
+      const slider = $('#t3-temp');
+      if (!svg || !slider) return;
+      const msg = $('#t3-msg');
+      const NAMES = { P: '漏洞得逞', F: '火球照来', W: '梦不成世界' };
+      const COLORS = { P: '#b23e13', F: '#145e70', W: '#6c59ae' };
+
+      function picks(v) {
+        if (v < 35) return ['P', 'P', 'P', 'P'];
+        if (v < 45) return ['P', 'F', 'P', 'P'];
+        if (v <= 55) return ['P', 'F', 'P', 'F'];
+        if (v <= 65) return ['F', 'P', 'F', 'F'];
+        if (v <= 78) return ['W', 'F', 'W', 'F'];
+        if (v <= 90) return ['W', 'F', 'W', 'W'];
+        return ['W', 'W', 'W', 'W'];
+      }
+
+      function card(i, type) {
+        const x = 10 + i * 107, ax = x + 6, ay = 14;
+        let s = '<rect x="' + x + '" y="8" width="99" height="140" rx="13" fill="#fffdf7" stroke="#1d2b3a" stroke-width="3"/>';
+        s += '<rect x="' + ax + '" y="' + ay + '" width="87" height="86" rx="9" fill="' + (type === 'W' ? '#efe7fb' : '#fff8ea') + '" stroke="#1d2b3a" stroke-width="2.2"/>';
+        s += '<line x1="' + (ax + 4) + '" y1="' + (ay + 72) + '" x2="' + (ax + 83) + '" y2="' + (ay + 72) + '" stroke="#1d2b3a" stroke-width="1.8" opacity=".2"/>';
+        if (type === 'W') {
+          s += '<g transform="rotate(112 ' + (ax + 26) + ' ' + (ay + 46) + ')"><use href="#bot" x="' + (ax + 11) + '" y="' + (ay + 29) + '" width="31" height="34"/></g>';
+          s += '<path d="M' + (ax + 52) + ' ' + (ay + 40) + ' l7 -11 l7 12 l7 -10" fill="none" stroke="#6c59ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+          s += '<text x="' + (ax + 68) + '" y="' + (ay + 68) + '" text-anchor="middle" font-size="30" font-weight="900" fill="#6c59ae">?</text>';
+          s += '<circle cx="' + (ax + 70) + '" cy="' + (ay + 18) + '" r="4" fill="#d95422"/><circle cx="' + (ax + 80) + '" cy="' + (ay + 34) + '" r="3.2" fill="#f6c744" stroke="#1d2b3a" stroke-width="1.5"/>';
+        } else {
+          s += '<path d="M' + (ax + 9) + ' ' + (ay + 66) + ' V' + (ay + 10) + ' H' + (ax + 29) + '" fill="none" stroke="#1d2b3a" stroke-width="2.4" opacity=".35" stroke-linecap="round"/>';
+          s += '<use href="#bot" x="' + (ax + 11) + '" y="' + (ay + 30) + '" width="31" height="34"/>';
+          if (type === 'P') {
+            s += '<text x="' + (ax + 82) + '" y="' + (ay + 21) + '" text-anchor="end" font-size="12" font-weight="900" fill="#1f5533">火球 0</text>';
+          } else {
+            s += fireball(ax + 58, ay + 44, 5.6) + burst(ax + 47, ay + 42, 8);
+          }
+        }
+        s += '<text x="' + (x + 49.5) + '" y="130" text-anchor="middle" font-size="15" font-weight="900" fill="' + COLORS[type] + '">' + NAMES[type] + '</text>';
+        return s;
+      }
+
+      function drawT3() {
+        const v = +slider.value;
+        const arr = picks(v);
+        const nP = arr.filter(function (t) { return t === 'P'; }).length;
+        const nF = arr.filter(function (t) { return t === 'F'; }).length;
+        const nW = arr.filter(function (t) { return t === 'W'; }).length;
+        const kinds = new Set(arr).size;
+        let s = arr.map(function (t, i) { return card(i, t); }).join('');
+        s += '<text x="220" y="176" text-anchor="middle" font-size="14.5" font-weight="800" fill="#485767">4 次抽签：' +
+          '<tspan fill="' + COLORS.P + '">漏洞得逞 ' + nP + '</tspan> · ' +
+          '<tspan fill="' + COLORS.F + '">火球照来 ' + nF + '</tspan> · ' +
+          '<tspan fill="' + COLORS.W + '">梦不成世界 ' + nW + '</tspan></text>';
+        let verdict, vc;
+        if (nW > 0) { verdict = '4 次里 ' + nW + ' 次梦不成世界，越抽越离谱'; vc = COLORS.W; }
+        else if (nP === 4) { verdict = '4 次全一样：同一个未来抽了 4 遍'; vc = COLORS.P; }
+        else { verdict = '4 次抽到 ' + kinds + ' 种未来：有变化，都讲得通'; vc = '#1f5533'; }
+        s += '<text x="220" y="205" text-anchor="middle" font-size="16.5" font-weight="900" fill="' + vc + '">' + verdict + '</text>';
+        s += '<text x="220" y="231" text-anchor="middle" font-size="13" font-weight="700" fill="#8a7f6c">温度低：只抽最可能的答案 · 温度高：连离谱的答案也抽</text>';
+        svg.innerHTML = s;
+        setText('#t3-val', v + '°');
+        if (v < 35) setFeedback(msg, 'warn', '温度太低：4 次抽签全抽到同一个未来，梦里都没有火球。漏洞每次都灵，智能体根本不用练真本事。');
+        else if (v <= 65) setFeedback(msg, 'good', '温度合适：4 次里漏洞得逞 ' + nP + ' 次、火球照来 ' + nF + ' 次。漏洞时灵时不灵，智能体只好认真练躲火球。');
+        else setFeedback(msg, 'warn', '温度太高：4 次里 ' + nW + ' 次梦不成世界。梦连规则都乱套了，什么任务也学不到。');
+      }
+      on(slider, 'input', drawT3);
+      drawT3();
+    })();
   })();
 
   /* ============================================================
@@ -1089,25 +1221,26 @@
   (function initFire() {
     const range = $('#fire-slider');
     if (!range) return;
+    /* 和 s8 同一套 20 回合躲火球游戏：温度 0 时梦里 20、现实 2；调到中间是梦里 11、现实 17；太高两边都散 */
     function scores(s) {
       let dream, real;
       if (s <= 35) {
-        dream = 99 - 0.08 * s;
-        real = 16 + 0.12 * s;
+        dream = 20 - 0.04 * s;
+        real = 2 + 0.08 * s;
       } else if (s < 50) {
         const t = (s - 35) / 15;
-        dream = 96.2 + (82 - 96.2) * t;
-        real = 20.2 + (88 - 20.2) * t;
+        dream = 18.6 + (11 - 18.6) * t;
+        real = 4.8 + (17 - 4.8) * t;
       } else if (s <= 65) {
         const t = (s - 50) / 15;
-        dream = 82 + 3 * Math.sin(Math.PI * t);
-        real = 88 + 2 * Math.sin(Math.PI * t);
+        dream = 11 + 1.5 * Math.sin(Math.PI * t);
+        real = 17 + 1.5 * Math.sin(Math.PI * t);
       } else {
         const t = (s - 65) / 35;
-        dream = 82 - 46 * t;
-        real = 88 - 56 * t;
+        dream = 12.5 - 10.5 * t;
+        real = 18.5 - 15.5 * t;
       }
-      return { dream: clamp(dream, 0, 100), real: clamp(real, 0, 100) };
+      return { dream: clamp(dream, 0, 20), real: clamp(real, 0, 20) };
     }
     function draw() {
       const s = +range.value;
@@ -1117,10 +1250,10 @@
       setText('#fire-dream-val', String(d));
       setText('#fire-real-val', String(r));
       const df = $('#fire-dream-fill'), rf = $('#fire-real-fill');
-      if (df) df.style.width = d + '%';
-      if (rf) rf.style.width = r + '%';
+      if (df) df.style.width = (d / 20 * 100) + '%';
+      if (rf) rf.style.width = (r / 20 * 100) + '%';
       const m = $('#fire-msg');
-      if (s < 35) setFeedback(m, 'warn', '温度太低：模型总给最可能的那个答案，躲在角落的把戏每次都灵。梦里刷到 ' + d + ' 分，现实只有 ' + r + ' 分左右。这就是“火球策略”。');
+      if (s <= 35) setFeedback(m, 'warn', '温度太低：模型总给最可能的那个答案，躲在角落的把戏每次都灵。梦里刷到 ' + d + ' 分，现实只有 ' + r + ' 分左右。这就是“火球策略”。');
       else if (s <= 65) setFeedback(m, 'good', '刚刚好：同一个动作的结果不再百分百确定，钻空子的把戏时灵时不灵，梦里的任务还讲得通。');
       else setFeedback(m, 'warn', '温度太高：采样太乱，梦里的规则也散了。梦里 ' + d + ' 分、现实 ' + r + ' 分，两边都学不到东西。');
     }

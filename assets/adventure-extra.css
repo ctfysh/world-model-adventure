@@ -26,10 +26,6 @@
 /* 7 搜索树 */
 #s7 #tree-svg .tree-node{animation:wm-pop .25s var(--ease) both}
 
-/* 8 三个陷阱 */
-#s8 #dream-scene,#s8 #dream-chaos,#s8 #dream-same,#s8 #t3-fire{transition:opacity .3s}
-#s8 #t3-dream,#s8 #t3-real{transition:.2s}
-
 /* 11 潜空间 */
 #s11 #room-svg polygon,#s11 #room-svg rect,#s11 #room-svg line,#s11 #room-svg path{transition:all .08s linear}
 
@@ -172,6 +168,7 @@
 #s16 .sbar .k{font-size:24px}
 #s16 .sbar .track{height:42px}
 #s16 .sbar .v{font-size:30px}
+#s16 .sbar .v small{font-size:16px;font-weight:800;color:#485767;margin-left:2px}
 #s16 .demo .feedback{font-size:23px}
 
 #s17 .jpanel{opacity:.4}
