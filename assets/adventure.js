@@ -650,20 +650,21 @@
 
   /* ============================================================
      09 · 猜-查-调训练器
-     数据是一条正弦波 WAVE[t] = 1.4049·sin(0.6t + 0.5)。每个样本
-     “用前两个点猜下一个点”：x1 = 前一个点，x2 = 前两个点，
-     y = 下一个点。由和差化积，y = 2cos(0.6)·x1 − x2 ≈ 1.65·x1 − 1.00·x2
-     精确成立，所以线性回归会收敛到这条真规律。振幅取 1.4049 是为了
-     让初始误差（w 全 0 时）恰好等于 1.00，和文案里“从 1.00 降到接近 0”对上。
+     数据是一条正弦波 WAVE[t] = 1.4107·sin(0.6t + 0.5)，t 从 0 到
+     122，共 121 个样本。每个样本“用前两个点猜下一个点”：
+     x_{t−1} = 前一个点，x_{t−2} = 前两个点，y = 下一个点。由和差
+     化积，y = 2cos(0.6)·x_{t−1} − x_{t−2} ≈ 1.65·x_{t−1} − 1.00·x_{t−2}
+     精确成立，所以线性回归会收敛到这条真规律。振幅取 1.4107 是为了
+     让初始误差（w 全 0 时）约为 1.00，和文案里“从 1.00 降到接近 0”对上。
      ============================================================ */
   (function initLearn() {
     const svg = $('#learn-svg');
     if (!svg) return;
-    const AMP = 1.4049, OMEGA = 0.6, PHASE = 0.5;
+    const AMP = 1.4107, OMEGA = 0.6, PHASE = 0.5, TMAX = 122;
     const WAVE = [];
-    for (let t = 0; t < 62; t++) WAVE.push(AMP * Math.sin(OMEGA * t + PHASE));
+    for (let t = 0; t <= TMAX; t++) WAVE.push(AMP * Math.sin(OMEGA * t + PHASE));
     const DATA = [];
-    for (let t = 2; t < 62; t++) DATA.push({ t: t, x1: WAVE[t - 1], x2: WAVE[t - 2], y: WAVE[t] });
+    for (let t = 2; t <= TMAX; t++) DATA.push({ t: t, x1: WAVE[t - 1], x2: WAVE[t - 2], y: WAVE[t] });
     const LR = 0.27, MAX_EPOCH = 120;
     let w1 = 0, w2 = 0, epoch = 0;
 
@@ -691,14 +692,15 @@
     function sub(n) { return '<tspan font-size="12" dy="4">' + n + '</tspan>'; }
 
     function draw() {
+      hideTip();
       const L = loss();
-      const X = (t) => 66 + t * (704 / 61);
+      const X = (t) => 66 + t * (704 / TMAX);
       const Y = (v) => 190 - v * (132 / 1.75);
       let s = '<rect width="820" height="380" fill="#fffdf8"/>';
       // 网格与坐标轴
       s += '<g stroke="#1d2b3a" stroke-width="1.5" opacity=".16">';
       [-1, 0, 1].forEach(function (v) { s += '<line x1="60" y1="' + Y(v) + '" x2="790" y2="' + Y(v) + '"/>'; });
-      for (let i = 0; i <= 60; i += 10) s += '<line x1="' + X(i).toFixed(1) + '" y1="42" x2="' + X(i).toFixed(1) + '" y2="330"/>';
+      for (let i = 0; i <= 120; i += 20) s += '<line x1="' + X(i).toFixed(1) + '" y1="42" x2="' + X(i).toFixed(1) + '" y2="330"/>';
       s += '</g>';
       s += '<line x1="56" y1="190" x2="794" y2="190" stroke="#1d2b3a" stroke-width="2.5" opacity=".45"/>';
       s += '<line x1="56" y1="38" x2="56" y2="332" stroke="#1d2b3a" stroke-width="3"/>';
@@ -706,7 +708,7 @@
       [-1, 0, 1].forEach(function (v) {
         s += '<text x="46" y="' + (Y(v) + 6) + '" text-anchor="end" font-size="16" font-weight="800" fill="#7e8a97">' + (v > 0 ? '+1' : v) + '</text>';
       });
-      for (let i = 0; i <= 60; i += 10) {
+      for (let i = 0; i <= 120; i += 20) {
         s += '<text x="' + X(i).toFixed(1) + '" y="354" text-anchor="middle" font-size="15" font-weight="800" fill="#7e8a97">' + i + '</text>';
       }
       s += '<text x="780" y="372" text-anchor="end" font-size="14" font-weight="800" fill="#7e8a97">波浪上的点序号</text>';
@@ -714,9 +716,9 @@
       let wd = '';
       WAVE.forEach(function (v, t) { wd += (t === 0 ? 'M' : ' L') + X(t).toFixed(1) + ' ' + Y(v).toFixed(1); });
       s += '<path d="' + wd + '" fill="none" stroke="#a8bcc9" stroke-width="3.5" opacity=".7"/>';
-      // 真实答案（蓝点）：每个位置要猜的下一个数
+      // 真实答案（蓝点）：每个位置要猜的下一个数，点很密
       DATA.forEach(function (d) {
-        s += '<circle cx="' + X(d.t).toFixed(1) + '" cy="' + Y(d.y).toFixed(1) + '" r="5" fill="#1f7c91" opacity=".82"/>';
+        s += '<circle cx="' + X(d.t).toFixed(1) + '" cy="' + Y(d.y).toFixed(1) + '" r="2.8" fill="#1f7c91" opacity=".85"/>';
       });
       // 预测折线（橙线）：用前两个点算出来的猜测
       let pd = '';
@@ -725,10 +727,13 @@
         pd += (pd === '' ? 'M' : ' L') + X(d.t).toFixed(1) + ' ' + y.toFixed(1);
       });
       s += '<path d="' + pd + '" fill="none" stroke="#d95422" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
-      // 固定标注：猜第 20 号点时，用的是它前面两个点（x1 = 前一个，x2 = 前两个）
+      // 固定标注：猜第 20 号点时，用的是它前面两个点（圈出来，标 x_{t−2}、x_{t−1}）
       const T0 = 20;
-      s += '<text x="' + (X(T0 - 2) + 11).toFixed(1) + '" y="' + (Y(WAVE[T0 - 2]) + 17).toFixed(1) + '" font-size="14" font-weight="800" fill="#5a6672">x' + sub('2') + '</text>';
-      s += '<text x="' + (X(T0 - 1) + 11).toFixed(1) + '" y="' + (Y(WAVE[T0 - 1]) + 17).toFixed(1) + '" font-size="14" font-weight="800" fill="#5a6672">x' + sub('1') + '</text>';
+      [T0 - 2, T0 - 1, T0].forEach(function (t) {
+        s += '<circle cx="' + X(t).toFixed(1) + '" cy="' + Y(WAVE[t]).toFixed(1) + '" r="6.5" fill="none" stroke="#1d2b3a" stroke-width="2" opacity=".7"/>';
+      });
+      s += '<text x="' + (X(T0 - 2) + 11).toFixed(1) + '" y="' + (Y(WAVE[T0 - 2]) + 17).toFixed(1) + '" font-size="14" font-weight="800" fill="#5a6672">x' + sub('t−2') + '</text>';
+      s += '<text x="' + (X(T0 - 1) + 11).toFixed(1) + '" y="' + (Y(WAVE[T0 - 1]) + 17).toFixed(1) + '" font-size="14" font-weight="800" fill="#5a6672">x' + sub('t−1') + '</text>';
       s += '<text x="' + (X(T0) + 13).toFixed(1) + '" y="' + (Y(WAVE[T0]) + 24).toFixed(1) + '" font-size="14" font-weight="800" fill="#145e70">猜这个</text>';
       // 图例
       s += '<line x1="76" y1="20" x2="106" y2="20" stroke="#a8bcc9" stroke-width="4" opacity=".8"/><text x="114" y="26" font-size="16" font-weight="800" fill="#5a6672">波浪本身</text>';
@@ -737,8 +742,8 @@
       // 实时公式与小注
       const sep = w2 < 0 ? '−' : '+';
       const mag = Math.abs(w2) < 0.005 ? '0.00' : Math.abs(w2).toFixed(2);
-      s += '<text x="792" y="26" text-anchor="end" font-size="18" font-weight="900" fill="#1d2b3a">ŷ = ' + fmtW(w1) + '·x' + sub('1') + '<tspan dy="-4"> ' + sep + ' ' + mag + '·x</tspan>' + sub('2') + '</text>';
-      s += '<text x="792" y="46" text-anchor="end" font-size="13" font-weight="800" fill="#7e8a97">x' + sub('1') + '<tspan dy="-4"> = 前一个点 · x</tspan>' + sub('2') + '<tspan dy="-4"> = 前两个点</tspan></text>';
+      s += '<text x="792" y="26" text-anchor="end" font-size="18" font-weight="900" fill="#1d2b3a">x&#770;' + sub('t') + '<tspan dy="-4"> = ' + fmtW(w1) + '·x</tspan>' + sub('t−1') + '<tspan dy="-4"> ' + sep + ' ' + mag + '·x</tspan>' + sub('t−2') + '</text>';
+      s += '<text x="792" y="46" text-anchor="end" font-size="13" font-weight="800" fill="#7e8a97">x' + sub('t−1') + '<tspan dy="-4"> = 前一个点 · x</tspan>' + sub('t−2') + '<tspan dy="-4"> = 前两个点 · 鼠标放到蓝点上看数字</tspan></text>';
       svg.innerHTML = s;
 
       setText('#learn-epoch', String(epoch));
@@ -749,13 +754,52 @@
       if (epoch === 0) setFeedback(m, 'info', '它现在什么都不会：权重都是 0，橙线平平的。');
       else if (epoch < 8) setFeedback(m, 'info', '猜错一次，就顺着“少错一点”的方向把权重挪一小步……');
       else if (epoch < 20) setFeedback(m, 'info', '橙线开始抬头，慢慢跟上蓝线了！');
-      else if (epoch < 45) setFeedback(m, 'good', '误差已经很小，波浪的规律快被它自己摸出来了。');
+      else if (epoch < 57) setFeedback(m, 'good', '误差已经很小，波浪的规律快被它自己摸出来了。');
       else setFeedback(m, 'good', '没人告诉它公式，它自己学出了 w<sub>1</sub>≈1.65、w<sub>2</sub>≈−1.00！');
     }
 
     on($('#learn-one'), 'click', function () { train(1); draw(); });
     on($('#learn-ten'), 'click', function () { train(10); draw(); });
     on($('#learn-reset'), 'click', function () { w1 = 0; w2 = 0; epoch = 0; draw(); });
+
+    // 悬停波浪上任意位置：浮标显示该点序号、真实答案和前两个点的数值
+    let tipG = null, tipT = -1;
+    function hideTip() {
+      if (tipG) { tipG.remove(); tipG = null; }
+      tipT = -1;
+    }
+    function f2(v) { return v.toFixed(2).replace('-', '−'); }
+    function showTip(t) {
+      hideTip();
+      const d = DATA[t - 2];
+      const px = 66 + t * (704 / TMAX), py = 190 - WAVE[t] * (132 / 1.75);
+      const W = 276, H = 58;
+      let tx = px + 14;
+      if (tx + W > 794) tx = px - 14 - W;
+      let ty = py - H - 12;
+      if (ty < 40) ty = py + 14;
+      let g = '<g class="learn-tip" pointer-events="none">';
+      g += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="7" fill="none" stroke="#1d2b3a" stroke-width="2.5"/>';
+      g += '<rect x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" width="' + W + '" height="' + H + '" rx="10" fill="#fffdf8" stroke="#1d2b3a" stroke-width="2" opacity=".97"/>';
+      g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 23).toFixed(1) + '" font-size="14" font-weight="900" fill="#1d2b3a">第 ' + t + ' 号点 · 真实答案 = ' + f2(WAVE[t]) + '</text>';
+      g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 45).toFixed(1) + '" font-size="14" font-weight="800" fill="#5a6672">x' + sub('t−1') + '<tspan dy="-4"> = ' + f2(d.x1) + ' · x</tspan>' + sub('t−2') + '<tspan dy="-4"> = ' + f2(d.x2) + '</tspan></text>';
+      g += '</g>';
+      svg.insertAdjacentHTML('beforeend', g);
+      tipG = svg.lastElementChild;
+      tipT = t;
+    }
+    svg.addEventListener('mousemove', function (e) {
+      const r = svg.getBoundingClientRect();
+      if (!r.width) return;
+      const vx = (e.clientX - r.left) * 820 / r.width;
+      const vy = (e.clientY - r.top) * 380 / r.height;
+      if (vx < 56 || vx > 796 || vy < 30 || vy > 336) { hideTip(); return; }
+      let t = Math.round((vx - 66) * TMAX / 704);
+      if (t < 2) t = 2;
+      if (t > TMAX) t = TMAX;
+      if (t !== tipT) showTip(t);
+    });
+    svg.addEventListener('mouseleave', hideTip);
     draw();
   })();
 
