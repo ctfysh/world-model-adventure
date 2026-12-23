@@ -18,7 +18,8 @@
 @keyframes wm-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
 /* 6 路口预演 */
-#s6 #gap-ghost{transition:transform .25s var(--ease)}
+#s6 #gap-ghost{opacity:0;transition:transform .25s var(--ease),opacity .2s}
+#s6 #road-svg.hint-on #gap-ghost{opacity:.95}
 #s6 #gap-ghost.run{animation:wm-ghost .9s var(--ease)}
 @keyframes wm-ghost{0%{opacity:.25}40%{opacity:1}100%{opacity:.95}}
 #s6 #gap-car{transition:transform .25s var(--ease)}
@@ -171,8 +172,6 @@
 #s16 .sbar .v small{font-size:16px;font-weight:800;color:#485767;margin-left:2px}
 #s16 .demo .feedback{font-size:23px}
 
-#s17 .jpanel{opacity:.4}
-
 #s20 .genie-left{justify-content:center;gap:14px}
 #s20 .g-card{padding:13px 16px}
 #s20 .g-card b{font-size:25px}
@@ -180,3 +179,8 @@
 #s20 .g-callout{font-size:22px;padding:12px 16px}
 #s5 .tl-node:last-child .lbl{max-width:256px}
 #s6 .gap-controls .slider-row .val{font-size:19.5px}
+
+/* ============ 全片体检：让每个演示有结果、有判断、有数字 ============ */
+/* 17 JEPA：小球滚动与记分卡 */
+#s17 #jepa-ball{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+#s14 .mem-recover .nw{white-space:nowrap}

@@ -365,79 +365,90 @@
   </div>
   <div class="gap-grid">
     <div class="gap-copy">
-      <p class="lead">小悟来到马路边。远处一辆车正开过来。<b>现在冲过去，还是等一等？</b></p>
+      <p class="lead">小悟来到马路边，远处一辆车正开过来。<b>现在走过去，还是等一等？</b></p>
       <div class="step-list">
-        <div class="step-item"><span class="n">1</span><div><b>看现在</b><span>车有多远、开多快？这是「状态」</span></div></div>
+        <div class="step-item"><span class="n">1</span><div><b>看现在</b><span>车距、车速，这是「状态」</span></div></div>
         <div class="step-item"><span class="n">2</span><div><b>试动作</b><span>“现在走”或“等一等”，这是「动作」</span></div></div>
-        <div class="step-item"><span class="n">3</span><div><b>看后果</b><span>在模型里把未来推几步，这就是「先想一遍」</span></div></div>
+        <div class="step-item"><span class="n">3</span><div><b>看后果</b><span>在模型里推到 5 秒后，看车到哪</span></div></div>
       </div>
-      <div class="takeaway">世界模型，就是让你<b>不用真的冲出去，也能先知道大概会发生什么</b>。</div>
+      <div class="takeaway">世界模型让你<b>先在脑子里试，不用真的冒险</b>。</div>
     </div>
-    <div class="demo t" data-label="动手试试：调一调车距和车速，再想一遍">
+    <div class="demo t" data-label="随机实验：这一轮该走还是该等？">
       <div class="demo-body">
+        <div class="gap-purpose"><b>实验目的</b>在随机路况里练一练，把后果先算出来，猜得更有把握。</div>
         <div class="road-box">
-          <svg id="road-svg" viewBox="0 0 980 500" role="img" aria-label="小悟在脑子里过马路的场景">
-            <rect width="980" height="500" fill="#e8f0e3"/>
+          <svg id="road-svg" viewBox="0 0 980 390" role="img" aria-label="小悟在脑子里过马路的场景">
+            <rect width="980" height="390" fill="#e8f0e3"/>
             <!-- 上侧人行道 -->
-            <rect x="0" y="0" width="980" height="150" fill="#efe6d2"/>
-            <path d="M0 148 H980" stroke="#1d2b3a" stroke-width="5"/>
-            <text x="640" y="60" font-size="23" font-weight="900" fill="#485767">小悟要去的对面</text>
-            <path d="M680 80 L680 122 M668 110 L680 124 L692 110" fill="none" stroke="#1f7c91" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="0" y="0" width="980" height="100" fill="#efe6d2"/>
+            <path d="M0 98 H980" stroke="#1d2b3a" stroke-width="5"/>
+            <text x="640" y="36" font-size="22" font-weight="900" fill="#485767">小悟要去的对面</text>
+            <path d="M684 52 L684 84 M672 74 L684 86 L696 74" fill="none" stroke="#1f7c91" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
             <!-- 马路 -->
-            <rect x="0" y="150" width="980" height="200" fill="#475563"/>
-            <path d="M0 250 H980" stroke="#f6c744" stroke-width="7" stroke-dasharray="36 28" opacity=".9"/>
+            <rect x="0" y="100" width="980" height="190" fill="#475563"/>
+            <path d="M0 195 H980" stroke="#f6c744" stroke-width="7" stroke-dasharray="36 28" opacity=".9"/>
             <!-- 下侧人行道 -->
-            <rect x="0" y="350" width="980" height="150" fill="#efe6d2"/>
-            <path d="M0 350 H980" stroke="#1d2b3a" stroke-width="5"/>
+            <rect x="0" y="290" width="980" height="100" fill="#efe6d2"/>
+            <path d="M0 290 H980" stroke="#1d2b3a" stroke-width="5"/>
             <!-- 斑马线 -->
             <g fill="#fffaf0" opacity=".92">
-              <rect x="502" y="160" width="16" height="180" rx="4"/><rect x="532" y="160" width="16" height="180" rx="4"/>
-              <rect x="562" y="160" width="16" height="180" rx="4"/><rect x="592" y="160" width="16" height="180" rx="4"/>
+              <rect x="502" y="108" width="16" height="174" rx="4"/><rect x="532" y="108" width="16" height="174" rx="4"/>
+              <rect x="562" y="108" width="16" height="174" rx="4"/><rect x="592" y="108" width="16" height="174" rx="4"/>
             </g>
             <!-- 过马路路径 -->
-            <path d="M556 392 V118" fill="none" stroke="#1f7c91" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>
-            <!-- 预想虚影车（5 秒后） -->
-            <g id="gap-ghost" opacity=".95">
-              <rect x="0" y="202" width="112" height="56" rx="17" fill="rgba(217,84,34,.14)" stroke="#d95422" stroke-width="5" stroke-dasharray="9 7"/>
-              <text x="56" y="238" text-anchor="middle" font-size="19" font-weight="900" fill="#b23e13">5 秒后？</text>
+            <path d="M556 336 V116" fill="none" stroke="#1f7c91" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>
+            <!-- 虚影车：提示开关打开才显示 -->
+            <g id="gap-ghost" aria-hidden="true">
+              <rect x="0" y="143" width="112" height="56" rx="17" fill="rgba(217,84,34,.12)" stroke="#d95422" stroke-width="5" stroke-dasharray="9 7"/>
+              <text x="56" y="178" text-anchor="middle" font-size="19" font-weight="900" fill="#b23e13">5 秒后？</text>
             </g>
             <!-- 真实车 -->
             <g id="gap-car">
-              <rect x="0" y="200" width="114" height="60" rx="18" fill="#d95422" stroke="#1d2b3a" stroke-width="5.5"/>
-              <path d="M24 205 L34 180 H74 L86 205Z" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
-              <rect x="42" y="186" width="14" height="15" rx="3" fill="#d9eef1" stroke="#1d2b3a" stroke-width="2.5"/>
-              <rect x="60" y="186" width="14" height="15" rx="3" fill="#d9eef1" stroke="#1d2b3a" stroke-width="2.5"/>
-              <circle cx="28" cy="260" r="12" fill="#1d2b3a"/><circle cx="28" cy="260" r="5" fill="#fffaf0"/>
-              <circle cx="88" cy="260" r="12" fill="#1d2b3a"/><circle cx="88" cy="260" r="5" fill="#fffaf0"/>
-              <circle cx="6" cy="230" r="7" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/>
-              <path d="M-18 214 L-38 230 L-18 246" fill="none" stroke="#f6c744" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+              <rect x="0" y="142" width="114" height="58" rx="18" fill="#d95422" stroke="#1d2b3a" stroke-width="5.5"/>
+              <path d="M24 147 L34 121 H74 L86 147Z" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+              <rect x="42" y="126" width="14" height="15" rx="3" fill="#d9eef1" stroke="#1d2b3a" stroke-width="2.5"/>
+              <rect x="60" y="126" width="14" height="15" rx="3" fill="#d9eef1" stroke="#1d2b3a" stroke-width="2.5"/>
+              <circle cx="28" cy="201" r="12" fill="#1d2b3a"/><circle cx="28" cy="201" r="5" fill="#fffaf0"/>
+              <circle cx="88" cy="201" r="12" fill="#1d2b3a"/><circle cx="88" cy="201" r="5" fill="#fffaf0"/>
+              <circle cx="6" cy="172" r="7" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/>
+              <path d="M-18 156 L-38 172 L-18 188" fill="none" stroke="#f6c744" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
             </g>
             <!-- 小悟 -->
             <g id="gap-bot">
-              <use href="#bot" x="492" y="322" width="128" height="138"/>
+              <use href="#bot" x="490" y="258" width="132" height="132"/>
             </g>
-            <text x="556" y="492" text-anchor="middle" font-size="22" font-weight="900" fill="#1d2b3a">小悟（过马路约 5 秒）</text>
+            <text x="640" y="360" font-size="21" font-weight="900" fill="#1d2b3a">小悟：过马路约 5 秒</text>
             <!-- 距离标注 -->
             <g id="gap-dim" stroke="#1d2b3a" stroke-width="3">
-              <path id="gap-dim-line" d="M356 112 H556" stroke-dasharray="6 6"/>
-              <path id="gap-dim-ticks" d="M356 102 V122 M556 102 V122"/>
+              <path id="gap-dim-line" d="M356 70 H556" stroke-dasharray="6 6"/>
+              <path id="gap-dim-ticks" d="M356 60 V80 M556 60 V80"/>
             </g>
-            <text id="gap-dim-text" x="456" y="98" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">车距 40 米</text>
+            <text id="gap-dim-text" x="456" y="54" text-anchor="middle" font-size="19" font-weight="900" fill="#1d2b3a">车距 40 米</text>
           </svg>
         </div>
-        <div class="gap-controls">
-          <div class="slider-row"><label for="gap-d">车有多远</label><input class="rng" id="gap-d" type="range" min="15" max="80" value="40" step="1"><span class="val" id="gap-d-val">40 米</span></div>
-          <div class="slider-row"><label for="gap-v">车有多快</label><input class="rng" id="gap-v" type="range" min="15" max="60" value="35" step="1"><span class="val" id="gap-v-val">35 km/h</span></div>
+        <div class="gap-cond">
+          <span class="gap-cond-chip" id="gap-cond-text">车距 40 米 · 车速 35 km/h</span>
+          <label class="gap-hint" for="gap-hint"><input type="checkbox" id="gap-hint"><span>提示：画出 5 秒后的车</span></label>
+          <button class="btn small" id="gap-new" type="button">换一个路况</button>
         </div>
-        <div class="gap-bottom">
-          <button class="btn primary" id="gap-run" type="button">先想一遍</button>
-          <div class="feedback info" id="gap-verdict">拖动滑块，看看车大约几秒到路口。</div>
+        <div class="gap-read" aria-live="polite">
+          <div class="gr-item"><span>车到路口</span><b id="gap-t">? 秒</b></div>
+          <div class="gr-item"><span>小悟过马路</span><b id="gap-walk">5.0 秒</b></div>
+          <div class="gr-item"><span>余量 = 车到 − 5.0</span><b id="gap-margin">? 秒</b></div>
         </div>
+        <div class="gap-guess-row">
+          <span class="gap-guess-label">先猜：</span>
+          <button class="btn small gap-guess-btn" data-gap-guess="walk" type="button">走得过去</button>
+          <button class="btn small gap-guess-btn" data-gap-guess="wait" type="button">等一等</button>
+          <button class="btn small primary" id="gap-run" type="button">在脑子里推一遍</button>
+        </div>
+        <div class="feedback info" id="gap-verdict">判定标准：余量 = 车到时间 − 5.0 秒；至少 +1.0 秒才走，不到 1.0 秒就等。</div>
+        <div class="gap-record-row"><span id="gap-record" data-tried="0" data-correct="0" data-safe="0" data-wait="0">记录：已试 0 次 · 猜对 0 次 · 可走 0 次 · 该等 0 次</span><button class="btn tiny-btn" id="gap-clear" type="button">清空记录</button></div>
       </div>
     </div>
   </div>
   <div class="footbar"><span>状态 + 动作 → 下一步状态：把真实世界的“试错”搬进脑袋里</span><span class="pg">06 <i>/ 29</i></span></div>
-  <div class="notes">这一页把“先想一遍”拆成三个动作：看现在（状态）、试动作、看后果。右边演示里，小悟过马路要 5 秒，汽车到路口的距离和速度由两个滑块控制。系统会算出汽车大约几秒到路口：不到 6 秒，结论是“等一等”；6 秒或更久，结论是“现在走，来得及”。可以让学生先把车距调到 40 米、车速 35 公里每小时，看到车大约 4.1 秒到路口，所以要等；再把车距拉到 75 米，结论就变成可以走。页面上的“5 秒后？”虚影车，就是模型在脑子里先想出的下一步。世界模型最朴素的好处就在这里：先在脑子里试，不用真的冒险。</div>
+  <div class="notes">这一页把“先想一遍”拆成三个动作：看现在（状态）、试动作、看后果。右边是随机路况实验：每轮随机给出车距 15 到 80 米、车速 15 到 60 公里每小时，学生先猜“走得过去”还是“等一等”，再点“在脑子里推一遍”。系统算车到路口的时间 t，小悟过马路要约 5 秒，余量 = t − 5。余量至少 +1.0 秒（车到时间至少 6 秒）才能走；0 到 1 秒太紧，等一等；负数是车比人快，也得等。默认关闭“画出 5 秒后的车”提示，学生只能靠车距和车速判断；打开提示才会看到虚影车，知道 5 秒后车会到哪。右下角累计已试几次、猜对几次、可走几次、该等几次，可以清空重来。世界模型最朴素的好处就在这里：先在脑子里试，不用真的冒险。真实过马路还要看红绿灯和左右来车。</div>
 </section>
 
 <!-- ============================================================
@@ -879,57 +890,66 @@
     <span class="kicker">第 5 站 · 1997 到 2023，两种记忆轮流坐庄</span>
     <h2 class="s-title">怎么记住过去？一场<em>记忆大战</em></h2>
   </div>
-  <div class="mem-line">
-    <div class="mem-era e1">
-      <div class="me-top"><span class="yr">1997</span><svg class="me-ico" viewBox="0 0 48 48"><rect x="9" y="7" width="30" height="34" rx="6" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><path d="M16 16 h16 M16 23 h16 M16 30 h10" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg></div>
-      <span class="me-kind">摘要派</span><h3>LSTM</h3>
-      <p>带一本<b>固定大小的摘要本</b>：每来一件新事就折进去一点，旧内容丢掉。每步计算量不变，但能记多久要看本事。</p>
-    </div>
-    <div class="mem-era e2">
-      <div class="me-top"><span class="yr">2017</span><svg class="me-ico" viewBox="0 0 48 48"><rect x="5" y="12" width="38" height="26" rx="6" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/><path d="M12 20 h24 M12 26 h24 M12 32 h16" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="32" r="4" fill="#f6c744" stroke="#1d2b3a" stroke-width="2.5"/></svg></div>
-      <span class="me-kind">窗口派</span><h3>Transformer</h3>
-      <p>把最近的事<b>全摊在桌上</b>，用“注意力”回头看哪件最要紧。看得清楚，但桌子越摊越大、越算越贵。</p>
-    </div>
-    <div class="mem-era e3">
-      <div class="me-top"><span class="yr">2021</span><svg class="me-ico" viewBox="0 0 48 48"><path d="M7 30 Q14 12 21 30 T35 30 T43 30" fill="none" stroke="#1f7c91" stroke-width="4" stroke-linecap="round"/><path d="M7 38 H43" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg></div>
-      <span class="me-kind">摘要派回归</span><h3>S4 状态空间</h3>
-      <p>给固定摘要本加上更聪明的数学结构，既保留“每步成本固定”，又比老 RNN 更会记长东西。</p>
-    </div>
-    <div class="mem-era e4">
-      <div class="me-top"><span class="yr">2023</span><svg class="me-ico" viewBox="0 0 48 48"><path d="M8 34 C16 10 24 10 28 24 C32 38 38 34 42 14" fill="none" stroke="#4d8a61" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="14" r="4" fill="#f6c744" stroke="#1d2b3a" stroke-width="2.5"/><path d="M10 40 h28" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg></div>
-      <span class="me-kind">会挑的摘要</span><h3>Mamba</h3>
-      <p>摘要本不再什么都记：<b>边看边决定记什么、忘什么</b>，速度和长记忆两边都想要。</p>
-    </div>
-  </div>
-  <div class="mem-bottom">
-    <div class="mem-compare">
-      <div class="panel mem-way">
-        <span class="tag t">摘要本</span>
-        <h4>带一本小本子</h4>
-        <div class="pro">每步成本固定，跑多久都不变慢</div>
-        <div class="pro">适合很长的序列和实时控制</div>
-        <div class="con">每一步都要决定“丢什么”，当时不知道以后用不用得上</div>
-        <div class="con">记久了容易把关键细节压糊</div>
+  <div class="mem-grid">
+    <aside class="mem-copy">
+      <p class="lead">记住过去，有两种办法。</p>
+      <div class="mem-method t">
+        <div class="mm-head"><span class="tag t">摘要本</span><b>每步压进固定大小的本子</b></div>
+        <p>新事折进本子，旧事被压模糊。<span class="mm-cost">每步 1 格</span></p>
       </div>
-      <div class="panel mem-way">
-        <span class="tag o">大桌子</span>
-        <h4>把最近的事摊开</h4>
-        <div class="pro">需要哪一步，就直接回头看哪一步</div>
-        <div class="pro">Transformer 靠它撑起了今天的大模型</div>
-        <div class="con">窗口越长，计算和显存越贵</div>
-        <div class="con">窗口外的事仍然看不见</div>
+      <div class="mem-method o">
+        <div class="mm-head"><span class="tag o">大桌子</span><b>最近 N 步全摊在桌上</b></div>
+        <p>用注意力回头查，看得清，窗口越大越贵。<span class="mm-cost">每步 N 格</span></p>
       </div>
-    </div>
-    <div class="panel recover">
-      <h4>错了怎么改回来？恢复力是另一项本领</h4>
-      <div class="rec-item"><span class="dot">1</span><div><b>计划采样（Scheduled Sampling, 2015）：</b>训练时偶尔喂它自己上一步的错答案，逼它练习“从偏差里回来”。</div></div>
-      <div class="rec-item"><span class="dot">2</span><div><b>Professor Forcing 等对抗练习：</b>让自由运行和老师带着走的状态尽量一致，减少“上场就慌”。</div></div>
-      <div class="rec-item"><span class="dot">3</span><div><b>恢复盆地（Recovery Basin）：</b>好模型也会犯错。被推偏一点后还能自己走回正轨，这项本领叫恢复力。</div></div>
-      <div class="rec-quote">别只问“它一步猜得多准”，还要问“它走偏以后，回得来吗？”</div>
+      <div class="mem-years">
+        <span class="my-title">两派轮流坐庄</span>
+        <div class="my-row"><span>1997 LSTM</span><span>2017 Transformer</span><span>2021 S4</span><span>2023 Mamba</span></div>
+      </div>
+      <div class="mem-recover"><b>恢复力</b>走偏后能自己回来：计划采样（2015）· <span class="nw">Professor Forcing</span> · 恢复盆地。</div>
+      <div class="mem-take">要旧细节就开大窗口；要省算力就带摘要本。</div>
+    </aside>
+    <div class="demo o mem-demo" data-label="随机实验：连考 12 题">
+      <div class="demo-body">
+        <div class="mem-purpose"><b>实验目的</b>在随机出题里比一比，窗口开大一点，答对率能提高多少，要多花多少计算。</div>
+        <div class="mem-ctrl">
+          <label for="mem-n">大桌子窗口 N</label>
+          <input class="rng" id="mem-n" type="range" min="2" max="6" step="1" value="4">
+          <span class="val" id="mem-n-val">N = 4</span>
+          <button class="btn small primary" id="mem-run" type="button">连考 12 题</button>
+        </div>
+        <div class="mem-stage">
+          <div class="mem-q-row">
+            <span class="mem-q" id="mem-q">每次重新排 6 块积木，再随机抽 1 块问颜色</span>
+            <span class="mem-q-flag" id="mem-q-flag">点「连考 12 题」开始</span>
+          </div>
+          <div class="mem-blocks" id="mem-blocks" aria-label="6 块积木"></div>
+          <div class="mem-look">
+            <div class="ml-card book" id="mem-book-card">
+              <div class="ml-card-head"><span class="tag t">摘要本</span><span class="ml-cost">1 格/步</span></div>
+              <div class="ml-line" id="mem-book-see">固定只留最新一块：第 6 块</div>
+              <div class="ml-judge" id="mem-book-judge">抽到第 6 块，它答得出；抽到别的块，答不出。</div>
+            </div>
+            <div class="ml-card table" id="mem-table-card">
+              <div class="ml-card-head"><span class="tag o">大桌子</span><span class="ml-cost" id="mem-table-cost">最近 4 块 · 4 格/步</span></div>
+              <div class="ml-line" id="mem-table-see">摊开最近 4 块：第 3 到第 6 块</div>
+              <div class="ml-judge" id="mem-table-judge">抽到窗口外的块，桌上没有，答不出。</div>
+            </div>
+          </div>
+        </div>
+        <div class="mem-trials-wrap">
+          <div class="mem-trials-title"><span>12 道随机题</span><span class="mt-legend">本 = 摘要本 · 桌 = 大桌子 · 点一题看一题</span></div>
+          <div class="mem-trials" id="mem-trials"></div>
+        </div>
+        <div class="mem-results">
+          <div class="mr-card book"><span>摘要本</span><b id="mem-sum-score">答对 ? / 12 · 1 格/步</b></div>
+          <div class="mr-card table"><span>大桌子</span><b id="mem-att-score">答对 ? / 12 · 4 格/步</b></div>
+        </div>
+        <div class="feedback info" id="mem-verdict">判定：答对题多、成本低为好。点「连考 12 题」，看两种办法各答对几题。</div>
+      </div>
     </div>
   </div>
   <div class="footbar"><span>记忆决定它能带多少过去，恢复力决定它走偏后还能不能回来</span><span class="pg">14 <i>/ 29</i></span></div>
-  <div class="notes">这一页补上动力学模型的“记忆”那一半。过去怎么带？历史上一直有两派轮流坐庄。一派是“摘要本”：用一个固定大小的内部状态，每一步把新信息折进去，代表是 1997 年的 LSTM。它每步成本固定，缺点是得在不知道未来需要什么的情况下决定丢什么。另一派是“大桌子”：把最近的步骤都留着，用注意力回头看，代表是 2017 年的 Transformer。它看得清楚，但窗口越长越贵。2021 年的 S4 和 2023 年的 Mamba 让摘要派回归，Mamba 还能根据当前内容选择记什么、忘什么。下面的“恢复力”对应 World Models 101 第五章的后半：模型不但要准，还要在接到自己错误答案时能恢复。Scheduled Sampling 在训练时偶尔喂它自己的错答案，Professor Forcing 等方法让自由运行的状态更稳定。恢复盆地说的就是：被推偏后能回到正轨，比从不犯错更现实。</div>
+  <div class="notes">这一页补上动力学模型的“记忆”那一半。过去怎么带？历史上一直有两派轮流坐庄。一派是“摘要本”：用一个固定大小的内部状态，每一步把新信息折进去，代表是 1997 年的 LSTM，2021 年的 S4 和 2023 年的 Mamba 让这一派回归，Mamba 还能边看边决定记什么、忘什么。另一派是“大桌子”：把最近 N 步都留着，用注意力回头看，代表是 2017 年的 Transformer。右边是随机抽题实验：每次连考 12 题，每题随机排 6 块积木，再随机抽一块问颜色。摘要本只留最新一块（第 6 块），所以只在抽到第 6 块时答对，期望答对率 1/6，每步固定 1 格；大桌子摊开最近 N 块，只有抽到窗口里的块才答对，期望答对率 N/6，每步 N 格。拖动 N 从 2 到 6，每改一次都要重新考；点下面 12 道题中的任意一题，可以看那一题两种办法各自看到了什么、为什么答对或答不出。判定是答对题多、成本低为好，结论是窗口越大答得越全也越贵，摘要本省算力但只记得最新一块。底部“恢复力”对应 World Models 101 第五章后半：计划采样在训练时偶尔喂模型自己的错答案，Professor Forcing 让自由运行和老师带着走的状态尽量一致，恢复盆地指被推偏后还能回到正轨。</div>
 </section>
 
 <!-- ============================================================
@@ -1075,82 +1095,78 @@
     <h2 class="s-title">路口的两条未来，为什么不能<em>取平均</em>？</h2>
   </div>
   <div class="jepa-grid">
-    <div class="demo p" data-label="动手试试：同一路口，三种“下一步”">
+    <div class="demo p" data-label="随机实验：小球去哪边？">
       <div class="demo-body">
+        <div class="jepa-purpose"><b>实验目的</b>检验平方误差会不会挑中一个球永远不会去的位置，弄清 JEPA 为什么改猜描述。</div>
+        <div class="jepa-q"><b>问题</b>小球每次滚进左筐或右筐，各一半概率。抛 20 次，三种猜法谁的误差小、谁真的猜中过？</div>
         <div class="jepa-scene">
-          <svg id="jepa-scene-svg" viewBox="0 0 760 392" role="img" aria-label="路口左转、右转和取平均得到的幽灵车">
-            <rect width="760" height="392" fill="#e8f0e4"/>
-            <!-- 左转面板 -->
-            <g class="jpanel" id="jp-left">
-              <rect x="10" y="14" width="240" height="362" rx="18" fill="#fffdf8" stroke="#1d2b3a" stroke-width="4"/>
-              <text x="130" y="46" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">左转 · 真实未来 A</text>
-              <path d="M130 312 C130 262 104 232 46 156" fill="none" stroke="#cfd8d2" stroke-width="50" stroke-linecap="round"/>
-              <path d="M130 312 C130 262 104 232 46 156" fill="none" stroke="#fffaf0" stroke-width="4" stroke-dasharray="10 12" stroke-linecap="round"/>
-              <path d="M130 312 C130 262 104 232 46 156" fill="none" stroke="#1f7c91" stroke-width="6" stroke-dasharray="5 13" stroke-linecap="round"/>
-              <g transform="translate(48 154) rotate(-52)">
-                <rect x="-27" y="-16" width="54" height="32" rx="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4"/>
-                <rect x="-9" y="-10" width="20" height="20" rx="5" fill="#d9eef1" stroke="#1d2b3a" stroke-width="2.5"/>
-                <circle cx="-31" cy="0" r="5" fill="#f6c744" stroke="#1d2b3a" stroke-width="2.5"/>
-              </g>
-              <text x="130" y="356" text-anchor="middle" font-size="16.5" font-weight="800" fill="#7e8a97">路口：车会往哪走？</text>
-            </g>
-            <!-- 右转面板 -->
-            <g class="jpanel" id="jp-right">
-              <rect x="510" y="14" width="240" height="362" rx="18" fill="#fffdf8" stroke="#1d2b3a" stroke-width="4"/>
-              <text x="630" y="46" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">右转 · 真实未来 B</text>
-              <path d="M630 312 C630 262 656 232 714 156" fill="none" stroke="#cfd8d2" stroke-width="50" stroke-linecap="round"/>
-              <path d="M630 312 C630 262 656 232 714 156" fill="none" stroke="#fffaf0" stroke-width="4" stroke-dasharray="10 12" stroke-linecap="round"/>
-              <path d="M630 312 C630 262 656 232 714 156" fill="none" stroke="#1f7c91" stroke-width="6" stroke-dasharray="5 13" stroke-linecap="round"/>
-              <g transform="translate(712 154) rotate(52)">
-                <rect x="-27" y="-16" width="54" height="32" rx="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4"/>
-                <rect x="-9" y="-10" width="20" height="20" rx="5" fill="#d9eef1" stroke="#1d2b3a" stroke-width="2.5"/>
-                <circle cx="-31" cy="0" r="5" fill="#f6c744" stroke="#1d2b3a" stroke-width="2.5"/>
-              </g>
-              <text x="630" y="356" text-anchor="middle" font-size="16.5" font-weight="800" fill="#7e8a97">两个未来都真实可能</text>
-            </g>
-            <!-- 平均面板 -->
-            <g class="jpanel" id="jp-mean">
-              <rect x="260" y="14" width="240" height="362" rx="18" fill="#f8f5ff" stroke="#1d2b3a" stroke-width="4"/>
-              <text x="380" y="46" text-anchor="middle" font-size="21" font-weight="900" fill="#4b3b8c">取平均 · 幽灵车</text>
-              <path d="M380 312 C380 262 354 232 298 156" fill="none" stroke="#d9d2ec" stroke-width="46" stroke-linecap="round" stroke-dasharray="12 10"/>
-              <path d="M380 312 C380 262 406 232 462 156" fill="none" stroke="#d9d2ec" stroke-width="46" stroke-linecap="round" stroke-dasharray="12 10"/>
-              <!-- 半透明叠影 -->
-              <g opacity=".28" transform="translate(360 230) rotate(-34)">
-                <rect x="-29" y="-17" width="58" height="34" rx="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4"/>
-              </g>
-              <g opacity=".28" transform="translate(400 230) rotate(34)">
-                <rect x="-29" y="-17" width="58" height="34" rx="10" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4"/>
-              </g>
-              <g transform="translate(380 228)">
-                <rect x="-31" y="-19" width="62" height="38" rx="12" fill="#6c59ae" opacity=".62" stroke="#1d2b3a" stroke-width="4" stroke-dasharray="6 5"/>
-                <text x="0" y="8" text-anchor="middle" font-size="24" font-weight="900" fill="#fffaf0">?</text>
-              </g>
-              <text x="380" y="300" text-anchor="middle" font-size="20" font-weight="900" fill="#4b3b8c">既不是左，也不是右</text>
-              <text x="380" y="356" text-anchor="middle" font-size="16" font-weight="800" fill="#7e8a97">平方误差最爱它，可它不存在</text>
+          <svg id="jepa-scene-svg" viewBox="0 0 900 264" role="img" aria-label="小球每次滚进左筐或右筐，中间 0 米处是隔板">
+            <rect width="900" height="264" fill="#e8f0e4"/>
+            <text x="190" y="32" text-anchor="middle" font-size="22" font-weight="900" fill="#145e70">左筐 −1 米</text>
+            <text x="710" y="32" text-anchor="middle" font-size="22" font-weight="900" fill="#b23e13">右筐 +1 米</text>
+            <!-- 两条可能的路 -->
+            <path d="M450 48 C450 112 252 96 204 158" fill="none" stroke="#1f7c91" stroke-width="6" stroke-dasharray="8 9" stroke-linecap="round" opacity=".62"/>
+            <path d="M450 48 C450 112 648 96 696 158" fill="none" stroke="#d95422" stroke-width="6" stroke-dasharray="8 9" stroke-linecap="round" opacity=".62"/>
+            <!-- 起点 -->
+            <circle cx="450" cy="30" r="10" fill="#f6c744" stroke="#1d2b3a" stroke-width="3"/>
+            <text x="468" y="36" font-size="17" font-weight="800" fill="#485767">起点</text>
+            <!-- 左筐 -->
+            <path d="M112 160 H288 V212 Q288 226 274 226 H126 Q112 226 112 212 Z" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+            <text x="200" y="207" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">左筐</text>
+            <text id="jepa-left-count" x="200" y="252" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">? 次</text>
+            <!-- 右筐 -->
+            <path d="M612 160 H788 V212 Q788 226 774 226 H626 Q612 226 612 212 Z" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
+            <text x="700" y="207" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">右筐</text>
+            <text id="jepa-right-count" x="700" y="252" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">? 次</text>
+            <!-- 中间隔板 -->
+            <rect x="443" y="130" width="14" height="96" rx="5" fill="#c9b08c" stroke="#1d2b3a" stroke-width="3.5"/>
+            <path d="M447 142 L453 150 M447 160 L453 168 M447 178 L453 186 M447 196 L453 204" stroke="#8a7357" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="450" y="250" text-anchor="middle" font-size="18" font-weight="900" fill="#485767">0 米（隔板）</text>
+            <!-- 取平均猜这里 -->
+            <rect x="348" y="88" width="204" height="32" rx="16" fill="#e9e3fa" stroke="#4f3f92" stroke-width="3"/>
+            <text x="450" y="110" text-anchor="middle" font-size="18" font-weight="900" fill="#3f3278">取平均猜 0 米</text>
+            <path d="M442 120 H458 L450 131 Z" fill="#4f3f92"/>
+            <!-- 小球 -->
+            <g id="jepa-ball" transform="translate(450 30)">
+              <circle r="13" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>
+              <circle cx="-4" cy="-4" r="3.5" fill="#fffaf0" opacity=".85"/>
             </g>
           </svg>
         </div>
-        <div class="jepa-btns">
-          <button class="btn small" data-jepa="left" type="button">左转的未来</button>
-          <button class="btn small" data-jepa="right" type="button">右转的未来</button>
-          <button class="btn small primary on" data-jepa="mean" type="button">取平均会怎样？</button>
+        <div class="jepa-actions">
+          <button class="btn small primary" id="jepa-toss" type="button">抛 20 次</button>
+          <span class="jepa-dots-label">20 次结果</span>
+          <div class="jepa-dots" id="jepa-dots" aria-label="20 次结果"></div>
         </div>
-        <div class="jepa-bottom">
-          <div class="feedback warn" id="jepa-msg">平方误差下，猜“左转”有一半概率被重罚；猜“左右各一半的平均”每次只错一点，于是模型画出一辆同时左转右转的幽灵车。</div>
-          <div class="feedback info" id="jepa-cost">像素预测的麻烦：模型越“保险”，画面越模糊；可一旦未来真的分叉，最保险的答案根本不会发生。</div>
+        <div class="jepa-guesses">
+          <div class="jepa-guess" data-guess="left">
+            <div class="jg-name">押左筐 <small>−1 米</small></div>
+            <div class="jg-read"><span>平均误差</span><b id="jepa-left-err">? 米²</b></div>
+            <div class="jg-read"><span>猜中</span><b id="jepa-left-hit">? 次</b></div>
+          </div>
+          <div class="jepa-guess" data-guess="mean">
+            <div class="jg-name">取平均 <small>0 米</small></div>
+            <div class="jg-read"><span>平均误差</span><b id="jepa-mean-err">? 米²</b></div>
+            <div class="jg-read"><span>猜中</span><b id="jepa-mean-hit">? 次</b></div>
+          </div>
+          <div class="jepa-guess" data-guess="right">
+            <div class="jg-name">押右筐 <small>+1 米</small></div>
+            <div class="jg-read"><span>平均误差</span><b id="jepa-right-err">? 米²</b></div>
+            <div class="jg-read"><span>猜中</span><b id="jepa-right-hit">? 次</b></div>
+          </div>
         </div>
+        <div class="feedback info" id="jepa-verdict">判定标准：误差越小越好；猜中 0 次的位置，现实里没出现。点「抛 20 次」看结果。</div>
       </div>
     </div>
     <div class="jepa-right">
-      <p class="lead">Yann LeCun 在 2022 年提出：别逼模型猜每一个像素，<b>让它猜一段紧凑的“描述”</b>（嵌入向量）。</p>
-      <div class="jepa-card"><span class="ji" style="background:var(--green-s)">叶</span><div><b>叶子问题：不重要的细节抢走全部注意力</b><span>路边的叶子往哪飘，没人猜得准，也不影响开车；但像素损失（逐格核对画面的打分）一视同仁。示意中，车和路沿只占 10% 误差，叶子、水洼和反光却占了 90%。</span></div></div>
-      <div class="jepa-card"><span class="ji">鬼</span><div><b>幽灵问题：平方误差奖励“平均”</b><span>左转、右转各 50% 时，平方误差最喜欢的答案是两者的混合。它既不是左转，也不是右转。确定性像素模型在关键时刻最容易变糊。</span></div></div>
-      <div class="jepa-card"><span class="ji" style="background:var(--yellow-s)">采</span><div><b>采样能修好吗？只修一半</b><span>2017 年的 SV2P 加一个隐藏变量，每次随机抽一个未来，画面立刻变清晰。但它仍为像素负责，也仍不告诉规划器：该为哪一种未来做准备？</span></div></div>
-      <div class="jepa-quote">JEPA 的赌注：在“描述空间”里预测未来。不画出来，也能拿来规划。</div>
+      <p class="lead">LeCun 在 2022 年提出 JEPA：别猜每个像素，改猜一段紧凑的“描述”（嵌入向量）。</p>
+      <div class="jepa-card"><span class="ji" style="background:var(--green-s)">叶</span><div><b>叶子问题：没用的细节抢走注意力</b><span>路边叶子往哪飘，没人猜得准，也不影响开车。像素损失却一视同仁地扣分。</span></div></div>
+      <div class="jepa-card"><span class="ji">鬼</span><div><b>幽灵问题：平方误差奖励“平均”</b><span>左转和右转各一半时，平方误差最喜欢两者的混合位置。可那个位置现实里不存在。</span></div></div>
+      <div class="jepa-quote">JEPA 的赌注：在描述空间里预测未来，不画回像素，也能拿来规划。</div>
     </div>
   </div>
   <div class="footbar"><span>像素预测问“画得像不像”；JEPA 问“对未来有用的信息，你留住了没有”</span><span class="pg">17 <i>/ 29</i></span></div>
-  <div class="notes">第 7 站进入 JEPA。先看左边演示：同一个路口，左转和右转都是真实的未来。默认选中的“取平均”就是平方误差下确定性像素预测器的最优答案：一辆同时左转右转的幽灵车。它比任何单一真实未来得分都高，却永远不会发生。点“左转的未来”“右转的未来”可以对比两个真实分支。右边讲 LeCun 的两条批评。第一是叶子问题：叶子、水洼、反光这些没人能预测、也不影响决策的像素，会占走大部分误差和模型容量。第二是幽灵问题：平均会让模型在关键时刻变糊。2017 年的 SV2P 用隐藏变量随机采样，解决了画面模糊，但没有解决“哪些细节值得预测”和“规划该信哪个未来”。JEPA 的方案是：把画面编码成描述，再让一个描述去预测另一个描述，永远不解码回像素。</div>
+  <div class="notes">第 7 站进入 JEPA。左边是随机实验：小球每次以各一半的概率滚进左筐（−1 米）或右筐（+1 米），中间 0 米是隔板。点“抛 20 次”生成 20 次真实结果，同时给三种猜法记分：押左筐、押右筐、取平均（0 米，也就是两个可能位置的中间点）。单次位置误差平方等于“猜的位置与球停的位置之差的平方”：押对 0，押错 4；取平均时无论球进哪边都差 1 米，每次误差 1。20 次后，取平均的平均误差恒为 1.00 米²，可猜中次数恒为 0，因为球永远不会停在隔板上；押左和押右的平均误差加起来恒为 4.00 米²，平均各约 2 米²，但两者猜中次数加起来正好 20。判定是误差越小越好；猜中 0 次的位置等于现实里不发生。这说明平方误差挑出的“最保险答案”可能根本不存在。右边讲 LeCun 在 2022 年对像素预测的两条批评：叶子问题，叶子、反光这些没法预测也不影响决策的像素会抢走误差和模型容量；幽灵问题，平方误差奖励平均，关键时刻画面最糊。2017 年的 SV2P 加隐藏变量随机采样，能让画面变清晰，可它仍然为像素负责，也没告诉规划器该为哪一种未来做准备。JEPA 的办法是把画面编码成描述，在描述空间里预测另一个描述，不画回像素。</div>
 </section>
 
 <!-- ============================================================
@@ -2106,7 +2122,7 @@
         </div>
       </div>
       <div class="panel flat src-card" style="background:var(--paper);padding:11px 16px">
-        <p style="font-size:18.5px;line-height:1.45"><b>说明：</b>本片为科普改编，部分数值与实验为帮助理解的示意（如滚雪球 4%→39 倍、叶子误差 90%、长时程失守步数等），并非原始实验的精确读数；请以原始论文与 World Models 101 在线互动为准。全部插图由本片自绘，未使用外部图片素材。</p>
+        <p style="font-size:18.5px;line-height:1.45"><b>说明：</b>本片为科普改编，部分数值与实验为帮助理解的示意（如滚雪球 4%→39 倍、过马路的安全余量、记忆抽题与小球分筐实验、长时程失守步数等），并非原始实验的精确读数；请以原始论文与 World Models 101 在线互动为准。全部插图由本片自绘，未使用外部图片素材。</p>
       </div>
     </div>
   </div>

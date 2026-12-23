@@ -88,31 +88,80 @@
 #s13 .mode-card span{font-size:20px;line-height:1.45;color:var(--ink-2);display:block}
 #s13 .warn-card{background:var(--orange-s);border:2.5px solid var(--orange-d);border-radius:18px;padding:10px 14px;font-size:22px;line-height:1.45;font-weight:800;color:var(--orange-d)}
 
-/* ---------- 14 记忆大战 ---------- */
-#s14 .mem-line{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px;position:relative}
-#s14 .mem-era{position:relative;background:var(--paper-2);border:3px solid var(--ink);border-radius:22px;padding:14px 18px 13px;box-shadow:4px 4px 0 rgba(29,43,58,.13);min-height:232px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
-#s14 .mem-era::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:var(--teal)}
-#s14 .mem-era.e2::before{background:var(--orange)}#s14 .mem-era.e3::before{background:var(--yellow)}#s14 .mem-era.e4::before{background:var(--green)}
-#s14 .mem-era .me-top{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
-#s14 .mem-era .yr{font-family:var(--font-num);font-size:27px;font-weight:900;color:var(--ink)}
-#s14 .mem-era .me-ico{width:48px;height:48px}
-#s14 .mem-era h3{font-size:27px;margin:0;line-height:1.2}
-#s14 .mem-era .me-kind{font-size:18px;font-weight:900;color:var(--orange-d);background:var(--orange-s);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;align-self:flex-start}
-#s14 .mem-era.e1 .me-kind,#s14 .mem-era.e3 .me-kind{color:var(--teal-d);background:var(--teal-s)}
-#s14 .mem-era p{font-size:20px;line-height:1.42;color:var(--ink-2);margin:0}
-#s14 .mem-bottom{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;flex:1;min-height:0}
-#s14 .mem-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#s14 .mem-way{padding:16px 20px;display:flex;flex-direction:column;gap:6px}
-#s14 .mem-way h4{font-size:27px;margin:0}
-#s14 .mem-way .pro,.mem-way .con{font-size:21px;line-height:1.42;font-weight:700;padding-left:26px;position:relative}
-#s14 .mem-way .pro::before{content:"＋";position:absolute;left:0;top:0;color:var(--green);font-weight:900}
-#s14 .mem-way .con::before{content:"－";position:absolute;left:0;top:0;color:var(--orange);font-weight:900}
-#s14 .recover{padding:16px 22px;display:flex;flex-direction:column;gap:8px}
-#s14 .recover h4{font-size:26px;margin:0}
-#s14 .recover .rec-item{display:flex;gap:10px;align-items:flex-start;font-size:21px;line-height:1.45;color:var(--ink-2)}
-#s14 .recover .rec-item b{color:var(--ink)}
-#s14 .recover .rec-item .dot{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);border:2px solid var(--ink);font-family:var(--font-num);font-weight:900;font-size:16px;margin-top:1px}
-#s14 .recover .rec-quote{margin-top:auto;background:var(--teal-s);border:2px solid var(--teal-d);border-radius:14px;padding:7px 12px;font-size:21px;line-height:1.4;font-weight:800;color:var(--teal-d)}
+/* ---------- 14 记忆大战：随机抽题实验 ---------- */
+#s14 .mem-grid{display:grid;grid-template-columns:500px 1fr;gap:22px;flex:1;min-height:0}
+#s14 .mem-copy{display:flex;flex-direction:column;gap:11px;justify-content:center;min-height:0}
+#s14 .mem-copy .lead{font-size:29px;line-height:1.35;font-weight:900;color:var(--ink);margin:0}
+#s14 .mem-method{background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:11px 15px 12px;box-shadow:3px 3px 0 rgba(29,43,58,.12)}
+#s14 .mem-method.t{background:#f4fbfb}
+#s14 .mem-method.o{background:#fff8f1}
+#s14 .mm-head{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+#s14 .mm-head b{font-size:21.5px;line-height:1.25}
+#s14 .mem-method .tag{font-size:17px;padding:2px 10px}
+#s14 .mem-method p{font-size:20px;line-height:1.45;color:var(--ink-2);font-weight:700;margin:0}
+#s14 .mm-cost{display:inline-block;margin-left:5px;font-family:var(--font-num);font-weight:900;color:var(--orange-d);background:var(--yellow-s);border:2px solid var(--ink);border-radius:999px;padding:0 8px;font-size:17px;white-space:nowrap}
+#s14 .mem-years{background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:9px 14px 10px;box-shadow:3px 3px 0 rgba(29,43,58,.12)}
+#s14 .my-title{display:block;font-size:17px;font-weight:900;color:var(--ink-3);margin-bottom:5px}
+#s14 .my-row{display:grid;grid-template-columns:.92fr 1.55fr .92fr 1.1fr;gap:6px}
+#s14 .my-row span{font-family:var(--font-num);font-size:15px;font-weight:900;text-align:center;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:2px 2px;white-space:nowrap}
+#s14 .mem-recover{font-size:17px;line-height:1.42;font-weight:700;color:var(--ink-2);background:var(--paper-2);border:2px dashed var(--ink-3);border-radius:14px;padding:8px 12px}
+#s14 .mem-recover b{font-size:16px;color:var(--teal-d);background:var(--teal-s);border:2px solid var(--teal-d);border-radius:999px;padding:0 8px;margin-right:6px}
+#s14 .mem-take{font-size:20px;line-height:1.4;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:8px 12px}
+#s14 .mem-demo{display:flex;flex-direction:column}
+#s14 .mem-demo .demo-body{flex:1;justify-content:space-between;gap:8px}
+#s14 .mem-purpose{display:flex;align-items:center;gap:8px;background:var(--yellow-s);border:2px solid var(--ink);border-radius:12px;padding:5px 12px;font-size:19px;font-weight:800;line-height:1.3;color:var(--ink)}
+#s14 .mem-purpose b{flex:none;background:var(--ink);color:#fffaf0;border-radius:999px;padding:1px 10px;font-size:17px}
+#s14 .mem-ctrl{display:flex;align-items:center;gap:11px;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:6px 12px}
+#s14 .mem-ctrl label{font-size:19px;font-weight:900;white-space:nowrap}
+#s14 .mem-ctrl .rng{flex:1;width:auto;min-width:0}
+#s14 .mem-ctrl .val{font-family:var(--font-num);font-size:22px;font-weight:900;color:var(--orange-d);min-width:72px;text-align:right;white-space:nowrap}
+#s14 .mem-ctrl .btn{min-width:142px}
+#s14 .mem-stage{display:flex;flex-direction:column;gap:7px;background:#fffaf0;border:2px solid var(--ink);border-radius:16px;padding:9px 14px 10px}
+#s14 .mem-q-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#s14 .mem-q{font-size:23px;font-weight:900;color:var(--ink);line-height:1.3}
+#s14 .mem-q-flag{font-size:16px;font-weight:800;color:var(--ink-3);white-space:nowrap}
+#s14 .mem-blocks{display:flex;justify-content:center;gap:12px}
+#s14 .mem-block{display:flex;flex-direction:column;align-items:center;gap:2px;transition:opacity .2s,filter .2s,transform .2s}
+#s14 .mb-tile{position:relative;width:70px;height:52px;border-radius:12px;border:2.5px solid var(--ink);display:grid;place-items:center;box-shadow:2px 2px 0 var(--ink);font-family:var(--font-num);font-size:25px;font-weight:900;color:#fffaf0}
+#s14 .mb-tile.yellow{color:var(--ink)}
+#s14 .mem-block .mb-label{font-size:15.5px;font-weight:800;color:var(--ink-2);line-height:1.2;white-space:nowrap}
+#s14 .mem-block.ask .mb-tile{outline:4px solid var(--yellow);outline-offset:2px;transform:translateY(-2px)}
+#s14 .mem-block.ask .mb-label{color:var(--orange-d);font-weight:900}
+#s14 .mem-block.pushed{opacity:.35;filter:grayscale(.7)}
+#s14 .mem-look{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#s14 .ml-card{border:2px solid var(--ink);border-radius:12px;padding:6px 11px 7px;min-height:84px}
+#s14 .ml-card.book{background:#f4fbfb}
+#s14 .ml-card.table{background:#fff8f1}
+#s14 .ml-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+#s14 .ml-card-head .tag{font-size:15px;padding:1px 9px}
+#s14 .ml-cost{font-size:15px;font-weight:900;color:var(--ink-2);white-space:nowrap}
+#s14 .ml-line{font-size:19px;font-weight:900;color:var(--ink);line-height:1.3}
+#s14 .ml-judge{font-size:18px;font-weight:800;line-height:1.3;color:var(--ink-2);margin-top:1px}
+#s14 .ml-judge.ok{color:#1f5533}
+#s14 .ml-judge.no{color:var(--orange-d)}
+#s14 .mem-trials-wrap{display:flex;flex-direction:column;gap:4px}
+#s14 .mem-trials-title{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:900;color:var(--ink-2);line-height:1.25}
+#s14 .mt-legend{font-weight:700;color:var(--ink-3)}
+#s14 .mem-trials{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+#s14 .mem-trial{font-family:var(--font-sans);cursor:pointer;border:2px solid var(--ink);border-radius:11px;background:var(--paper-2);padding:4px 3px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;box-shadow:1.5px 1.5px 0 rgba(29,43,58,.25);transition:transform .12s,background .15s}
+#s14 .mem-trial:not([disabled]){animation:wm-pop .2s var(--ease) both;animation-delay:calc(var(--i,0) * 45ms)}
+#s14 .mem-trial[disabled]{cursor:default;opacity:.55;box-shadow:none}
+#s14 .mem-trial:not([disabled]):hover{transform:translateY(-2px)}
+#s14 .mem-trial.on{background:var(--yellow-s);box-shadow:2.5px 2.5px 0 var(--ink);transform:translateY(-2px)}
+#s14 .mem-trial .mt-no{font-size:13.5px;font-weight:900;color:var(--ink-3)}
+#s14 .mem-trial .mt-ask{font-size:16px;font-weight:900;color:var(--ink);white-space:nowrap}
+#s14 .mem-trial .mt-marks{display:flex;gap:3px;margin-top:1px}
+#s14 .mem-trial .mt-marks i{font-style:normal;font-size:12.5px;font-weight:900;border-radius:6px;padding:1px 3px;white-space:nowrap;border:1.5px solid transparent;line-height:1.2}
+#s14 .mem-trial .ok{background:var(--green-s);color:#1f5533;border-color:#2f6845}
+#s14 .mem-trial .no{background:var(--orange-s);color:var(--orange-d);border-color:#d99672}
+#s14 .mem-trial .pending{background:var(--paper-3);color:var(--ink-3);border-color:var(--line)}
+#s14 .mem-results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#s14 .mr-card{display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:5px 12px;min-height:40px}
+#s14 .mr-card span{font-size:16px;font-weight:900;padding:1px 9px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
+#s14 .mr-card.book span{background:var(--teal-s);color:var(--teal-d)}
+#s14 .mr-card.table span{background:var(--orange-s);color:var(--orange-d)}
+#s14 .mr-card b{font-family:var(--font-num);font-size:20px;font-weight:900;color:var(--ink);white-space:nowrap}
+#s14 #mem-verdict{font-size:20px;line-height:1.35;font-weight:800;padding:7px 13px;min-height:52px;display:flex;align-items:center}
 
 /* ---------- 15 Dreamer ---------- */
 #s15 .dream-grid{display:grid;grid-template-columns:.93fr 1.07fr;gap:26px;min-height:0}
@@ -171,24 +220,45 @@
 #s16 #fire-msg.warn{background:var(--orange-s);border-color:var(--orange-d);color:var(--orange-d)}
 #s16 #fire-msg.bad{background:#efe9f9;border-color:#4f3f92;color:#4b3b8c}
 
-/* ---------- 17 JEPA ---------- */
-#s17 .jepa-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;flex:1;min-height:0}
+/* ---------- 17 JEPA：小球分筐平方误差实验 ---------- */
+#s17 .jepa-grid{display:grid;grid-template-columns:1.14fr .86fr;gap:26px;flex:1;min-height:0}
 #s17 .demo{display:flex;flex-direction:column}
-#s17 .demo-body{flex:1;justify-content:space-between;gap:10px}
-#s17 .jepa-scene{border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;background:#e8f0e4}
+#s17 .demo-body{flex:1;justify-content:space-between;gap:8px}
+#s17 .jepa-purpose{display:flex;align-items:center;gap:8px;background:var(--yellow-s);border:2px solid var(--ink);border-radius:12px;padding:5px 12px;font-size:19px;font-weight:800;line-height:1.3;color:var(--ink)}
+#s17 .jepa-purpose b{flex:none;background:var(--ink);color:#fffaf0;border-radius:999px;padding:1px 10px;font-size:17px}
+#s17 .jepa-q{font-size:19.5px;line-height:1.4;font-weight:800;color:var(--ink-2);padding:0 2px}
+#s17 .jepa-q b{display:inline-block;background:var(--purple-s);border:2px solid #4f3f92;color:#3f3278;border-radius:999px;padding:0 10px;margin-right:8px;font-size:17px;line-height:1.45}
+#s17 .jepa-scene{border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;background:#e8f0e4}
 #s17 .jepa-scene svg{display:block;width:100%;height:auto}
-#s17 .jepa-btns{display:flex;gap:9px;flex-wrap:wrap}
-#s17 .jepa-btns .btn{font-size:21px;padding:8px 16px}
-#s17 .jepa-btns .btn.on{background:var(--ink);color:#fffaf0}
-#s17 .jepa-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#s17 .jepa-bottom .feedback{font-size:21px;padding:8px 12px;min-height:74px;display:flex;align-items:center}
-#s17 .jepa-right{display:flex;flex-direction:column;gap:10px;justify-content:center}
-#s17 .jepa-right .lead{font-size:27px;line-height:1.5;font-weight:700;color:var(--ink);margin:0}
-#s17 .jepa-card{display:flex;gap:11px;align-items:flex-start;background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:10px 14px;box-shadow:3px 3px 0 rgba(29,43,58,.12)}
-#s17 .jepa-card .ji{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;border:2.5px solid var(--ink);background:var(--purple-s);font-size:22px;font-weight:900;font-family:var(--font-num)}
-#s17 .jepa-card b{font-size:23px;display:block;line-height:1.3;margin-bottom:1px}
-#s17 .jepa-card span{font-size:20px;line-height:1.45;color:var(--ink-2);display:block}
-#s17 .jepa-quote{background:var(--purple-s);border:2.5px solid #4f3f92;border-radius:16px;padding:9px 14px;font-size:21px;line-height:1.42;font-weight:800;color:#3f3278}
+#s17 .jepa-actions{display:flex;align-items:center;gap:10px}
+#s17 .jepa-actions .btn{min-width:130px}
+#s17 .jepa-dots-label{font-size:16.5px;font-weight:900;color:var(--ink-2);white-space:nowrap}
+#s17 .jepa-dots{display:flex;gap:4px;align-items:center}
+#s17 .jepa-dots i{width:21px;height:21px;border-radius:50%;border:2px solid var(--ink);background:var(--paper-3);display:block;flex:none}
+#s17 .jepa-dots i.left{background:var(--teal)}
+#s17 .jepa-dots i.right{background:var(--orange)}
+#s17 .jepa-guesses{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#s17 .jepa-guess{position:relative;border:2.5px solid var(--ink);border-radius:14px;padding:7px 12px 8px;background:var(--paper-2);display:flex;flex-direction:column;gap:3px;min-height:104px}
+#s17 .jepa-guess[data-guess="left"]{background:#f4fbfb}
+#s17 .jepa-guess[data-guess="mean"]{background:#f8f5ff}
+#s17 .jepa-guess[data-guess="right"]{background:#fff8f1}
+#s17 .jg-name{font-size:19px;font-weight:900;line-height:1.25;color:var(--ink);white-space:nowrap}
+#s17 .jg-name small{font-family:var(--font-num);font-size:16px;font-weight:900;color:var(--ink-3);margin-left:3px}
+#s17 .jg-read{display:flex;align-items:baseline;justify-content:space-between;gap:8px;line-height:1.25}
+#s17 .jg-read span{font-size:16px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+#s17 .jg-read b{font-family:var(--font-num);font-size:21px;font-weight:900;color:var(--ink);white-space:nowrap}
+#s17 .jepa-guess.best{border-color:#2f6845;background:#e9f7e8;box-shadow:2px 2px 0 #2f6845}
+#s17 .jepa-guess.best .jg-name::after{content:" · 误差最低";color:#1f5533;font-size:16px}
+#s17 .jepa-guess.best .jg-read b{color:#1f5533}
+#s17 .jepa-guess.never #jepa-mean-hit{color:var(--orange-d)}
+#s17 #jepa-verdict{font-size:20px;line-height:1.38;font-weight:800;padding:8px 13px;min-height:56px;display:flex;align-items:center}
+#s17 .jepa-right{display:flex;flex-direction:column;gap:18px;justify-content:center}
+#s17 .jepa-right .lead{font-size:27px;line-height:1.55;font-weight:700;color:var(--ink);margin:0}
+#s17 .jepa-card{display:flex;gap:14px;align-items:flex-start;background:var(--paper-2);border:2.5px solid var(--ink);border-radius:20px;padding:15px 18px;box-shadow:4px 4px 0 rgba(29,43,58,.12)}
+#s17 .jepa-card .ji{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;border:2.5px solid var(--ink);background:var(--purple-s);font-size:24px;font-weight:900}
+#s17 .jepa-card b{font-size:24px;display:block;line-height:1.3;margin-bottom:4px}
+#s17 .jepa-card span{font-size:21px;line-height:1.55;color:var(--ink-2);display:block}
+#s17 .jepa-quote{background:var(--purple-s);border:2.5px solid #4f3f92;border-radius:18px;padding:13px 17px;font-size:23px;line-height:1.45;font-weight:800;color:#3f3278}
 
 /* ---------- 18 JEPA 家族 ---------- */
 #s18 .pipe-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;flex:1;min-height:0}

@@ -372,65 +372,146 @@
   })();
 
   /* ============================================================
-     06 · 路口先想一遍
+     06 · 路口随机路况实验
      ============================================================ */
   (function initGap() {
-    const dEl = $('#gap-d'), vEl = $('#gap-v');
-    if (!dEl || !vEl) return;
+    const svg = $('#road-svg');
+    if (!svg) return;
     const car = $('#gap-car'), ghost = $('#gap-ghost');
-    const verdict = $('#gap-verdict');
+    const verdict = $('#gap-verdict'), hint = $('#gap-hint');
+    const runBtn = $('#gap-run'), newBtn = $('#gap-new'), clearBtn = $('#gap-clear');
+    const guessBtns = $$('[data-gap-guess]');
     const PX_PER_M = 5;          // 1 米画成 5 像素
     const CROSS_X = 556;         // 斑马线中心
     const CAR_W = 114;
     const WALK_SEC = 5;          // 小悟过马路约 5 秒
+    const rec = { tried: 0, correct: 0, safe: 0, wait: 0 };
+    let d = 40, v = 35, guess = null, ran = false;
 
-    function geometry() {
-      const d = +dEl.value, v = +vEl.value;
+    function randInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+
+    function renderScene() {
       const carX = CROSS_X - d * PX_PER_M - CAR_W;
       const ghostX = carX + (v / 3.6) * PX_PER_M * WALK_SEC;
-      const arrive = d / (v / 3.6);
-      return { d, v, carX, ghostX, arrive };
-    }
-
-    function update(resetVerdict) {
-      const g = geometry();
-      setText('#gap-d-val', g.d + ' 米');
-      setText('#gap-v-val', g.v + ' km/h');
-      car.setAttribute('transform', 'translate(' + g.carX.toFixed(1) + ' 0)');
-      ghost.setAttribute('transform', 'translate(' + g.ghostX.toFixed(1) + ' 0)');
-      const front = g.carX + CAR_W;
+      const front = carX + CAR_W;
+      car.setAttribute('transform', 'translate(' + carX.toFixed(1) + ' 0)');
+      ghost.setAttribute('transform', 'translate(' + ghostX.toFixed(1) + ' 0)');
       const dimLine = $('#gap-dim-line');
-      if (dimLine) dimLine.setAttribute('d', 'M' + front.toFixed(1) + ' 112 H' + CROSS_X);
+      if (dimLine) dimLine.setAttribute('d', 'M' + front.toFixed(1) + ' 70 H' + CROSS_X);
       const dimTicks = $('#gap-dim-ticks');
-      if (dimTicks) dimTicks.setAttribute('d', 'M' + front.toFixed(1) + ' 102 V122 M' + CROSS_X + ' 102 V122');
+      if (dimTicks) dimTicks.setAttribute('d', 'M' + front.toFixed(1) + ' 60 V80 M' + CROSS_X + ' 60 V80');
       const dimText = $('#gap-dim-text');
       if (dimText) {
         dimText.setAttribute('x', ((front + CROSS_X) / 2).toFixed(1));
-        dimText.textContent = '车距 ' + g.d + ' 米';
+        dimText.textContent = '车距 ' + d + ' 米';
       }
-      if (resetVerdict) {
-        setFeedback(verdict, 'info', '车距 ' + g.d + ' 米、车速 ' + g.v + ' km/h。点「先想一遍」，看看车几秒到路口。');
+      setText('#gap-cond-text', '车距 ' + d + ' 米 · 车速 ' + v + ' km/h');
+      svg.dataset.d = String(d);
+      svg.dataset.v = String(v);
+    }
+
+    function renderRecord() {
+      const el = $('#gap-record');
+      if (!el) return;
+      el.textContent = '记录：已试 ' + rec.tried + ' 次 · 猜对 ' + rec.correct + ' 次 · 可走 ' + rec.safe + ' 次 · 该等 ' + rec.wait + ' 次';
+      el.dataset.tried = String(rec.tried);
+      el.dataset.correct = String(rec.correct);
+      el.dataset.safe = String(rec.safe);
+      el.dataset.wait = String(rec.wait);
+    }
+
+    function syncHint() {
+      const on = !!(hint && hint.checked);
+      svg.classList.toggle('hint-on', on);
+      if (on) {
+        ghost.classList.remove('run');
+        void ghost.getBoundingClientRect();
+        ghost.classList.add('run');
+      } else {
+        ghost.classList.remove('run');
       }
+    }
+
+    function setGuess(g) {
+      if (ran) return;
+      guess = g;
+      guessBtns.forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-gap-guess') === g);
+      });
+      setFeedback(verdict, 'info', '你猜「' + (g === 'walk' ? '走得过去' : '等一等') + '」。点「在脑子里推一遍」看结果。');
+    }
+
+    function newRound() {
+      d = randInt(15, 80);
+      v = randInt(15, 60);
+      guess = null;
+      ran = false;
+      guessBtns.forEach(function (b) {
+        b.classList.remove('on');
+        b.disabled = false;
+      });
+      if (runBtn) runBtn.disabled = false;
+      if (hint) hint.checked = false;
+      syncHint();
+      setText('#gap-t', '? 秒');
+      setText('#gap-margin', '? 秒');
+      if (verdict) {
+        verdict.classList.remove('good', 'warn', 'info', 'bad');
+        delete verdict.dataset.safe;
+        delete verdict.dataset.correct;
+      }
+      setFeedback(verdict, 'info', '判定标准：余量 = 车到时间 − 5.0 秒；至少 +1.0 秒才走，不到 1.0 秒就等。');
+      renderScene();
     }
 
     function run() {
-      const g = geometry();
-      const t = g.arrive;
-      const safe = t >= 6;
-      ghost.classList.remove('run');
-      void ghost.getBoundingClientRect();
-      ghost.classList.add('run');
-      if (safe) {
-        setFeedback(verdict, 'good', '<span>车大约 <b>' + t.toFixed(1) + '</b> 秒才到路口，小悟 5 秒就能过去，<b>现在走，来得及！</b></span>');
-      } else {
-        setFeedback(verdict, 'warn', '<span>车大约 <b>' + t.toFixed(1) + '</b> 秒就到路口，小悟过马路要 5 秒。<b>等一等！</b>别拿真实世界去赌。</span>');
+      if (ran) return;
+      if (!guess) {
+        setFeedback(verdict, 'warn', '先选一个猜测，再点「在脑子里推一遍」。');
+        return;
       }
+      const t = 3.6 * d / v;
+      const margin = t - WALK_SEC;
+      const safe = t >= 6 - 1e-9;
+      const guessedWalk = guess === 'walk';
+      const correct = guessedWalk === safe;
+      rec.tried++;
+      if (correct) rec.correct++;
+      if (safe) rec.safe++; else rec.wait++;
+      ran = true;
+      guessBtns.forEach(function (b) { b.disabled = true; });
+      if (runBtn) runBtn.disabled = true;
+      setText('#gap-t', t.toFixed(1) + ' 秒');
+      setText('#gap-margin', (margin >= 0 ? '+' : '') + margin.toFixed(1) + ' 秒');
+      const guessName = guessedWalk ? '走得过去' : '等一等';
+      const guessRes = '你猜「' + guessName + '」，' + (correct ? '猜对了。' : '猜错了。');
+      let html;
+      if (safe) {
+        html = '判定：<b>可以走</b>。车大约 <b>' + t.toFixed(1) + '</b> 秒才到，余量 <b>+' + margin.toFixed(1) + '</b> 秒，达到 +1.0 秒安全线。' + guessRes;
+      } else if (margin >= 0) {
+        html = '判定：<b>等一等</b>。车大约 <b>' + t.toFixed(1) + '</b> 秒就到，余量只有 <b>+' + margin.toFixed(1) + '</b> 秒，不到 +1.0 秒安全线。' + guessRes;
+      } else {
+        html = '判定：<b>等一等</b>。车大约 <b>' + t.toFixed(1) + '</b> 秒就到，比小悟过完马路还快 <b>' + (-margin).toFixed(1) + '</b> 秒。' + guessRes;
+      }
+      setFeedback(verdict, safe ? 'good' : 'warn', '<span>' + html + '</span>');
+      verdict.dataset.safe = safe ? '1' : '0';
+      verdict.dataset.correct = correct ? '1' : '0';
+      renderRecord();
     }
 
-    on(dEl, 'input', function () { update(true); });
-    on(vEl, 'input', function () { update(true); });
-    on($('#gap-run'), 'click', run);
-    update(true);
+    guessBtns.forEach(function (b) {
+      on(b, 'click', function () { setGuess(b.getAttribute('data-gap-guess')); });
+    });
+    on(runBtn, 'click', run);
+    on(newBtn, 'click', function () { newRound(); });
+    on(clearBtn, 'click', function () {
+      rec.tried = rec.correct = rec.safe = rec.wait = 0;
+      renderRecord();
+      newRound();
+    });
+    on(hint, 'change', syncHint);
+    newRound();
+    renderRecord();
   })();
 
   /* ============================================================
@@ -1087,6 +1168,177 @@
   })();
 
   /* ============================================================
+     12b · 记忆随机抽题实验（s14）
+     ============================================================ */
+  (function initMemTest() {
+    const wrap = $('#mem-trials');
+    if (!wrap) return;
+    const range = $('#mem-n'), runBtn = $('#mem-run'), verdict = $('#mem-verdict');
+    const COLORS = [
+      { name: '红', cls: 'red', hex: '#d95422' },
+      { name: '黄', cls: 'yellow', hex: '#f6c744' },
+      { name: '蓝', cls: 'blue', hex: '#1f7c91' },
+      { name: '绿', cls: 'green', hex: '#4d8a61' },
+      { name: '紫', cls: 'purple', hex: '#6c59ae' },
+      { name: '粉', cls: 'pink', hex: '#dd7a89' }
+    ];
+    let N = +range.value;
+    let trials = [];
+    let selected = -1;
+    let preview = makeColors();
+
+    function randInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+
+    function makeColors() {
+      const arr = COLORS.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = randInt(0, i);
+        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function renderBlocks(colors, q, active) {
+      const el = $('#mem-blocks');
+      if (!el) return;
+      let html = '';
+      colors.forEach(function (c, i) {
+        const pos = i + 1;
+        const cls = [];
+        if (active && q === pos) cls.push('ask');
+        if (active && pos < 7 - N) cls.push('pushed');
+        html += '<div class="mem-block' + (cls.length ? ' ' + cls.join(' ') : '') + '">' +
+          '<div class="mb-tile ' + c.cls + '" style="background:' + c.hex + '">' + pos + '</div>' +
+          '<span class="mb-label">' + c.name + '色</span></div>';
+      });
+      el.innerHTML = html;
+    }
+
+    function renderTrials() {
+      if (!trials.length) {
+        let html = '';
+        for (let i = 0; i < 12; i++) {
+          html += '<button class="mem-trial" type="button" disabled><span class="mt-no">第 ' + (i + 1) + ' 题</span>' +
+            '<span class="mt-ask">待考</span><span class="mt-marks"><i class="pending">本 ?</i><i class="pending">桌 ?</i></span></button>';
+        }
+        wrap.innerHTML = html;
+        return;
+      }
+      wrap.innerHTML = trials.map(function (t, i) {
+        return '<button class="mem-trial' + (i === selected ? ' on' : '') + '" type="button" data-i="' + i + '" style="--i:' + i + '"' +
+          ' data-q="' + t.q + '" data-sum="' + (t.sum ? '1' : '0') + '" data-att="' + (t.att ? '1' : '0') + '">' +
+          '<span class="mt-no">第 ' + (i + 1) + ' 题</span>' +
+          '<span class="mt-ask">抽第 ' + t.q + ' 块</span>' +
+          '<span class="mt-marks"><i class="' + (t.sum ? 'ok' : 'no') + '">本' + (t.sum ? '对' : '错') + '</i>' +
+          '<i class="' + (t.att ? 'ok' : 'no') + '">桌' + (t.att ? '对' : '错') + '</i></span></button>';
+      }).join('');
+    }
+
+    function setJudge(sel, text, ok) {
+      const el = $(sel);
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle('ok', !!ok);
+      el.classList.toggle('no', !ok);
+    }
+
+    function renderStage() {
+      const t = selected >= 0 ? trials[selected] : null;
+      setText('#mem-table-cost', '最近 ' + N + ' 块 · ' + N + ' 格/步');
+      if (!t) {
+        setText('#mem-q', '每次重新排 6 块积木，再随机抽 1 块问颜色');
+        setText('#mem-q-flag', '点「连考 12 题」开始');
+        renderBlocks(preview, 0, false);
+        setText('#mem-book-see', '固定只留最新一块：第 6 块');
+        setJudge('#mem-book-judge', '抽到第 6 块，它答得出；抽到别的块，答不出。', true);
+        setText('#mem-table-see', '摊开最近 ' + N + ' 块：第 ' + (7 - N) + ' 到第 6 块');
+        setJudge('#mem-table-judge', '抽到窗口外的块，桌上没有，答不出。', true);
+        return;
+      }
+      setText('#mem-q', '第 ' + t.q + ' 块是什么颜色？');
+      setText('#mem-q-flag', '第 ' + (selected + 1) + ' 题 · 每题重新排 6 块，再随机抽 1 块');
+      renderBlocks(t.colors, t.q, true);
+      setText('#mem-book-see', '只写最新一块：第 6 块是' + t.colors[5].name + '色');
+      setJudge('#mem-book-judge', t.q === 6 ? '问第 6 块：本子上有，答对。' : '问第 ' + t.q + ' 块：本子上没写，答不出。', t.q === 6);
+      setText('#mem-table-see', '摊开最近 ' + N + ' 块：第 ' + (7 - N) + ' 到第 6 块');
+      setJudge('#mem-table-judge', t.att ? '问第 ' + t.q + ' 块：在桌上，答对。' : '问第 ' + t.q + ' 块：已被挤下桌，答不出。', t.att);
+    }
+
+    function updateResults() {
+      const sumEl = $('#mem-sum-score'), attEl = $('#mem-att-score');
+      if (!trials.length) {
+        setText(sumEl, '答对 ? / 12 · 1 格/步');
+        setText(attEl, '答对 ? / 12 · ' + N + ' 格/步');
+        return;
+      }
+      const sumHit = trials.filter(function (t) { return t.sum; }).length;
+      const attHit = trials.filter(function (t) { return t.att; }).length;
+      const sp = Math.round(sumHit / 12 * 100);
+      const ap = Math.round(attHit / 12 * 100);
+      setText(sumEl, '答对 ' + sumHit + ' / 12（' + sp + '%） · 1 格/步');
+      setText(attEl, '答对 ' + attHit + ' / 12（' + ap + '%） · ' + N + ' 格/步');
+      setFeedback(verdict, 'good', '判定：N = ' + N + ' 时，摘要本答对 ' + sumHit + '/12，成本 1 格/步；大桌子答对 ' + attHit + '/12，成本 ' + N + ' 格/步，贵 ' + N + ' 倍。答对更多，但每步也更贵。');
+      if (verdict) {
+        verdict.dataset.sum = String(sumHit);
+        verdict.dataset.att = String(attHit);
+        verdict.dataset.n = String(N);
+      }
+    }
+
+    function resetBatch(msg) {
+      trials = [];
+      selected = -1;
+      preview = makeColors();
+      if (runBtn) runBtn.textContent = '连考 12 题';
+      if (verdict) {
+        delete verdict.dataset.sum;
+        delete verdict.dataset.att;
+        delete verdict.dataset.n;
+      }
+      renderTrials();
+      renderStage();
+      updateResults();
+      setFeedback(verdict, 'info', msg || '判定：答对题多、成本低为好。点「连考 12 题」，看两种办法各答对几题。');
+    }
+
+    function runBatch() {
+      trials = [];
+      for (let i = 0; i < 12; i++) {
+        const colors = makeColors();
+        const q = randInt(1, 6);
+        trials.push({ colors: colors, q: q, sum: q === 6, att: q >= 7 - N });
+      }
+      selected = 0;
+      if (runBtn) runBtn.textContent = '再考 12 题';
+      renderTrials();
+      renderStage();
+      updateResults();
+    }
+
+    function showTrial(i) {
+      if (i < 0 || i >= trials.length) return;
+      selected = i;
+      $$('.mem-trial', wrap).forEach(function (b) {
+        b.classList.toggle('on', +b.getAttribute('data-i') === i);
+      });
+      renderStage();
+    }
+
+    on(wrap, 'click', function (e) {
+      const b = e.target.closest ? e.target.closest('.mem-trial') : null;
+      if (!b || b.disabled) return;
+      showTrial(parseInt(b.getAttribute('data-i'), 10));
+    });
+    on(range, 'input', function () {
+      N = +range.value;
+      setText('#mem-n-val', 'N = ' + N);
+      resetBatch('N 已改成 ' + N + '。点「连考 12 题」重新考一次。');
+    });
+    on(runBtn, 'click', runBatch);
+    resetBatch();
+  })();
+
+  /* ============================================================
      13 · 动力学模型：老师模式 vs 实战模式
      ============================================================ */
   (function initDyn() {
@@ -1288,47 +1540,84 @@
   })();
 
   /* ============================================================
-     17 · JEPA 路口：左转、右转与幽灵车
+     17 · JEPA 小球分筐平方误差实验（s17）
      ============================================================ */
   (function initJepa() {
-    const wrap = $('#jepa-msg');
-    if (!wrap) return;
-    const PANELS = { left: '#jp-left', right: '#jp-right', mean: '#jp-mean' };
-    const COPY = {
-      left: {
-        kind: 'good',
-        msg: '左转是真实未来 A。如果模型押注左转、现实却右转，平方误差会狠狠罚它。可它事先并不知道该押哪一边。',
-        cost: '只允许给一个答案时，押左或押右都有一半概率被重罚。模型猜得再好，这道题本身也在逼它“押注”。'
-      },
-      right: {
-        kind: 'good',
-        msg: '右转是真实未来 B，和左转一样真实可能。两个未来都讲得通，确定性预测器却只能交出一个答案。',
-        cost: '平方误差最喜欢的“保险答案”是两者的平均：一辆同时左转右转的幽灵车。它既不是 A，也不是 B。'
-      },
-      mean: {
-        kind: 'warn',
-        msg: '平方误差下，猜“左转”有一半概率被重罚；猜“左右各一半的平均”每次只错一点，于是模型画出一辆同时左转右转的幽灵车。',
-        cost: '像素预测的麻烦：模型越“保险”，画面越模糊；可一旦未来真的分叉，最保险的答案根本不会发生。'
-      }
-    };
-    function show(key) {
-      $$('[data-jepa]').forEach(function (b) {
-        const active = b.getAttribute('data-jepa') === key;
-        b.classList.toggle('primary', active);
-        b.classList.toggle('on', active);
-      });
-      Object.keys(PANELS).forEach(function (k) {
-        const p = $(PANELS[k]);
-        if (p) p.classList.toggle('on', k === key);
-      });
-      const c = COPY[key];
-      setFeedback($('#jepa-msg'), c.kind, c.msg);
-      setFeedback($('#jepa-cost'), 'info', c.cost);
+    const btn = $('#jepa-toss'), dots = $('#jepa-dots'), verdict = $('#jepa-verdict');
+    if (!btn || !dots) return;
+    const ball = $('#jepa-ball');
+    const cards = $$('.jepa-guess');
+    let outcomes = [];
+
+    function initDots() {
+      let html = '';
+      for (let i = 0; i < 20; i++) html += '<i></i>';
+      dots.innerHTML = html;
     }
-    $$('[data-jepa]').forEach(function (b) {
-      on(b, 'click', function () { show(b.getAttribute('data-jepa')); });
-    });
-    show('mean');
+
+    function renderDots() {
+      dots.innerHTML = outcomes.map(function (left) {
+        return '<i class="' + (left ? 'left' : 'right') + '"></i>';
+      }).join('');
+    }
+
+    function setCard(key, errText, hitText) {
+      setText('#jepa-' + key + '-err', errText);
+      setText('#jepa-' + key + '-hit', hitText);
+    }
+
+    function toss() {
+      outcomes = [];
+      for (let i = 0; i < 20; i++) outcomes.push(Math.random() < 0.5);
+      const L = outcomes.filter(Boolean).length;
+      const R = 20 - L;
+      const leftErr = 4 * R / 20;
+      const rightErr = 4 * L / 20;
+      const meanErr = 1;
+      const minErr = Math.min(leftErr, meanErr, rightErr);
+
+      setCard('left', leftErr.toFixed(2) + ' 米²', L + ' 次');
+      setCard('mean', '1.00 米²', '0 次');
+      setCard('right', rightErr.toFixed(2) + ' 米²', R + ' 次');
+      setText('#jepa-left-count', L + ' 次');
+      setText('#jepa-right-count', R + ' 次');
+      renderDots();
+      if (ball) ball.setAttribute('transform', outcomes[19] ? 'translate(200 170)' : 'translate(700 170)');
+
+      const errs = { left: leftErr, mean: meanErr, right: rightErr };
+      cards.forEach(function (c) {
+        const key = c.getAttribute('data-guess');
+        c.classList.toggle('best', Math.abs(errs[key] - minErr) < 1e-9);
+        c.classList.toggle('never', key === 'mean');
+      });
+
+      const meanLowest = meanErr < leftErr - 1e-9 && meanErr < rightErr - 1e-9;
+      let html, lowestKey = 'mean';
+      if (meanLowest) {
+        html = '判定：<b>取平均误差最低（1.00 米²）</b>，可球 20 次一次也没停在 0 米；押左、押右误差更高，却真的猜中过。平方误差挑出的“最保险答案”现实里不存在，所以 JEPA 改在描述空间里预测。';
+      } else {
+        const lowNames = [];
+        if (Math.abs(leftErr - minErr) < 1e-9) lowNames.push('押左筐');
+        if (Math.abs(rightErr - minErr) < 1e-9) lowNames.push('押右筐');
+        if (Math.abs(meanErr - minErr) < 1e-9) lowNames.push('取平均');
+        lowestKey = Math.abs(leftErr - minErr) < 1e-9 ? 'left' : (Math.abs(rightErr - minErr) < 1e-9 ? 'right' : 'mean');
+        html = '判定：这一轮误差最低的是<b>' + lowNames.join('和') + '（' + minErr.toFixed(2) + ' 米²）</b>。可取平均每次误差都是 1.00 米²、猜中 0 次，0 米一次也没出现。平方误差挑出的“最保险答案”可能现实里不存在，所以 JEPA 改在描述空间里预测。';
+      }
+      setFeedback(verdict, 'warn', '<span>' + html + '</span>');
+      if (verdict) {
+        verdict.dataset.leftErr = leftErr.toFixed(2);
+        verdict.dataset.meanErr = '1.00';
+        verdict.dataset.rightErr = rightErr.toFixed(2);
+        verdict.dataset.leftHit = String(L);
+        verdict.dataset.meanHit = '0';
+        verdict.dataset.rightHit = String(R);
+        verdict.dataset.lowest = lowestKey;
+      }
+      btn.textContent = '再抛 20 次';
+    }
+
+    initDots();
+    on(btn, 'click', toss);
   })();
 
   /* ============================================================
