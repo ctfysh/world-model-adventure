@@ -97,7 +97,7 @@ world-model-adventure/
 
 - 页面文字、SVG 插图和 `.notes` 备注都在 `index.html` 里。
 - 互动反馈、五个定义、时间线、搜索树、陷阱、训练器、火球滑块和 7 道测验的文案在 `assets/adventure.js` 里，搜索对应函数名或中文句子即可找到。
-- 公式统一写成 HTML 下标，例如 `s<sub>t</sub>`、`s<sub>t+1</sub>`、`a<sub>t</sub>`、`w<sub>1</sub>`、`z<sub>2</sub>`；SVG 内部因为不方便插 HTML，使用 Unicode 下标（如 `sₜ`、`sₜ₊₁`）。改公式时两边要一起核对。
+- 公式统一写成 HTML 下标，例如 `s<sub>t</sub>`、`s<sub>t+1</sub>`、`a<sub>t</sub>`、`w<sub>1</sub>`、`z<sub>2</sub>`；SVG 内部用 `<tspan font-size="12" dy="4">` 做真下标（随后用 `dy="-4"` 复位），不要用 Unicode 下标字符（缺字会回退错位）。改公式时两边要一起核对。
 - 改完 `index.html` 或 `adventure.js` 后，记得同步更新 `讲稿.md` 里对应的讲解词和互动数字；`讲稿.md` 里的参考答案是 B、C、B、C、B、C、B，对应 `adventure.js` 中测验答案索引 `[1, 2, 1, 2, 1, 2, 1]`。
 
 ## 知识来源与许可
