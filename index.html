@@ -338,7 +338,7 @@
   <div class="tl-wrap">
     <div class="tl-line" id="tl-line" role="tablist" aria-label="世界模型历史时间线">
       <button class="tl-node on" data-tl="0" type="button"><span class="yr">1960</span><span class="dot"></span><span class="lbl">卡尔曼滤波</span></button>
-      <button class="tl-node" data-tl="1" type="button"><span class="yr">1991</span><span class="dot"></span><span class="lbl">Dyna：在模型里练</span></button>
+      <button class="tl-node" data-tl="1" type="button"><span class="yr">1990</span><span class="dot"></span><span class="lbl">Dyna：在模型里练</span></button>
       <button class="tl-node" data-tl="2" type="button"><span class="yr">2018</span><span class="dot"></span><span class="lbl">World Models / PlaNet</span></button>
       <button class="tl-node" data-tl="3" type="button"><span class="yr">2019</span><span class="dot"></span><span class="lbl">Dreamer：梦里学策略</span></button>
       <button class="tl-node" data-tl="4" type="button"><span class="yr">2022</span><span class="dot"></span><span class="lbl">Othello-GPT / JEPA</span></button>
@@ -351,7 +351,7 @@
     </div>
   </div>
   <div class="footbar"><span>点任意年份，看世界模型这条线是怎么长出来的</span><span class="pg">05 <i>/ 29</i></span></div>
-  <div class="notes">公式 s<sub>t</sub>, a<sub>t</sub> → s<sub>t+1</sub>（读作：s t，a t，指向 s t 加 1）是所有能运行的世界模型的共同骨架。各家不一样的地方，是 s 里到底装什么：像素、几何、紧凑状态，还是嵌入。时间线从 1960 年的卡尔曼滤波讲起，它让物理预测和雷达观测互相校正，是从噪声里估计隐藏状态的祖先。1991 年 Sutton 提出 Dyna，第一次把“在学到的模型里练习”写成循环。2018 年 Ha 与 Schmidhuber 的 World Models 和 Hafner 的 PlaNet 把潜空间动力学带进深度强化学习。2019 年 Dreamer 改在想象里训练策略。2022 年 Othello-GPT 让人讨论网络内部有没有长出世界模型，LeCun 也在同年发表 JEPA 立场论文。2024 年 Genie 和 GameNGen 把视频生成变成可以走进去的环境。2025 到 2026 年，V-JEPA 2、Marble 等系统出现，各家也开始发布自己的“术语词典”。强化学习与控制、自监督表征、生成视频与空间智能、可解释性，这四个方向从不同方向撞到了同一个词。</div>
+  <div class="notes">公式 s<sub>t</sub>, a<sub>t</sub> → s<sub>t+1</sub>（读作：s t，a t，指向 s t 加 1）是所有能运行的世界模型的共同骨架。各家不一样的地方，是 s 里到底装什么：像素、几何、紧凑状态，还是嵌入。时间线从 1960 年的卡尔曼滤波讲起，它让物理预测和雷达观测互相校正，是从噪声里估计隐藏状态的祖先。1990 年 Sutton 提出 Dyna，第一次把“在学到的模型里练习”写成循环。2018 年 Ha 与 Schmidhuber 的 World Models 和 Hafner 的 PlaNet 把潜空间动力学带进深度强化学习。2019 年 Dreamer 改在想象里训练策略。2022 年 Othello-GPT 让人讨论网络内部有没有长出世界模型，LeCun 也在同年发表 JEPA 立场论文。2024 年 Genie 和 GameNGen 把视频生成变成可以走进去的环境。2025 到 2026 年，V-JEPA 2、Marble 等系统出现，各家也开始发布自己的“术语词典”。强化学习与控制、自监督表征、生成视频与空间智能、可解释性，这四个方向从不同方向撞到了同一个词。</div>
 </section>
 
 <!-- ============================================================
@@ -1022,13 +1022,13 @@
     </div>
   </div>
   <div class="history-strip">
-    <div class="hs-item"><b>1991</b><span>Dyna：在模型里练</span></div><div class="hs-arrow"></div>
+    <div class="hs-item"><b>1990</b><span>Dyna：在模型里练</span></div><div class="hs-arrow"></div>
     <div class="hs-item"><b>2019</b><span>Dreamer：长程想象学策略</span></div><div class="hs-arrow"></div>
     <div class="hs-item"><b>2020</b><span>DreamerV2：离散状态，打 Atari</span></div><div class="hs-arrow"></div>
     <div class="hs-item"><b>2025</b><span>DreamerV3：Nature，150+ 任务，Minecraft 挖钻石</span></div>
   </div>
   <div class="footbar"><span>想象经验像另一种货币：省时间，但会打折；离真实越远，越不能全信</span><span class="pg">15 <i>/ 29</i></span></div>
-  <div class="notes">第 6 站进入 Dreamer。现实里训练机器人很贵：抓一次杯子要花真实时间，掉了还要人捡、重置场景。Dreamer 的思路是把大部分练习搬进学到的世界模型里：真实世界先收集一点经验 → 训练世界模型 → 在模型里做长程想象 rollout → 用想象出来的奖励训练 actor 和 critic → 把更好的策略带回现实。这个循环要转好几圈，因为第一版模型只见过笨策略去过的地方；只有更好的策略去了新地方，模型才会更准。左边滑块演示“练习搬进梦里的比例”：搬得越多，真实练习时间从 30 天降到 2 天左右，但“想象经验的含金量”也在下降。World Models 101 把这叫“汇率”：想象出来的每一步都带着模型的盲点，离真实状态越远越不值钱。底部时间线是 Dyna（1991）→ Dreamer（2019）→ DreamerV2（2020）→ DreamerV3（2025 年发表在 Nature，一套超参数跑 150 多个任务，并在没有人类数据的情况下于 Minecraft 挖到钻石）。下一页看看梦里的漏洞。</div>
+  <div class="notes">第 6 站进入 Dreamer。现实里训练机器人很贵：抓一次杯子要花真实时间，掉了还要人捡、重置场景。Dreamer 的思路是把大部分练习搬进学到的世界模型里：真实世界先收集一点经验 → 训练世界模型 → 在模型里做长程想象 rollout → 用想象出来的奖励训练 actor 和 critic → 把更好的策略带回现实。这个循环要转好几圈，因为第一版模型只见过笨策略去过的地方；只有更好的策略去了新地方，模型才会更准。左边滑块演示“练习搬进梦里的比例”：搬得越多，真实练习时间从 30 天降到 2 天左右，但“想象经验的含金量”也在下降。World Models 101 把这叫“汇率”：想象出来的每一步都带着模型的盲点，离真实状态越远越不值钱。底部时间线是 Dyna（1990）→ Dreamer（2019）→ DreamerV2（2020）→ DreamerV3（2025 年发表在 Nature，一套超参数跑 150 多个任务，并在没有人类数据的情况下于 Minecraft 挖到钻石）。下一页看看梦里的漏洞。</div>
 </section>
 
 <!-- ============================================================

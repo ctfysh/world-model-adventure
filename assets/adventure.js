@@ -346,7 +346,7 @@
     if (!line) return;
     const TL = [
       { year: '1960', tag: '控制论', title: '卡尔曼滤波：从噪声里猜出真实状态', text: '雷达有噪声，物理预测也不完美。卡尔曼滤波把“物理预测”和“雷达观测”揉在一起，估计飞机的位置和速度。它是“从观测里估计隐藏状态”的祖先，后来飞进了阿波罗制导计算机，也住进了今天的 GPS。' },
-      { year: '1991', tag: '强化学习', title: 'Dyna：第一次在学到的模型里练习', text: 'Richard Sutton 提出 Dyna：智能体一边在真实世界行动，一边用学到的模型生成“想象中的经验”，在梦里多练几遍。真实经验 + 模型想象，这个循环后来成了 Dreamer 的骨架。' },
+      { year: '1990', tag: '强化学习', title: 'Dyna：第一次在学到的模型里练习', text: 'Richard Sutton 提出 Dyna：智能体一边在真实世界行动，一边用学到的模型生成“想象中的经验”，在梦里多练几遍。真实经验 + 模型想象，这个循环后来成了 Dreamer 的骨架。' },
       { year: '2018', tag: '潜空间动力学', title: 'World Models 与 PlaNet：把想象搬进潜空间', text: 'Ha 与 Schmidhuber 的 World Models 用 VAE 把画面压进潜空间，在小梦里训练策略；Hafner 的 PlaNet 用潜空间动力学模型做规划。世界模型从此有了深度学习版本。' },
       { year: '2019', tag: '想象中学习', title: 'Dreamer：直接在梦里学策略', text: 'Dreamer 不再只把模型当规划器：它在想象出来的长程 rollout 里训练 actor 和 critic，再把策略带回现实。之后的 DreamerV2、DreamerV3 把这套思路越做越强，2025 年登上 Nature。' },
       { year: '2022', tag: '可解释性与表征', title: 'Othello-GPT 与 JEPA：两种“内部世界”', text: 'Othello-GPT 只被训练猜合法落子，探针却从它内部读出了棋盘；LeCun 发表 JEPA 立场论文，主张别猜像素，改在嵌入空间里预测未来摘要。两条线都在问：模型里面到底有什么？' },
