@@ -1215,6 +1215,32 @@
     draw();
   })();
 
+  /* 15 · 底部时间线：点年份看人话解释 */
+  (function initHistory() {
+    const detail = $('#hs-detail');
+    if (!detail) return;
+    const HS = {
+      '1990': ['1990 · Dyna（Richard Sutton）', 'Richard Sutton 想出这个循环：先在真实世界试几下，学一个简单的模型，再在模型里反复练很多遍，然后回真实世界再试。当时只能在很小的格子迷宫里用，这个主意整整早了快 30 年。'],
+      '2019': ['2019 · Dreamer（Danijar Hafner）', 'Danijar Hafner 把同一个循环换成深度网络。“长程想象”就是一连想象十几步未来；“策略”就是每一步该怎么做的办法。它在想象里试不同做法、挑出更好的策略，练习全程不用碰真实环境。'],
+      '2020': ['2020 · DreamerV2', '“离散状态”是把画面状态从连续数字换成做选择题：每个变量从几类里挑一类，像用有限的小积木描述画面。换成这种记法以后，它在 Atari（雅达利）老游戏上开始赢过直接在真实游戏里练的智能体。'],
+      '2025': ['2025 · DreamerV3（Nature）', '同一套设置不用逐任务调参，就跑了 150 多个不同任务，论文登上了《Nature》。最出名的一项：在 Minecraft 里没有人类示范、没有人类数据，它自己从零学会了挖钻石，中间要连着做对十几步。']
+    };
+    function showHS(year) {
+      const item = HS[year];
+      if (!item) return;
+      $$('.hs-tab').forEach(function (b) {
+        const on = b.getAttribute('data-hs') === year;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      detail.innerHTML = '<div class="hs-dtext"><b>' + item[0] + '</b>' + item[1] + '</div>';
+    }
+    $$('.hs-tab').forEach(function (b) {
+      on(b, 'click', function () { showHS(b.getAttribute('data-hs')); });
+    });
+    showHS('2019');
+  })();
+
   /* ============================================================
      16 · 梦境不确定性旋钮
      ============================================================ */

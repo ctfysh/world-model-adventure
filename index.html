@@ -990,13 +990,16 @@
     </div>
   </div>
   <div class="history-strip">
-    <div class="hs-item"><b>1990</b><span>Dyna：在模型里练</span></div><div class="hs-arrow"></div>
-    <div class="hs-item"><b>2019</b><span>Dreamer：长程想象学策略</span></div><div class="hs-arrow"></div>
-    <div class="hs-item"><b>2020</b><span>DreamerV2：离散状态，打 Atari</span></div><div class="hs-arrow"></div>
-    <div class="hs-item"><b>2025</b><span>DreamerV3：Nature，150+ 任务，Minecraft 挖钻石</span></div>
+    <div class="hs-detail" id="hs-detail" aria-live="polite"><div class="hs-dtext"><b>2019 · Dreamer（Danijar Hafner）</b>Danijar Hafner 把同一个循环换成深度网络。“长程想象”就是一连想象十几步未来；“策略”就是每一步该怎么做的办法。它在想象里试不同做法、挑出更好的策略，练习全程不用碰真实环境。</div></div>
+    <div class="hs-tabs" role="tablist" aria-label="在模型里练习的四代方法，点年份看解释">
+      <button class="hs-tab" type="button" role="tab" data-hs="1990"><b>1990</b><span>Dyna：在模型里练</span></button><span class="hs-arrow"></span>
+      <button class="hs-tab on" type="button" role="tab" data-hs="2019" aria-selected="true"><b>2019</b><span>Dreamer：长程想象学策略</span></button><span class="hs-arrow"></span>
+      <button class="hs-tab" type="button" role="tab" data-hs="2020"><b>2020</b><span>DreamerV2：离散状态，打 Atari</span></button><span class="hs-arrow"></span>
+      <button class="hs-tab" type="button" role="tab" data-hs="2025"><b>2025</b><span>DreamerV3：Nature，150+ 任务</span></button>
+    </div>
   </div>
   <div class="footbar"><span>想象经验像另一种货币：省时间，但会打折；离真实越远，越不能全信</span><span class="pg">15 <i>/ 29</i></span></div>
-  <div class="notes">第 6 站进入 Dreamer。现实里训练机器人很贵：抓一次杯子要花真实时间，掉了还要人捡、重置场景。Dreamer 的思路是把大部分练习搬进学到的世界模型里：真实世界先收集一点经验 → 训练世界模型 → 在模型里做长程想象 rollout → 用想象出来的奖励训练 actor 和 critic → 把更好的策略带回现实。这个循环要转好几圈，因为第一版模型只见过笨策略去过的地方；只有更好的策略去了新地方，模型才会更准。左边滑块演示“练习搬进梦里的比例”：搬得越多，真实练习时间从 30 天降到 2 天左右，但“想象经验的含金量”也在下降。World Models 101 把这叫“汇率”：想象出来的每一步都带着模型的盲点，离真实状态越远越不值钱。底部时间线是 Dyna（1990）→ Dreamer（2019）→ DreamerV2（2020）→ DreamerV3（2025 年发表在 Nature，一套超参数跑 150 多个任务，并在没有人类数据的情况下于 Minecraft 挖到钻石）。下一页看看梦里的漏洞。</div>
+  <div class="notes">第 6 站进入 Dreamer。现实里训练机器人很贵：抓一次杯子要花真实时间，掉了还要人捡、重置场景。Dreamer 的思路是把大部分练习搬进学到的世界模型里：真实世界先收集一点经验 → 训练世界模型 → 在模型里做长程想象 rollout → 用想象出来的奖励训练 actor 和 critic → 把更好的策略带回现实。这个循环要转好几圈，因为第一版模型只见过笨策略去过的地方；只有更好的策略去了新地方，模型才会更准。左边滑块演示“练习搬进梦里的比例”：搬得越多，真实练习时间从 30 天降到 2 天左右，但“想象经验的含金量”也在下降。World Models 101 把这叫“汇率”：想象出来的每一步都带着模型的盲点，离真实状态越远越不值钱。底部时间线可以点年份看解释：1990 年 Dyna 是这套循环的起点，只能在格子迷宫里用；2019 年 Dreamer 把它换成深度网络，能连着想象十几步未来来学策略；2020 年 DreamerV2 把状态换成做选择题式的离散编码，在 Atari 老游戏上开始赢过直接在真实环境里练的智能体；2025 年 DreamerV3 用一套设置跑了 150 多个任务，论文登上 Nature，还在没有人类数据的情况下于 Minecraft 从零挖到钻石。下一页看看梦里的漏洞。</div>
 </section>
 
 <!-- ============================================================

@@ -130,7 +130,7 @@
 
 /* 15 Dreamer：填满高度、标签不换行 */
 #s15 .dream-grid{flex:1;align-items:stretch}
-#s15 .loop-box svg{max-height:620px}
+#s15 .loop-box svg{max-height:590px}
 #s15 .dream-demo{justify-content:center;gap:16px}
 #s15 .dbar{grid-template-columns:190px 1fr 116px}
 #s15 .dbar .k{white-space:nowrap;font-size:21px}
