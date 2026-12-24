@@ -2,45 +2,7 @@
    小悟的预演冒险 — 第 11–20 页
    ============================================================ */
 
-/* ---------- 11 潜空间 ---------- */
-#s11 .latent-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;flex:1;min-height:0}
-#s11 .latent-copy{display:flex;flex-direction:column;gap:12px;justify-content:center}
-#s11 .latent-copy .lead{font-size:28px;line-height:1.55;font-weight:700;color:var(--ink);margin:0}
-#s11 .squeeze-eq{display:flex;align-items:center;gap:10px;background:var(--paper-2);border:3px solid var(--ink);border-radius:20px;padding:11px 16px;box-shadow:3px 3px 0 rgba(29,43,58,.13);font-weight:900;font-size:23px;flex-wrap:wrap}
-#s11 .squeeze-eq .pix{font-family:var(--font-num);font-size:30px;color:var(--teal-d)}
-#s11 .squeeze-eq .arr{font-size:26px;color:var(--ink-3)}
-#s11 .squeeze-eq .lat{font-family:var(--font-num);font-size:30px;color:var(--orange-d)}
-#s11 .squeeze-eq small{display:block;font-size:17px;color:var(--ink-3);font-weight:800;line-height:1.2}
-#s11 .latent-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-#s11 .latent-step{background:var(--paper-2);border:2.5px solid var(--ink);border-radius:16px;padding:8px 10px;text-align:center;box-shadow:2px 2px 0 rgba(29,43,58,.12)}
-#s11 .latent-step b{display:block;font-size:22px;line-height:1.3}
-#s11 .latent-step span{display:block;font-size:18px;color:var(--ink-2);line-height:1.3}
-#s11 .latent-step.t{background:var(--teal-s)}#s11 .latent-step.o{background:var(--orange-s)}
-#s11 .latent-actions{display:flex;align-items:center;gap:12px;margin-top:2px}
-#s11 .latent-actions .hint{font-size:20px;color:var(--ink-2);font-weight:700;line-height:1.35}
-#s11 .demo{height:100%;display:flex;flex-direction:column}
-#s11 .demo-body{flex:1;justify-content:space-between}
-#s11 .latent-stage{display:grid;grid-template-columns:1fr 236px;gap:18px;align-items:center;flex:1;min-height:0}
-#s11 .room-box{border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;background:#f4ecdc}
-#s11 .room-box svg{display:block;width:100%;height:auto}
-#s11 .pad-side{display:flex;flex-direction:column;align-items:center;gap:10px}
-#s11 #latent-pad{position:relative;width:226px;height:226px;border:3px solid var(--ink);border-radius:20px;background:#fff8ea;cursor:crosshair;touch-action:none;box-shadow:4px 4px 0 rgba(29,43,58,.14);overflow:hidden}
-#s11 #latent-pad .grid-line{position:absolute;background:rgba(29,43,58,.12)}
-#s11 #latent-pad .gl-h{left:0;right:0;height:1.5px}#s11 #latent-pad .gl-v{top:0;bottom:0;width:1.5px}
-#s11 #latent-pad .axis-x{position:absolute;left:10px;bottom:5px;font-size:15px;font-weight:900;color:var(--ink-3)}
-#s11 #latent-pad .axis-y{position:absolute;left:7px;top:8px;font-size:15px;font-weight:900;color:var(--ink-3);writing-mode:vertical-rl}
-#s11 #latent-knob{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--orange);border:3.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);transform:translate(-50%,-50%);pointer-events:none;z-index:3}
-#s11 #latent-knob::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fffaf0}
-#s11 .z-read{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-#s11 .z-read div{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:4px 8px;text-align:center}
-#s11 .z-read span{display:block;font-size:15px;font-weight:900;color:var(--ink-3);line-height:1.2}
-#s11 .z-read b{display:block;font-family:var(--font-num);font-size:24px;line-height:1.2;color:var(--ink)}
-#s11 .latent-stats{display:flex;gap:10px;margin-top:2px}
-#s11 .latent-stats div{flex:1;background:var(--paper);border:2.5px solid var(--ink);border-radius:14px;padding:6px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-#s11 .latent-stats span{font-size:19px;font-weight:800;color:var(--ink-2)}
-#s11 .latent-stats b{font-family:var(--font-num);font-size:27px;color:var(--ink)}
-#s11 .latent-stats .big b{color:var(--orange-d)}
-
+/* ---------- 11 潜空间：第三批重做，样式见 adventure-extra.css 文末 ---------- */
 /* ---------- 12 潜空间的代价 ---------- */
 #s12 .cost-grid{display:grid;grid-template-columns:1.07fr .93fr;gap:26px;flex:1;min-height:0}
 #s12 .demo{display:flex;flex-direction:column}
@@ -164,31 +126,7 @@
 #s14 #mem-verdict{font-size:20px;line-height:1.35;font-weight:800;padding:7px 13px;min-height:52px;display:flex;align-items:center}
 
 /* ---------- 15 Dreamer ---------- */
-#s15 .dream-grid{display:grid;grid-template-columns:.93fr 1.07fr;gap:26px;min-height:0}
-#s15 .loop-box{background:#fffdf8;border:3px solid var(--ink);border-radius:24px;box-shadow:var(--shadow);padding:12px 16px 8px;display:flex;align-items:center;justify-content:center}
-#s15 .loop-box svg{width:100%;height:auto;max-height:485px}
-#s15 .dream-right{display:flex;flex-direction:column;gap:11px;min-height:0}
-#s15 .dream-right .lead{font-size:25px;line-height:1.5;font-weight:700;color:var(--ink);margin:0}
-#s15 .dream-demo{padding:24px 24px 18px;display:flex;flex-direction:column;gap:11px;flex:1}
-#s15 .dream-bars{display:flex;flex-direction:column;gap:8px}
-#s15 .dbar{display:grid;grid-template-columns:178px 1fr 112px;gap:10px;align-items:center}
-#s15 .dbar .k{font-size:21px;font-weight:900;color:var(--ink);line-height:1.25}
-#s15 .dbar .track{height:28px;border:2.5px solid var(--ink);border-radius:999px;background:var(--paper-3);overflow:hidden;position:relative}
-#s15 .dbar .fill{height:100%;border-radius:999px;transition:width .2s var(--ease);background:repeating-linear-gradient(135deg,var(--teal),var(--teal) 10px,var(--teal-d) 10px,var(--teal-d) 20px)}
-#s15 .dbar.o .fill{background:repeating-linear-gradient(135deg,var(--orange),var(--orange) 10px,var(--orange-d) 10px,var(--orange-d) 20px)}
-#s15 .dbar .v{font-family:var(--font-num);font-weight:900;font-size:24px;text-align:right;color:var(--teal-d);white-space:nowrap}
-#s15 .dbar.o .v{color:var(--orange-d)}
-#s15 .dream-result{font-size:22px;line-height:1.45;font-weight:800;padding:8px 13px;border-radius:15px;background:var(--teal-s);border:2.5px solid var(--teal-d);color:var(--teal-d)}
-#s15 .dream-result.warn{background:var(--orange-s);border-color:var(--orange-d);color:var(--orange-d)}
-#s15 .history-strip{margin-top:10px;display:flex;flex-direction:column;gap:8px}
-#s15 .hs-line{display:flex;align-items:center;gap:10px;background:var(--paper-2);border:2.5px solid var(--ink);border-radius:16px;padding:7px 14px;box-shadow:3px 3px 0 rgba(29,43,58,.12)}
-#s15 .hs-chip{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
-#s15 .hs-chip b{font-family:var(--font-num);font-size:21px;font-weight:900;color:var(--ink-2)}
-#s15 .hs-chip span{font-size:17px;font-weight:800;color:var(--ink-2)}
-#s15 .hs-chip.on b{color:var(--orange-d)}
-#s15 .hs-chip.on span{color:var(--ink)}
-#s15 .hs-arrow{height:2.5px;background:var(--ink);opacity:.35;border-radius:999px;position:relative;flex:1}
-#s15 .hs-arrow::after{content:"";position:absolute;right:-2px;top:-4px;border-left:8px solid var(--ink);border-top:5px solid transparent;border-bottom:5px solid transparent;opacity:.6}
+/* 第三批重设计：s15 旧样式（循环图/双条/年代条）已废弃，新样式见 adventure-extra.css 末尾 #s15 块 */
 
 /* ---------- 16 火球策略 ---------- */
 #s16 .fire-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:26px;flex:1;min-height:0}
@@ -269,24 +207,18 @@
 #s18 .jf-chip b{display:block;font-size:19px;line-height:1.25;color:var(--ink);font-weight:900}
 #s18 .jf-chip.cost{background:var(--pink-s)}
 #s18 .jepa-q{font-size:22px;font-weight:800;line-height:1.4;margin:0;color:var(--ink)}
-#s18 .jepa-ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#s18 .jepa-ctrl .hint{font-size:19px;font-weight:700;color:var(--ink-2)}
-#s18 .jepa-tiles{display:flex;gap:10px;justify-content:center;align-items:center;min-height:56px}
-#s18 .jepa-tiles .tile{width:54px;height:54px;border:2.5px solid var(--ink);border-radius:12px;background:#fffaf0;display:flex;align-items:center;justify-content:center}
-#s18 .jepa-tiles .tile svg{width:42px;height:42px}
-#s18 .tiles-empty{font-size:20px;font-weight:800;color:var(--ink-2)}
 #s18 .jepa-clouds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #s18 .cloud-box{position:relative;border:2.5px solid var(--ink);border-radius:16px;background:#fffaf0;padding:28px 8px 8px}
 #s18 .cloud-box .cb-tag{position:absolute;top:6px;left:10px;font-size:17px;font-weight:900;color:var(--ink-2)}
 #s18 .cloud-box svg{display:block;width:100%;height:auto}
-#s18 .jepa-read{font-size:22px;font-weight:900;color:#3f3278}
+
 
 /* ---------- 19 视频模型 ---------- */
 #s19 .steer-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;flex:1;min-height:0}
-#s19 .demo{display:flex;flex-direction:column}
-#s19 .demo-body{flex:1;justify-content:space-between;gap:10px}
+#s19 .demo{display:flex;flex-direction:column;min-height:0}
+#s19 .demo-body{flex:1;gap:8px;min-height:0}
 #s19 .steer-scene{border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;background:#e8f0e4}
-#s19 .steer-scene svg{display:block;width:100%;height:auto}
+#s19 .steer-scene svg{display:block;width:100%;height:100%}
 #s19 .steer-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #s19 .steer-btns{display:flex;gap:8px}
 #s19 .steer-btns .btn{font-size:21px;padding:8px 16px}
@@ -297,7 +229,7 @@
 #s19 .switch .sw::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:var(--paper-2);border:2.5px solid var(--ink);transition:.15s}
 #s19 .switch input:checked + .sw{background:var(--orange)}
 #s19 .switch input:checked + .sw::after{left:21px;background:#fff}
-#s19 .steer-right{display:flex;flex-direction:column;gap:11px;justify-content:center}
+#s19 .steer-right{display:flex;flex-direction:column;gap:12px;justify-content:space-between;min-height:0}
 #s19 .steer-right .lead{font-size:26px;line-height:1.5;font-weight:700;color:var(--ink);margin:0}
 #s19 .steer-card{background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:10px 14px;box-shadow:3px 3px 0 rgba(29,43,58,.12);display:flex;gap:11px;align-items:flex-start}
 #s19 .steer-card .si{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;border:2.5px solid var(--ink);background:var(--teal-s);font-family:var(--font-num);font-weight:900;font-size:22px}
@@ -306,11 +238,9 @@
 #s19 .steer-card span{font-size:20px;line-height:1.45;color:var(--ink-2);display:block}
 #s19 .steer-warn{background:var(--yellow-s);border:2.5px solid var(--ink);border-radius:16px;padding:8px 13px;font-size:21px;line-height:1.42;font-weight:800}
 #s19 .steer-takeaway{background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:9px 14px;font-size:23px;line-height:1.45;font-weight:800;color:#145e70}
-#s19 .steer-q{font-size:22px;font-weight:800;line-height:1.4;margin:0;color:var(--ink)}
 #s19 .steer-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #s19 .scene-chip{font-size:19px;font-weight:900;background:var(--teal-s);border:2.5px solid var(--ink);border-radius:999px;padding:5px 14px}
-#s19 .guess-chips{display:flex;gap:8px}
-#s19 .steer-scene{max-width:730px;margin:0 auto;width:100%}
+#s19 .steer-scene{flex:1;min-height:0;width:100%}
 
 /* ---------- 20 Genie / 走进去 ---------- */
 #s20 .genie-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;flex:1;min-height:0}
@@ -321,16 +251,13 @@
 #s20 .g-block.o{background:var(--yellow-s)}
 #s20 .g-takeaway{font-size:24px;line-height:1.45;font-weight:800;color:#145e70;background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:10px 15px}
 #s20 .genie-right{display:flex;flex-direction:column;gap:10px;min-height:0}
-#s20 .demo{display:flex;flex-direction:column;padding:24px 22px 16px}
-#s20 .demo-body{flex:1;justify-content:space-between;gap:8px}
-#s20 .look-scene{border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;background:#f3ead9;position:relative}
-#s20 .look-scene svg{display:block;width:100%;height:auto}
+#s20 .demo{display:flex;flex-direction:column;padding:24px 22px 16px;min-height:0}
+#s20 .demo-body{flex:1;justify-content:space-between;gap:8px;min-height:0}
+#s20 .look-scene{border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;background:#f3ead9;position:relative;flex:1;min-height:0}
+#s20 .look-scene svg{display:block;width:100%;height:100%}
 #s20 .look-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #s20 .look-ctrl .btn{font-size:19px;padding:6px 14px}
-#s20 .look-ctrl .seg button{font-size:18px;padding:5px 12px}
-#s20 #look-msg{font-size:20px;line-height:1.4;font-weight:800;padding:7px 12px;border-radius:14px;background:var(--paper-3);border:2px solid var(--ink);min-height:58px;display:flex;align-items:center}
+#s20 #look-msg{font-size:19px;line-height:1.4;font-weight:800;padding:7px 12px;border-radius:14px;background:var(--paper-3);border:2px solid var(--ink);min-height:54px;display:flex;align-items:center}
 #s20 #look-msg.good{background:var(--green-s);border-color:#2f6845;color:#1f5533}
 #s20 #look-msg.warn{background:var(--orange-s);border-color:var(--orange-d);color:var(--orange-d)}
-#s20 .look-q{font-size:22px;font-weight:800;line-height:1.4;margin:0;color:var(--ink)}
 #s20 .look-ctrl .scene-chip{font-size:19px;font-weight:900;background:var(--teal-s);border:2.5px solid var(--ink);border-radius:999px;padding:5px 14px}
-#s20 .look-ctrl .guess-chips{display:flex;gap:8px}

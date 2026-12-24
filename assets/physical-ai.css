@@ -60,17 +60,8 @@
 #s25 .pb-trouble{font-size:18px;font-weight:900;color:var(--ink-2);background:var(--paper-3);border:2.5px solid var(--ink);border-radius:999px;padding:4px 12px;opacity:.55;transition:opacity .2s,background .2s}
 #s25 .pb-trouble.on{background:var(--orange-s);color:var(--ink);opacity:1}
 #s25 .pb-hint{font-size:16.5px;font-weight:800;color:var(--ink-2);line-height:1.3}
-#s25 .pb-card{padding:15px 20px}
-#s25 .pb-card h3{margin:0 0 4px;font-size:25px}
-#s25 .pb-card p{font-size:20px;line-height:1.45;margin:0;color:var(--ink-2)}
-#s25 .pb-takeaway{font-size:23px;line-height:1.4;font-weight:800;color:#145e70;background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:11px 15px}
-#s25 .pb-exp{margin-top:22px;padding:20px 24px 18px;flex:1;display:flex;flex-direction:column}
-#s25 .pb-exp .demo-body{gap:12px;flex:1}
-#s25 .pb-exp .feedback{margin-top:auto}
-#s25 .pb-q{font-size:22px;font-weight:800;line-height:1.35;margin:0;color:var(--ink)}
-#s25 .exp-read{grid-template-columns:1fr 1fr}
-#s25 .er-item{min-height:42px;padding:5px 11px;font-size:17.5px}
-#s25 .er-item b{font-size:19px}
+#s25 .pb-exp{margin-top:0;padding:16px 22px 13px;flex:1;display:flex;flex-direction:column}
+#s25 .pb-exp .demo-body{gap:10px;flex:1}
 /* s25 双车道小车场景：车道、车态、效果层 */
 #s25 #pb-track{gap:8px}
 #s25 .pb-lane{display:flex;flex-direction:column;gap:2px;flex:1;min-height:0}
@@ -82,7 +73,6 @@
 #s25 #pb-track.c-fail .car-warn{opacity:1}
 #s25 #pb-track.c-wobble .real-car{animation:pb-wobble .35s ease-in-out infinite}
 #s25 #pb-track.c-fail .real-car{animation:pb-fail .5s ease-in-out infinite}
-#s25 #pb-track.w-rand .sim-car{animation:pb-wobble .5s ease-in-out infinite}
 @keyframes pb-wobble{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-2deg)}75%{transform:translateY(3px) rotate(2deg)}}
 @keyframes pb-fail{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-7px) rotate(-7deg)}50%{transform:translateY(4px) rotate(5deg)}80%{transform:translateY(-5px) rotate(-4deg)}}
 #s25 .fx{position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -96,7 +86,7 @@
 #s25 .fx-light{background:repeating-linear-gradient(0deg,rgba(255,255,255,.75) 0 6px,rgba(29,43,58,.25) 6px 12px)}
 #s25 #pb-track.w-noise .fx-noise{opacity:.55}
 #s25 .fx-noise{background-image:radial-gradient(rgba(29,43,58,.55) 1.5px,transparent 1.6px);background-size:9px 9px}
-#s25 #pb-track.w-rand .fx-rand{opacity:1}
-#s25 .fx-rand{background:repeating-linear-gradient(45deg,rgba(217,84,34,.25) 0 8px,transparent 8px 16px),repeating-linear-gradient(-45deg,rgba(29,43,58,.18) 0 6px,transparent 6px 14px)}
-#s25 #pb-track.w-data .fx-data{opacity:1}
-#s25 .fx-data{background-image:radial-gradient(rgba(31,124,145,.8) 3px,transparent 4px);background-size:34px 26px}
+/* ============ Phase C：s23 两栏填实 ============ */
+#s23 .dive-scene-panel{flex:1;min-height:0}
+#s23 #dive-scene{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+#s23 .dive-card{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}

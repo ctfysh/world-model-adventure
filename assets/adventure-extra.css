@@ -3,13 +3,12 @@
    ============================================================ */
 .station-tag.p{background:var(--purple);color:#fff}
 
-/* 2 岔路口：预演虚线流动 */
-@keyframes wm-dash{to{stroke-dashoffset:-38}}
-#s2 #fork-plan.fork-draw{animation:wm-dash .9s linear infinite}
+/* 2 岔路口：三条路 + 脑内图 */
 #s2 #fork-bot{transition:transform .75s cubic-bezier(.4,0,.3,1)}
 #s2 #fork-bot.fork-shake{animation:wm-shake .28s linear 2}
-@keyframes wm-shake{0%,100%{transform:translate(-153px,-104px) rotate(0)}25%{transform:translate(-160px,-110px) rotate(-7deg)}75%{transform:translate(-146px,-102px) rotate(7deg)}}
-#s2 #fork-plan,#s2 #fork-think,#s2 #fork-splash,#s2 #fork-cheer{transition:opacity .3s}
+@keyframes wm-shake{0%,100%{transform:translate(var(--fx,0px),var(--fy,0px)) rotate(0deg)}25%{transform:translate(calc(var(--fx,0px) - 7px),calc(var(--fy,0px) - 5px)) rotate(-6deg)}75%{transform:translate(calc(var(--fx,0px) + 7px),calc(var(--fy,0px) + 2px)) rotate(6deg)}}
+#s2 #fork-splash,#s2 #fork-cheer{transition:opacity .3s}
+#s2 .fork-fog,#s2 #fork-cond-0,#s2 #fork-cond-1,#s2 #fork-cond-2{transition:opacity .45s var(--ease)}
 
 /* 4 五种定义 */
 #s4 .def-tab{animation:wm-pop .28s var(--ease) both}
@@ -24,25 +23,9 @@
 @keyframes wm-ghost{0%{opacity:.25}40%{opacity:1}100%{opacity:.95}}
 #s6 #gap-car{transition:transform .25s var(--ease)}
 
-/* 7 搜索树 */
-#s7 #tree-svg .tree-node{animation:wm-pop .25s var(--ease) both}
+/* 7 闭眼院子：见文末第三批样式 */
 
-/* 11 潜空间 */
-#s11 #room-svg polygon,#s11 #room-svg rect,#s11 #room-svg line,#s11 #room-svg path{transition:all .08s linear}
-#s11 .latent-copy .takeaway{font-size:23px;line-height:1.45;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:9px 13px}
-#s11 .latent-q{font-size:22px;font-weight:800;line-height:1.4;margin:0;color:var(--ink)}
-#s11 .latent-q b{color:var(--orange-d)}
-#s11 .latent-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#s11 .latent-ctrl .q{font-size:20px;font-weight:800;color:var(--ink)}
-#s11 .latent-ctrl .guess-in{width:78px;font-size:24px;font-weight:900;font-family:var(--font-num);text-align:center;border:2.5px solid var(--ink);border-radius:12px;padding:5px 6px;background:var(--paper);color:var(--ink)}
-#s11 .latent-readrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#s11 .latent-readrow b{font-size:24px;font-weight:900;color:var(--teal-d)}
-#s11 .latent-readrow span{font-size:18px;font-weight:800;color:var(--ink-2)}
-#s11 #latent-pad .dot{position:absolute;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--ink);transform:translate(-50%,-50%);z-index:2}
-#s11 #latent-pad .dot.good{background:var(--green)}
-#s11 #latent-pad .dot.edge{background:var(--orange)}
-#s11 .room-box.broken{border-color:var(--orange-d);background:#fbe9dd}
-
+/* 11 潜空间：见文末第三批样式 */
 /* 12 像素预算 */
 #s12 #budget-svg g{transition:opacity .3s var(--ease)}
 #s12 .slot{transition:.2s var(--ease)}
@@ -50,14 +33,11 @@
 /* 15 Dreamer */
 #s15 .dbar .fill{transition:width .25s var(--ease)}
 
-/* 19 方向盘 */
+/* 19 方向盘：其余样式见文末批3区块 */
 #s19 #steer-car{transition:transform .6s cubic-bezier(.22,1,.36,1)}
-#s19 #steer-bubble{transition:opacity .2s}
-#s19 #steer-fork{transition:opacity .3s}
-#s19 #steer-path{transition:opacity .2s}
 
 /* 20 走开回头 */
-#s20 #look-room-a,#s20 #look-away,#s20 #look-room-b{transition:opacity .25s}
+/* 20 走开回头：其余样式见文末批3区块 */
 
 /* 21 长时程 */
 #s21 .h-ballwrap{transform:translate(520px,240px);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
@@ -107,23 +87,10 @@
 #s6 .gap-controls .slider-row{gap:10px}
 #s6 .gap-controls .slider-row .val{font-size:21px;min-width:84px}
 
-/* 7 搜索树：放大、卡片文字垂直居中 */
-#s7 #tree-svg{max-height:440px}
-#s7 .piece{justify-content:center;gap:8px}
-#s7 .piece p{font-size:21px}
+/* 7 搜索树：已重构为闭眼院子（见文末第三批样式） */
 
-/* 10 猜下一个：底部两栏内容居中、字号加大 */
+/* 10 语料账本（批3 演示实验）：targets-slim 保留复用，旧猜词规则已删，新样式见文末批3区块 */
 #s10 .targets-slim{font-size:22px;line-height:1.5;font-weight:800;color:var(--ink);background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:10px 16px;box-shadow:3px 3px 0 rgba(29,43,58,.12);margin-bottom:14px}
-#s10 .gp-row.top .gp-word{color:var(--orange-d)}
-#s10 .gp-row.top .gp-track{border-color:var(--orange-d);background:var(--orange-s)}
-#s10 .guess-demo .exp-record{font-size:18px}
-#s10 .guess-demo{justify-content:center;gap:16px}
-#s10 .guess-demo .q{font-size:29px}
-#s10 .guess-fb{font-size:23px;min-height:78px}
-#s10 .ledger{justify-content:center;gap:11px}
-#s10 .ledger-row{font-size:23px;padding:5px 0}
-#s10 .ledger-row .get{padding:6px 12px}
-#s10 .ledger .note{font-size:20px}
 
 /* 13 第 10 步不换行 */
 #s13 .slider-row .val{min-width:118px}
@@ -135,17 +102,7 @@
 #s14 .recover .rec-item{font-size:22px}
 #s14 .recover .rec-quote{margin-top:6px;font-size:22px}
 
-/* 15 Dreamer：填满高度、标签不换行 */
-#s15 .dream-grid{flex:1;align-items:stretch}
-#s15 .loop-box svg{max-height:590px}
-#s15 .dream-demo{justify-content:center;gap:16px}
-#s15 .dbar{grid-template-columns:190px 1fr 116px}
-#s15 .dbar .k{white-space:nowrap;font-size:21px}
-#s15 .dream-right .lead{font-size:26px}
-#s15 .dream-q{font-size:22px;font-weight:800;line-height:1.4;margin:0;color:var(--ink)}
-#s15 .dream-ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#s15 .dream-ctrl .hint{font-size:19px;font-weight:700;color:var(--ink-2)}
-#s15 .dream-read{font-size:22px;font-weight:900;color:var(--teal-d)}
+/* 15 Dreamer：旧覆盖已废弃，新样式见文件末尾第三批 #s15 块 */
 
 /* 18 JEPA 塌缩侦探：演示卡居中 */
 #s18 .pipe-grid > .demo{display:flex;flex-direction:column}
@@ -194,35 +151,13 @@
 #s2 #fs-think.hit b{color:#1f5533}
 #s2 .fs-verdict{font-weight:900;background:var(--teal-s);border-color:var(--teal-d);color:var(--teal-d);font-size:16.5px;line-height:1.25;white-space:nowrap}
 
-/* 10 猜词：模型打分条 */
-#s10 .guess-demo{justify-content:center;gap:12px}
-#s10 .guess-probs{display:flex;flex-direction:column;gap:4px}
-#s10 .gp-title{font-size:18px;font-weight:900;color:var(--ink-3);line-height:1.2}
-#s10 .gp-row{display:grid;grid-template-columns:54px 1fr 62px;align-items:center;gap:10px;font-size:20px;font-weight:900;line-height:1.2}
-#s10 .gp-row .gp-word{color:var(--ink-2)}
-#s10 .gp-track{height:18px;border:2px solid var(--ink);border-radius:999px;background:var(--paper-3);overflow:hidden}
-#s10 .gp-track i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .5s var(--ease)}
-#s10 .gp-row b{font-family:var(--font-num);font-size:20px;text-align:right}
-#s10 .gp-row.picked .gp-word{color:var(--orange-d)}
-#s10 .gp-note{font-size:18px;font-weight:900;color:var(--ink-2);line-height:1.25}
-#s10 .guess-probs.revealed .gp-note{color:var(--teal-d)}
+/* 10 旧猜词打分条已随批3改版删除（见文末批3区块） */
 
 /* 17 JEPA：小球滚动与记分卡 */
 #s17 #jepa-ball{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 #s14 .mem-recover .nw{white-space:nowrap}
 
-/* 19 方向盘：指令通过记分 */
-#s19 .steer-score{display:flex;align-items:center;gap:12px;padding:5px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--paper-3);font-size:19px;line-height:1.25;min-height:44px}
-#s19 .ss-mode{font-weight:900;background:var(--teal-s);border:2px solid var(--teal-d);color:var(--teal-d);border-radius:999px;padding:2px 11px;white-space:nowrap;font-size:17px}
-#s19 .ss-pass{font-weight:900;white-space:nowrap}
-#s19 .ss-pass b{font-family:var(--font-num);font-size:23px;color:var(--teal-d)}
-#s19 .ss-verdict{margin-left:auto;font-weight:800;color:var(--ink-2);font-size:18px;text-align:right}
-#s19 .steer-score.good{background:var(--green-s);border-color:#2f6845}
-#s19 .steer-score.good .ss-verdict{color:#1f5533}
-#s19 .steer-score.bad{background:var(--orange-s);border-color:var(--orange-d)}
-#s19 .steer-score.bad .ss-mode{background:#fff;border-color:var(--orange-d);color:var(--orange-d)}
-#s19 .steer-score.bad .ss-pass b{color:var(--orange-d)}
-#s19 .steer-score.bad .ss-verdict{color:var(--orange-d)}
+/* 19 方向盘：旧指令通过记分条已随批3改版删除（见文末批3区块） */
 
 /* 20 走开回头：演示卡占满右栏 */
 #s20 .genie-right .demo{flex:1}
@@ -252,11 +187,291 @@
 #s2 .step-item div>span{font-size:20px;color:var(--ink-2);line-height:1.3;display:block}
 #s2 .story-copy .takeaway{font-size:24px;line-height:1.5;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:18px;padding:10px 14px}
 
-/* ============ 第二批 s7 搜索树：概念区瘦身 + 随机实验读数 ============ */
+/* ============ 第二批 s7 搜索树：概念区瘦身（实验已重构，见文末第三批） ============ */
 #s7 .pieces-slim{font-size:22px;line-height:1.55;font-weight:700;color:var(--ink);background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:12px 16px;box-shadow:3px 3px 0 rgba(29,43,58,.12)}
-#s7 .tree-controls{flex-wrap:wrap}
-#s7 .tree-controls + .feedback{margin-top:10px;font-size:21px}
-#s7 .exp-read.tree-read{margin-top:10px}
-#s7 .tree-read{grid-template-columns:repeat(3,1fr)}
-#s7 .tree-read .er-item{flex-direction:column;align-items:flex-start;gap:0;min-height:0;padding:4px 10px}
-#s7 .tree-read .er-item b{margin-left:0}
+
+/* ============ 第三批 s2：三条岔路 + 脑内图条 ============ */
+#s2 .demo-body{justify-content:flex-start;gap:10px}
+#s2 .scene-box{flex:none;height:400px}
+#s2 .scene-box svg{width:100%;height:100%}
+#s2 #fork-msg{font-size:18px;line-height:1.45}
+#s2 .fork-brain{flex:none;border:2.5px solid var(--ink);border-radius:18px;background:var(--paper-2);padding:5px 14px 8px;box-shadow:3px 3px 0 rgba(29,43,58,.13)}
+#s2 .fb-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+#s2 .fb-head b{font-size:21px;font-weight:900;color:var(--ink)}
+#s2 .fb-head span{font-size:17px;font-weight:800;color:var(--ink-2)}
+#s2 .fb-head em{font-style:normal;font-size:16px;font-weight:700;color:var(--teal-d);background:var(--teal-s);border-radius:999px;padding:1px 10px;margin-left:auto}
+#s2 .fb-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#s2 .fb-card{position:relative;display:flex;align-items:center;gap:10px;background:var(--paper-3);border:2px solid var(--ink);border-radius:14px;padding:4px 12px}
+#s2 .fb-card .fb-no{position:absolute;top:-10px;left:-8px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-family:var(--font-num);font-size:14px;font-weight:900;box-shadow:1.5px 1.5px 0 var(--ink)}
+#s2 .fb-card svg{width:38px;height:38px;flex:none}
+#s2 .fb-card b{font-size:20px;font-weight:900;color:var(--ink);line-height:1.2}
+
+/* ============ 第三批 s7：闭眼院子（场景 + 脑内地图条 + 走法/下注/柱状图） ============ */
+#s7 .demo{padding:20px 22px 16px}
+#s7 .scene-box{height:240px}
+#s7 #yard-bot{transition:transform .45s cubic-bezier(.4,0,.3,1)}
+#s7 #yard-splash,#s7 #yard-cheer{transition:opacity .3s}
+#s7 .yard-brain{flex:none;border:2.5px solid var(--ink);border-radius:18px;background:var(--paper-2);padding:4px 14px 7px;box-shadow:3px 3px 0 rgba(29,43,58,.13)}
+#s7 .yb-head{display:flex;align-items:baseline;gap:10px;margin-bottom:3px;flex-wrap:wrap}
+#s7 .yb-head b{font-size:20px;font-weight:900;color:var(--ink)}
+#s7 .yb-head span{font-size:16px;font-weight:800;color:var(--ink-2)}
+#s7 .yb-head em{font-style:normal;font-size:15px;font-weight:700;color:var(--teal-d);background:var(--teal-s);border-radius:999px;padding:1px 10px;margin-left:auto}
+#s7 .yb-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#s7 .yb-card{position:relative;display:flex;align-items:center;gap:6px;background:var(--paper-3);border:2px solid var(--ink);border-radius:14px;padding:3px 8px 3px 12px}
+#s7 .yb-card .fb-no{position:absolute;top:-10px;left:-8px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-family:var(--font-num);font-size:14px;font-weight:900;box-shadow:1.5px 1.5px 0 var(--ink)}
+#s7 .yb-seg{display:flex;align-items:center;gap:6px;flex:1;min-width:0;border-radius:9px;padding:1px 4px}
+#s7 .yb-seg svg{width:30px;height:30px;flex:none}
+#s7 .yb-seg b{display:block;font-size:16.5px;font-weight:900;color:var(--ink);line-height:1.15}
+#s7 .yb-seg span{display:block;font-size:12.5px;font-weight:700;color:var(--ink-3);line-height:1.1}
+#s7 .yb-seg + .yb-seg{border-left:2px dashed #cbb98d;padding-left:8px}
+#s7 .yb-seg.yb-bad{background:#fde8e4;outline:2.5px solid #d64541;outline-offset:-1px}
+#s7 .yb-seg.yb-bad b{color:#b23e13}
+#s7 .yard-link{font-size:20px;font-weight:700;line-height:1.5;color:var(--ink-2);background:var(--paper-3);border:2px dashed var(--ink-3);border-radius:14px;padding:8px 14px}
+#s7 .story-take{font-size:23px;line-height:1.5;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:18px;padding:10px 14px}
+#s7 .yard-mode-row{display:flex;gap:12px;flex-wrap:wrap}
+#s7 .yard-bet-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#s7 .yard-bet-label{font-size:19px;font-weight:900;color:var(--ink-2);white-space:nowrap}
+#s7 #yard-chart{width:100%;height:auto;display:block}
+#s7 .yard-record-row{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:var(--ink-2);line-height:1.25}
+#s7 .yard-record-row #yard-record{flex:1;white-space:nowrap}
+#s7 .yard-record-row .btn{flex:none}
+#s7 #yard-msg{font-size:17px;line-height:1.45;padding:8px 14px}
+
+/* ============ 第三批 s10：语料账本（左计数表 + 右目标/概率条/首选卡） ============ */
+#s10 .demo-body{gap:9px}
+#s10 .ledger{padding:20px 22px;display:flex;flex-direction:column;gap:9px}
+#s10 .ledger h4{font-size:26px;font-weight:900;margin:0}
+#s10 .ledger-sub{font-size:18px;line-height:1.45;color:var(--ink-2);margin:0}
+#s10 .ledger-rows{display:flex;flex-direction:column;gap:7px}
+#s10 .ledger-row{display:flex;align-items:center;gap:8px;padding:6px 12px;border:2px solid var(--line);border-radius:13px;background:#fff;font-size:20px;font-weight:800;line-height:1.2}
+#s10 .ledger-row.lit{background:var(--yellow-s);border-color:var(--ink);box-shadow:2.5px 2.5px 0 rgba(29,43,58,.16)}
+#s10 .lr-l,#s10 .lr-r{color:var(--ink)}
+#s10 .lr-a{color:var(--orange);font-family:var(--font-num);font-size:22px}
+#s10 .lr-right{margin-left:auto;display:flex;align-items:center;gap:7px}
+#s10 .lr-n{font-family:var(--font-num);font-size:20px;font-weight:900;color:var(--teal-d)}
+#s10 .lr-pos{font-size:15px;font-weight:800;color:var(--ink-2);background:var(--paper-3);border-radius:999px;padding:2px 10px;white-space:nowrap}
+#s10 .lr-dir{font-size:15px;font-weight:800;color:#fff;background:var(--teal);border-radius:999px;padding:2px 10px;white-space:nowrap}
+#s10 .lr-dir-none{background:var(--paper-3);color:var(--ink-3)}
+#s10 .ledger-note{font-size:17px;font-weight:800;color:var(--ink-3);margin-top:auto}
+#s10 .corpus-targets{display:flex;gap:10px;flex-wrap:wrap}
+#s10 .corpus-targets .btn{font-size:21px;padding:9px 18px}
+#s10 .corpus-hint{font-size:18px;font-weight:700;color:var(--ink-2);line-height:1.4}
+#s10 .corpus-bars{display:flex;flex-direction:column;gap:8px}
+#s10 .cb-row{display:grid;grid-template-columns:86px 1fr 62px;align-items:center;gap:10px;font-size:20px;font-weight:900;line-height:1.2}
+#s10 .cb-word{color:var(--ink-2)}
+#s10 .cb-track{height:20px;border:2px solid var(--ink);border-radius:999px;background:var(--paper-3);overflow:hidden}
+#s10 .cb-track i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width .4s var(--ease)}
+#s10 .cb-row b{font-family:var(--font-num);font-size:20px;text-align:right;color:var(--teal-d)}
+#s10 .cb-row.cb-top .cb-word{color:var(--orange-d)}
+#s10 .cb-row.cb-top .cb-track{border-color:var(--orange-d);background:var(--orange-s)}
+#s10 .cb-row.cb-top .cb-track i{background:var(--orange)}
+#s10 .cb-row.cb-top b{color:var(--orange-d)}
+#s10 .corpus-top{display:flex;align-items:center;gap:10px;background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:7px 14px}
+#s10 .ct-label{font-size:16px;font-weight:900;color:var(--teal-d);background:#fff;border:2px solid var(--teal-d);border-radius:999px;padding:1px 10px;white-space:nowrap}
+#s10 .ct-word{font-size:26px;font-weight:900;color:var(--ink)}
+#s10 .ct-pct{margin-left:auto;font-family:var(--font-num);font-size:24px;font-weight:900;color:var(--orange-d)}
+#s10 #corpus-verdict{font-size:19px;line-height:1.4;padding:9px 14px}
+#s10 .cl-take{font-size:21px;line-height:1.5;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:18px;padding:9px 13px}
+
+/* ============ 第三批 s11：房间卡片柜 + 翻译机（左柜右机，拖滑块平滑变形） ============ */
+#s11 .rc-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;flex:1;min-height:0}
+#s11 .rc-cabinet{display:flex;flex-direction:column;gap:12px;padding:20px 24px}
+#s11 .rc-cabinet h3{font-size:30px;margin:0}
+#s11 .rc-rule{font-size:20px;font-weight:800;line-height:1.4;color:var(--ink);background:var(--yellow-s);border:2px solid var(--ink);border-radius:14px;padding:8px 14px;margin:0}
+#s11 .rc-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+#s11 .rc-card{background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:3px 3px 0 rgba(29,43,58,.12);min-height:0}
+#s11 .rc-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#s11 .rc-badge{font-size:24px;font-weight:900;color:#fff;border-radius:999px;padding:2px 16px;border:2.5px solid var(--ink)}
+#s11 .rc-badge.a{background:var(--teal)}
+#s11 .rc-badge.b{background:var(--orange)}
+#s11 .rc-thumb{width:100%;height:auto;display:block;border:2px solid var(--line);border-radius:12px;background:#f4ecdc}
+#s11 .rc-nums{display:flex;gap:8px}
+#s11 .rc-nums span{flex:1;background:var(--paper-3);border:2px solid var(--ink);border-radius:12px;padding:5px 8px;font-size:17px;font-weight:800;color:var(--ink-2);text-align:center;white-space:nowrap}
+#s11 .rc-nums b{font-family:var(--font-num);font-size:24px;color:var(--ink);margin-left:4px}
+#s11 .rc-note{font-size:17px;font-weight:700;color:var(--ink-3);margin:0;line-height:1.4}
+#s11 .rc-translator{display:flex;flex-direction:column;gap:11px;min-height:0}
+#s11 .rc-stage{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;flex:1;min-height:0;align-items:stretch}
+#s11 .rc-roombox{border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;background:#f4ecdc;display:flex;min-height:0}
+#s11 .rc-roombox svg{display:block;width:100%;height:100%}
+#s11 .rc-ctrl{display:flex;flex-direction:column;gap:10px;justify-content:center;min-height:0}
+#s11 .rc-slider-row{display:flex;align-items:center;gap:10px}
+#s11 .rc-slabel{font-size:20px;font-weight:900;color:var(--ink);white-space:nowrap;width:64px}
+#s11 .rc-slider-row input[type=range]{flex:1;accent-color:var(--orange);height:26px}
+#s11 .rc-slider-row b{font-family:var(--font-num);font-size:24px;color:var(--teal-d);width:52px;text-align:right}
+#s11 .rc-snap{display:flex;gap:10px}
+#s11 .rc-read{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--paper-3);border:2px solid var(--ink);border-radius:14px;padding:7px 12px}
+#s11 .rc-read span{font-size:17px;font-weight:800;color:var(--ink-2)}
+#s11 .rc-read b{font-family:var(--font-num);font-size:22px;color:var(--ink)}
+#s11 .rc-hint{font-size:17px;font-weight:700;color:var(--ink-2);margin:0;line-height:1.4}
+#s11 #rc-verdict{font-size:19px;line-height:1.4;padding:9px 14px}
+#s11 .rc-take{font-size:21px;line-height:1.5;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:18px;padding:9px 13px}
+
+/* ============ 第三批 s15：投篮练习互动实验 ============ */
+#s15 .bk-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;flex:1;min-height:0;align-items:stretch}
+#s15 .bk-scene{display:flex;flex-direction:column;gap:10px;justify-content:center;min-height:0}
+#s15 .bk-courtbox{border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:#fbf5e9;box-shadow:var(--shadow)}
+#s15 .bk-courtbox svg{display:block;width:100%;height:auto}
+#s15 #bk-label{transition:opacity .45s var(--ease)}
+#s15 .bk-counters{display:flex;gap:10px}
+#s15 .bk-chip{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--paper-2);border:2.5px solid var(--ink);border-radius:999px;padding:5px 10px;font-size:18px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+#s15 .bk-chip b{font-family:var(--font-num);font-size:22px;color:var(--teal-d)}
+#s15 .bk-progress{height:24px;border:2.5px solid var(--ink);border-radius:999px;background:var(--paper-3);overflow:hidden}
+#s15 .bk-progress-fill{height:100%;width:0;border-radius:999px;transition:width .2s var(--ease);background:repeating-linear-gradient(135deg,var(--teal),var(--teal) 10px,var(--teal-d) 10px,var(--teal-d) 20px)}
+#s15 .bk-progress-cap{display:flex;justify-content:space-between;font-size:16px;font-weight:800;color:var(--ink-3)}
+#s15 .demo-body{gap:8px}
+#s15 .bk-rules{display:flex;flex-direction:column;gap:6px}
+#s15 .bk-rule{display:flex;align-items:center;gap:10px;background:var(--paper-2);border:2px solid var(--ink);border-radius:12px;padding:4px 12px}
+#s15 .bk-rule span{font-size:18px;font-weight:800;color:var(--ink)}
+#s15 .rk{flex:none;font-size:16px;font-weight:900;color:#fff;border-radius:999px;padding:1px 12px;border:2px solid var(--ink)}
+#s15 .rk.t{background:var(--teal)}
+#s15 .rk.o{background:var(--orange)}
+#s15 .rk.b{background:#b23e13}
+#s15 .bk-rule-goal{font-size:17px;font-weight:700;color:var(--ink-3);line-height:1.35}
+#s15 .bk-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#s15 .bk-gq{font-size:20px;font-weight:900;color:var(--ink);margin-right:2px}
+#s15 .bk-ctrl .btn.small.sel{background:var(--yellow-s);box-shadow:inset 2px 2px 0 var(--ink)}
+#s15 .bk-ctrl .btn:disabled{opacity:.55;cursor:default}
+#s15 .bk-chart{border:2.5px solid var(--ink);border-radius:16px;background:var(--paper-2);padding:8px 10px 6px}
+#s15 .bk-chart svg{display:block;width:100%;height:150px}
+#s15 .bk-legend{display:flex;gap:18px;justify-content:center;padding-top:4px}
+#s15 .bk-legend span{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:800;color:var(--ink-2)}
+#s15 .lg{display:inline-block;width:14px;height:14px;border:2px solid var(--ink)}
+#s15 .lg-real{border-radius:50%;background:var(--teal)}
+#s15 .lg-dream{background:var(--orange);transform:rotate(45deg) scale(.85)}
+#s15 .lg-bad{background:#b23e13;transform:rotate(45deg) scale(.85)}
+#s15 .bk-reads{display:flex;gap:10px}
+#s15 .bk-read{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--paper-3);border:2px solid var(--ink);border-radius:12px;padding:5px 10px;font-size:16px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+#s15 .bk-read b{font-family:var(--font-num);font-size:19px;color:var(--ink)}
+#s15 .feedback{font-size:20px;padding:8px 13px}
+#s15 .bk-verdict{font-size:19px;font-weight:800;line-height:1.4;color:var(--ink);background:var(--yellow-s);border:2px solid var(--ink);border-radius:12px;padding:6px 12px}
+#s15 .bk-take{font-size:21px;line-height:1.45;font-weight:800;color:#4b3b8c;background:var(--purple-s);border:2.5px solid #4f3f92;border-radius:16px;padding:8px 13px}
+
+/* ============ 第三批 s18：JEPA 探针演示 ============ */
+#s18 .cloud-box svg{width:100%;height:170px}
+#s18 .feedback{font-size:18px;padding:6px 10px}
+#s18 .jepa-q{font-size:17px}
+#s18 .pr-tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#s18 .pr-tile{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--paper-2);border:2px solid var(--ink);border-radius:12px;padding:5px 8px}
+#s18 .pr-tile svg{width:32px;height:32px}
+#s18 .pr-tile i{font-style:normal;font-size:14px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+#s18 .pr-ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+#s18 .pr-ctrl .hint{font-size:18px;font-weight:700;color:var(--ink-2)}
+#s18 .pr-bars{display:flex;flex-direction:column;gap:7px}
+#s18 .pr-bar{display:grid;grid-template-columns:112px 1fr 96px;gap:10px;align-items:center}
+#s18 .pr-bar .k{font-size:19px;font-weight:900;color:var(--ink)}
+#s18 .pr-bar .track{height:20px;border:2.5px solid var(--ink);border-radius:999px;background:var(--paper-3);overflow:hidden}
+#s18 .pr-bar .fill{height:100%;width:0;border-radius:999px;transition:width .5s var(--ease);background:var(--purple)}
+#s18 .pr-bar b{font-family:var(--font-num);font-size:19px;font-weight:900;color:#3f3278;text-align:right;white-space:nowrap}
+#s18 .pr-verdict{font-size:18px;font-weight:800;line-height:1.35;color:var(--ink);background:var(--yellow-s);border:2px solid var(--ink);border-radius:12px;padding:5px 10px}
+#s18 .pr-take{font-size:18px;line-height:1.4;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:6px 11px}
+
+/* ============ 第三批 s19：方向盘演示（三指令分叉） ============ */
+#s19 .feedback{font-size:18px;padding:6px 10px}
+#s19 .steer-ctrl .hint{font-size:17px;font-weight:700;color:var(--ink-2)}
+#s19 .steer-reads{grid-template-columns:1fr 1fr}
+#s19 .st-verdict{font-size:17px;font-weight:800;line-height:1.35;color:var(--ink);background:var(--yellow-s);border:2px solid var(--ink);border-radius:12px;padding:5px 10px}
+#s19 .st-take{font-size:18px;line-height:1.4;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:6px 11px}
+
+/* ============ 第三批 s20：走开回头 A/B 双房（演示） ============ */
+#s20 .look-ctrl .hint{font-size:17px;font-weight:700;color:var(--ink-2)}
+#s20 .look-reads{display:flex;gap:12px;align-items:stretch;min-height:0}
+#s20 #look-bars{flex:0 0 292px;width:292px;height:auto}
+#s20 .look-read-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;justify-content:center}
+#s20 .lk-verdict{font-size:17px;font-weight:800;line-height:1.35;color:var(--ink);background:var(--yellow-s);border:2px solid var(--ink);border-radius:12px;padding:5px 10px}
+#s20 .lk-take{font-size:18px;line-height:1.4;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:6px 11px}
+
+/* ============ 第三批 s25：三策略考试（演示，公式卡 + 读数柱） ============ */
+#s25 .pb-strats{padding:13px 20px;gap:8px}
+#s25 .pb-strat{background:var(--paper-3);border:2.5px solid var(--ink);border-radius:14px;padding:7px 13px}
+#s25 .ps-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#s25 .ps-top h3{margin:0;font-size:23px}
+#s25 .ps-badge{font-size:16px;font-weight:900;color:#fffaf0;background:var(--orange);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;white-space:nowrap}
+#s25 .pb-strat p{margin:3px 0 6px;font-size:18px;line-height:1.35;color:var(--ink-2)}
+#s25 .ps-formula{display:inline-block;font-family:var(--font-num);font-size:20px;font-weight:900;color:var(--teal-d);background:var(--teal-s);border:2px dashed var(--teal-d);border-radius:10px;padding:3px 12px}
+#s25 .pb3-ops{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#s25 .pb3-reads{display:grid;grid-template-columns:280px 1fr;gap:14px;align-items:start;flex:1;min-height:0}
+#s25 #pb-bars{width:280px;max-width:100%;height:auto}
+#s25 #pb-bars rect{transition:y .35s var(--ease),height .35s var(--ease)}
+#s25 .pb3-side{display:flex;flex-direction:column;gap:8px;min-width:0}
+#s25 #pb-msg{font-size:19px;font-weight:800;line-height:1.4;color:var(--ink);background:var(--paper-3);border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px}
+#s25 .pb3-verdict{font-size:17px;font-weight:800;line-height:1.35;color:var(--ink);background:var(--yellow-s);border:2px solid var(--ink);border-radius:12px;padding:5px 10px}
+#s25 .pb3-take{font-size:18px;line-height:1.4;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:6px 11px}
+
+/* ============ Phase C：全片排版，栏死带修复 ============ */
+
+/* s1 序章：判定反馈条压到演示栏底 */
+#s1 .demo-body > *:last-child{margin-top:auto}
+
+/* s6 第 2 站：三步卡拉伸填满左栏 */
+#s6 .gap-copy .step-list{flex:1;min-height:0}
+#s6 .gap-copy .step-item{flex:1}
+
+/* s7 第 2 站：流程图框填实，图在框内垂直居中 */
+#s7 .work-left .flow-box{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+/* s9 第 3 站：三张知识卡拉伸填满右栏 */
+#s9 .mini-cards{flex:1;min-height:0}
+#s9 .mini-card{align-items:center}
+
+/* s11 第 4 站：甲乙门卡内容垂直居中 */
+#s11 .rc-card{justify-content:center}
+
+/* s12 第 4 站：右栏原理条目均布 */
+#s12 .cost-right{justify-content:space-between}
+
+/* s13 第 5 站：右栏方法卡均布 */
+#s13 .dyn-right{justify-content:space-between}
+
+/* s14 第 5 站：左栏记忆方法均布 */
+#s14 .mem-copy{justify-content:space-between}
+
+/* s16 第 6 站：左栏四格漫画与提示均布 */
+#s16 .fire-left{justify-content:space-between}
+
+/* s17 第 7 站：右栏概念卡均布 */
+#s17 .jepa-right{justify-content:space-between}
+
+/* s18 第 7 站：左栏概念块均布 */
+#s18 .jepa-left{justify-content:space-between}
+
+/* s20 第 8 站：两块概念卡拉伸填满，结论条压底 */
+#s20 .genie-left .g-block{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+/* s21 第 9 站：右栏属性行均布 */
+#s21 .h-right{justify-content:space-between}
+
+/* s26 回顾：机器人放大，四张回顾卡内容垂直居中 */
+#s26 .recap-left .bot{width:250px}
+#s26 .recap-card{justify-content:center}
+
+/* s27 测验：左栏加规则条，题目选项放大 */
+#s27 .quiz-side .bot{width:250px}
+#s27 .quiz-side .speech{font-size:23px}
+#s27 .quiz-rule{font-size:19px;font-weight:800;line-height:1.45;color:var(--ink);background:var(--yellow-s);border:2.5px solid var(--ink);border-radius:14px;padding:8px 12px;text-align:center}
+#s27 #quiz-q{font-size:35px}
+#s27 .quiz-opt{font-size:26px;padding:13px 18px}
+#s27 .quiz-panel{gap:14px}
+
+/* s29 来源：参考卡均布 */
+#s29 .src-col{justify-content:space-between}
+
+/* ---- Phase C 第二轮 ---- */
+
+/* s2 序章故事页：两步卡拉伸填满 */
+#s2 .story-copy .step-list{flex:1;min-height:0}
+#s2 .story-copy .step-item{flex:1}
+
+/* s11 第 4 站：门卡缩略图框拉伸填满，控制列均布 */
+#s11 .rc-thumb{flex:1;min-height:0}
+#s11 .rc-ctrl{justify-content:space-evenly}
+
+/* s26 回顾：深色总结面板内容均布 */
+#s26 .recap-left{justify-content:space-evenly}
+
+/* s27 测验：左栏均布，右栏题面选项与说明均布 */
+#s27 .quiz-side{justify-content:space-evenly}
+#s27 .quiz-panel{justify-content:space-between}
+
+/* s27 测验：题目壳层撑满面板，内部均布；结算画面垂直居中 */
+#s27 #quiz-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+#s27 .quiz-final{flex:1;justify-content:center}

@@ -65,99 +65,130 @@
   (function initFork() {
     const bot = $('#fork-bot');
     if (!bot) return;
-    const think = $('#fork-think'), splash = $('#fork-splash'), cheer = $('#fork-cheer'), msg = $('#fork-msg');
-    const rushRes = $('#fs-rush'), thinkRes = $('#fs-think'), verdictEl = $('#fork-verdict');
-    const puddle = $('#fork-puddle'), rock = $('#fork-rock'), condText = $('#fork-cond-text');
-    const thinkNote = $('#fork-think-note');
-    const LEFT = 'translate(-153px, -104px)';
-    const RIGHT = 'translate(228px, -146px)';
-    const CONDS = [
-      { label: '无障碍', puddle: false, rock: false },
-      { label: '水坑', puddle: true, rock: false },
-      { label: '水坑加石头', puddle: true, rock: true }
+    const splash = $('#fork-splash'), cheer = $('#fork-cheer'), msg = $('#fork-msg');
+    const thinkRes = $('#fs-think'), blindRes = $('#fs-blind'), verdictEl = $('#fork-verdict');
+    const STOP = [
+      { fx: '-326px', fy: '-200px', x: 254, y: 296 },
+      { fx: '-1px', fy: '-240px', x: 579, y: 266 },
+      { fx: '326px', fy: '-200px', x: 906, y: 296 }
     ];
+    const CONDS = [
+      { label: '无障碍', flat: 0 },
+      { label: '水坑', flat: 1 },
+      { label: '水坑加石头', flat: 2 }
+    ];
+    const ICONS = ['#fm-clear', '#fm-puddle', '#fm-rock'];
+    const pick = () => { const r = Math.random(); return r < 0.4 ? 0 : (r < 0.8 ? 1 : 2); };
+    const draw = (prev) => (Math.random() < 0.7 ? prev : pick());
     let timers = [];
-    let cond = CONDS[0];
-    let stat = { rushTry: 0, rushSafe: 0, thinkTry: 0, thinkSafe: 0 };
+    let actual = [pick(), pick(), pick()];
+    let brain = [pick(), pick(), pick()];
+    let stat = { thinkTry: 0, thinkSafe: 0, blindTry: 0, blindSafe: 0 };
+    let revealed = false, busy = false;
     const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
     const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
-    const hasHazard = () => cond.puddle || cond.rock;
 
-    function renderCond() {
-      if (puddle) puddle.setAttribute('opacity', cond.puddle ? '1' : '0');
-      if (rock) rock.setAttribute('opacity', cond.rock ? '1' : '0');
-      if (condText) condText.textContent = '本轮近路：' + cond.label;
+    function renderScene() {
+      for (let i = 0; i < 3; i++) {
+        const fog = $('#fork-fog-' + i), conds = $('#fork-cond-' + i);
+        if (fog) fog.style.opacity = revealed ? '0' : '1';
+        if (conds) {
+          conds.style.opacity = revealed ? '1' : '0';
+          conds.querySelectorAll('.fc-opt').forEach((el, k) => { el.style.display = revealed && k === actual[i] ? '' : 'none'; });
+        }
+      }
+    }
+
+    function renderBrain() {
+      for (let i = 0; i < 3; i++) {
+        const ico = $('#fb-ico-' + i), lab = $('#fb-lab-' + i);
+        if (ico) ico.setAttribute('href', ICONS[brain[i]]);
+        if (lab) lab.textContent = CONDS[brain[i]].label;
+      }
     }
 
     function renderScore() {
-      if (rushRes) {
-        $('b', rushRes).textContent = stat.rushTry ? '安全 ' + stat.rushSafe + ' / ' + stat.rushTry : '还没试';
-      }
       if (thinkRes) {
         $('b', thinkRes).textContent = stat.thinkTry ? '安全 ' + stat.thinkSafe + ' / ' + stat.thinkTry : '还没试';
         thinkRes.classList.toggle('hit', stat.thinkTry > 0);
       }
+      if (blindRes) {
+        $('b', blindRes).textContent = stat.blindTry ? '安全 ' + stat.blindSafe + ' / ' + stat.blindTry : '还没试';
+      }
       if (verdictEl) {
-        if (!stat.rushTry && !stat.thinkTry) {
+        if (!stat.thinkTry && !stat.blindTry) {
           verdictEl.textContent = '判定：比谁的安全到达率高';
         } else {
-          const rr = stat.rushTry ? stat.rushSafe / stat.rushTry : 0;
           const tr = stat.thinkTry ? stat.thinkSafe / stat.thinkTry : 0;
-          verdictEl.textContent = tr > rr ? '判定：先想一遍更稳' : (tr === rr ? '判定：打成平手，多试几轮' : '判定：这次凭感觉冲更稳（运气也在起作用）');
+          const br = stat.blindTry ? stat.blindSafe / stat.blindTry : 0;
+          verdictEl.textContent = tr > br ? '判定：先看脑内图更稳' : (tr === br ? '判定：打成平手，多试几轮' : '判定：这次闭眼乱走更稳（运气也在起作用）');
         }
       }
     }
 
-    function resetAnim() {
+    function backToStart() {
       clearTimers();
       bot.classList.remove('fork-shake');
+      bot.style.transition = 'none';
       bot.style.transform = 'translate(0px, 0px)';
-      think.style.opacity = '0'; splash.style.opacity = '0'; cheer.style.opacity = '0';
+      bot.getBoundingClientRect();
+      bot.style.transition = '';
+      splash.style.opacity = '0';
+      cheer.style.opacity = '0';
     }
 
-    function newRound() {
-      cond = CONDS[Math.floor(Math.random() * CONDS.length)];
-      renderCond();
-      resetAnim();
-      setFeedback(msg, 'info', '新路况已生成。这一轮怎么走：凭感觉冲，还是先想一遍？');
-    }
-
-    on($('#fork-rush'), 'click', function () {
-      resetAnim();
-      bot.style.transform = LEFT;
-      setFeedback(msg, 'info', '小悟没先想一遍，直接朝近路冲了过去……');
+    function walk(strategy) {
+      if (busy) return;
+      busy = true;
+      if (revealed) {
+        actual = actual.map(draw);
+        revealed = false;
+        renderScene();
+      }
+      backToStart();
+      let chosen;
+      if (strategy === 'think') {
+        const min = Math.min(CONDS[brain[0]].flat, CONDS[brain[1]].flat, CONDS[brain[2]].flat);
+        const cands = [0, 1, 2].filter(i => CONDS[brain[i]].flat === min);
+        chosen = cands[Math.floor(Math.random() * cands.length)];
+        setFeedback(msg, 'info', '小悟先看了看三幅脑内图，挑了 ' + (chosen + 1) + ' 号路走过去……');
+      } else {
+        chosen = Math.floor(Math.random() * 3);
+        setFeedback(msg, 'info', '小悟闭上眼，随手挑了 ' + (chosen + 1) + ' 号路……');
+      }
+      bot.style.setProperty('--fx', STOP[chosen].fx);
+      bot.style.setProperty('--fy', STOP[chosen].fy);
+      bot.style.transform = 'translate(' + STOP[chosen].fx + ', ' + STOP[chosen].fy + ')';
       later(function () {
-        if (hasHazard()) {
+        revealed = true;
+        renderScene();
+        const guess = brain[chosen];
+        brain = actual.slice();
+        renderBrain();
+        const safe = actual[chosen] === 0;
+        const p = STOP[chosen];
+        if (strategy === 'think') { stat.thinkTry++; if (safe) stat.thinkSafe++; } else { stat.blindTry++; if (safe) stat.blindSafe++; }
+        renderScore();
+        if (safe) {
+          cheer.style.transform = 'translate(' + p.x + 'px, ' + (p.y - 150) + 'px)';
+          cheer.style.opacity = '1';
+          setFeedback(msg, 'good', '安全到达！' + (chosen + 1) + ' 号路刚好无障碍。脑内图已更新到最新路况。');
+        } else {
+          splash.style.transform = 'translate(' + p.x + 'px, ' + (p.y + 8) + 'px)';
           splash.style.opacity = '1';
           bot.classList.add('fork-shake');
-          stat.rushTry++; renderScore();
-          setFeedback(msg, 'warn', '扑通！近路有' + cond.label + '，凭感觉冲就栽进去了。先想一遍再行动。');
-        } else {
-          cheer.style.opacity = '1';
-          stat.rushTry++; stat.rushSafe++; renderScore();
-          setFeedback(msg, 'good', '这轮近路碰巧没障碍。可这只是运气，凭感觉冲仍在赌。');
+          let note = '哎呀！' + (chosen + 1) + ' 号路是' + CONDS[actual[chosen]].label + '。掀雾一看，三条路的路况都亮了。';
+          if (guess !== actual[chosen]) note += '脑内图猜错了，正好提醒：模型也会猜错，猜错就更新。';
+          setFeedback(msg, 'warn', note);
         }
-      }, 780);
-    });
+        busy = false;
+      }, 820);
+    }
 
-    on($('#fork-preview'), 'click', function () {
-      resetAnim();
-      think.style.opacity = '1';
-      if (thinkNote) thinkNote.textContent = hasHazard() ? cond.label + '！绕远路' : '无障碍！走近路';
-      setFeedback(msg, 'info', '小悟闭上眼：在思考泡泡里画出本轮路况，再选安全的一侧。');
-      later(function () {
-        bot.style.transform = hasHazard() ? RIGHT : LEFT;
-      }, 900);
-      later(function () {
-        think.style.opacity = '0';
-        cheer.style.opacity = '1';
-        stat.thinkTry++; stat.thinkSafe++; renderScore();
-        setFeedback(msg, 'good', '安全到达！先想一遍再行动：只在脑子里绕了绕，没花一滴真实的“眼泪”。');
-      }, 1750);
-    });
-
-    on($('#fork-new'), 'click', newRound);
-    newRound();
+    on($('#fork-think-btn'), 'click', function () { walk('think'); });
+    on($('#fork-blind-btn'), 'click', function () { walk('blind'); });
+    renderScene();
+    renderBrain();
   })();
 
   /* ============================================================
@@ -559,156 +590,243 @@
   })();
 
   /* ============================================================
-     07 · 搜索树
+     07 · 闭眼院子
      ============================================================ */
-  (function initTree() {
-    const svg = $('#tree-svg');
+  (function initYard() {
+    const svg = $('#yard-svg');
     if (!svg) return;
-    let depth = 1;
-    const msg = $('#tree-msg');
-    const readEls = { 1: $('#tree-r1'), 2: $('#tree-r2'), 3: $('#tree-r3') };
-    const depthBtns = Array.prototype.slice.call(document.querySelectorAll('[data-tree-depth]'));
-    let rewards = [], fakeIdx = 0, fakeVal = 0;
-    const rec = { 1: { n: 0, sum: 0 }, 2: { n: 0, sum: 0 }, 3: { n: 0, sum: 0 } };
+    const lanesG = $('#yard-lanes'), marksG = $('#yard-marks');
+    const bot = $('#yard-bot'), splash = $('#yard-splash'), cheer = $('#yard-cheer');
+    const msg = $('#yard-msg'), chart = $('#yard-chart'), record = $('#yard-record');
+    const cardsWrap = $('#yb-cards');
+    const modeBtns = { 1: $('#yard-mode1'), 2: $('#yard-mode2') };
+    const betBtns = $$('[data-yard-bet]');
+    const runBtn = $('#yard-run'), newBtn = $('#yard-new'), clearBtn = $('#yard-clear');
+
+    const LANE_Y = [82, 150, 218];
+    const SEG_CX = [295, 625];
+    const SEG_RANGE = [[134, 456], [464, 786]];
+    const BOT_DY = LANE_Y.map(function (y) { return y - 166; });
+    const WALK_X = 672;
+    const INIT_MSG = '判定：每种走法累计干鞋次数，猜对鞋子干 / 湿另记。真实院子和脑内地图都亮出来了，先选走法，再推理机器人会挑哪条路，最后猜鞋子干不干。';
+
+    let actual, brain, betLog;
+    let mode = 0, bet = null, chosen = -1, walked = false, busy = false;
+    let stat = { t1: 0, d1: 0, t2: 0, d2: 0, bets: 0, hits: 0 };
+    let timers = [];
+    const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+    const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+
+    const segDraw = () => (Math.random() < 0.3 ? 1 : 0);
 
     function newRound() {
-      rewards = [];
-      for (let i = 0; i < 8; i++) rewards.push(3 + Math.floor(Math.random() * 7));
-      fakeIdx = Math.floor(Math.random() * 8);
-      fakeVal = 90 + Math.floor(Math.random() * 8);
-      render();
+      clearTimers();
+      actual = [0, 1, 2].map(() => [segDraw(), segDraw()]);
+      brain = actual.map(seg => seg.map(v => (v === 1 && Math.random() < 0.5) ? 0 : v));
+      betLog = [];
+      mode = 0; bet = null; chosen = -1; walked = false; busy = false;
+      [1, 2].forEach(m => { modeBtns[m].classList.remove('active'); modeBtns[m].disabled = false; });
+      betBtns.forEach(b => { b.classList.remove('active'); b.disabled = true; });
+      runBtn.disabled = true;
+      bot.style.transition = 'none';
+      bot.style.transform = 'translate(0px, 0px)';
+      bot.getBoundingClientRect();
+      bot.style.transition = '';
+      splash.style.opacity = '0';
+      cheer.style.opacity = '0';
+      renderLanes();
+      renderBrain();
+      renderMarks();
+      renderChart();
+      renderRecord();
+      setFeedback(msg, 'info', INIT_MSG);
     }
 
-    const ROOT = { x: 380, y: 468, w: 112, h: 48, label: '现在' };
-    const L1 = [{ x: 212.5, y: 356, label: '向左' }, { x: 587.5, y: 356, label: '向右' }];
-    const L2 = [{ x: 117.5, y: 240, label: '直行' }, { x: 307.5, y: 240, label: '转弯' }, { x: 497.5, y: 240, label: '直行' }, { x: 677.5, y: 240, label: '转弯' }];
-    const LEAF_X = [70, 165, 260, 355, 450, 545, 640, 715];
-    const LEAF_Y = 108;
-    function leafLabel(i) { return i === fakeIdx ? fakeVal + '分' : String(rewards[i]); }
-
-    function line(x1, y1, x2, y2, fake) {
-      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' +
-        (fake ? '#d95422' : '#1d2b3a') + '" stroke-width="' + (fake ? 4.5 : 3.5) +
-        '" stroke-linecap="round" opacity="' + (fake ? '.9' : '.32') + '"' +
-        (fake ? ' stroke-dasharray="7 7"' : '') + '/>';
-    }
-    function node(x, y, w, h, label, kind) {
-      const fill = kind === 'root' ? '#1d2b3a' : kind === 'fake' ? '#fbe1d2' : kind === 'good' ? '#dcefdc' : '#fffaf0';
-      const color = kind === 'root' ? '#fffaf0' : kind === 'fake' ? '#b23e13' : '#1d2b3a';
-      const stroke = kind === 'fake' ? '#d95422' : '#1d2b3a';
-      const fs = kind === 'root' ? 24 : kind === 'fake' ? 20 : 18;
-      const r = Math.min(h / 2, 18);
-      return '<g class="tree-node">' +
-        '<rect x="' + (x - w / 2) + '" y="' + (y - h / 2) + '" width="' + w + '" height="' + h + '" rx="' + r +
-        '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (kind === 'fake' ? 4 : 3.5) + '"' +
-        (kind === 'fake' ? ' stroke-dasharray="7 5"' : '') + '/>' +
-        '<text x="' + x + '" y="' + (y + fs * 0.36) + '" text-anchor="middle" font-size="' + fs + '" font-weight="900" fill="' + color + '">' + label + '</text>' +
-        '</g>';
-    }
-
-    function render() {
-      let s = '';
-      // 背景淡网格
-      s += '<g opacity=".18">';
-      for (let gy = 70; gy <= 500; gy += 86) s += '<line x1="20" y1="' + gy + '" x2="740" y2="' + gy + '" stroke="#1d2b3a" stroke-width="1.5" stroke-dasharray="3 9"/>';
-      s += '</g>';
-
-      // 第 1 层
-      L1.forEach(function (n, i) {
-        s += line(ROOT.x, ROOT.y - 23, n.x, n.y + 20, false);
-      });
-      // 第 2 层
-      if (depth >= 2) {
-        L1.forEach(function (p, i) {
-          [0, 1].forEach(function (k) {
-            const c = L2[i * 2 + k];
-            s += line(p.x, p.y - 20, c.x, c.y + 20, false);
-          });
-        });
-      }
-      // 第 3 层
-      if (depth >= 3) {
-        L2.forEach(function (p, j) {
-          [0, 1].forEach(function (k) {
-            const idx = j * 2 + k;
-            s += line(p.x, p.y - 20, LEAF_X[idx], LEAF_Y + 19, idx === fakeIdx);
-          });
-        });
-      }
-
-      s += node(ROOT.x, ROOT.y, ROOT.w, ROOT.h, ROOT.label, 'root');
-      L1.forEach(function (n) { s += node(n.x, n.y, 82, 40, n.label, 'good'); });
-      if (depth >= 2) {
-        L2.forEach(function (n) { s += node(n.x, n.y, 74, 38, n.label, ''); });
-      }
-      if (depth >= 3) {
-        LEAF_X.forEach(function (x, i) {
-          const fake = i === fakeIdx;
-          s += node(x, LEAF_Y, fake ? 86 : 56, 38, leafLabel(i), fake ? 'fake' : '');
-        });
-        s += '<text x="742" y="30" text-anchor="end" font-size="19" font-weight="900" fill="#b23e13">模型瞎编的“' + fakeVal + ' 分”捷径（真实 0 分）</text>';
-      }
-
-      // 图例
-      s += '<circle cx="36" cy="522" r="7" fill="#dcefdc" stroke="#1d2b3a" stroke-width="2.5"/>';
-      s += '<text x="50" y="527" font-size="16" font-weight="800" fill="#485767">真实可能</text>';
-      s += '<line x1="150" y1="522" x2="186" y2="522" stroke="#d95422" stroke-width="4.5" stroke-dasharray="6 6" stroke-linecap="round"/>';
-      s += '<text x="196" y="527" font-size="16" font-weight="800" fill="#b23e13">模型瞎编的分支（现实里走不通）</text>';
-      s += '<text x="740" y="527" text-anchor="end" font-size="16" font-weight="800" fill="#7e8a97">当前：往前看 ' + depth + ' 步</text>';
-      svg.innerHTML = s;
-    }
-
-    function subtreeAvg(a, b) {
-      let s = 0;
-      for (let i = a; i < b; i++) s += rewards[i];
-      return s / (b - a);
-    }
-
-    function renderRead() {
-      [1, 2, 3].forEach(function (d) {
-        const el = readEls[d];
-        if (!el) return;
-        el.textContent = rec[d].n ? (rec[d].sum / rec[d].n).toFixed(1) + ' 分 · ' + rec[d].n + ' 轮' : '? 分';
-      });
-    }
-
-    function play(d) {
-      depth = d;
-      render();
-      let real, desc;
-      if (d === 1) {
-        const a0 = subtreeAvg(0, 4), a1 = subtreeAvg(4, 8);
-        const left = a0 >= a1;
-        real = left ? a0 : a1;
-        desc = '看 1 步：模型挑了' + (left ? '左' : '右') + '边，真实平均 ' + real.toFixed(1) + ' 分。';
-      } else if (d === 2) {
-        let best = -1, bi = 0;
-        for (let j = 0; j < 4; j++) {
-          const a = subtreeAvg(j * 2, j * 2 + 2);
-          if (a > best) { best = a; bi = j; }
+    function renderLanes() {
+      let out = '';
+      for (let i = 0; i < 3; i++) {
+        const y = LANE_Y[i];
+        out += '<rect x="130" y="' + (y - 27) + '" width="660" height="54" rx="27" fill="#f7f0dc" stroke="#1d2b3a" stroke-width="3.5"/>';
+        out += '<line x1="460" y1="' + (y - 24) + '" x2="460" y2="' + (y + 24) + '" stroke="#cbb98d" stroke-width="3" stroke-dasharray="6 7"/>';
+        for (let s = 0; s < 2; s++) {
+          const cx = SEG_CX[s];
+          if (actual[i][s] === 1) {
+            out += '<ellipse cx="' + cx + '" cy="' + y + '" rx="64" ry="15" fill="#8ec5e0" stroke="#1f7c91" stroke-width="3.5"/>' +
+              '<ellipse cx="' + (cx - 16) + '" cy="' + (y - 4) + '" rx="18" ry="4.5" fill="#cfe8f4" opacity=".9"/>';
+          } else {
+            out += '<g stroke="#9cc79d" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".95">' +
+              '<path d="M' + (cx - 9) + ' ' + (y + 7) + ' q2 -10 6 -12 M' + cx + ' ' + (y + 7) + ' q0 -9 5 -11 M' + (cx + 9) + ' ' + (y + 7) + ' q-1 -9 4 -11"/></g>';
+          }
         }
-        real = best;
-        desc = '看 2 步：模型挑中第 ' + (bi + 1) + ' 条分支，真实平均 ' + real.toFixed(1) + ' 分。';
-      } else {
-        real = 0;
-        desc = '看 3 步：模型扑向自己编的“' + fakeVal + ' 分”捷径，真实却是 0 分。搜索越深，越容易找到模型出错的地方。';
+        out += '<circle cx="96" cy="' + y + '" r="17" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/>' +
+          '<text x="96" y="' + (y + 6) + '" text-anchor="middle" font-size="18" font-weight="900" fill="#1d2b3a">' + (i + 1) + '</text>';
       }
-      rec[d].n++; rec[d].sum += real;
-      renderRead();
-      setFeedback(msg, d === 3 ? 'warn' : 'good', desc);
+      lanesG.innerHTML = out;
     }
 
-    depthBtns.forEach(function (b) {
-      on(b, 'click', function () {
-        play(parseInt(b.getAttribute('data-tree-depth'), 10));
+    function renderBrain() {
+      let out = '';
+      for (let i = 0; i < 3; i++) {
+        out += '<div class="yb-card"><span class="fb-no">' + (i + 1) + '</span>';
+        for (let s = 0; s < 2; s++) {
+          const v = brain[i][s];
+          out += '<div class="yb-seg" id="yb-seg-' + i + '-' + s + '">' +
+            '<svg viewBox="0 0 48 48" aria-hidden="true"><use href="' + (v === 1 ? '#fm-puddle' : '#fm-clear') + '"/></svg>' +
+            '<div><b>' + (v === 1 ? '水坑' : '无障碍') + '</b><span>' + (s === 0 ? '第一段' : '第二段') + '</span></div></div>';
+        }
+        out += '</div>';
+      }
+      cardsWrap.innerHTML = out;
+    }
+
+    function renderMarks() {
+      let out = '';
+      if (walked) {
+        for (let i = 0; i < 3; i++) {
+          for (let s = 0; s < 2; s++) {
+            if (brain[i][s] !== actual[i][s]) {
+              const r = SEG_RANGE[s], y = LANE_Y[i];
+              out += '<rect x="' + r[0] + '" y="' + (y - 24) + '" width="' + (r[1] - r[0]) + '" height="48" rx="12" fill="none" stroke="#d64541" stroke-width="4"/>' +
+                '<text x="' + ((r[0] + r[1]) / 2) + '" y="' + (y - 30) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#d64541">脑图画错</text>';
+            }
+          }
+        }
+      }
+      marksG.innerHTML = out;
+      for (let i = 0; i < 3; i++) {
+        for (let s = 0; s < 2; s++) {
+          const el = $('#yb-seg-' + i + '-' + s);
+          if (el) el.classList.toggle('yb-bad', walked && brain[i][s] !== actual[i][s]);
+        }
+      }
+    }
+
+    function pickPath() {
+      const score = [0, 1, 2].map(i => (mode === 1 ? brain[i][0] : brain[i][0] + brain[i][1]));
+      const min = Math.min(score[0], score[1], score[2]);
+      const cands = [0, 1, 2].filter(i => score[i] === min);
+      return cands[Math.floor(Math.random() * cands.length)];
+    }
+
+    function renderChart() {
+      const maxT = Math.max(stat.t1, stat.t2, 1);
+      const H = 58, base = 92;
+      let out = '';
+      out += '<rect x="60" y="5" width="13" height="13" rx="3" fill="#4d8a61" stroke="#1d2b3a" stroke-width="2"/>' +
+        '<text x="79" y="17" font-size="15" font-weight="800" fill="#485767">干鞋</text>' +
+        '<rect x="132" y="5" width="13" height="13" rx="3" fill="#d95422" stroke="#1d2b3a" stroke-width="2"/>' +
+        '<text x="151" y="17" font-size="15" font-weight="800" fill="#485767">湿鞋</text>';
+      out += '<text x="380" y="17" text-anchor="middle" font-size="15" font-weight="900" fill="#1d2b3a">下注猜对 ' + stat.hits + ' / ' + stat.bets + '</text>';
+      const recent = betLog.slice(-8);
+      for (let k = 0; k < recent.length; k++) {
+        const dx = 380 - ((recent.length - 1) * 19) / 2 + k * 19;
+        out += '<circle cx="' + dx + '" cy="33" r="7" fill="' + (recent[k] ? '#4d8a61' : '#fffaf0') + '" stroke="' + (recent[k] ? '#2f6845' : '#d95422') + '" stroke-width="2.5"' + (recent[k] ? '' : ' stroke-dasharray="3 3"') + '/>';
+      }
+      out += '<line x1="60" y1="' + base + '" x2="700" y2="' + base + '" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/>';
+      const groups = [
+        { label: '想一步', x: 130, dry: stat.d1, wet: stat.t1 - stat.d1, tryN: stat.t1 },
+        { label: '想两步', x: 450, dry: stat.d2, wet: stat.t2 - stat.d2, tryN: stat.t2 }
+      ];
+      groups.forEach(function (g) {
+        const bw = 62, gap = 14;
+        [[g.x, g.dry, '#4d8a61'], [g.x + bw + gap, g.wet, '#d95422']].forEach(function (b) {
+          const h = Math.round(b[1] / maxT * H);
+          if (h > 0) out += '<rect x="' + b[0] + '" y="' + (base - h) + '" width="' + bw + '" height="' + h + '" rx="6" fill="' + b[2] + '" stroke="#1d2b3a" stroke-width="2.5"/>';
+          if (g.tryN > 0) out += '<text x="' + (b[0] + bw / 2) + '" y="' + (base - h - 6) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#1d2b3a">' + b[1] + '</text>';
+        });
+        out += '<text x="' + (g.x + bw + gap / 2) + '" y="112" text-anchor="middle" font-size="17" font-weight="900" fill="#1d2b3a">' + g.label + '</text>';
       });
+      chart.innerHTML = out;
+    }
+
+    function renderRecord() {
+      record.textContent = '记分：想一步干鞋 ' + stat.d1 + '/' + stat.t1 + ' · 想两步干鞋 ' + stat.d2 + '/' + stat.t2 + ' · 下注猜对 ' + stat.hits + '/' + stat.bets;
+    }
+
+    function setMode(m) {
+      if (busy || walked) return;
+      mode = m;
+      [1, 2].forEach(k => {
+        modeBtns[k].classList.toggle('active', k === m);
+      });
+      betBtns.forEach(b => { b.disabled = false; });
+      setFeedback(msg, 'info', m === 1
+        ? '选了「想一步」：机器人只看第一段脑内地图挑路。先推理它会挑哪条路，再猜鞋子干不干。'
+        : '选了「想两步」：机器人把两段脑内地图都看了再挑路。先推理它会挑哪条路，再猜鞋子干不干。');
+    }
+
+    function setBet(v) {
+      if (busy || walked || !mode) return;
+      bet = v;
+      betBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-yard-bet') === v));
+      runBtn.disabled = false;
+      setFeedback(msg, 'info', '猜鞋子会' + (v === 'dry' ? '干' : '湿') + '。按「让机器人走」验证你的推理。');
+    }
+
+    function walk() {
+      if (busy || walked || !mode || !bet) return;
+      busy = true;
+      [1, 2].forEach(m => { modeBtns[m].disabled = true; });
+      betBtns.forEach(b => { b.disabled = true; });
+      runBtn.disabled = true;
+      chosen = pickPath();
+      const i = chosen;
+      const dy = BOT_DY[i];
+      setFeedback(msg, 'info', '机器人走向 ' + (i + 1) + ' 号路……');
+      bot.style.transform = 'translate(0px, ' + dy + 'px)';
+      later(function () {
+        bot.style.transition = 'transform 1.15s cubic-bezier(.45,.05,.35,1)';
+        bot.style.transform = 'translate(' + WALK_X + 'px, ' + dy + 'px)';
+      }, 480);
+      later(function () {
+        walked = true;
+        busy = false;
+        const wetSegs = [0, 1].filter(s => actual[i][s] === 1);
+        const wet = wetSegs.length > 0;
+        stat['t' + mode]++;
+        if (!wet) stat['d' + mode]++;
+        const hit = bet === (wet ? 'wet' : 'dry');
+        stat.bets++;
+        if (hit) stat.hits++;
+        betLog.push(hit);
+        renderMarks();
+        renderChart();
+        renderRecord();
+        let note;
+        if (wet) {
+          splash.style.transform = 'translate(745px, ' + (LANE_Y[i] - 6) + 'px)';
+          splash.style.opacity = '1';
+          note = '扑通！' + (i + 1) + ' 号路第 ' + (wetSegs[0] + 1) + ' 段是真水坑，鞋湿了。';
+          note += (mode === 1 && wetSegs[0] === 1)
+            ? '「想一步」只看第一段脑图，第二段藏着的水坑没看见，这是信息不足的代价。'
+            : '脑内地图把这段画成了无障碍，这是模型出错的代价。';
+        } else {
+          cheer.style.transform = 'translate(740px, ' + (LANE_Y[i] - 46) + 'px)';
+          cheer.style.opacity = '1';
+          note = '干鞋！' + (i + 1) + ' 号路两段都没水坑，拿到糖了。';
+          note += (brain[i][0] === 0 && brain[i][1] === 0)
+            ? '脑内地图也把这条路画成全无障碍，猜中了。'
+            : '这条路脑内地图碰巧画了水坑，自然绕开了。';
+        }
+        note += hit ? '你猜对了！' : '这局猜错了。';
+        setFeedback(msg, wet ? 'warn' : 'good', note);
+      }, 1750);
+    }
+
+    on(modeBtns[1], 'click', () => setMode(1));
+    on(modeBtns[2], 'click', () => setMode(2));
+    betBtns.forEach(b => on(b, 'click', () => setBet(b.getAttribute('data-yard-bet'))));
+    on(runBtn, 'click', walk);
+    on(newBtn, 'click', newRound);
+    on(clearBtn, 'click', function () {
+      stat = { t1: 0, d1: 0, t2: 0, d2: 0, bets: 0, hits: 0 };
+      betLog = [];
+      renderChart();
+      renderRecord();
+      setFeedback(msg, 'info', '记录已清空。' + INIT_MSG);
     });
-    on($('#tree-new'), 'click', function () {
-      newRound();
-      setFeedback(msg, 'info', '新一轮奖励已生成。再选一个深度试试。');
-    });
+
     newRound();
-    renderRead();
   })();
 
   /* ============================================================
@@ -1114,261 +1232,163 @@
   })();
 
   /* ============================================================
-     10 · 猜下一个什么
+     10 · 语料账本：演示实验（换猜的目标，不设猜）
      ============================================================ */
-  (function initGuess() {
-    const fb = $('#guess-fb');
-    if (!fb) return;
-    const POOL = [
-      { text: '小明饿了，打开冰箱，拿出……', words: ['苹果', '石头', '月亮'] },
-      { text: '远远看去，草地是……色', words: ['绿', '蓝', '紫'] },
-      { text: '抬头望，天空是……色', words: ['蓝', '红', '黑'] },
-      { text: '小红渴了，拿起杯子，倒进……', words: ['水', '石头', '云朵'] }
+  (function initCorpus() {
+    const rowsEl = $('#corpus-rows'), barsEl = $('#corpus-bars'), topEl = $('#corpus-top');
+    const hintEl = $('#corpus-hint'), noteEl = $('#corpus-note');
+    if (!rowsEl || !barsEl || !topEl) return;
+    const targetBtns = $$('[data-target]');
+
+    /* 词对计数表：由五句话数成（小悟走前 / 小悟走后 / 小悟走前 / 小悟跑前 / 小悟吃苹果） */
+    const CORPUS = [
+      { l: '小悟', r: '走', n: 3, pos: '动词', dir: '' },
+      { l: '小悟', r: '跑', n: 1, pos: '动词', dir: '' },
+      { l: '小悟', r: '吃', n: 1, pos: '动词', dir: '' },
+      { l: '走', r: '前', n: 2, pos: '方位', dir: '前' },
+      { l: '走', r: '后', n: 1, pos: '方位', dir: '后' },
+      { l: '跑', r: '前', n: 1, pos: '方位', dir: '前' },
+      { l: '吃', r: '苹果', n: 1, pos: '名词', dir: '' }
     ];
-    const qtext = $('#guess-qtext'), probs = $('#guess-probs'), rank = $('#guess-rank'), record = $('#guess-record');
-    const gpRows = $$('.gp-row', probs);
-    const optBtns = $$('[data-guess]');
-    let cur = null;
-    const rec = { hit: 0, n: 0 };
 
-    function renderRec() {
-      if (!record) return;
-      record.textContent = '累计：首选＝常识 ' + rec.hit + ' / ' + rec.n + ' 轮' +
-        (rec.n ? (rec.hit / rec.n >= 0.6 ? '：首选大多是常识，它偷偷学会了搭配和语法。' : '：再多试几轮看看。') : '。');
+    /* 渲染账本行（固定），点亮参与当前目标计数的行 */
+    function renderRows(litSet) {
+      rowsEl.innerHTML = '';
+      CORPUS.forEach(function (row) {
+        const lit = litSet.indexOf(row) >= 0;
+        const div = document.createElement('div');
+        div.className = 'ledger-row' + (lit ? ' lit' : '');
+        div.innerHTML =
+          '<span class="lr-l">' + row.l + '</span>' +
+          '<span class="lr-a">&rarr;</span>' +
+          '<span class="lr-r">' + row.r + '</span>' +
+          '<span class="lr-right"><span class="lr-n">&times;' + row.n + '</span>' +
+          '<span class="lr-pos">' + row.pos + '</span>' +
+          (row.dir ? '<span class="lr-dir">' + row.dir + '</span>'
+                   : '<span class="lr-dir lr-dir-none">&mdash;</span>') +
+          '</span>';
+        rowsEl.appendChild(div);
+      });
     }
 
-    function newRound() {
-      const s = POOL[Math.floor(Math.random() * POOL.length)];
-      const order = [0, 1, 2];
-      for (let i = 2; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const t = order[i]; order[i] = order[j]; order[j] = t;
-      }
-      const p0 = 86 + Math.floor(Math.random() * 9);
-      const rest = 100 - p0;
-      const a = 2 + Math.floor(Math.random() * Math.max(1, rest - 6));
-      const b = rest - a;
-      const base = [p0, a, b];
-      const words = order.map(function (i) { return s.words[i]; });
-      let pr = order.map(function (i) { return base[i]; });
-      const commonD = order.indexOf(0);
-      let top = pr.indexOf(Math.max.apply(null, pr));
-      const err = Math.random() < 0.18;
-      if (err) {
-        const others = [0, 1, 2].filter(function (i) { return i !== commonD; });
-        const wrong = others[Math.floor(Math.random() * 2)];
-        const t = pr[commonD]; pr[commonD] = pr[wrong]; pr[wrong] = t;
-        top = wrong;
-      }
-      cur = { s: s, words: words, pr: pr, top: top, commonD: commonD, revealed: false, counted: false };
-      if (qtext) qtext.textContent = s.text;
-      gpRows.forEach(function (row, i) {
-        row.querySelector('.gp-word').textContent = words[i];
-        row.querySelector('.gp-track i').style.width = '0';
-        row.querySelector('b').textContent = '?';
-        row.classList.remove('top', 'picked');
-      });
-      if (probs) probs.classList.remove('revealed');
-      if (rank) rank.textContent = '先选一个词，再揭晓模型给每个词打了几分、首选是谁。';
-      setFeedback(fb, 'info', '新句子已抽好，词序也打乱了。凭语感选一个词。');
+    /* 按 key 分组求和，按次数降序 */
+    function groupCount(rows, key) {
+      const map = {};
+      rows.forEach(function (r) { map[r[key]] = (map[r[key]] || 0) + r.n; });
+      return Object.keys(map).map(function (k) { return { k: k, n: map[k] }; })
+        .sort(function (a, b) { return b.n - a.n; });
     }
 
-    function reveal(pick) {
-      if (!cur || cur.revealed) {
-        if (cur) gpRows.forEach(function (row, i) { row.classList.toggle('picked', i === pick); });
-        return;
+    /* 当前目标下：参与计数的行 + 分组结果 */
+    function compute(target) {
+      if (target === 'word') {
+        const rows = CORPUS.filter(function (r) { return r.l === '小悟'; });
+        return { rows: rows, groups: groupCount(rows, 'r'), hint: '现在数的是：左边的词是「小悟」的 ' + rows.length + ' 行，看后面接什么词。' };
       }
-      cur.revealed = true;
-      probs.classList.add('revealed');
-      gpRows.forEach(function (row, i) {
-        row.querySelector('.gp-track i').style.width = cur.pr[i] + '%';
-        row.querySelector('b').textContent = cur.pr[i] + '%';
-        row.classList.toggle('top', i === cur.top);
-      });
-      if (rank) rank.textContent = '揭晓：首选「' + cur.words[cur.top] + '」' + cur.pr[cur.top] + '%，常识词是「' + cur.words[cur.commonD] + '」。';
-      if (!cur.counted) {
-        cur.counted = true;
-        rec.n++; if (cur.top === cur.commonD) rec.hit++;
-        renderRec();
+      if (target === 'pos') {
+        return { rows: CORPUS, groups: groupCount(CORPUS, 'pos'), hint: '现在数的是：全部 ' + CORPUS.length + ' 行，按右边的词性归堆。' };
       }
-      gpRows.forEach(function (row, i) { row.classList.toggle('picked', i === pick); });
-      const sorted = cur.pr.map(function (v, i) { return [v, i]; }).sort(function (x, y) { return y[0] - x[0]; });
-      const pickRank = sorted.findIndex(function (p) { return p[1] === pick; }) + 1;
-      if (cur.top === cur.commonD) {
-        setFeedback(fb, 'good', '模型首选「' + cur.words[cur.top] + '」：「' + cur.s.text.replace('……', '') + '」经常一起出现，它偷偷学会了搭配和常识。你选的排第 ' + pickRank + '。');
-      } else {
-        setFeedback(fb, 'warn', '这轮模型失误：把「' + cur.words[cur.top] + '」排第 1，常识词「' + cur.words[cur.commonD] + '」只排第 ' + (sorted.findIndex(function (p) { return p[1] === cur.commonD; }) + 1) + '。模型也会挑省事的捷径。');
-      }
+      const rows = CORPUS.filter(function (r) { return r.dir; });
+      return { rows: rows, groups: groupCount(rows, 'dir'), hint: '现在数的是：带方向词的 ' + rows.length + ' 行，看动作往哪儿走。' };
     }
 
-    optBtns.forEach(function (b) {
-      on(b, 'click', function () {
-        reveal(parseInt(b.getAttribute('data-guess'), 10));
+    function render(target) {
+      const res = compute(target);
+      const total = res.groups.reduce(function (s, g) { return s + g.n; }, 0);
+      renderRows(res.rows);
+      if (hintEl) hintEl.textContent = res.hint;
+      if (noteEl) noteEl.textContent = '这次一共数了 ' + total + ' 次 · 换个目标就重新分组';
+      barsEl.innerHTML = '';
+      res.groups.forEach(function (g, i) {
+        const pct = Math.round(g.n / total * 100);
+        const row = document.createElement('div');
+        row.className = 'cb-row' + (i === 0 ? ' cb-top' : '');
+        row.innerHTML =
+          '<span class="cb-word">' + g.k + '</span>' +
+          '<span class="cb-track"><i style="width:' + pct + '%"></i></span>' +
+          '<b>' + pct + '%</b>';
+        barsEl.appendChild(row);
       });
+      const top = res.groups[0];
+      const tpct = Math.round(top.n / total * 100);
+      topEl.innerHTML = '<span class="ct-label">首选</span><b class="ct-word">' + top.k + '</b><span class="ct-pct">' + tpct + '%</span>';
+      targetBtns.forEach(function (b) {
+        b.classList.toggle('primary', b.getAttribute('data-target') === target);
+      });
+    }
+
+    targetBtns.forEach(function (b) {
+      on(b, 'click', function () { render(b.getAttribute('data-target')); });
     });
-    on($('#guess-new'), 'click', newRound);
-    newRound();
-    renderRec();
+    render('word');
   })();
 
   /* ============================================================
-     11 · 两个数字造房间
+     11 · 房间卡片柜 + 翻译机：演示实验（拖滑块平滑变形，不设猜）
      ============================================================ */
-  (function initLatent() {
-    const pad = $('#latent-pad');
-    if (!pad) return;
-    const knob = $('#latent-knob');
-    const wall = $('#room-wall'), door = $('#room-door'), star = $('#room-star'), route = $('#room-route');
-    const floor = $('#room-floor'), ceil = $('#room-ceil'), left = $('#room-left'), right = $('#room-right');
-    const persp = $$('#room-persp line');
-    const depthLabel = $('#room-depth-label');
-    const roomBox = $('#room-box');
-    const fb = $('#latent-fb'), readEl = $('#latent-read'), recEl = $('#latent-record'), guessIn = $('#latent-guess');
-    const W = 760, H = 440;
-    const Z1_LO = 0.22, Z1_HI = 0.78, Z2_LO = 0.18, Z2_HI = 0.82;
-    let z1 = 0.45, z2 = 0.62;
-    let dragging = false, drawTimer = null;
-    const rec = { good: 0, n: 0, rounds: 0 };
+  (function initRoomCards() {
+    const mainSvg = $('#rc-room');
+    if (!mainSvg) return;
+    const doorIn = $('#rc-door'), wallIn = $('#rc-wall');
+    const doorVal = $('#rc-door-val'), wallVal = $('#rc-wall-val');
+    const nowEl = $('#rc-now');
+    const rooms = { a: { door: 3, wall: 4 }, b: { door: 4, wall: 2 } };
 
-    function isGood(a, b) { return a >= Z1_LO && a <= Z1_HI && b >= Z2_LO && b <= Z2_HI; }
-
-    function applyBroken() {
-      const good = isGood(z1, z2);
-      if (!roomBox) return;
-      roomBox.classList.toggle('broken', !good);
-      if (good) {
-        wall.removeAttribute('transform');
-        door.style.opacity = '1'; star.style.opacity = '1'; route.style.display = '';
-      } else {
-        const tilt = clamp((z2 - 0.5) * 26, -10, 10);
-        const cx = parseFloat(wall.getAttribute('x')) + parseFloat(wall.getAttribute('width')) / 2;
-        const cy = parseFloat(wall.getAttribute('y')) + parseFloat(wall.getAttribute('height')) / 2;
-        wall.setAttribute('transform', 'rotate(' + tilt.toFixed(1) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')');
-        door.style.opacity = '0'; star.style.opacity = '0'; route.style.display = 'none';
-      }
+    /* 由两个数（门位置、墙高，1-5）画一间房：一点透视，墙高控制后墙高低，门位置控制门左右 */
+    function roomSVG(door, wall) {
+      const BY = 330, BH = 110 + (wall - 1) * 46, topY = BY - BH;
+      const L = 230, R = 530;
+      const DW = 76, DH = Math.max(60, Math.min(120, BH * 0.62));
+      const doorCx = L + 46 + (door - 1) * 40.5;
+      const doorX = doorCx - DW / 2, doorY = BY - DH;
+      return '<polygon points="0,460 760,460 530,330 230,330" fill="#e7dcc6"/>' +
+        '<polygon points="0,0 760,0 530,' + topY + ' 230,' + topY + '" fill="#fbf5e9"/>' +
+        '<polygon points="0,0 230,' + topY + ' 230,330 0,460" fill="#f0e4cf"/>' +
+        '<polygon points="760,0 530,' + topY + ' 530,330 760,460" fill="#eadcc4"/>' +
+        '<g stroke="#1d2b3a" stroke-width="3" opacity=".5">' +
+        '<line x1="0" y1="0" x2="230" y2="' + topY + '"/><line x1="760" y1="0" x2="530" y2="' + topY + '"/>' +
+        '<line x1="0" y1="460" x2="230" y2="330"/><line x1="760" y1="460" x2="530" y2="330"/></g>' +
+        '<rect x="230" y="' + topY + '" width="300" height="' + BH + '" fill="#fffaf0" stroke="#1d2b3a" stroke-width="4.5"/>' +
+        '<rect x="' + doorX.toFixed(1) + '" y="' + doorY.toFixed(1) + '" width="' + DW + '" height="' + DH.toFixed(1) + '" fill="#d95422" stroke="#1d2b3a" stroke-width="4.5"/>' +
+        '<circle cx="' + (doorX + DW - 16).toFixed(1) + '" cy="' + (doorY + DH * 0.5).toFixed(1) + '" r="7" fill="#f6c744" stroke="#1d2b3a" stroke-width="3"/>';
     }
 
-    function updateRoom() {
-      const k = 0.16 + z1 * 0.5;
-      const w = W * (1 - k) * 0.5;
-      const h = H * (1 - k) * 0.5;
-      const cx = W / 2, cy = H / 2;
-      const L = cx - w / 2, R = cx + w / 2, T = cy - h / 2, B = cy + h / 2;
-
-      wall.setAttribute('x', L.toFixed(1)); wall.setAttribute('y', T.toFixed(1));
-      wall.setAttribute('width', w.toFixed(1)); wall.setAttribute('height', h.toFixed(1));
-      floor.setAttribute('points', '0,' + H + ' ' + W + ',' + H + ' ' + R.toFixed(1) + ',' + B.toFixed(1) + ' ' + L.toFixed(1) + ',' + B.toFixed(1));
-      ceil.setAttribute('points', '0,0 ' + W + ',0 ' + R.toFixed(1) + ',' + T.toFixed(1) + ' ' + L.toFixed(1) + ',' + T.toFixed(1));
-      left.setAttribute('points', '0,0 ' + L.toFixed(1) + ',' + T.toFixed(1) + ' ' + L.toFixed(1) + ',' + B.toFixed(1) + ' 0,' + H);
-      right.setAttribute('points', W + ',0 ' + R.toFixed(1) + ',' + T.toFixed(1) + ' ' + R.toFixed(1) + ',' + B.toFixed(1) + ' ' + W + ',' + H);
-      const corners = [[0, 0, L, T], [W, 0, R, T], [0, H, L, B], [W, H, R, B]];
-      persp.forEach(function (ln, i) {
-        const c = corners[i];
-        ln.setAttribute('x1', c[0]); ln.setAttribute('y1', c[1]);
-        ln.setAttribute('x2', c[2].toFixed(1)); ln.setAttribute('y2', c[3].toFixed(1));
-      });
-
-      const gapW = w * 0.26;
-      const gapH = h * 0.46;
-      const gapX = L + z2 * (w - gapW);
-      const gapY = B - gapH;
-      door.setAttribute('x', gapX.toFixed(1)); door.setAttribute('y', gapY.toFixed(1));
-      door.setAttribute('width', gapW.toFixed(1)); door.setAttribute('height', gapH.toFixed(1));
-      const dcx = gapX + gapW / 2;
-      star.setAttribute('cx', dcx.toFixed(1));
-      star.setAttribute('cy', (gapY + gapH * 0.4).toFixed(1));
-      star.setAttribute('r', clamp(gapW * 0.2, 4.5, 12).toFixed(1));
-      route.setAttribute('d', 'M380 432 Q ' + ((380 + dcx) / 2).toFixed(1) + ' ' + (432 - (432 - B) * 0.18).toFixed(1) + ' ' + dcx.toFixed(1) + ' ' + B.toFixed(1));
-
-      depthLabel.innerHTML = '远墙距离 z<tspan font-size="13" dy="5">1</tspan> = ' + z1.toFixed(2);
-      setText('#z1-val', z1.toFixed(2));
-      setText('#z2-val', z2.toFixed(2));
-      knob.style.left = (z2 * 100).toFixed(1) + '%';
-      knob.style.top = ((1 - z1) * 100).toFixed(1) + '%';
+    function renderMain() {
+      const d = +doorIn.value, w = +wallIn.value;
+      mainSvg.innerHTML = roomSVG(d, w);
+      setText(doorVal, d.toFixed(1));
+      setText(wallVal, w.toFixed(1));
+      if (nowEl) nowEl.textContent = '门 ' + d.toFixed(1) + ' · 高 ' + w.toFixed(1);
+    }
+    function renderCard(key) {
+      const r = rooms[key];
+      const svg = $(key === 'a' ? '#rc-thumb-a' : '#rc-thumb-b');
+      if (svg) svg.innerHTML = roomSVG(r.door, r.wall);
+      setText(key === 'a' ? '#rc-a-door' : '#rc-b-door', r.door);
+      setText(key === 'a' ? '#rc-a-wall' : '#rc-b-wall', r.wall);
+    }
+    function roll() {
+      let a, b;
+      do {
+        a = { door: 1 + Math.floor(Math.random() * 5), wall: 1 + Math.floor(Math.random() * 5) };
+        b = { door: 1 + Math.floor(Math.random() * 5), wall: 1 + Math.floor(Math.random() * 5) };
+      } while (a.door === b.door && a.wall === b.wall);
+      rooms.a = a; rooms.b = b;
+      renderCard('a'); renderCard('b');
+    }
+    function snap(key) {
+      doorIn.value = rooms[key].door; wallIn.value = rooms[key].wall;
+      renderMain();
     }
 
-    function stopDraw() {
-      if (drawTimer) { clearInterval(drawTimer); drawTimer = null; }
-    }
-    function clearDots() {
-      pad.querySelectorAll('.dot').forEach(function (el) { el.remove(); });
-    }
-    function addDot(a, b) {
-      const d = document.createElement('span');
-      d.className = 'dot ' + (isGood(a, b) ? 'good' : 'edge');
-      d.style.left = (b * 100).toFixed(1) + '%';
-      d.style.top = ((1 - a) * 100).toFixed(1) + '%';
-      pad.appendChild(d);
-    }
-    function renderRec() {
-      if (recEl) recEl.textContent = '累计：合理 ' + rec.good + ' / ' + rec.n + ' 个 · ' + rec.rounds + ' 轮';
-    }
-    function finish(good, guess) {
-      rec.good += good; rec.n += 10; rec.rounds++;
-      renderRec();
-      if (readEl) readEl.textContent = '已解码：合理 ' + good + ' / 10 个';
-      let kind, msg;
-      if (good >= 7) {
-        kind = 'good';
-        msg = '多数点都能解出合理房间：潜空间平滑连续，预测和规划可以放心用。';
-      } else if (good >= 4) {
-        kind = 'info';
-        msg = '合理 ' + good + ' / 10：区内的点解出真房间，边缘的点解出破房间，墙歪门没，窄门有极限。';
-      } else {
-        kind = 'warn';
-        msg = '合理的太少：边缘的数字不连续，解码器就乱了。潜空间要保住数字连续。';
-      }
-      if (guess !== null) msg += ' 你猜了 ' + guess + ' 个。';
-      setFeedback(fb, kind, msg);
-    }
-    function drawTen() {
-      stopDraw(); clearDots();
-      const pts = [];
-      for (let i = 0; i < 10; i++) {
-        pts.push([0.05 + Math.random() * 0.9, 0.05 + Math.random() * 0.9]);
-      }
-      let guess = null;
-      if (guessIn) {
-        const gv = parseInt(guessIn.value, 10);
-        if (!isNaN(gv)) guess = clamp(gv, 0, 10);
-      }
-      let idx = 0, good = 0;
-      if (readEl) readEl.textContent = '解码中：第 0 / 10 个';
-      setFeedback(fb, 'info', '解码器开始一个一个画，绿点是合理区，橙点是边缘。');
-      drawTimer = setInterval(function () {
-        const p = pts[idx];
-        z1 = p[0]; z2 = p[1];
-        const g = isGood(z1, z2);
-        if (g) good++;
-        updateRoom(); applyBroken(); addDot(z1, z2);
-        idx++;
-        if (readEl) readEl.textContent = '解码中：第 ' + idx + ' / 10 个';
-        if (idx >= 10) {
-          stopDraw();
-          finish(good, guess);
-        }
-      }, 220);
-    }
-    function setFromPointer(e) {
-      const r = pad.getBoundingClientRect();
-      const x = clamp((e.clientX - r.left) / r.width, 0, 1);
-      const y = clamp((e.clientY - r.top) / r.height, 0, 1);
-      z1 = 1 - y; z2 = x;
-      updateRoom(); applyBroken();
-    }
+    on(doorIn, 'input', renderMain);
+    on(wallIn, 'input', renderMain);
+    on($('#rc-new'), 'click', roll);
+    on($('#rc-snap-a'), 'click', function () { snap('a'); });
+    on($('#rc-snap-b'), 'click', function () { snap('b'); });
 
-    on(pad, 'pointerdown', function (e) {
-      stopDraw(); dragging = true;
-      try { pad.setPointerCapture(e.pointerId); } catch (err) {}
-      setFromPointer(e); e.preventDefault();
-    });
-    on(pad, 'pointermove', function (e) { if (dragging) setFromPointer(e); });
-    on(pad, 'pointerup', function () { dragging = false; });
-    on(pad, 'pointercancel', function () { dragging = false; });
-
-    on($('#latent-draw'), 'click', drawTen);
-
-    updateRoom(); applyBroken(); renderRec();
+    roll();
+    renderMain();
   })();
 
   /* ============================================================
@@ -1679,59 +1699,120 @@
      15 · Dreamer：把练习搬进梦里
      ============================================================ */
   (function initDream() {
-    const range = $('#dream-ratio');
-    if (!range) return;
-    const msg = $('#dream-msg'), readEl = $('#dream-read'), recEl = $('#dream-record');
-    const rec = { runs: 0, best: 0, vsum: 0, vn: 0 };
-    function daysOf(r) { return 30 - 0.5738 * r + 0.002929 * r * r; }
-    function masteryOf(days, v, r) {
-      const eff = days + r * 0.6 * v / 100;
-      return clamp(Math.round(100 * (0.25 + 0.75 * v / 100) * (1 - Math.exp(-eff / 10))), 0, 100);
+    const pRange = $('#bk-p');
+    if (!pRange) return;
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const ptsG = $('#bk-pts');
+    const msg = $('#bk-msg');
+    const TARGET = 6, MAXR = 10;
+    let guess = null, busy = false, flashT = null;
+    const score = { hits: 0, games: 0 };
+    const pPct = () => +pRange.value;
+
+    function resetBoard() {
+      if (ptsG) ptsG.innerHTML = '';
+      setText('#bk-round', '0');
+      setText('#bk-days-live', '0.0');
+      setText('#bk-skill-live', '0.0');
+      const bar = $('#bk-bar');
+      if (bar) bar.style.width = '0%';
+      setText('#bk-days', '?');
+      setText('#bk-status', '\u8fd8\u6ca1\u7ec3');
     }
-    function draw() {
-      const r = +range.value;
-      const days = daysOf(r);
-      const value = 100 - 0.55 * r;
-      setText('#dream-ratio-val', r + '%');
-      setText('#dream-days-val', n1(days) + ' 天');
-      setText('#dream-value-val', Math.round(value) + '%');
-      const df = $('#dream-days-fill'), vf = $('#dream-value-fill');
-      if (df) df.style.width = clamp(days / 30 * 100, 2, 100).toFixed(1) + '%';
-      if (vf) vf.style.width = clamp(value, 2, 100).toFixed(1) + '%';
-    }
-    function run() {
-      const r = +range.value;
-      const days = daysOf(r);
-      const base = 100 - 0.55 * r;
-      const spread = 6 + 0.3 * r;
-      let vsum = 0, vmin = 100, vmax = 0, msum = 0, mbest = 0;
-      for (let i = 0; i < 10; i++) {
-        const u = Math.random();
-        const v = clamp(Math.round(base + (u - 0.5) * 2 * spread), 5, 100);
-        vsum += v; vmin = Math.min(vmin, v); vmax = Math.max(vmax, v);
-        const m = masteryOf(days, v, r);
-        msum += m; mbest = Math.max(mbest, m);
-      }
-      const vavg = Math.round(vsum / 10), mavg = Math.round(msum / 10);
-      rec.runs++; rec.vsum += vsum; rec.vn += 10; rec.best = Math.max(rec.best, mbest);
-      if (readEl) readEl.textContent = '10 轮：真实度 ' + vmin + '% 到 ' + vmax + '% · 平均真实度 ' + vavg + '% · 平均学会 ' + mavg + '%';
-      let kind = '', m;
-      if (r <= 30) {
-        kind = 'good';
-        m = '比例小：平均学会 ' + mavg + '%，很稳，可真实练习还要 ' + n1(days) + ' 天，稳但费时。';
-      } else if (r <= 70) {
-        m = '比例适中：真实时间只剩 ' + n1(days) + ' 天，学会程度还有 ' + mavg + '%，省时不掉价。';
+
+    function addPt(x, y, kind) {
+      if (!ptsG) return;
+      let el;
+      if (kind === 'real') {
+        el = document.createElementNS(SVG_NS, 'circle');
+        el.setAttribute('cx', x); el.setAttribute('cy', y); el.setAttribute('r', 7);
+        el.setAttribute('fill', '#1f7c91');
       } else {
-        kind = 'warn';
-        m = '比例大：真实时间只剩 ' + n1(days) + ' 天，可梦里打折多、波动大，学会程度掉到 ' + mavg + '%，可能学歪。';
+        const s = 8.5;
+        el = document.createElementNS(SVG_NS, 'path');
+        el.setAttribute('d', 'M' + x + ' ' + (y - s) + ' L' + (x + s) + ' ' + y + ' L' + x + ' ' + (y + s) + ' L' + (x - s) + ' ' + y + ' Z');
+        el.setAttribute('fill', kind === 'bad' ? '#b23e13' : '#d95422');
       }
-      if (vmin < 35) m += ' 有一轮真实度低到 ' + vmin + '%，想象经验不能全信。';
-      setFeedback(msg, kind, m);
-      if (recEl) recEl.textContent = '累计：练过 ' + rec.runs + ' 轮 · 平均真实度 ' + Math.round(rec.vsum / rec.vn) + '% · 最好学会 ' + rec.best + '%';
+      el.setAttribute('stroke', '#1d2b3a');
+      el.setAttribute('stroke-width', '2.5');
+      ptsG.appendChild(el);
     }
-    on($('#dream-run'), 'click', run);
-    on(range, 'input', draw);
-    draw();
+
+    function flash(text, color) {
+      const el = $('#bk-label');
+      if (!el) return;
+      el.textContent = text;
+      el.setAttribute('fill', color);
+      el.setAttribute('opacity', '1');
+      if (flashT) clearTimeout(flashT);
+      flashT = setTimeout(() => el.setAttribute('opacity', '0'), 520);
+    }
+
+    function pickGuess(g) {
+      guess = g;
+      const yb = $('#bk-yes'), nb = $('#bk-no');
+      if (yb) yb.classList.toggle('sel', g === true);
+      if (nb) nb.classList.toggle('sel', g === false);
+      setFeedback(msg, 'info', (g ? '\u4f60\u731c\uff1a\u80fd 8 \u5929\u5185\u7ec3\u5b8c\u3002' : '\u4f60\u731c\uff1a8 \u5929\u5185\u7ec3\u4e0d\u5b8c\u3002') + '\u5fc3\u91cc\u7b97\u4e00\u7b97\u5e73\u5747\u6bcf\u8f6e\u8d5a\u51e0\u5206\uff0c\u518d\u6309\u300c\u5f00\u59cb\u7ec3\u4e60\u300d\u9a8c\u8bc1\u3002');
+    }
+
+    function run() {
+      if (busy) return;
+      if (guess === null) {
+        setFeedback(msg, 'warn', '\u5148\u731c\u4e00\u731c\uff1a\u8fd9\u4e2a\u6bd4\u4f8b\u80fd 8 \u5929\u5185\u7ec3\u5b8c\u5417\uff1f\u70b9\u300c\u80fd\u7ec3\u5b8c\u300d\u6216\u300c\u7ec3\u4e0d\u5b8c\u300d\u518d\u5f00\u7ec3\u3002');
+        return;
+      }
+      busy = true;
+      resetBoard();
+      const p = pPct() / 100;
+      const runBtn = $('#bk-run');
+      if (runBtn) runBtn.disabled = true;
+      let skill = 0, days = 0, r = 0, nReal = 0, nDream = 0, nBad = 0, done = false;
+      setFeedback(msg, 'info', '\u5f00\u7ec3\uff01\u771f\u8bfe +1 \u5206\u82b1 1 \u5929\uff0c\u68a6\u8bfe +0.5 \u5206\u53ea\u82b1 0.2 \u5929\uff0c\u68a6\u8bfe\u6709\u4e09\u6210\u6982\u7387\u5b66\u6b6a\u3002');
+      function finish() {
+        setText('#bk-days', n1(days));
+        setText('#bk-status', done ? '\u7ec3\u5b8c' : '\u6ca1\u7ec3\u5b8c');
+        score.games++;
+        const hit = guess === done;
+        if (hit) score.hits++;
+        setText('#bk-score', '\u5bf9 ' + score.hits + ' / \u7ec3 ' + score.games + ' \u6b21');
+        const gain = (1 - p) * 1 + p * 0.2;
+        const m = (hit ? '\u731c\u5bf9\u4e86\uff01' : '\u731c\u9519\u4e86\uff01') +
+          ' \u8fd9\u5c40\u7528\u4e86 ' + n1(days) + ' \u5929\uff1a\u771f\u8bfe ' + nReal + ' \u5802\u3001\u68a6\u8bfe ' + nDream + ' \u5802\uff08\u5176\u4e2d\u5b66\u6b6a ' + nBad + ' \u5802\uff09\u3002' +
+          ' \u5e73\u5747\u6bcf\u8f6e\u671f\u671b\u6536\u76ca =\uff081-p\uff09\u00d71 + p\u00d70.2 = ' + gain.toFixed(2) + ' \u5206/\u8f6e\uff0c\u548c\u771f\u8bfe\u6bcf\u5929 1 \u5206\u6253\u5e73\uff0c\u5dee\u522b\u5728\u68a6\u8bfe\u5ffd\u5feb\u5ffd\u6162\u3002';
+        setFeedback(msg, hit ? 'good' : 'warn', m);
+        if (runBtn) runBtn.disabled = false;
+        busy = false;
+      }
+      function step() {
+        r++;
+        let kind;
+        if (Math.random() < p) {
+          kind = 'dream'; nDream++; days += 0.2;
+          if (Math.random() < 0.3) { kind = 'bad'; nBad++; skill = Math.max(0, skill - 0.5); }
+          else skill += 0.5;
+        } else { kind = 'real'; nReal++; days += 1; skill += 1; }
+        setText('#bk-round', String(r));
+        setText('#bk-days-live', n1(days));
+        setText('#bk-skill-live', n1(skill));
+        const bar = $('#bk-bar');
+        if (bar) bar.style.width = clamp(skill / TARGET * 100, 0, 100).toFixed(1) + '%';
+        addPt(50 + r * 59, 170 - clamp(skill, 0, 6) * 23, kind);
+        if (kind === 'real') flash('\u771f\u8bfe +1', '#1f7c91');
+        else if (kind === 'bad') flash('\u5b66\u6b6a -0.5', '#b23e13');
+        else flash('\u68a6\u8bfe +0.5', '#d95422');
+        if (skill >= TARGET) { done = true; finish(); return; }
+        if (r >= MAXR) { finish(); return; }
+        setTimeout(step, 210);
+      }
+      step();
+    }
+
+    on($('#bk-yes'), 'click', () => pickGuess(true));
+    on($('#bk-no'), 'click', () => pickGuess(false));
+    on($('#bk-run'), 'click', run);
+    on(pRange, 'input', () => setText('#bk-p-val', pPct() + '%'));
+    resetBoard();
   })();
 
 
@@ -1867,398 +1948,452 @@
      18 · JEPA 塌缩侦探实验（s18）
      ============================================================ */
   (function initCollapse() {
-    const btn = $('#jepa-draw');
+    const btn = $('#pr-ask');
     if (!btn) return;
-    const tiles = $('#jepa-tiles'), readEl = $('#jepa-read'), fb = $('#jepa-fb'), recEl = $('#jepa-record');
-    const cheatSvg = $('#cloud-cheat-svg'), spreadSvg = $('#cloud-spread-svg');
-    const COLORS = ['#d95422', '#e9a13b', '#1f7c91', '#6c59ae'];
-    const rec = { runs: 0 };
+    const cheatSvg = $('#pr-cheat'), spreadSvg = $('#pr-spread');
+    const IMGS = [
+      { c: '#d95422', s: 0 }, { c: '#d95422', s: 1 }, { c: '#d95422', s: 2 },
+      { c: '#1f7c91', s: 0 }, { c: '#1f7c91', s: 1 }, { c: '#1f7c91', s: 2 }
+    ];
+    const PAIRS = [[0, 1], [0, 2], [3, 4], [4, 5]];
+    const spreadPos = i => ({ x: IMGS[i].c === '#d95422' ? 72 : 168, y: 35 + IMGS[i].s * 50 });
 
-    function tileSvg(ci, si) {
-      const c = COLORS[ci];
-      let shape;
-      if (si === 0) shape = '<circle cx="20" cy="20" r="11" fill="' + c + '"/>';
-      else if (si === 1) shape = '<rect x="9" y="9" width="22" height="22" rx="4" fill="' + c + '"/>';
-      else shape = '<path d="M20 8 L31 30 L9 30 Z" fill="' + c + '"/>';
-      return '<svg viewBox="0 0 40 40" aria-hidden="true">' + shape + '</svg>';
+    function grid() {
+      let g = '';
+      for (let x = 20; x <= 220; x += 25) g += '<line x1="' + x + '" y1="10" x2="' + x + '" y2="160" stroke="#e4d9c2" stroke-width="1.5"/>';
+      for (let y = 10; y <= 160; y += 25) g += '<line x1="20" y1="' + y + '" x2="220" y2="' + y + '" stroke="#e4d9c2" stroke-width="1.5"/>';
+      return g;
     }
-    function drawCloud(svg, pts) {
-      if (!svg) return;
-      svg.innerHTML = pts.map(function (p) {
-        return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6" fill="#6c59ae" stroke="#1d2b3a" stroke-width="2"/>';
-      }).join('');
+    function dot(x, y, color) {
+      return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="' + color + '" stroke="#1d2b3a" stroke-width="2.5"/>';
     }
-    /* 探针：离别的点太近的算“分不清” */
-    function probeHits(pts) {
-      let n = 0;
-      for (let i = 0; i < pts.length; i++) {
-        let alone = true;
-        for (let j = 0; j < pts.length; j++) {
-          if (i === j) continue;
-          const dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1];
-          if (Math.sqrt(dx * dx + dy * dy) < 14) { alone = false; break; }
-        }
-        if (alone) n++;
-      }
-      return n;
+    function drawClouds() {
+      if (!cheatSvg || !spreadSvg) return;
+      let h = grid();
+      h += '<circle cx="120" cy="85" r="17" fill="none" stroke="#b23e13" stroke-width="2.5" stroke-dasharray="5 5"/>';
+      h += dot(120, 85, '#6c59ae');
+      h += '<text x="120" y="132" text-anchor="middle" font-size="14" font-weight="800" fill="#5a6b7a">6 张图压在同一点</text>';
+      cheatSvg.innerHTML = h + '<g id="pr-cheat-links"></g>';
+      h = grid();
+      IMGS.forEach(function (im, i) { const p = spreadPos(i); h += dot(p.x, p.y, im.c); });
+      spreadSvg.innerHTML = h + '<g id="pr-spread-links"></g>';
     }
-    function run() {
-      const combos = [];
-      for (let ci = 0; ci < 4; ci++) for (let si = 0; si < 3; si++) combos.push([ci, si]);
-      const picked = [];
-      for (let i = 0; i < 6; i++) {
-        const idx = Math.floor(Math.random() * combos.length);
-        picked.push(combos.splice(idx, 1)[0]);
-      }
-      if (tiles) tiles.innerHTML = picked.map(function (p) { return '<span class="tile">' + tileSvg(p[0], p[1]) + '</span>'; }).join('');
-      const cheatPts = picked.map(function () { return [100, 75]; });
-      const spreadPts = picked.map(function (p) {
-        return [35 + p[0] * 40 + (Math.random() - 0.5) * 12, 40 + p[1] * 35 + (Math.random() - 0.5) * 12];
-      });
-      drawCloud(cheatSvg, cheatPts);
-      drawCloud(spreadSvg, spreadPts);
-      const cheatHits = probeHits(cheatPts), spreadHits = probeHits(spreadPts);
-      rec.runs++;
-      if (readEl) readEl.textContent = '探针：作弊版分清 ' + cheatHits + ' / 6 张 · 防塌缩版 ' + spreadHits + ' / 6 张';
-      setFeedback(fb, 'warn', '<span>作弊版损失是 0，探针却只分清 ' + cheatHits + ' / 6 张；防塌缩版点铺开，探针分清 ' + spreadHits + ' / 6 张。损失 0 不等于学会，必须派探针去问。</span>');
-      if (recEl) recEl.textContent = '累计：抽过 ' + rec.runs + ' 轮';
+    function ask() {
+      drawClouds();
+      const cl = $('#pr-cheat-links');
+      if (cl) cl.innerHTML = '<path d="M106 71 L134 99 M134 71 L106 99" stroke="#b23e13" stroke-width="4" stroke-linecap="round"/>' +
+        '<text x="120" y="160" text-anchor="middle" font-size="13" font-weight="900" fill="#b23e13">0 / 4 对：连不出</text>';
+      const sl = $('#pr-spread-links');
+      if (sl) sl.innerHTML = PAIRS.map(function (pr) {
+        const a = spreadPos(pr[0]), b = spreadPos(pr[1]);
+        return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="#1f7c91" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>';
+      }).join('') + '<text x="120" y="160" text-anchor="middle" font-size="13" font-weight="900" fill="#145e70">4 / 4 对：全连得出</text>';
+      const bc = $('#pr-bar-c'), bs = $('#pr-bar-s');
+      if (bc) bc.style.width = '0%';
+      if (bs) bs.style.width = '100%';
+      setText('#pr-n-c', '0 / 4 对');
+      setText('#pr-n-s', '4 / 4 对');
+      setFeedback($('#pr-fb'), 'good', '探针问了 4 道题：作弊版一对也答不出（同色的图压在同一点，距离 0）；防塌缩版 4 对全答出（同色按形状分开，异色按颜色分开）。损失 0 不等于学会，答得出对数才是证据。');
     }
-    on(btn, 'click', run);
+    on(btn, 'click', ask);
+    drawClouds();
   })();
 
   /* ============================================================
-     19 · 方向盘测试
+     19 · 方向盘测试（演示实验：未来真按指令分叉吗）
      ============================================================ */
   (function initSteer() {
+    const newBtn = $('#steer-new');
+    if (!newBtn) return;
+    const btns = $$('#steer-btns [data-steer]');
+    const dumbEl = $('#steer-dumb');
+    const sceneChip = $('#steer-scene-chip');
+    const svg = $('#steer-svg');
+    const gridLines = $('#steer-grid-lines');
+    const sceneExtra = $('#steer-scene-extra');
+    const modeTag = $('#steer-mode-tag');
     const car = $('#steer-car');
-    if (!car) return;
-    const pathEl = $('#steer-path'), bubble = $('#steer-cmd-text'), fork = $('#steer-fork');
-    const caption = $('#steer-caption'), msg = $('#steer-msg');
-    const dumbEl = $('#steer-dumb'), btns = $$('#steer-btns [data-steer]');
-    const newBtn = $('#steer-new'), sceneChip = $('#steer-scene-chip'), sceneExtra = $('#steer-scene-extra');
-    const guessYes = $('#steer-guess-yes'), guessNo = $('#steer-guess-no'), recEl = $('#steer-record');
-    const P = {
-      left: { path: 'M430 392 C410 330 330 280 206 226', car: 'translate(206px, 224px) rotate(-28deg)', cmd: '指令：← 左转', name: '左转' },
-      straight: { path: 'M430 392 C430 330 430 280 430 206', car: 'translate(430px, 206px)', cmd: '指令：↑ 直行', name: '直行' },
-      right: { path: 'M430 392 C450 330 530 280 654 226', car: 'translate(654px, 224px) rotate(28deg)', cmd: '指令：→ 右转', name: '右转' }
+    const trails = {
+      left: $('#steer-trail-left'),
+      straight: $('#steer-trail-straight'),
+      right: $('#steer-trail-right')
     };
+    const countEl = $('#steer-count');
+    const headingEl = $('#steer-heading');
+    const wallEl = $('#steer-wall');
+    const wallItem = $('#steer-wall-item');
+    const modeEl = $('#steer-mode');
+    const msg = $('#steer-msg');
+
+    /* 固定几何：起点在下方中央，车头朝上；每步 30px，左转右转改 40 度 */
+    const START = { x: 430, y: 356 };
+    const STEP = 30;
+    const TURN = 40;
+    const MAX_STEPS = 13;
+    const COLORS = { left: '#1f7c91', straight: '#d95422', right: '#6c59ae' };
+    const NAMES = { left: '左转', straight: '直行', right: '右转' };
+
+    /* 场景四类随机：开阔路口 / 左墙 / 右墙 / 坡道，障碍画成实体 */
     const SCENES = [
-      {
-        name: '路口', chip: '场景：路口', caption: '随机场景：路口，三条路都通',
-        extra: '<rect x="0" y="186" width="330" height="56" fill="#52606d" stroke="#1d2b3a" stroke-width="4"/><rect x="530" y="186" width="330" height="56" fill="#52606d" stroke="#1d2b3a" stroke-width="4"/><path d="M0 214 H330 M530 214 H860" stroke="#f6c744" stroke-width="5" stroke-dasharray="22 18"/><rect x="36" y="160" width="64" height="13" fill="#fffaf0" stroke="#1d2b3a" stroke-width="3"/><rect x="760" y="160" width="64" height="13" fill="#fffaf0" stroke="#1d2b3a" stroke-width="3"/>'
-      },
-      {
-        name: '停车场', chip: '场景：停车场', caption: '随机场景：停车场，小心锥桶',
-        extra: '<path d="M84 330 h190 M84 330 v72 M274 330 v72 M148 330 v72 M212 330 v72" stroke="#fffaf0" stroke-width="5" opacity=".9"/><path d="M596 330 h190 M596 330 v72 M786 330 v72 M660 330 v72 M724 330 v72" stroke="#fffaf0" stroke-width="5" opacity=".9"/><path d="M310 402 l13 -28 l13 28 z" fill="#d95422" stroke="#1d2b3a" stroke-width="3"/><path d="M530 402 l13 -28 l13 28 z" fill="#d95422" stroke="#1d2b3a" stroke-width="3"/>'
-      },
-      {
-        name: '坡道', chip: '场景：坡道', caption: '随机场景：坡道，注意爬坡',
-        extra: '<path d="M60 430 L188 316 L316 430 Z" fill="#8a9b6e" stroke="#1d2b3a" stroke-width="4"/><rect x="600" y="176" width="128" height="64" rx="12" fill="#f6c744" stroke="#1d2b3a" stroke-width="4"/><path d="M664 228 L664 194 M650 208 L664 194 L678 208" fill="none" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="622" y="232" font-size="17" font-weight="900" fill="#1d2b3a">陡坡</text>'
-      }
+      { name: '开阔路口', extra: '' },
+      { name: '左墙', extra: '<rect x="188" y="52" width="112" height="300" rx="12" fill="#c9b896" stroke="#8a7a5c" stroke-width="4"/><text x="244" y="212" text-anchor="middle" font-size="20" font-weight="900" fill="#5a4c33">墙</text>' },
+      { name: '右墙', extra: '<rect x="560" y="52" width="112" height="300" rx="12" fill="#c9b896" stroke="#8a7a5c" stroke-width="4"/><text x="616" y="212" text-anchor="middle" font-size="20" font-weight="900" fill="#5a4c33">墙</text>' },
+      { name: '坡道', extra: '<rect x="330" y="26" width="200" height="76" rx="12" fill="#c9b896" stroke="#8a7a5c" stroke-width="4"/><text x="430" y="74" text-anchor="middle" font-size="20" font-weight="900" fill="#5a4c33">坡</text>' }
     ];
-    const INIT_PATH = 'M430 392 C430 320 430 270 430 220';
-    let active = 'straight', sceneIdx = -1, guess = null, roundDone = false;
-    const passEl = $('#steer-pass'), modeEl = $('#steer-score-mode'), verdictEl = $('#steer-verdict'), scoreBox = $('#steer-score');
-    let tested = {}, matched = {};
-    const rec = { normal: { p: 0, t: 0 }, dumb: { p: 0, t: 0 } };
+    /* 每个场景对应的障碍区域，车心进入区域即算撞墙 */
+    const WALLS = [
+      [],
+      [{ x1: 188, y1: 52, x2: 300, y2: 352 }],
+      [{ x1: 560, y1: 52, x2: 672, y2: 352 }],
+      [{ x1: 330, y1: 26, x2: 530, y2: 102 }]
+    ];
 
-    function renderScore(dumbArg) {
-      const dumb = dumbArg === undefined ? !!dumbEl.checked : dumbArg;
-      const keys = Object.keys(P);
-      const tried = keys.filter(function (k) { return tested[k]; }).length;
-      const passed = keys.filter(function (k) { return matched[k]; }).length;
-      if (modeEl) modeEl.textContent = dumb ? '“只会直行”模式' : '正常模式';
-      if (passEl) passEl.textContent = String(passed);
-      if (verdictEl) {
-        if (tried === 0) verdictEl.textContent = '先抽场景，再依次按左 / 直 / 右。';
-        else if (tried < 3) verdictEl.textContent = '已试 ' + tried + ' 个指令：通过 ' + passed + ' 个。';
-      }
-      if (scoreBox) {
-        scoreBox.classList.toggle('good', tried === 3 && passed === 3);
-        scoreBox.classList.toggle('bad', tried === 3 && passed < 3);
-      }
-    }
-    function renderRecord() {
-      if (recEl) recEl.textContent = '累计：正常 ' + rec.normal.p + ' / ' + rec.normal.t + ' 个 · 只会直行 ' + rec.dumb.p + ' / ' + rec.dumb.t + ' 个';
-    }
-    function resetRound() { tested = {}; matched = {}; roundDone = false; renderScore(); }
-    function finishRound() {
-      const dumb = !!dumbEl.checked;
-      const passed = Object.keys(P).filter(function (k) { return matched[k]; }).length;
-      const bucket = dumb ? rec.dumb : rec.normal;
-      bucket.p += passed; bucket.t += 3;
-      renderRecord();
-      let v, m;
-      if (dumb) {
-        v = '“只会直行”模式：本轮 ' + passed + '/3 通过，左右被无视。';
-        m = 'warn';
-      } else if (passed === 3) {
-        v = '本轮 3/3 通过：动作真接到了轮子上。';
-        m = 'good';
-      } else {
-        v = '本轮 ' + passed + '/3 通过。';
-        m = 'warn';
-      }
-      if (verdictEl) verdictEl.textContent = v;
-      let text = v;
-      if (guess === 'yes') text += passed === 3 ? '你猜对了：三个指令真能通过。' : '你猜错了：并非三个指令都能通过。';
-      else if (guess === 'no') text += passed < 3 ? '你猜对了：确实不全通过。' : '你猜错了：其实三个指令都能通过。';
-      else text += '再抽一个场景，继续累计轮数。';
-      setFeedback(msg, m, '<span>' + text + '</span>');
-      roundDone = true;
-    }
-    function record() {
-      if (roundDone) {
-        setFeedback(msg, 'info', '<span>本轮已经测完三个指令了，再抽一个新场景接着测。</span>');
-        return;
-      }
-      tested[active] = true;
-      matched[active] = !dumbEl.checked || active === 'straight';
-      renderScore();
-      if (Object.keys(tested).length === 3) finishRound();
-    }
-    function drawScene() {
-      sceneIdx = Math.floor(Math.random() * SCENES.length);
-      const sc = SCENES[sceneIdx];
-      if (sceneExtra) sceneExtra.innerHTML = sc.extra;
-      if (sceneChip) sceneChip.textContent = sc.chip;
-      caption.textContent = sc.caption;
-      resetRound();
-      setFeedback(msg, 'info', '<span>抽到场景：' + sc.name + '。依次按左转、直行、右转，看几个真能指挥车。</span>');
+    let sceneIdx = -1;
+    let drawn = 0;
+    let done = false;
+    const used = { left: false, straight: false, right: false };
+    const marks = [];
+
+    function headingText(h) {
+      const deg = Math.round(h * 180 / Math.PI);
+      const norm = ((deg % 360) + 360) % 360;
+      if (norm === 270) return '正上';
+      if (norm === 230) return '左上';
+      if (norm === 310) return '右上';
+      return norm + ' 度';
     }
 
-    function setActiveBtn() {
-      btns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-steer') === active); });
-    }
-    function apply() {
-      const dumb = !!dumbEl.checked;
-      const d = P[active];
-      setActiveBtn();
-      if (dumb) {
-        const straight = P.straight;
-        pathEl.setAttribute('d', straight.path);
-        car.style.transform = straight.car;
-        fork.style.opacity = '0';
-        bubble.textContent = d.cmd + '（被无视）';
-        caption.textContent = SCENES.length && sceneIdx >= 0 ? SCENES[sceneIdx].caption + '：三条指令都走同一条直路' : '三条指令都走同一条直路：它收下了按键，却没学会控制';
-        if (active === 'straight') {
-          setFeedback(msg, 'warn', '<span>“只会直行”开关打开时，按直行当然还是直行。试试按左转或右转，看看指令是不是被无视了。</span>');
-        } else {
-          setFeedback(msg, 'warn', '<span>指令被无视：你按了「' + d.name + '」，画面却还是直行。同一个未来被展示了三次，这可不是能听指令的世界模拟器。</span>');
+    /* 一条指令 = 从同一起点独立模拟一次未来：先按指令改朝向，再逐步走到出界或撞墙 */
+    function runSim(cmd) {
+      const dumb = !!(dumbEl && dumbEl.checked);
+      let x = START.x, y = START.y, h = -Math.PI / 2;
+      const trail = [[x, y]];
+      let crashed = false;
+      if (!dumb && cmd === 'left') h -= TURN * Math.PI / 180;
+      if (!dumb && cmd === 'right') h += TURN * Math.PI / 180;
+      const walls = WALLS[sceneIdx];
+      for (let i = 0; i < MAX_STEPS; i++) {
+        const nx = x + Math.cos(h) * STEP;
+        const ny = y + Math.sin(h) * STEP;
+        if (nx < 14 || nx > 846 || ny < 60) break;
+        let hit = false;
+        for (const w of walls) {
+          if (nx >= w.x1 && nx <= w.x2 && ny >= w.y1 && ny <= w.y2) { hit = true; break; }
         }
-        return;
+        if (hit) { crashed = true; break; }
+        x = nx; y = ny;
+        trail.push([Math.round(x), Math.round(y)]);
       }
-      pathEl.setAttribute('d', d.path);
-      car.style.transform = d.car;
-      bubble.textContent = d.cmd;
-      fork.style.opacity = '1';
-      caption.textContent = sceneIdx >= 0 ? SCENES[sceneIdx].caption + '：同一开头，真的分叉了' : '同一开头，真的分叉了：左 / 直 / 右 三条不同的未来';
-      if (!roundDone) setFeedback(msg, 'good', '<span>' + d.name + '成功：固定同一个开头，只改指令，未来真的分叉了。</span>');
+      return { x: x, y: y, h: h, trail: trail, crashed: crashed };
     }
 
+    const NS = 'http://www.w3.org/2000/svg';
+    function markCrash(p) {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('transform', 'translate(' + p[0] + ' ' + p[1] + ')');
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', '16');
+      c.setAttribute('fill', '#fbe1d2');
+      c.setAttribute('stroke', '#b23e13');
+      c.setAttribute('stroke-width', '3');
+      const a = document.createElementNS(NS, 'path');
+      a.setAttribute('d', 'M-7 -7 L7 7 M7 -7 L-7 7');
+      a.setAttribute('stroke', '#b23e13');
+      a.setAttribute('stroke-width', '4');
+      a.setAttribute('stroke-linecap', 'round');
+      g.appendChild(c);
+      g.appendChild(a);
+      svg.appendChild(g);
+      marks.push(g);
+    }
+
+    function drawScene() {
+      let g = '';
+      for (let x = 20; x <= 840; x += 60) g += '<line x1="' + x + '" y1="10" x2="' + x + '" y2="410" stroke="#d8e2d0" stroke-width="1.5"/>';
+      for (let y = 30; y <= 390; y += 60) g += '<line x1="10" y1="' + y + '" x2="850" y2="' + y + '" stroke="#d8e2d0" stroke-width="1.5"/>';
+      gridLines.innerHTML = g;
+      sceneExtra.innerHTML = SCENES[sceneIdx].extra;
+    }
+
+    function clearTrails() {
+      for (const k in trails) {
+        trails[k].setAttribute('points', '');
+        trails[k].setAttribute('stroke', COLORS[k]);
+      }
+      for (const m of marks) m.remove();
+      marks.length = 0;
+    }
+
+    function resetReads() {
+      countEl.textContent = '0 / 3 条';
+      headingEl.textContent = '--';
+      wallEl.textContent = '--';
+      wallItem.classList.remove('hit', 'warn');
+    }
+
+    function resetButtons() {
+      used.left = false; used.straight = false; used.right = false;
+      btns.forEach(function (b) { b.classList.remove('on'); });
+    }
+
+    function resetRound() {
+      let next = Math.floor(Math.random() * SCENES.length);
+      if (SCENES.length > 1 && next === sceneIdx) next = (next + 1) % SCENES.length;
+      sceneIdx = next;
+      drawn = 0; done = false;
+      clearTrails();
+      resetButtons();
+      drawScene();
+      sceneChip.textContent = '场景：' + SCENES[sceneIdx].name;
+      car.style.transform = 'translate(' + START.x + 'px, ' + START.y + 'px) rotate(0deg)';
+      resetReads();
+      setFeedback(msg, 'info', '场景是「' + SCENES[sceneIdx].name + '」。依次按左、直、右，看三个指令各画出什么轨迹。');
+    }
+
+    function renderMode() {
+      const dumb = !!(dumbEl && dumbEl.checked);
+      modeEl.textContent = dumb ? '只会直行' : '正常';
+      modeTag.setAttribute('opacity', dumb ? '1' : '0');
+      return dumb;
+    }
+
+    function runCmd(cmd) {
+      if (sceneIdx < 0) { setFeedback(msg, 'warn', '先按「随机抽一个场景」，再按指令。'); return; }
+      if (done) { setFeedback(msg, 'info', '三条轨迹都画完了。按「随机抽一个场景」再抽一轮。'); return; }
+      if (used[cmd]) { setFeedback(msg, 'info', NAMES[cmd] + '已经画过了，按另一个指令。'); return; }
+      const dumb = renderMode();
+      const r = runSim(cmd);
+      used[cmd] = true;
+      drawn += 1;
+      const btn = btns.find(function (b) { return b.getAttribute('data-steer') === cmd; });
+      if (btn) btn.classList.add('on');
+      trails[cmd].setAttribute('points', r.trail.map(function (p) { return p.join(','); }).join(' '));
+      const deg = Math.round(r.h * 180 / Math.PI + 90);
+      car.style.transform = 'translate(' + Math.round(r.x) + 'px, ' + Math.round(r.y) + 'px) rotate(' + deg + 'deg)';
+      countEl.textContent = drawn + ' / 3 条';
+      headingEl.textContent = headingText(r.h);
+      wallEl.textContent = r.crashed ? '撞了' : '没撞';
+      wallItem.classList.toggle('warn', r.crashed);
+      wallItem.classList.toggle('hit', !r.crashed);
+      if (r.crashed) markCrash(r.trail[r.trail.length - 1]);
+
+      let line;
+      if (dumb) {
+        line = '「' + NAMES[cmd] + '」指令收下了，但只会直行的模型无视它，照样直直往前。';
+      } else if (r.crashed) {
+        line = NAMES[cmd] + '指令把车头真的转了过去，可那个方向有障碍，轨迹被挡在障碍前。障碍是场景的一部分，模型照实模拟了。';
+      } else {
+        line = NAMES[cmd] + '指令把车头转向' + headingText(r.h) + '，轨迹真的分叉了。';
+      }
+      if (drawn === 3) {
+        done = true;
+        if (dumb) {
+          line = '三个指令叠成同一条直线：模型只回一个未来，规划器没法在里面挑动作。';
+          setFeedback(msg, 'warn', line);
+          return;
+        }
+        line += ' 三条轨迹从同一起点分出三个方向，未来真的按指令分叉。';
+        setFeedback(msg, 'good', line);
+        return;
+      }
+      setFeedback(msg, dumb ? 'warn' : 'info', line);
+    }
+
+    on(newBtn, 'click', resetRound);
     btns.forEach(function (b) {
-      on(b, 'click', function () {
-        active = b.getAttribute('data-steer');
-        if (sceneIdx < 0) drawScene();
-        apply();
-        record();
-      });
+      on(b, 'click', function () { runCmd(b.getAttribute('data-steer')); });
     });
-    on(newBtn, 'click', drawScene);
     on(dumbEl, 'change', function () {
-      resetRound();
-      apply();
-      setFeedback(msg, 'info', '<span>' + (dumbEl.checked ? '打开“只会直行”：指令会被模型忽略，本轮重新记。' : '回到正常模式：本轮重新记，看看三个方向是不是都能通过。') + '</span>');
+      const dumb = renderMode();
+      if (sceneIdx >= 0 && (drawn > 0 || done)) {
+        drawn = 0; done = false;
+        clearTrails();
+        resetButtons();
+        resetReads();
+        car.style.transform = 'translate(' + START.x + 'px, ' + START.y + 'px) rotate(0deg)';
+        setFeedback(msg, dumb ? 'warn' : 'info', dumb
+          ? '已切到只会直行：轨迹清空了，再按左、直、右，看三条线叠成一条。'
+          : '已切回正常模式：轨迹清空了，模型会真按指令转车。');
+      } else {
+        setFeedback(msg, dumb ? 'warn' : 'info', dumb
+          ? '只会直行模式：接下来按什么指令，模型都无视，只直行。'
+          : '回到正常模式：模型会真按指令转车。');
+      }
     });
-    on(guessYes, 'click', function () {
-      guess = 'yes';
-      setFeedback(msg, 'info', '<span>记下你的猜测：三个指令都能通过。抽场景试一把。</span>');
-    });
-    on(guessNo, 'click', function () {
-      guess = 'no';
-      setFeedback(msg, 'info', '<span>记下你的猜测：不会全都通过。抽场景试一把。</span>');
-    });
-    car.style.transform = 'translate(430px, 360px)';
-    setActiveBtn();
-    renderScore();
-    renderRecord();
-    setFeedback(msg, 'info', '<span>先猜一猜，再抽场景、按指令，看几个真能指挥车。</span>');
+    renderMode();
   })();
 
   /* ============================================================
-     20 · 走开再回头
+     20 · 走开再回头（演示实验：A 有记忆 vs B 只靠当前画面）
      ============================================================ */
   (function initLook() {
-    const roomA = $('#look-room-a'), away = $('#look-away'), roomB = $('#look-room-b');
-    if (!roomA) return;
-    const msg = $('#look-msg'), seg = $('#look-mem-seg');
-    const newBtn = $('#look-new'), chip = $('#look-room-chip'), recEl = $('#look-record');
+    const newBtn = $('#look-new');
+    if (!newBtn) return;
+    const chip = $('#look-room-chip');
+    const away = $('#look-away');
     const itemsA = $('#look-items-a'), itemsB = $('#look-items-b');
     const capA = $('#look-a-caption'), capB = $('#look-b-caption');
-    const guessYes = $('#look-guess-yes'), guessNo = $('#look-guess-no');
-    const SLOTS = [250, 400, 550];
+    const msg = $('#look-msg');
+    const barA = $('#look-bar-a'), barB = $('#look-bar-b');
+    const numA = $('#look-bar-a-num'), numB = $('#look-bar-b-num');
+    const dotsG = $('#look-dots');
+
+    /* 盲区内物件回头退化，盲区外原样：退化是确定的，随机的是物件摆没摆进盲区 */
+    const BLIND = { x: 272, y: 128, r: 56 };
+    /* 候选摆放点（房间局部坐标），盲区内三个、盲室外四个 */
+    const SLOTS = [
+      { x: 76, y: 168 }, { x: 150, y: 196 }, { x: 96, y: 108 },
+      { x: 208, y: 168 }, { x: 272, y: 152 }, { x: 268, y: 96 },
+      { x: 160, y: 132 }
+    ];
     const ITEMS = {
       chair: {
         name: '红椅子',
-        svg: function (x) {
-          return '<g transform="translate(' + x + ' 168)">' +
-            '<ellipse cx="0" cy="92" rx="60" ry="9" fill="rgba(29,43,58,.16)"/>' +
-            '<rect x="-42" y="-62" width="84" height="80" rx="24" fill="#d95422" stroke="#1d2b3a" stroke-width="4.5"/>' +
-            '<rect x="-36" y="2" width="72" height="42" rx="16" fill="#e8703f" stroke="#1d2b3a" stroke-width="4"/>' +
-            '<path d="M-28 44 V82 M28 44 V82" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round"/>' +
-            '<text x="0" y="-74" text-anchor="middle" font-size="17" font-weight="900" fill="#b23e13">红椅子</text></g>';
+        svg: function (x, y) {
+          return '<g transform="translate(' + x + ' ' + y + ')">' +
+            '<ellipse cx="0" cy="34" rx="30" ry="6" fill="rgba(29,43,58,.16)"/>' +
+            '<rect x="-22" y="-32" width="44" height="34" rx="10" fill="#d95422" stroke="#1d2b3a" stroke-width="3.5"/>' +
+            '<rect x="-18" y="-2" width="36" height="18" rx="7" fill="#e8703f" stroke="#1d2b3a" stroke-width="3"/>' +
+            '<path d="M-14 16 V32 M14 16 V32" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/>' +
+            '<text x="0" y="-40" text-anchor="middle" font-size="14" font-weight="900" fill="#b23e13">红椅子</text></g>';
         }
       },
       ball: {
         name: '黄球',
-        svg: function (x) {
-          return '<g transform="translate(' + x + ' 208)">' +
-            '<ellipse cx="0" cy="46" rx="30" ry="6" fill="rgba(29,43,58,.16)"/>' +
-            '<circle cx="0" cy="14" r="30" fill="#f6c744" stroke="#1d2b3a" stroke-width="4.5"/>' +
-            '<path d="M-30 14 Q0 2 30 14" fill="none" stroke="#1d2b3a" stroke-width="3.5"/>' +
-            '<text x="0" y="-26" text-anchor="middle" font-size="17" font-weight="900" fill="#8a6d13">黄球</text></g>';
+        svg: function (x, y) {
+          return '<g transform="translate(' + x + ' ' + y + ')">' +
+            '<ellipse cx="0" cy="26" rx="20" ry="5" fill="rgba(29,43,58,.16)"/>' +
+            '<circle cx="0" cy="6" r="20" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>' +
+            '<path d="M-20 6 Q0 -2 20 6" fill="none" stroke="#1d2b3a" stroke-width="2.5"/>' +
+            '<text x="0" y="-22" text-anchor="middle" font-size="14" font-weight="900" fill="#8a6d13">黄球</text></g>';
         }
       },
       box: {
         name: '蓝盒子',
-        svg: function (x) {
-          return '<g transform="translate(' + x + ' 200)">' +
-            '<ellipse cx="0" cy="46" rx="34" ry="6" fill="rgba(29,43,58,.16)"/>' +
-            '<rect x="-30" y="-6" width="60" height="46" rx="6" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4.5"/>' +
-            '<path d="M-30 10 H30 M0 -6 V40" stroke="#1d2b3a" stroke-width="3.5"/>' +
-            '<text x="0" y="-18" text-anchor="middle" font-size="17" font-weight="900" fill="#145e70">蓝盒子</text></g>';
+        svg: function (x, y) {
+          return '<g transform="translate(' + x + ' ' + y + ')">' +
+            '<ellipse cx="0" cy="24" rx="22" ry="5" fill="rgba(29,43,58,.16)"/>' +
+            '<rect x="-20" y="-14" width="40" height="32" rx="5" fill="#1f7c91" stroke="#1d2b3a" stroke-width="3.5"/>' +
+            '<path d="M-20 2 H20 M0 -14 V18" stroke="#1d2b3a" stroke-width="2.5"/>' +
+            '<text x="0" y="-22" text-anchor="middle" font-size="14" font-weight="900" fill="#145e70">蓝盒子</text></g>';
         }
       },
       cushion: {
         name: '星星靠垫',
-        svg: function (x) {
-          return '<g transform="translate(' + x + ' 206)">' +
-            '<ellipse cx="0" cy="36" rx="38" ry="6" fill="rgba(29,43,58,.16)"/>' +
-            '<rect x="-34" y="-14" width="68" height="44" rx="14" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="4.5"/>' +
-            '<use href="#star" x="-16" y="-6" width="32" height="32"/>' +
-            '<text x="0" y="-24" text-anchor="middle" font-size="17" font-weight="900" fill="#4b3b8c">星星靠垫</text></g>';
+        svg: function (x, y) {
+          return '<g transform="translate(' + x + ' ' + y + ')">' +
+            '<ellipse cx="0" cy="22" rx="24" ry="5" fill="rgba(29,43,58,.16)"/>' +
+            '<rect x="-22" y="-10" width="44" height="28" rx="10" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="3.5"/>' +
+            '<use href="#star" x="-11" y="-6" width="22" height="22"/>' +
+            '<text x="0" y="-18" text-anchor="middle" font-size="14" font-weight="900" fill="#4b3b8c">星星靠垫</text></g>';
         }
       }
     };
     const KEYS = Object.keys(ITEMS);
-    function stoolSvg(x) {
-      return '<g transform="translate(' + x + ' 178)">' +
-        '<ellipse cx="0" cy="82" rx="52" ry="8" fill="rgba(29,43,58,.16)"/>' +
-        '<rect x="-42" y="-8" width="84" height="36" rx="16" fill="#1f7c91" stroke="#1d2b3a" stroke-width="4.5"/>' +
-        '<rect x="-32" y="28" width="14" height="44" rx="7" fill="#1f7c91" stroke="#1d2b3a" stroke-width="3.5"/>' +
-        '<rect x="18" y="28" width="14" height="44" rx="7" fill="#1f7c91" stroke="#1d2b3a" stroke-width="3.5"/>' +
-        '<path d="M-36 -8 Q0 -44 36 -8" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round"/>' +
-        '<text x="0" y="-52" text-anchor="middle" font-size="17" font-weight="900" fill="#145e70">变成圆凳</text></g>';
+    function degSvg(x, y) {
+      return '<g transform="translate(' + x + ' ' + y + ')">' +
+        '<ellipse cx="0" cy="24" rx="26" ry="5" fill="rgba(29,43,58,.12)"/>' +
+        '<circle cx="0" cy="4" r="15" fill="rgba(139,151,165,.35)"/>' +
+        '<rect x="-24" y="-16" width="48" height="40" rx="10" fill="none" stroke="#8b97a5" stroke-width="3" stroke-dasharray="7 7"/>' +
+        '<path d="M-14 4 Q-7 -4 0 4 Q7 12 14 4" fill="none" stroke="#8b97a5" stroke-width="3" stroke-linecap="round"/>' +
+        '<text x="0" y="38" text-anchor="middle" font-size="14" font-weight="900" fill="#8b97a5">变糊了</text></g>';
     }
-    function goneSvg(x) {
-      return '<g transform="translate(' + x + ' 190)">' +
-        '<rect x="-34" y="-12" width="68" height="50" rx="10" fill="none" stroke="#8b97a5" stroke-width="4" stroke-dasharray="8 8"/>' +
-        '<text x="0" y="20" text-anchor="middle" font-size="17" font-weight="900" fill="#8b97a5">不见了？</text></g>';
+    function inBlind(p) {
+      const dx = p.x - BLIND.x, dy = p.y - BLIND.y;
+      return dx * dx + dy * dy <= BLIND.r * BLIND.r;
+    }
+    function crisp(it) { return ITEMS[it.key].svg(it.x, it.y); }
+
+    let round = null;
+    let roundNo = 0;
+    let busy = false;
+    const rec = { a: { kept: 0, total: 0 }, b: { kept: 0, total: 0 } };
+    const dotLog = [];
+
+    function renderBars() {
+      const maxT = Math.max(rec.a.total, rec.b.total, 1);
+      [[barA, numA, rec.a], [barB, numB, rec.b]].forEach(function (pair) {
+        const h = Math.round(pair[2].kept / maxT * 78);
+        pair[0].setAttribute('y', String(104 - h));
+        pair[0].setAttribute('height', String(h));
+        pair[1].setAttribute('y', String(104 - h - 8));
+        pair[1].textContent = pair[2].kept + ' / ' + pair[2].total;
+      });
+    }
+    function renderDots() {
+      const show = dotLog.slice(-17);
+      let g = '';
+      show.forEach(function (lost, i) {
+        g += '<circle cx="' + (26 + i * 15) + '" cy="142" r="5.5" fill="' + (lost ? '#d95422' : '#1f7c91') + '" stroke="#1d2b3a" stroke-width="2"/>';
+      });
+      dotsG.innerHTML = g;
     }
 
-    let memory = true;
-    let round = null;           /* [{key, x}] */
-    let roundDone = false, guessCompared = false, guess = null;
-    const rec = { on: { kept: 0, total: 0 }, off: { kept: 0, total: 0 } };
+    function finishRound() {
+      const total = round.length;
+      const lost = round.filter(function (it) { return it.blind; });
+      rec.a.kept += total; rec.a.total += total;
+      rec.b.kept += total - lost.length; rec.b.total += total;
+      itemsA.innerHTML = round.map(crisp).join('');
+      itemsB.innerHTML = round.map(function (it) {
+        return it.blind ? degSvg(it.x, it.y) : crisp(it);
+      }).join('');
+      capA.textContent = '回头：还是原来那 ' + total + ' 件，世界没散架。';
+      capB.textContent = lost.length
+        ? '回头：盲区里 ' + lost.length + ' 件变糊了。'
+        : '回头：没物件落进盲区，都还在。';
+      dotLog.push(lost.length > 0);
+      renderBars();
+      renderDots();
+      away.style.display = 'none';
+      busy = false;
+      if (lost.length) {
+        setFeedback(msg, 'warn', 'A 房 ' + total + ' 件全在，没散架。B 房 ' + lost.map(function (it) { return ITEMS[it.key].name; }).join('、') + ' 落进盲区，回头变糊了：规则是确定的，落进盲区就退化。');
+      } else {
+        setFeedback(msg, 'good', 'A 房 ' + total + ' 件全在，没散架。这轮物件碰巧都没落进盲区，B 房也全在；多测几轮，看 B 房散架。');
+      }
+    }
 
-    function show(next) {
-      roomA.style.display = next === 'a' ? '' : 'none';
-      away.style.display = next === 'away' ? '' : 'none';
-      roomB.style.display = next === 'b' ? '' : 'none';
-    }
-    function renderRecord() {
-      if (recEl) recEl.textContent = '累计：有记忆 ' + rec.on.kept + ' / ' + rec.on.total + ' 件 · 只靠画面 ' + rec.off.kept + ' / ' + rec.off.total + ' 件';
-    }
     function newRound() {
+      if (busy) { setFeedback(msg, 'info', '这一轮还在演，等回头看完再按。'); return; }
+      busy = true;
+      roundNo += 1;
       const k = 2 + Math.floor(Math.random() * 2);
       const keys = KEYS.slice();
       for (let i = keys.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         const t = keys[i]; keys[i] = keys[j]; keys[j] = t;
       }
-      const slots = [0, 1, 2];
+      const slots = SLOTS.map(function (p, i) { return i; });
       for (let i = slots.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         const t = slots[i]; slots[i] = slots[j]; slots[j] = t;
       }
       round = [];
-      for (let i = 0; i < k; i++) round.push({ key: keys[i], x: SLOTS[slots[i]] });
-      if (itemsA) itemsA.innerHTML = round.map(function (it) { return ITEMS[it.key].svg(it.x); }).join('');
-      if (capA) capA.textContent = '记住啦：' + round.map(function (it) { return ITEMS[it.key].name; }).join('、') + '。';
-      if (chip) chip.textContent = '房间：放了 ' + k + ' 件';
-      roundDone = false; guessCompared = false;
-      setFeedback(msg, 'info', '<span>抽到 ' + k + ' 件：' + round.map(function (it) { return ITEMS[it.key].name; }).join('、') + '。按 ① 看一眼 → ② 走开 → ③ 回头。</span>');
+      for (let i = 0; i < k; i++) {
+        const p = SLOTS[slots[i]];
+        round.push({ key: keys[i], x: p.x, y: p.y, blind: inBlind(p) });
+      }
+      const html = round.map(crisp).join('');
+      itemsA.innerHTML = html;
+      itemsB.innerHTML = html;
+      capA.textContent = '摆好了：' + round.map(function (it) { return ITEMS[it.key].name; }).join('、') + '。';
+      capB.textContent = '同一批物件，摆在同一个位置。';
+      chip.textContent = '回合 ' + roundNo + '：摆了 ' + k + ' 件';
+      away.style.display = 'none';
+      setFeedback(msg, 'info', '两间房摆了同样的 ' + k + ' 件，蓝圈是盲区。一秒后小悟转身走开。');
+      setTimeout(function () {
+        away.style.display = '';
+        setFeedback(msg, 'info', '小悟转过身去看树，两间房都不在画面里了。');
+        setTimeout(finishRound, 1000);
+      }, 1100);
     }
-    function guessLine(kept, total) {
-      if (guess === 'yes') return kept === total ? '你猜对了：还在。' : '你猜错了：不在了。';
-      if (guess === 'no') return kept < total ? '你猜对了：不在了。' : '你猜错了：还在。';
-      return '';
-    }
+
     on(newBtn, 'click', newRound);
-    on($('#look-see'), 'click', function () {
-      if (!round) newRound();
-      show('a');
-      setFeedback(msg, '', '<span>小悟看到了：' + round.map(function (it) { return ITEMS[it.key].name; }).join('、') + '。记住这些细节。</span>');
-    });
-    on($('#look-away-btn'), 'click', function () {
-      if (!round) { setFeedback(msg, '', '<span>先抽一个房间，再按 ① 看一眼。</span>'); return; }
-      show('away');
-      setFeedback(msg, '', '<span>小悟转过身去看树。房间不在画面里了，物件还留在“脑子”里吗？</span>');
-    });
-    on($('#look-back'), 'click', function () {
-      if (!round) { setFeedback(msg, '', '<span>先抽一个房间，再按 ① 看一眼。</span>'); return; }
-      if (roundDone) { setFeedback(msg, 'info', '<span>这一轮已经测过了，再抽一个新房间接着测。</span>'); return; }
-      const total = round.length;
-      let kept;
-      if (memory) {
-        kept = total;
-        if (itemsB) itemsB.innerHTML = round.map(function (it) { return ITEMS[it.key].svg(it.x); }).join('');
-        if (capB) capB.textContent = '回头：还是原来的 ' + total + ' 件，世界没散架。';
-        show('a');
-      } else {
-        kept = 0;
-        const changed = [];
-        const html = round.map(function (it) {
-          if (Math.random() < 0.5) { kept++; return ITEMS[it.key].svg(it.x); }
-          changed.push(ITEMS[it.key].name);
-          return it.key === 'chair' ? stoolSvg(it.x) : goneSvg(it.x);
-        }).join('');
-        if (itemsB) itemsB.innerHTML = html;
-        if (capB) capB.textContent = changed.length ? '咦？' + changed.join('、') + '变样或不见了。' : '咦？这回碰巧都还在。';
-        show('b');
-      }
-      const bucket = memory ? rec.on : rec.off;
-      bucket.kept += kept; bucket.total += total;
-      renderRecord();
-      let text;
-      if (memory) text = '回头：' + total + ' 件全在。有持久记忆，世界没有散架。';
-      else text = '回头：' + kept + ' / ' + total + ' 件还在，有的变样或消失。只靠当前画面，它没记住。';
-      if (!guessCompared && (guess === 'yes' || guess === 'no')) {
-        guessCompared = true;
-        text += guessLine(kept, total);
-      }
-      setFeedback(msg, memory ? 'good' : 'warn', '<span>' + text + '</span>');
-      roundDone = true;
-    });
-    seg.addEventListener('click', function (e) {
-      const b = e.target.closest('button[data-lookmem]');
-      if (!b) return;
-      memory = b.getAttribute('data-lookmem') === 'on';
-      $$('button', seg).forEach(function (x) { x.classList.toggle('on', x === b); });
-      roundDone = false;
-      setFeedback(msg, '', memory ? '已切换为「有持久记忆」：回头时物件应该原样回来。' : '已切换为「只靠当前画面」：回头时物件可能变样或消失。');
-    });
-    on(guessYes, 'click', function () {
-      guess = 'yes';
-      setFeedback(msg, 'info', '<span>记下你的猜测：回头时物件还在。抽房间试一把。</span>');
-    });
-    on(guessNo, 'click', function () {
-      guess = 'no';
-      setFeedback(msg, 'info', '<span>记下你的猜测：回头时物件不在了。抽房间试一把。</span>');
-    });
-    show('a');
-    renderRecord();
+    renderBars();
+    renderDots();
   })();
+
 
   /* ============================================================
      21 · 长时程：谁先失守
@@ -2512,7 +2647,7 @@
         sp = '满分！你就是世界模型侦探！';
       } else if (score >= 5) {
         rank = '脑内探险家 · 银牌';
-        note = '只差一点点！回九站地图再逛一圈，把错题背后的实验亲手玩一遍，下次就是金牌。';
+        note = '只差一点点！回十站地图再逛一圈，把错题背后的实验亲手玩一遍，下次就是金牌。';
         sp = '很接近了！再想一遍吧。';
       } else {
         rank = '好奇学徒 · 铜牌';
