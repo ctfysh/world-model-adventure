@@ -43,4 +43,4 @@
 - [x] 全页截图（L5 逐页目检通过）
 
 ## 阶段 G 提交
-- [ ] commit + push（ssh remote）
+- [x] commit + push：2621b60 已推送 origin/main（bf8ec4b..2621b60）
