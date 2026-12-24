@@ -229,7 +229,7 @@
 #s19 .switch .sw::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:var(--paper-2);border:2.5px solid var(--ink);transition:.15s}
 #s19 .switch input:checked + .sw{background:var(--orange)}
 #s19 .switch input:checked + .sw::after{left:21px;background:#fff}
-#s19 .steer-right{display:flex;flex-direction:column;gap:12px;justify-content:space-between;min-height:0}
+#s19 .steer-right{display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0}
 #s19 .steer-right .lead{font-size:26px;line-height:1.5;font-weight:700;color:var(--ink);margin:0}
 #s19 .steer-card{background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:10px 14px;box-shadow:3px 3px 0 rgba(29,43,58,.12);display:flex;gap:11px;align-items:flex-start}
 #s19 .steer-card .si{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;border:2.5px solid var(--ink);background:var(--teal-s);font-family:var(--font-num);font-weight:900;font-size:22px}

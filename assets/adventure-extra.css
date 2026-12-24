@@ -187,6 +187,13 @@
 #s2 .step-item div>span{font-size:20px;color:var(--ink-2);line-height:1.3;display:block}
 #s2 .story-copy .takeaway{font-size:24px;line-height:1.5;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:18px;padding:10px 14px}
 
+/* ============ 步骤框填充：右侧通高插画板（s2 / s6 共用） ============ */
+.step-item>div{flex:1;min-width:0}
+.step-item .ico{flex:none;align-self:stretch;width:148px;display:grid;place-items:center;background:var(--yellow-s);border:2.5px solid var(--ink);border-radius:14px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.5)}
+.step-item .ico svg{width:96px;height:96px}
+.step-item .ico.t-t{background:var(--teal-s)}
+.step-item .ico.t-g{background:var(--green-s)}
+
 /* ============ 第二批 s7 搜索树：概念区瘦身（实验已重构，见文末第三批） ============ */
 #s7 .pieces-slim{font-size:22px;line-height:1.55;font-weight:700;color:var(--ink);background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:12px 16px;box-shadow:3px 3px 0 rgba(29,43,58,.12)}
 
@@ -410,7 +417,6 @@
 #s7 .work-left .flow-box{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 
 /* s9 第 3 站：三张知识卡拉伸填满右栏 */
-#s9 .mini-cards{flex:1;min-height:0}
 #s9 .mini-card{align-items:center}
 
 /* s11 第 4 站：甲乙门卡内容垂直居中 */
@@ -419,20 +425,20 @@
 /* s12 第 4 站：右栏原理条目均布 */
 #s12 .cost-right{justify-content:space-between}
 
-/* s13 第 5 站：右栏方法卡均布 */
-#s13 .dyn-right{justify-content:space-between}
+/* s13 第 5 站：右栏方法卡收拢居中，消除框间死隙 */
+#s13 .dyn-right{justify-content:center}
 
 /* s14 第 5 站：左栏记忆方法均布 */
 #s14 .mem-copy{justify-content:space-between}
 
-/* s16 第 6 站：左栏四格漫画与提示均布 */
-#s16 .fire-left{justify-content:space-between}
+/* s16 第 6 站：左栏四格漫画与提示收拢居中 */
+#s16 .fire-left{justify-content:center}
 
-/* s17 第 7 站：右栏概念卡均布 */
-#s17 .jepa-right{justify-content:space-between}
+/* s17 第 7 站：右栏概念卡收拢居中 */
+#s17 .jepa-right{justify-content:center}
 
-/* s18 第 7 站：左栏概念块均布 */
-#s18 .jepa-left{justify-content:space-between}
+/* s18 第 7 站：左栏概念块收拢居中 */
+#s18 .jepa-left{justify-content:center}
 
 /* s20 第 8 站：两块概念卡拉伸填满，结论条压底 */
 #s20 .genie-left .g-block{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
@@ -475,3 +481,37 @@
 /* s27 测验：题目壳层撑满面板，内部均布；结算画面垂直居中 */
 #s27 #quiz-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
 #s27 .quiz-final{flex:1;justify-content:center}
+
+/* ============================================================
+   第四批：空心框补插画板（沿用 s2/s6 .step-item .ico 语言）
+   ============================================================ */
+
+/* 共用：通高插画板 */
+.ico-panel{flex:none;align-self:stretch;display:grid;place-items:center;background:var(--yellow-s);border:2.5px solid var(--ink);border-radius:14px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.5)}
+.ico-panel.t-t{background:var(--teal-s)}
+.ico-panel.t-g{background:var(--green-s)}
+.ico-panel svg{width:70%;height:auto}
+
+/* s5 时间线详情：年 | 文 | 通高插画板 三栏 */
+#s5 #tl-detail{grid-template-columns:168px 1fr 208px}
+#s5 #tl-detail .td-ico{width:100%;height:100%;align-self:stretch}
+#s5 #tl-detail .td-ico svg{width:132px;height:132px}
+
+/* s10 语料账本：行拉伸填满左栏，消除底部死带 */
+#s10 .ledger-rows{flex:1;min-height:0}
+#s10 .ledger-row{flex:1;min-height:0}
+
+/* s20 两块概念卡：文 | 通高插画板 */
+#s20 .genie-left .g-block{display:grid;grid-template-columns:1fr 132px;grid-template-rows:auto 1fr;gap:2px 14px;align-items:center}
+#s20 .g-block b{grid-column:1;grid-row:1;align-self:end}
+#s20 .g-block span{grid-column:1;grid-row:2;align-self:start}
+#s20 .g-block .g-ico{grid-column:2;grid-row:1/3;width:132px}
+#s20 .g-block .g-ico svg{width:86px;height:86px}
+
+/* s22 左栏失败卡拉伸填满；右栏五问加通高插画板 */
+#s22 .fail-card{flex:1;min-height:0;align-items:center}
+#s22 .five-item{display:grid;grid-template-columns:1fr 84px;grid-template-rows:auto 1fr;gap:2px 12px;align-items:center}
+#s22 .five-item .fq{grid-column:1;grid-row:1}
+#s22 .five-item .fa{grid-column:1;grid-row:2;align-self:start}
+#s22 .five-item .fi-ico{grid-column:2;grid-row:1/3;width:84px}
+#s22 .five-item .fi-ico svg{width:50px;height:50px}
