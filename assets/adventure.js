@@ -204,13 +204,13 @@
         what: '画出下一帧画面', pred: '预测像素',
         ico: '<svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="27" rx="7" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/><path d="M19 17l11 6-11 6z" fill="#d95422" stroke="#1d2b3a" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 42h16" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg>',
         title: '渲染器', en: 'The Renderer',
-        lead: '给它前一帧和动作，它就画出下一帧。房间看起来一直没变，是因为它每一帧都画得一样。',
+        lead: '给它前一帧和按键，它画出下一帧；有的连按键也不要。能一直画出同一个房间，<span class="nw">靠的是</span>每次画得一致，不是背后存了 3D 地图。',
         whatFull: '像素画面、视频帧：看起来像什么',
         examples: 'GameNGen、Genie 3、Sora',
-        how: '交出来的直接就是能看的画面，不用再解码',
-        test: '先看它交出来的是不是一帧帧能看的画面。再问一句：东西离开视野又回来，它还画得出同一个房间吗？',
-        visual: `<svg viewBox="0 0 420 300" role="img" aria-label="渲染器：连续画出下一帧像素画面">
-          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#b23e13">给前一帧 + 动作 → 画出下一帧</text>
+        how: '交出来的是一张张能看的画面，导不出能用的 3D 场景',
+        test: '请它给出一整个能走进去、能碰撞的 3D 场景：它只会一张张画出下一帧画面，交不出 3D 结构，那就是渲染器。',
+        visual: `<svg viewBox="0 0 420 300" role="img" aria-label="渲染器：给前一帧和按键，画出下一帧像素画面">
+          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#b23e13">给前一帧 + 按键 → 画出下一帧</text>
           <g stroke="#1d2b3a" stroke-width="4">
             <rect x="14" y="70" width="112" height="92" rx="14" fill="#fffaf0"/>
             <rect x="154" y="70" width="112" height="92" rx="14" fill="#fffaf0"/>
@@ -227,7 +227,7 @@
             <rect x="338" y="112" width="24" height="20" rx="4"/><rect x="368" y="112" width="24" height="20" rx="4"/>
           </g>
           <g fill="#d95422" stroke="#1d2b3a" stroke-width="2.5">
-            <circle cx="70" cy="144" r="9"/><circle cx="210" cy="144" r="9"/><circle cx="350" cy="144" r="9"/>
+            <circle cx="58" cy="144" r="9"/><circle cx="210" cy="144" r="9"/><circle cx="362" cy="144" r="9"/>
           </g>
           <g fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M132 116 H146 M140 108 L148 116 L140 124"/>
@@ -245,11 +245,11 @@
         what: '交出一个 3D 世界', pred: '预测几何与物理',
         ico: '<svg viewBox="0 0 48 48"><path d="M24 5 L41 14 V33 L24 43 L7 33 V14Z" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M7 14 L24 23 L41 14 M24 23 V43" fill="none" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M24 23 L41 14 V33 L24 43Z" fill="#fff0bb" opacity=".85"/></svg>',
         title: '模拟器', en: 'The Simulator',
-        lead: '它交出的是一整个 3D 结构：有表面，还给每个物体套了一层看不见的“碰撞壳”（程序靠它判断谁撞到谁）。别的程序能打开它，在里面走、撞、摆东西。',
-        whatFull: '3D 几何、材质、碰撞：世界长什么样',
-        examples: 'Marble、NVIDIA Cosmos（模拟部分）',
+        lead: '它交出的是一整个 3D 结构：有表面，还给场景里的物体套了一层看不见的“碰撞壳”（程序靠它判断谁撞到谁）。别的程序能打开它，在里面走、撞、摆东西。',
+        whatFull: '3D 几何、表面、碰撞：世界怎么摆、怎么撞',
+        examples: 'Marble、NVIDIA Omniverse',
         how: '看它能不能把场景导出成 3D 结构，交给另一个程序用',
-        test: '请它交出一个别人能打开、还能撞上去的场景。要是只能给视频、导不出结构，那还是渲染器。',
+        test: '请它交出一个别的程序能打开、还能撞上去的场景。要是只能给视频、导不出 <span class="nw">3D 结构</span>，那还是渲染器。',
         visual: `<svg viewBox="0 0 420 300" role="img" aria-label="模拟器：交出一个带碰撞壳的3D房间">
           <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">交出一个能走进去的 3D 结构</text>
           <path d="M44 96 L210 48 L376 96 L210 148Z" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
@@ -266,7 +266,7 @@
             <text x="0" y="16" text-anchor="middle" font-size="15" font-weight="800" fill="#485767">网格 · 材质</text>
           </g>
           <rect x="36" y="258" width="348" height="34" rx="17" fill="#dcefdc" stroke="#2f6845" stroke-width="3"/>
-          <text x="210" y="281" text-anchor="middle" font-size="17.5" font-weight="900" fill="#1f5533">导出 .glb 场景 → 别的程序能打开</text>
+          <text x="210" y="281" text-anchor="middle" font-size="17.5" font-weight="900" fill="#1f5533">导出 3D 场景 → 别的程序能打开</text>
         </svg>`
       },
       {
@@ -274,11 +274,11 @@
         what: '只记对下一步有用的数字', pred: '预测紧凑状态',
         ico: '<svg viewBox="0 0 48 48"><circle cx="11" cy="24" r="8" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><circle cx="37" cy="24" r="8" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/><path d="M20 24 H28 M24 19 L29 24 L24 29" fill="none" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 8 V14" stroke="#d95422" stroke-width="3.5" stroke-linecap="round"/></svg>',
         title: '动力学模型', en: 'The Dynamics Model',
-        lead: '把世界压成一串紧凑的数字，回答“现在的状态加上动作，下一步是什么状态”，常常还带上奖励，直接交给规划器和策略。',
+        lead: '把世界压成一串紧凑的数字：现在的状态加上动作，下一步是什么状态。常常还顺手<span class="nw">预测奖励</span>（这一步做得好不好），交给规划器和策略用。',
         whatFull: '紧凑状态（一串数字，常带奖励）',
         examples: 'Dreamer、PlaNet、World Models (2018)',
-        how: '不画图，也能在数字状态里往前想、比较动作',
-        test: '看它能不能只靠状态向量和动作往前推演，还能给候选计划打分。没人要求它画出一帧画面。',
+        how: '看它给不给画面：不画图，只在一串数字里往前推、比较动作',
+        test: '看它能不能只靠一串数字和动作往前推，还能给几个候选计划打分。没人要求它画出<span class="nw">一帧画面</span>。',
         visual: `<svg viewBox="0 0 420 300" role="img" aria-label="动力学模型：状态加动作得到下一状态">
           <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#b23e13">不画图，只在数字状态里往前推</text>
           <rect x="16" y="94" width="118" height="76" rx="22" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4.5"/>
@@ -301,19 +301,18 @@
       },
       {
         id: 'representation', name: '表征', cls: '',
-        what: '在嵌入空间预测描述', pred: '预测嵌入向量',
+        what: '只猜“描述”，不画画面', pred: '预测嵌入向量',
         ico: '<svg viewBox="0 0 48 48"><rect x="5" y="7" width="17" height="17" rx="4" fill="#d9eef1" stroke="#1d2b3a" stroke-width="3"/><rect x="26" y="7" width="17" height="17" rx="4" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3" stroke-dasharray="4 3"/><rect x="5" y="28" width="17" height="14" rx="4" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/><path d="M26 35h6M35 35h7M31 30v10" stroke="#d95422" stroke-width="3.2" stroke-linecap="round"/></svg>',
         title: '表征模型', en: 'The Representation',
-        lead: '它不重建像素，只让一个“描述”去猜另一个“描述”。猜得对不对，要拿小探针去读一读，看里面有没有留下信息。',
-        whatFull: '嵌入向量（紧凑描述），不是像素',
+        lead: '它不重建像素，只让一个“描述”去猜另一个“描述”。光看误差多小还不够，要拿<span class="nw">小探针</span>去读一读，看这段描述里有没有记住位置、动作和物体。',
+        whatFull: '嵌入向量（一串数字描述），不是像素',
         examples: 'I-JEPA、V-JEPA 2、AD-L-JEPA',
-        how: '输出是一段向量，后面接的是探针或规划器，不用解码器',
-        test: '用线性探针问一问：它的嵌入里有没有留住位置、动作和物体？别只看损失有多低。',
+        how: '交出来的是一段向量，不是画面；后面接探针或规划器，不用再把向量变回画面',
+        test: '拿小探针读一读：它的嵌入里有没有记住位置、动作和物体？别只看误差多小。',
         visual: `<svg viewBox="0 0 420 300" role="img" aria-label="表征模型：把画面编码成嵌入向量并预测另一段嵌入">
           <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#4b3b8c">不猜像素，改猜“描述”</text>
           <g stroke="#1d2b3a" stroke-width="3">
             <rect x="22" y="76" width="76" height="76" rx="10" fill="#d9eef1"/><rect x="106" y="76" width="76" height="76" rx="10" fill="#fbe1d2" stroke-dasharray="7 5"/>
-            <path d="M22 114 H182 M60 76 V152 M144 76 V152" stroke-width="2.5" opacity=".65"/>
           </g>
           <text x="60" y="122" text-anchor="middle" font-size="18" font-weight="900" fill="#145e70">可见块</text>
           <text x="144" y="122" text-anchor="middle" font-size="18" font-weight="900" fill="#b23e13">遮住块</text>
@@ -333,7 +332,7 @@
             <path d="M44 44 L66 66" stroke="#2f6845" stroke-width="7" stroke-linecap="round"/>
             <text x="26" y="33" text-anchor="middle" font-size="19" font-weight="900" fill="#1f5533">探针</text>
           </g>
-          <text x="98" y="282" font-size="16" font-weight="800" fill="#485767">损失为 0 还不够，要探针读出信息</text>
+          <text x="98" y="282" font-size="16" font-weight="800" fill="#485767">误差为 0 还不够，要探针读出信息</text>
         </svg>`
       },
       {
@@ -341,11 +340,11 @@
         what: '网络内部的新发现', pred: '发现：内部表征',
         ico: '<svg viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="34" rx="8" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="3" stroke-dasharray="5 4"/><circle cx="16" cy="19" r="4" fill="#1d2b3a"/><circle cx="32" cy="19" r="4" fill="#fffaf0" stroke="#1d2b3a" stroke-width="2"/><circle cx="24" cy="29" r="4" fill="#1d2b3a"/><circle cx="16" cy="35" r="4" fill="#fffaf0" stroke="#1d2b3a" stroke-width="2"/><circle cx="32" cy="35" r="4" fill="#1d2b3a"/></svg>',
         title: '隐式模型', en: 'The Implicit Model',
-        lead: '它没法拿来运行。它是一种发现：一个只被训练猜合法落子的网络，里面可能自己长出了一张棋盘。想知道有没有，得拿探针去问。',
+        lead: '它不是一个能跑的系统，而是一种发现：一个只被训练猜合法落子的网络，里面可能<span class="nw">自己</span>长出了一张棋盘。想知道有没有，得拿探针去问。',
         whatFull: '对训练后网络的发现（没有现成输出可运行）',
         examples: 'Othello-GPT（2022）',
-        how: '没有现成输出可测，要靠探针和对照网络来证明',
-        test: '训练一个形状一样的随机网络做对照，用同样的小探针去读。两边读出差别，才算证据。',
+        how: '没有现成输出可测；要拿探针读内部，还要和没训练过的随机网络对照',
+        test: '拿一个形状一样、没训练过的随机网络做对照，用同样的探针去读；两边结果不一样，才算证据。再改一改读出的棋盘，看它下一步变不变。',
         visual: `<svg viewBox="0 0 420 300" role="img" aria-label="隐式模型：探针从语言模型内部读出棋盘">
           <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#4b3b8c">用探针问问网络：“你里面藏着什么？”</text>
           <g stroke="#1d2b3a" stroke-width="3.5">
@@ -370,7 +369,7 @@
           </g>
           <text x="369" y="190" text-anchor="middle" font-size="16" font-weight="900" fill="#1f5533">内部棋盘</text>
           <rect x="22" y="230" width="376" height="52" rx="17" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="3.5"/>
-          <text x="210" y="262" text-anchor="middle" font-size="18" font-weight="900" fill="#4b3b8c">还要对照一个随机网络：差异才算证据</text>
+          <text x="210" y="262" text-anchor="middle" font-size="18" font-weight="900" fill="#4b3b8c">对照没训练过的随机网络：有差别才算证据</text>
         </svg>`
       }
     ];
@@ -398,7 +397,7 @@
           <div><span class="k">代表系统</span><span class="v">${d.examples}</span></div>
           <div><span class="k">怎么分辨</span><span class="v">${d.how}</span></div>
         </div>
-        <div class="dc-test"><b>动手问一句</b>${d.test}</div>`;
+        <div class="dc-test"><b>动手试一试</b>${d.test}</div>`;
       if (detail) {
         detail.style.animation = 'none';
         void detail.offsetWidth;
@@ -420,14 +419,15 @@
     const line = $('#tl-line');
     if (!line) return;
     const TL = [
-      { year: '1960', tag: '自动控制', title: '卡尔曼滤波：把“猜”和“看”合在一起', text: '雷达量得不准，按物理公式推算也会偏。卡尔曼的办法是：让“算出来的”和“量到的”互相纠正，算出飞机在哪、飞多快。它后来帮阿波罗飞船登了月，今天手机导航里还有它。', icon: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><circle cx="32" cy="32" r="11" stroke="#1d2b3a" stroke-width="3" opacity=".4"/><path d="M32 32 46 18" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="19" r="4.5" fill="#f2a03d" stroke="#1d2b3a" stroke-width="2.5"/><path d="M16 44c3-4 6-4 9 0s6 4 9 0" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>' },
-      { year: '1990', tag: '边做边练', title: 'Dyna：真实世界走一步，在模型里多练几遍', text: '萨顿（Sutton）提出 Dyna：在真实世界里做一次，再在学到的模型里“脑补”多练几遍。真练一次、假练十次——这个循环后来成了 Dreamer 的骨架。', icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M48 32a16 16 0 1 1-6-12.5" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/><path d="M42 12l1 9-9 1" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="38" font-size="15" font-weight="900" fill="#1d2b3a">Zz</text></svg>' },
-      { year: '2018', tag: '压缩画面', title: 'World Models 与 PlaNet：把画面压成一串数字再推演', text: 'Ha 与 Schmidhuber 的 World Models，先用一个“压缩器”把游戏画面压成一串短数字，再在这个“小世界”里练怎么玩；Hafner 的 PlaNet 直接在这串数字里推演下一步。世界模型从此能自己从画面里学。', icon: '<svg viewBox="0 0 64 64" fill="none"><rect x="6" y="18" width="24" height="28" rx="5" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><circle cx="14" cy="27" r="3.5" fill="#f2a03d"/><path d="M10 42l7-8 5 5 5-5 7 8" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 32h12m0 0-5-5m5 5-5 5" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="22" r="3.5" fill="#1d2b3a"/><circle cx="56" cy="32" r="3.5" fill="#1d2b3a"/><circle cx="52" cy="42" r="3.5" fill="#1d2b3a"/></svg>' },
-      { year: '2019', tag: '想象中学习', title: 'Dreamer：在梦里练本领，醒来直接用', text: 'Dreamer 更进一步：不只在模型里试几步，而是整段整段地“做梦”练习，把“怎么做更好”练熟，再带回现实里用。后来的 DreamerV2、DreamerV3 越做越强，2025 年登上了《自然》杂志。', icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M16 44 Q8 44 8 36 Q8 28 16 28 Q18 18 28 18 Q36 18 39 24 Q48 22 50 30 Q56 32 56 38 Q56 44 48 44 Z" fill="#fff" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/><path d="M30 30l2.5 5 5.5.8-4 4 .9 5.7-4.9-2.7-4.9 2.7.9-5.7-4-4 5.5-.8z" fill="#ffe08a" stroke="#1d2b3a" stroke-width="2"/><text x="44" y="14" font-size="14" font-weight="900" fill="#1d2b3a">Zz</text></svg>' },
-      { year: '2022', tag: '打开看内部', title: 'Othello-GPT 与 JEPA：模型肚子里藏着什么？', text: 'Othello-GPT 只学过“猜下一手黑白棋”，研究者往它“脑子”里一探，却读出了一整张棋盘；同年，LeCun 提出 JEPA：别一格格猜像素，改在“一串数字”里猜下一步。两条路都在问：模型心里到底有没有一个小世界？', icon: '<svg viewBox="0 0 64 64" fill="none"><rect x="8" y="20" width="42" height="32" rx="6" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><path d="M22 20v32M36 20v32M8 36h42" stroke="#1d2b3a" stroke-width="2.5" opacity=".45"/><circle cx="29" cy="28" r="5.5" fill="#1d2b3a"/><circle cx="15" cy="44" r="5.5" fill="#fff" stroke="#1d2b3a" stroke-width="3"/><circle cx="47" cy="14" r="8" fill="#eaf6fb" stroke="#1d2b3a" stroke-width="4"/><path d="M53 20l6 6" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/></svg>' },
-      { year: '2024', tag: '能玩的视频', title: 'Genie 与 GameNGen：能走进去玩的视频', text: 'Genie 只看 2D 游戏录像，就自己琢磨出 8 种按键操作，还能跟着你的按键一帧一帧往下画；GameNGen 则一帧帧“画”出《毁灭战士》（DOOM），每秒约 20 帧，真的能玩。视频开始变成能走进去的环境。', icon: '<svg viewBox="0 0 64 64" fill="none"><rect x="6" y="10" width="36" height="26" rx="5" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><path d="M20 18l11 5.5L20 29z" fill="#f2a03d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M14 44h36a8 8 0 0 1 0 14H14a8 8 0 0 1 0-14z" fill="#fff" stroke="#1d2b3a" stroke-width="3.5"/><path d="M22 48v6M19 51h6" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="49" r="2.5" fill="#1d2b3a"/><circle cx="46" cy="53" r="2.5" fill="#1d2b3a"/></svg>' },
-      { year: '2025-26', tag: '词典时代', title: 'V-JEPA 2、Marble 与各家“词典”', text: 'V-JEPA 2 先看了 100 多万小时视频“打底”，再学机器人怎么动；World Labs 的 Marble 造出能走进去逛的 3D 场景；到 2026 年，各家纷纷发布自己的“术语词典”。同一个词，还得先问清说的是哪一种机器。', icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M30 16c-6-4-13-4-19-2v32c6-2 13-2 19 2 6-4 13-4 19-2V14c-6-2-13-2-19 2z" fill="#fff" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/><path d="M30 16v32" stroke="#1d2b3a" stroke-width="3"/><circle cx="46" cy="20" r="9" fill="#7fb6c4" stroke="#1d2b3a" stroke-width="3.5"/><path d="M37 20h18M46 11c-4 5-4 13 0 18" stroke="#1d2b3a" stroke-width="2" opacity=".7"/></svg>' }
+      { year: '1960', tag: '自动控制', kinds: ['ancestor'], rel: '是「动力学模型」的老祖宗：只记位置、速度，靠公式推算，不是学出来的。', title: '卡尔曼滤波：把“猜”和“看”合在一起', text: '雷达量得不准，按物理公式推算也会偏。卡尔曼的办法是：让“算出来的”和“量到的”互相纠正，算出飞机在哪、飞多快。它后来帮阿波罗飞船登了月，今天手机导航里还有它。', icon: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><circle cx="32" cy="32" r="11" stroke="#1d2b3a" stroke-width="3" opacity=".4"/><path d="M32 32 46 18" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="19" r="4.5" fill="#f2a03d" stroke="#1d2b3a" stroke-width="2.5"/><path d="M16 44c3-4 6-4 9 0s6 4 9 0" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>' },
+      { year: '1990', tag: '边做边练', kinds: ['dynamics'], rel: '模型里只记数字状态，靠它推演“这样做会到哪”。', title: 'Dyna：真实世界走一步，在模型里多练几遍', text: '萨顿（Sutton）提出 Dyna：在真实世界里做一次，再在学到的模型里“脑补”多练几遍。真练一次、假练十次——这个循环后来成了 Dreamer 的骨架。', icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M48 32a16 16 0 1 1-6-12.5" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/><path d="M42 12l1 9-9 1" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="38" font-size="15" font-weight="900" fill="#1d2b3a">Zz</text></svg>' },
+      { year: '2018', tag: '压缩画面', kinds: ['dynamics'], rel: '压进那个“小世界”里的，就是一串紧凑的数字状态。', title: 'World Models 与 PlaNet：把画面压成一串数字再推演', text: 'Ha 与 Schmidhuber 的 World Models，先用一个“压缩器”把游戏画面压成一串短数字，再在这个“小世界”里练怎么玩；Hafner 的 PlaNet 直接在这串数字里推演下一步。世界模型从此能自己从画面里学。', icon: '<svg viewBox="0 0 64 64" fill="none"><rect x="6" y="18" width="24" height="28" rx="5" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><circle cx="14" cy="27" r="3.5" fill="#f2a03d"/><path d="M10 42l7-8 5 5 5-5 7 8" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 32h12m0 0-5-5m5 5-5 5" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="22" r="3.5" fill="#1d2b3a"/><circle cx="56" cy="32" r="3.5" fill="#1d2b3a"/><circle cx="52" cy="42" r="3.5" fill="#1d2b3a"/></svg>' },
+      { year: '2019', tag: '想象中学习', kinds: ['dynamics'], rel: '整段整段的梦，都做在这串数字状态里。', title: 'Dreamer：在梦里练本领，醒来直接用', text: 'Dreamer 更进一步：不只在模型里试几步，而是整段整段地“做梦”练习，把“怎么做更好”练熟，再带回现实里用。后来的 DreamerV2、DreamerV3 越做越强，2025 年登上了《自然》杂志。', icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M16 44 Q8 44 8 36 Q8 28 16 28 Q18 18 28 18 Q36 18 39 24 Q48 22 50 30 Q56 32 56 38 Q56 44 48 44 Z" fill="#fff" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/><path d="M30 30l2.5 5 5.5.8-4 4 .9 5.7-4.9-2.7-4.9 2.7.9-5.7-4-4 5.5-.8z" fill="#ffe08a" stroke="#1d2b3a" stroke-width="2"/><text x="44" y="14" font-size="14" font-weight="900" fill="#1d2b3a">Zz</text></svg>' },
+      { year: '2022', tag: '打开看内部', kinds: ['implicit', 'representation'], rel: 'Othello-GPT 网络里自己长出棋盘；JEPA 只猜描述，不画像素。', title: 'Othello-GPT 与 JEPA：模型肚子里藏着什么？', text: 'Othello-GPT 只学过“猜下一手黑白棋”，研究者往它“脑子”里一探，却读出了一整张棋盘；同年，LeCun 提出 JEPA：别一格格猜像素，改在“一串数字”里猜下一步。两条路都在问：模型心里到底有没有一个小世界？', icon: '<svg viewBox="0 0 64 64" fill="none"><rect x="8" y="20" width="42" height="32" rx="6" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><path d="M22 20v32M36 20v32M8 36h42" stroke="#1d2b3a" stroke-width="2.5" opacity=".45"/><circle cx="29" cy="28" r="5.5" fill="#1d2b3a"/><circle cx="15" cy="44" r="5.5" fill="#fff" stroke="#1d2b3a" stroke-width="3"/><circle cx="47" cy="14" r="8" fill="#eaf6fb" stroke="#1d2b3a" stroke-width="4"/><path d="M53 20l6 6" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/></svg>' },
+      { year: '2024', tag: '能玩的视频', kinds: ['renderer'], rel: '交出来的是能看的画面，还能跟着按键一帧帧变。', title: 'Genie 与 GameNGen：能走进去玩的视频', text: 'Genie 只看 2D 游戏录像，就自己琢磨出 8 种按键操作，还能跟着你的按键一帧一帧往下画；GameNGen 则一帧帧“画”出《毁灭战士》（DOOM），每秒约 20 帧，真的能玩。视频开始变成能走进去的环境。', icon: '<svg viewBox="0 0 64 64" fill="none"><rect x="6" y="10" width="36" height="26" rx="5" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><path d="M20 18l11 5.5L20 29z" fill="#f2a03d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M14 44h36a8 8 0 0 1 0 14H14a8 8 0 0 1 0-14z" fill="#fff" stroke="#1d2b3a" stroke-width="3.5"/><path d="M22 48v6M19 51h6" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="49" r="2.5" fill="#1d2b3a"/><circle cx="46" cy="53" r="2.5" fill="#1d2b3a"/></svg>' },
+      { year: '2025-26', tag: '词典时代', kinds: ['representation', 'simulator'], rel: 'V-JEPA 2 只猜描述；Marble 交出一个能走进去的 3D 场景。', title: 'V-JEPA 2、Marble 与各家“词典”', text: 'V-JEPA 2 先看了 100 多万小时视频“打底”，再学机器人怎么动；World Labs 的 Marble 造出能走进去逛的 3D 场景；到 2026 年，各家纷纷发布自己的“术语词典”。同一个词，还得先问清说的是哪一种机器。', icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M30 16c-6-4-13-4-19-2v32c6-2 13-2 19 2 6-4 13-4 19-2V14c-6-2-13-2-19 2z" fill="#fff" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/><path d="M30 16v32" stroke="#1d2b3a" stroke-width="3"/><circle cx="46" cy="20" r="9" fill="#7fb6c4" stroke="#1d2b3a" stroke-width="3.5"/><path d="M37 20h18M46 11c-4 5-4 13 0 18" stroke="#1d2b3a" stroke-width="2" opacity=".7"/></svg>' }
     ];
+    const KIND = { renderer: '渲染器', simulator: '模拟器', dynamics: '动力学模型', representation: '表征', implicit: '隐式模型', ancestor: '前身' };
     const nodes = $$('.tl-node', line);
     function show(i) {
       const d = TL[i];
@@ -438,6 +438,13 @@
       setText('#tl-tag', d.tag);
       setText('#tl-title', d.title);
       setHTML('#tl-text', d.text);
+      const relEl = $('#tl-rel');
+      if (relEl && d.kinds) {
+        const isAnc = d.kinds.indexOf('ancestor') >= 0;
+        const chips = d.kinds.map(function (k) { return '<span class="k-chip ' + k + '">' + KIND[k] + '</span>'; }).join('');
+        const lab = isAnc ? '不在第 4 页五种里' : '对应第 4 页';
+        relEl.innerHTML = '<span class="k-lab">' + lab + '</span>' + chips + '<span class="k-txt">' + d.rel + '</span>';
+      }
       if (d.icon) setHTML('#tl-ico', d.icon);
       const det = $('#tl-detail');
       if (det) { det.style.animation = 'none'; void det.offsetWidth; det.style.animation = ''; }
@@ -2511,7 +2518,7 @@
         ],
         a: 1,
         speech: '第一题：先问它输出什么。',
-        explain: '公式骨架相同，分歧就在 s 里放什么。先问“它输出什么”，就能分清渲染器、模拟器、动力学模型、表征和隐式模型这五种机器。'
+        explain: '公式骨架相同，分歧就在 s 里放什么。先问“它输出什么”，就能分清渲染器、模拟器、动力学模型、表征和隐式模型这五种。'
       },
       {
         q: '路口左转、右转各有一半可能。用平方误差训练的确定性像素预测器，最“保险”的输出是什么？',

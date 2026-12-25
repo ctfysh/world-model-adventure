@@ -62,6 +62,7 @@
 #s4 .def-tab .dt-ico{display:grid;place-items:center}
 #s4 .def-tab .dt-ico svg{width:100%;height:100%;display:block}
 #s4 .def-copy .dc-meta div:last-child{grid-column:1/-1}
+#s4 .def-copy .nw{white-space:nowrap}
 
 /* 25 测验结算按钮行 */
 #s27 .quiz-final .close-btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -81,6 +82,16 @@
 #s5 #tl-detail h3{font-size:36px}
 #s5 #tl-detail p{font-size:25px}
 #s5 #tl-detail .td-year.yr-long{font-size:36px;letter-spacing:-.01em;white-space:nowrap;line-height:1.15}
+#s5 #tl-detail .td-rel{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;margin-top:12px;padding:8px 14px;background:var(--paper-2);border:2px solid var(--ink);border-radius:14px;box-shadow:2px 2px 0 rgba(29,43,58,.12);font-size:19px;font-weight:800;line-height:1.45;color:var(--ink-2)}
+#s5 #tl-detail .td-rel .k-lab{display:inline-flex;align-items:center;font-size:15px;font-weight:900;color:var(--ink-3);letter-spacing:.03em;white-space:nowrap}
+#s5 #tl-detail .td-rel .k-chip{display:inline-flex;align-items:center;height:28px;font-size:16.5px;font-weight:900;line-height:1;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 10px;white-space:nowrap}
+#s5 #tl-detail .td-rel .k-chip.renderer{background:#fbe1d2}
+#s5 #tl-detail .td-rel .k-chip.simulator{background:#d9eef1}
+#s5 #tl-detail .td-rel .k-chip.dynamics{background:#fff0bb}
+#s5 #tl-detail .td-rel .k-chip.representation{background:#e9e3fa}
+#s5 #tl-detail .td-rel .k-chip.implicit{background:#e9e3fa;border-style:dashed}
+#s5 #tl-detail .td-rel .k-chip.ancestor{background:var(--paper);border-style:dashed;color:var(--ink-3)}
+#s5 #tl-detail .td-rel .k-txt{color:var(--ink-2)}
 
 /* 6 路口预演：数值不换行 */
 .slider-row .val{white-space:nowrap}

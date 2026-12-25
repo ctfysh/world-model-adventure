@@ -321,7 +321,7 @@
   <div class="map-grid">
     <button class="map-card c1" data-go="4" type="button">
       <div class="mc-top"><span class="mc-no"><b>1</b>第 1 站</span><span class="mc-icon"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="7" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/><rect x="13" y="14" width="22" height="10" rx="4" fill="#1d2b3a"/><circle cx="19" cy="19" r="2.4" fill="#74e4d8"/><circle cx="29" cy="19" r="2.4" fill="#74e4d8"/><path d="M17 40h14M24 34v6" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/></svg></span></div>
-      <div><h3>什么是世界模型？</h3><p>同一个名字，五种不一样的机器；一条公式，六十多年历史。</p></div>
+      <div><h3>什么是世界模型？</h3><p>同一个名字，五种不一样的答案；一条公式，六十多年历史。</p></div>
       <div class="mc-foot"><span class="mc-demo">互动：五种定义切换</span><span class="mc-go">出发 →</span></div>
     </button>
     <button class="map-card c2" data-go="6" type="button">
@@ -381,7 +381,7 @@
 <section class="slide" id="s4" data-title="第 1 站：世界模型的五种定义">
   <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag o">第 1 站 · 认识五种定义</span></div>
   <div class="s-head" style="margin-bottom:4px">
-    <span class="kicker">第 1 站 · 同一个名字，五种机器</span>
+    <span class="kicker">第 1 站 · 同一个名字，五种答案</span>
     <h2 class="s-title">「世界模型」到底是<em>哪一种</em>？</h2>
   </div>
   <div class="def-tabs" id="def-tabs" role="tablist" aria-label="五种世界模型定义"></div>
@@ -390,7 +390,7 @@
     <div class="def-copy" id="def-copy"></div>
   </div>
   <div class="footbar"><span>前四种是能跑的机器，猜的东西从具体到抽象；第五种是对网络内部的新发现</span><span class="pg">04 <i>/ 29</i></span></div>
-  <div class="notes">这一页帮学生分清：2018 年以来，“世界模型”至少被用来指五种不同的东西：预测像素的渲染器、预测几何与物理的模拟器、预测紧凑状态的动力学模型、预测嵌入向量的表征模型，还有对训练后网络内部的发现，也就是隐式模型。请依次点五个标签，让学生留意“它预测什么”和“怎么分辨”。还要提醒一句：一个产品平台里可能同时装着好几种模型，不能把平台当成一种类别；像 Cosmos 这样的系统就横跨渲染器和模拟器，要问清楚用的是哪一部分。</div>
+  <div class="notes">这一页帮学生分清：2018 年以来，“世界模型”至少被用来指五种不同的东西：预测像素的渲染器、预测几何与物理的模拟器、预测紧凑状态的动力学模型、预测嵌入向量的表征模型，还有对训练后网络内部的发现，也就是隐式模型。请依次点五个标签，先看“它预测什么”，再看“怎么分辨”，最后读一读“动手试一试”。讲渲染器时强调：它一帧帧画出画面，能保持同一个房间靠的是每次画得一致，不是背后存了 3D 地图；分辨它和模拟器要看能不能交出能导出、能让别的程序碰撞的 3D 结构。讲表征时提醒：光看误差小不够，还要用探针看嵌入里有没有记住位置、动作和物体。讲隐式模型时说明：它不是一个能运行的系统，而是从网络内部读出的发现，探针结果要和没训练过的同形状随机网络对照，再改一改读出的棋盘看下一步变不变。还要提醒一句：一个产品平台里可能同时装着好几种模型，不能把平台当成一种类别；像 NVIDIA 的 Cosmos 平台，Cosmos Predict 做生成式视频，属于渲染器；真正的 3D 模拟器是另一个产品 Omniverse。要把平台和类别分开，问清楚用的是哪一部分。</div>
 </section>
 
 <!-- ============================================================
@@ -426,12 +426,12 @@
     </div>
     <div class="panel flat" id="tl-detail">
       <div><div class="td-year" id="tl-year">1960</div><span class="td-tag" id="tl-tag">自动控制</span></div>
-      <div><h3 id="tl-title">卡尔曼滤波：把“猜”和“看”合在一起</h3><p id="tl-text"></p></div>
+      <div><h3 id="tl-title">卡尔曼滤波：把“猜”和“看”合在一起</h3><p id="tl-text"></p><div class="td-rel" id="tl-rel"></div></div>
       <div class="td-ico ico-panel t-t" id="tl-ico" aria-hidden="true"></div>
     </div>
   </div>
   <div class="footbar"><span>点任意年份，看世界模型这条线是怎么长出来的</span><span class="pg">05 <i>/ 29</i></span></div>
-  <div class="notes">公式 s<sub>t</sub>, a<sub>t</sub> → s<sub>t+1</sub>（读作：s t，a t，指向 s t 加 1）是所有能运行的世界模型的共同骨架。各家不一样的地方，是 s 里到底装什么：像素画面、3D 几何、一串紧凑数字，还是嵌入向量。时间线从 1960 年的卡尔曼滤波讲起：雷达量得不准，物理推算也会偏，它让“猜”和“看”互相纠正，是从观测里估计真实状态的老祖宗。1990 年 Sutton 提出 Dyna，第一次把“在学到的模型里练习”写成循环。2018 年 Ha 与 Schmidhuber 的 World Models、Hafner 的 PlaNet，把“先把画面压成一串数字、再在小世界里推演”带进了深度学习。2019 年 Dreamer 改在想象里练本领。2022 年 Othello-GPT 让人讨论网络内部有没有长出世界模型，LeCun 也在同年提出 JEPA：别猜像素，改在“一串数字”里猜下一步。2024 年 Genie 和 GameNGen 把视频生成变成可以走进去的环境。2025 到 2026 年，V-JEPA 2、Marble 等系统出现，各家也开始发布自己的“术语词典”。强化学习与控制、自监督表征、生成视频与空间智能、可解释性，这四个方向从不同方向撞到了同一个词。</div>
+  <div class="notes">公式 s<sub>t</sub>, a<sub>t</sub> → s<sub>t+1</sub>（读作：s t，a t，指向 s t 加 1）是所有能运行的世界模型的共同骨架。各家不一样的地方，是 s 里到底装什么：像素画面、3D 几何、一串紧凑数字，还是嵌入向量。时间线从 1960 年的卡尔曼滤波讲起：雷达量得不准，物理推算也会偏，它让“猜”和“看”互相纠正，是从观测里估计真实状态的老祖宗。1990 年 Sutton 提出 Dyna，第一次把“在学到的模型里练习”写成循环。2018 年 Ha 与 Schmidhuber 的 World Models、Hafner 的 PlaNet，把“先把画面压成一串数字、再在小世界里推演”带进了深度学习。2019 年 Dreamer 改在想象里练本领。2022 年 Othello-GPT 让人讨论网络内部有没有长出世界模型，LeCun 也在同年提出 JEPA：别猜像素，改在“一串数字”里猜下一步。2024 年 Genie 和 GameNGen 把视频生成变成可以走进去的环境。2025 到 2026 年，V-JEPA 2、Marble 等系统出现，各家也开始发布自己的“术语词典”。强化学习与控制、自监督表征、生成视频与空间智能、可解释性，这四个方向从不同方向撞到了同一个词。每条年份详情下面还标出了它对应第 4 页五种定义里的哪一种：1960 年的卡尔曼滤波不在五种里，是动力学模型的老祖宗；1990、2018、2019 都属于动力学模型；2022 是隐式模型（Othello-GPT）和表征（JEPA）；2024 是渲染器；2025-26 是表征（V-JEPA 2）和模拟器（Marble）。</div>
 </section>
 
 <!-- ============================================================
@@ -2054,7 +2054,7 @@
     </div>
     <div class="recap-cards">
       <div class="panel flat recap-card">
-        <div class="rc-head"><span class="rc-no">1</span><h3>认识：同一个词，五种机器</h3></div>
+        <div class="rc-head"><span class="rc-no">1</span><h3>认识：同一个词，五种答案</h3></div>
         <ul>
           <li><b>第 1 站：</b>渲染器、模拟器、动力学模型、表征、隐式模型，先问“它输出什么”。</li>
           <li>共同骨架：<b>s<sub>t</sub> + a<sub>t</sub> → s<sub>t+1</sub></b>；分歧在 s 里放像素、几何、紧凑状态还是嵌入。</li>
