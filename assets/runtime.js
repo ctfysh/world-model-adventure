@@ -59,7 +59,10 @@
     deck.style.setProperty('--deck-h', h + 'px');
 
     function fit() {
-      const scale = Math.min(window.innerWidth / w, window.innerHeight / h);
+      /* Narrow screens reserve a strip for the fixed .mobile-nav bar (see
+         adventure.css); fit inside what is left above it. */
+      const reserved = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+      const scale = Math.min(window.innerWidth / w, Math.max(1, window.innerHeight - reserved) / h);
       deck.style.setProperty('--deck-scale', String(scale));
     }
     fit();
@@ -307,6 +310,60 @@
       document.body.appendChild(overview);
     }
 
+    /* ===== per-page prev/next markers + mobile bottom bar ===== */
+    const stepButtons = [];
+    function makeStepBtn(dir){
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slide-step ' + dir;
+      btn.setAttribute('data-step', dir);
+      btn.innerHTML = dir === 'prev'
+        ? '<span class="arr" aria-hidden="true">←</span>上一页'
+        : '下一页<span class="arr" aria-hidden="true">→</span>';
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        go(idx + (dir === 'next' ? 1 : -1));
+      });
+      stepButtons.push(btn);
+      return btn;
+    }
+    slides.forEach(function(s, i){
+      const foot = s.querySelector('.footbar');
+      const nav = document.createElement('div');
+      nav.className = 'foot-nav';
+      nav.appendChild(makeStepBtn('prev'));
+      let pg = foot ? foot.querySelector('.pg') : null;
+      if (!pg) {
+        pg = document.createElement('span');
+        pg.className = 'pg';
+        pg.innerHTML = String(i + 1).padStart(2, '0') + ' <i>/ ' + total + '</i>';
+      }
+      nav.appendChild(pg);
+      nav.appendChild(makeStepBtn('next'));
+      if (foot) {
+        foot.appendChild(nav);
+      } else {
+        const bar = document.createElement('div');
+        bar.className = 'footbar cover-footbar';
+        bar.appendChild(nav);
+        s.appendChild(bar);
+      }
+    });
+    const mobileNav = document.createElement('nav');
+    mobileNav.className = 'mobile-nav';
+    mobileNav.setAttribute('aria-label', '翻页');
+    mobileNav.appendChild(makeStepBtn('prev'));
+    const mobilePage = document.createElement('span');
+    mobilePage.className = 'mobile-pg';
+    mobileNav.appendChild(mobilePage);
+    mobileNav.appendChild(makeStepBtn('next'));
+    document.body.appendChild(mobileNav);
+    const mobileTip = document.createElement('div');
+    mobileTip.className = 'mobile-tip';
+    mobileTip.textContent = '横屏看更清楚 · 也可以双指放大';
+    document.body.appendChild(mobileTip);
+
     /* ===== navigation ===== */
     function go(n, fromRemote){
       n = Math.max(0, Math.min(total-1, n));
@@ -314,6 +371,15 @@
         s.classList.toggle('is-active', i===n);
         s.classList.toggle('is-prev', i<n);
       });
+      stepButtons.forEach(function(btn){
+        const step = btn.getAttribute('data-step') === 'next' ? 1 : -1;
+        const off = n + step < 0 || n + step >= total;
+        btn.disabled = off;
+        btn.setAttribute('aria-disabled', off ? 'true' : 'false');
+        const host = btn.closest('.slide');
+        if (host) btn.tabIndex = host.classList.contains('is-active') ? 0 : -1;
+      });
+      mobilePage.textContent = (n + 1) + ' / ' + total;
       idx = n;
       syncLogo(slides[n]);
       barFill.style.width = ((n+1)/total*100)+'%';

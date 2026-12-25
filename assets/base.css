@@ -41,15 +41,20 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
+html{height:100%;overflow:hidden}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text-1);
   font-family:var(--font-sans);font-weight:400;line-height:1.6;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
   letter-spacing:var(--letter-normal)}
 
 /* Viewport host: centres the fixed-size design canvas and letterboxes the rest.
    Every px in a slide therefore means the same thing in the browser, in the
-   presenter preview, in the overview thumbnail and in a headless render. */
-body{width:100vw;height:100vh;overflow:hidden;
+   presenter preview, in the overview thumbnail and in a headless render.
+   overflow:hidden on html as well as body: mobile browsers otherwise widen the
+   layout viewport to fit the unscaled 1920px canvas, so the fit maths reads a
+   width larger than the screen and position:fixed chrome drifts off-screen. */
+body{width:100vw;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;
   display:flex;align-items:center;justify-content:center}
 img,svg,video{max-width:100%;display:block}
 a{color:var(--accent);text-decoration:none}
@@ -227,7 +232,8 @@ h4,.h4{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
    * (position:absolute) printed 8 slides onto 1 page and xhs-post printed 9
    * onto 2: only the opacity/transform declarations on this rule carried
    * !important, and the ones that decide pagination did not. */
-  body{display:block!important;width:auto!important;height:auto!important;overflow:visible!important}
+  html{height:auto!important;overflow:visible!important}
+  body{display:block!important;width:auto!important;height:auto!important;padding-bottom:0!important;overflow:visible!important}
   .deck{transform:none!important;width:100%!important;height:auto!important;
         min-height:0!important;display:block!important}
   .slide{position:relative!important;inset:auto!important;
@@ -235,7 +241,7 @@ h4,.h4{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
          page-break-after:always;break-after:page;
          width:100%!important;height:100vh!important;max-height:100vh!important}
   .slide:last-child{page-break-after:auto;break-after:auto}
-  .deck-header,.deck-footer,.progress-bar,.notes-overlay,.overview{display:none!important}
+  .deck-header,.deck-footer,.progress-bar,.notes-overlay,.overview,.foot-nav,.mobile-nav,.mobile-tip{display:none!important}
 
   /* Logo in print. The .deck-logo element is position:absolute inside .deck,
    * and print collapses .deck to height:auto with every slide stacked — so the
