@@ -399,7 +399,7 @@
 <section class="slide" id="s5" data-title="第 1 站：一条公式，六十年">
   <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag o">第 1 站 · 历史手账</span></div>
   <div class="s-head" style="margin-bottom:12px">
-    <span class="kicker">第 1 站 · 从控制论到生成视频</span>
+    <span class="kicker">第 1 站 · 从雷达导航到会做梦的机器</span>
     <h2 class="s-title">一条公式，<em>六十年</em></h2>
   </div>
   <div class="panel flat eq-card">
@@ -419,19 +419,19 @@
       <button class="tl-node on" data-tl="0" type="button"><span class="yr">1960</span><span class="dot"></span><span class="lbl">卡尔曼滤波</span></button>
       <button class="tl-node" data-tl="1" type="button"><span class="yr">1990</span><span class="dot"></span><span class="lbl">Dyna：在模型里练</span></button>
       <button class="tl-node" data-tl="2" type="button"><span class="yr">2018</span><span class="dot"></span><span class="lbl">World Models / PlaNet</span></button>
-      <button class="tl-node" data-tl="3" type="button"><span class="yr">2019</span><span class="dot"></span><span class="lbl">Dreamer：梦里学策略</span></button>
+      <button class="tl-node" data-tl="3" type="button"><span class="yr">2019</span><span class="dot"></span><span class="lbl">Dreamer：梦里练本领</span></button>
       <button class="tl-node" data-tl="4" type="button"><span class="yr">2022</span><span class="dot"></span><span class="lbl">Othello-GPT / JEPA</span></button>
       <button class="tl-node" data-tl="5" type="button"><span class="yr">2024</span><span class="dot"></span><span class="lbl">Genie / GameNGen</span></button>
       <button class="tl-node" data-tl="6" type="button"><span class="yr">2025-26</span><span class="dot"></span><span class="lbl">V-JEPA 2 · Marble<br>各家“词典”</span></button>
     </div>
     <div class="panel flat" id="tl-detail">
-      <div><div class="td-year" id="tl-year">1960</div><span class="td-tag" id="tl-tag">控制论</span></div>
-      <div><h3 id="tl-title">卡尔曼滤波：从噪声里猜出真实状态</h3><p id="tl-text"></p></div>
+      <div><div class="td-year" id="tl-year">1960</div><span class="td-tag" id="tl-tag">自动控制</span></div>
+      <div><h3 id="tl-title">卡尔曼滤波：把“猜”和“看”合在一起</h3><p id="tl-text"></p></div>
       <div class="td-ico ico-panel t-t" id="tl-ico" aria-hidden="true"></div>
     </div>
   </div>
   <div class="footbar"><span>点任意年份，看世界模型这条线是怎么长出来的</span><span class="pg">05 <i>/ 29</i></span></div>
-  <div class="notes">公式 s<sub>t</sub>, a<sub>t</sub> → s<sub>t+1</sub>（读作：s t，a t，指向 s t 加 1）是所有能运行的世界模型的共同骨架。各家不一样的地方，是 s 里到底装什么：像素、几何、紧凑状态，还是嵌入。时间线从 1960 年的卡尔曼滤波讲起，它让物理预测和雷达观测互相校正，是从噪声里估计隐藏状态的祖先。1990 年 Sutton 提出 Dyna，第一次把“在学到的模型里练习”写成循环。2018 年 Ha 与 Schmidhuber 的 World Models 和 Hafner 的 PlaNet 把潜空间动力学带进深度强化学习。2019 年 Dreamer 改在想象里训练策略。2022 年 Othello-GPT 让人讨论网络内部有没有长出世界模型，LeCun 也在同年发表 JEPA 立场论文。2024 年 Genie 和 GameNGen 把视频生成变成可以走进去的环境。2025 到 2026 年，V-JEPA 2、Marble 等系统出现，各家也开始发布自己的“术语词典”。强化学习与控制、自监督表征、生成视频与空间智能、可解释性，这四个方向从不同方向撞到了同一个词。</div>
+  <div class="notes">公式 s<sub>t</sub>, a<sub>t</sub> → s<sub>t+1</sub>（读作：s t，a t，指向 s t 加 1）是所有能运行的世界模型的共同骨架。各家不一样的地方，是 s 里到底装什么：像素画面、3D 几何、一串紧凑数字，还是嵌入向量。时间线从 1960 年的卡尔曼滤波讲起：雷达量得不准，物理推算也会偏，它让“猜”和“看”互相纠正，是从观测里估计真实状态的老祖宗。1990 年 Sutton 提出 Dyna，第一次把“在学到的模型里练习”写成循环。2018 年 Ha 与 Schmidhuber 的 World Models、Hafner 的 PlaNet，把“先把画面压成一串数字、再在小世界里推演”带进了深度学习。2019 年 Dreamer 改在想象里练本领。2022 年 Othello-GPT 让人讨论网络内部有没有长出世界模型，LeCun 也在同年提出 JEPA：别猜像素，改在“一串数字”里猜下一步。2024 年 Genie 和 GameNGen 把视频生成变成可以走进去的环境。2025 到 2026 年，V-JEPA 2、Marble 等系统出现，各家也开始发布自己的“术语词典”。强化学习与控制、自监督表征、生成视频与空间智能、可解释性，这四个方向从不同方向撞到了同一个词。</div>
 </section>
 
 <!-- ============================================================

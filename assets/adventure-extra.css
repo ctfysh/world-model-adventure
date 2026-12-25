@@ -80,6 +80,7 @@
 #s5 .tl-node .lbl{max-width:196px;font-size:20px}
 #s5 #tl-detail h3{font-size:36px}
 #s5 #tl-detail p{font-size:25px}
+#s5 #tl-detail .td-year.yr-long{font-size:36px;letter-spacing:-.01em;white-space:nowrap;line-height:1.15}
 
 /* 6 路口预演：数值不换行 */
 .slider-row .val{white-space:nowrap}
