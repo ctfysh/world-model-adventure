@@ -2214,7 +2214,7 @@
     /* 候选摆放点（房间局部坐标），盲区内三个、盲室外四个 */
     const SLOTS = [
       { x: 76, y: 168 }, { x: 150, y: 196 }, { x: 96, y: 108 },
-      { x: 208, y: 168 }, { x: 272, y: 152 }, { x: 268, y: 96 },
+      { x: 208, y: 168 }, { x: 272, y: 130 }, { x: 268, y: 96 },
       { x: 160, y: 132 }
     ];
     const ITEMS = {
@@ -2267,7 +2267,7 @@
         '<circle cx="0" cy="4" r="15" fill="rgba(139,151,165,.35)"/>' +
         '<rect x="-24" y="-16" width="48" height="40" rx="10" fill="none" stroke="#8b97a5" stroke-width="3" stroke-dasharray="7 7"/>' +
         '<path d="M-14 4 Q-7 -4 0 4 Q7 12 14 4" fill="none" stroke="#8b97a5" stroke-width="3" stroke-linecap="round"/>' +
-        '<text x="0" y="38" text-anchor="middle" font-size="20" font-weight="900" fill="#8b97a5">变糊了</text></g>';
+        '<text x="0" y="-22" text-anchor="middle" font-size="20" font-weight="900" fill="#8b97a5">变糊了</text></g>';
     }
     function inBlind(p) {
       const dx = p.x - BLIND.x, dy = p.y - BLIND.y;
