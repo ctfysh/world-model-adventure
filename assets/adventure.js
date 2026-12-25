@@ -1995,7 +1995,11 @@
       { c: '#d95422', s: 0 }, { c: '#d95422', s: 1 }, { c: '#d95422', s: 2 },
       { c: '#1f7c91', s: 0 }, { c: '#1f7c91', s: 1 }, { c: '#1f7c91', s: 2 }
     ];
-    const PAIRS = [[0, 1], [0, 2], [3, 4], [4, 5]];
+    /* 两道探针题：① 同形不同色问颜色（横线）② 同色不同形问形状（竖线） */
+    const QS = [
+      { a: 0, b: 3, stroke: '#b23e13' },
+      { a: 0, b: 1, stroke: '#145e70', dash: true }
+    ];
     const spreadPos = i => ({ x: IMGS[i].c === '#d95422' ? 72 : 168, y: 35 + IMGS[i].s * 50 });
 
     function grid() {
@@ -2004,36 +2008,42 @@
       for (let y = 10; y <= 160; y += 25) g += '<line x1="20" y1="' + y + '" x2="220" y2="' + y + '" stroke="#e4d9c2" stroke-width="1.5"/>';
       return g;
     }
-    function dot(x, y, color) {
-      return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="' + color + '" stroke="#1d2b3a" stroke-width="2.5"/>';
+    /* 点云里的点用图本身的形状画：圆/方/三角，无边框 */
+    function dot(x, y, im) {
+      const f = 'fill="' + im.c + '"';
+      if (im.s === 0) return '<circle cx="' + x + '" cy="' + y + '" r="9" ' + f + '/>';
+      if (im.s === 1) return '<rect x="' + (x - 8) + '" y="' + (y - 8) + '" width="16" height="16" rx="3" ' + f + '/>';
+      return '<path d="M' + x + ' ' + (y - 10) + ' L' + (x + 9.5) + ' ' + (y + 7) + ' L' + (x - 9.5) + ' ' + (y + 7) + ' Z" ' + f + '/>';
     }
     function drawClouds() {
       if (!cheatSvg || !spreadSvg) return;
       let h = grid();
       h += '<circle cx="120" cy="85" r="17" fill="none" stroke="#b23e13" stroke-width="2.5" stroke-dasharray="5 5"/>';
-      h += dot(120, 85, '#6c59ae');
+      h += '<circle cx="120" cy="85" r="9" fill="#6c59ae"/>';
       h += '<text x="120" y="132" text-anchor="middle" font-size="20" font-weight="800" fill="#5a6b7a">6 张图压在同一点</text>';
       cheatSvg.innerHTML = h + '<g id="pr-cheat-links"></g>';
       h = grid();
-      IMGS.forEach(function (im, i) { const p = spreadPos(i); h += dot(p.x, p.y, im.c); });
+      IMGS.forEach(function (im, i) { const p = spreadPos(i); h += dot(p.x, p.y, im); });
       spreadSvg.innerHTML = h + '<g id="pr-spread-links"></g>';
     }
     function ask() {
       drawClouds();
       const cl = $('#pr-cheat-links');
       if (cl) cl.innerHTML = '<path d="M106 71 L134 99 M134 71 L106 99" stroke="#b23e13" stroke-width="4" stroke-linecap="round"/>' +
-        '<text x="120" y="160" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">0 / 4 对：连不出</text>';
+        '<text x="120" y="160" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">0 / 2 题：连不出</text>';
       const sl = $('#pr-spread-links');
-      if (sl) sl.innerHTML = PAIRS.map(function (pr) {
-        const a = spreadPos(pr[0]), b = spreadPos(pr[1]);
-        return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="#1f7c91" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>';
-      }).join('') + '<text x="120" y="160" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">4 / 4 对：全连得出</text>';
+      if (sl) sl.innerHTML = QS.map(function (q, i) {
+        const a = spreadPos(q.a), b = spreadPos(q.b);
+        return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + q.stroke + '" stroke-width="3.5"' + (q.dash ? ' stroke-dasharray="7 6"' : '') + ' stroke-linecap="round"/>' +
+          (i === 0 ? '<text x="120" y="26" text-anchor="middle" font-size="18" font-weight="900" fill="' + q.stroke + '">①</text>'
+            : '<text x="55" y="65" text-anchor="middle" font-size="18" font-weight="900" fill="' + q.stroke + '">②</text>');
+      }).join('') + '<text x="120" y="160" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">2 / 2 题：全连得出</text>';
       const bc = $('#pr-bar-c'), bs = $('#pr-bar-s');
       if (bc) bc.style.width = '0%';
       if (bs) bs.style.width = '100%';
-      setText('#pr-n-c', '0 / 4 对');
-      setText('#pr-n-s', '4 / 4 对');
-      setFeedback($('#pr-fb'), 'good', '探针问了 4 道题：作弊版一对也答不出（同色的图压在同一点，距离 0）；防塌缩版 4 对全答出（同色按形状分开，异色按颜色分开）。');
+      setText('#pr-n-c', '0 / 2 题');
+      setText('#pr-n-s', '2 / 2 题');
+      setFeedback($('#pr-fb'), 'good', '防塌缩版两道都答出：颜色分左右、形状分上下；作弊版全压在同一点，一道也答不出。');
     }
     on(btn, 'click', ask);
     drawClouds();
