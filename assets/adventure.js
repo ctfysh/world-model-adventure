@@ -609,6 +609,10 @@
     const bot = $('#yard-bot'), splash = $('#yard-splash'), cheer = $('#yard-cheer');
     const msg = $('#yard-msg'), record = $('#yard-record');
     const cardsWrap = $('#yb-cards');
+    const yvMain = { 1: $('#yv-1-main'), 2: $('#yv-2-main') };
+    const yvWhy = { 1: $('#yv-1-why'), 2: $('#yv-2-why') };
+    const yvChip = { 1: $('#yv-1'), 2: $('#yv-2') };
+    const yvTake = $('#yv-take');
     const modeBtns = { 1: $('#yard-mode1'), 2: $('#yard-mode2') };
     const runBtn = $('#yard-run'), newBtn = $('#yard-new'), clearBtn = $('#yard-clear');
 
@@ -617,7 +621,7 @@
     const SEG_RANGE = [[134, 456], [464, 786]];
     const BOT_DY = LANE_Y.map(function (y) { return y - 166; });
     const WALK_X = 672;
-    const INIT_MSG = '真实院子和脑内地图都亮出来了。先选一种走法，再点「让机器人走」，看它挑哪条路、鞋子湿不湿。';
+    const INIT_MSG = '真实院子和脑内地图都亮出来了。先选一种走法、按「让机器人走」：同一条院子会把两种走法一起结算，对照条看输赢。';
 
     let actual, brain;
     let mode = 0, chosen = -1, walked = false, busy = false;
@@ -645,6 +649,7 @@
       renderBrain();
       renderMarks();
       renderRecord();
+      renderVsReset();
       setFeedback(msg, 'info', INIT_MSG);
     }
 
@@ -707,11 +712,68 @@
       }
     }
 
-    function pickPath() {
-      const score = [0, 1, 2].map(i => (mode === 1 ? brain[i][0] : brain[i][0] + brain[i][1]));
+    function pickPathFor(m) {
+      const score = [0, 1, 2].map(i => (m === 1 ? brain[i][0] : brain[i][0] + brain[i][1]));
       const min = Math.min(score[0], score[1], score[2]);
       const cands = [0, 1, 2].filter(i => score[i] === min);
       return cands[Math.floor(Math.random() * cands.length)];
+    }
+
+    /* 同一条院子结算一种走法：每轮两种走法都模拟，模式按钮只决定动画走哪条 */
+    function simulate(m) {
+      const lane = pickPathFor(m);
+      const wetSegs = [0, 1].filter(s => actual[lane][s] === 1);
+      return { lane: lane, wet: wetSegs.length > 0, wetSegs: wetSegs };
+    }
+
+    /* 湿鞋原因：先查脑图有没有把踩到的段画错（模型出错），再看想一步的「没看第二段」（信息不足），
+       最后是脑图画对但路路有坑、并列随机踩进的边角 */
+    function wetReason(m, r) {
+      const lane = r.lane;
+      if (m === 1) {
+        if (r.wetSegs[0] === 1) return '没看第二段 · 信息不足';
+        if (brain[lane][0] !== actual[lane][0]) return '脑图画错段 · 模型出错';
+        return '脑图画对了，路路有坑 · 并列随机';
+      }
+      for (let k = 0; k < r.wetSegs.length; k++) {
+        const s = r.wetSegs[k];
+        if (brain[lane][s] !== actual[lane][s]) return '脑图画错段 · 模型出错';
+      }
+      return '脑图画对了，路路有坑 · 并列随机';
+    }
+
+    const VS_ASK = '走一轮再对比：想得更远，是不是一定挑到更好的路？';
+
+    function renderVsReset() {
+      [1, 2].forEach(function (m) {
+        yvMain[m].textContent = '等一轮结算';
+        yvWhy[m].textContent = '';
+        yvWhy[m].hidden = true;
+        yvChip[m].classList.remove('yv-dry', 'yv-wet');
+      });
+      yvTake.textContent = VS_ASK;
+    }
+
+    function renderVs(r1, r2) {
+      [1, 2].forEach(function (m) {
+        const r = m === 1 ? r1 : r2;
+        yvMain[m].textContent = '挑了 ' + (r.lane + 1) + ' 号路 · ' + (r.wet ? '扑通 ✗' : '干鞋 ✓');
+        yvChip[m].classList.toggle('yv-dry', !r.wet);
+        yvChip[m].classList.toggle('yv-wet', r.wet);
+        if (r.wet) {
+          yvWhy[m].textContent = wetReason(m, r);
+          yvWhy[m].hidden = false;
+        } else {
+          yvWhy[m].textContent = '';
+          yvWhy[m].hidden = true;
+        }
+      });
+      let take;
+      if (!r1.wet && !r2.wet) take = '这轮两种走法都干鞋——接着走，看谁更容易湿鞋。';
+      else if (r1.wet && !r2.wet) take = '想一步湿鞋、想两步干：没看到第二段是信息不足的代价，想远一点可能更稳。';
+      else if (!r1.wet && r2.wet) take = '想一步干鞋、想两步湿：想得越远越依赖脑图，图画错段就栽得更深。';
+      else take = '都湿了，原因不同：一个没看远，一个脑图画错段——想的两种代价不一样。';
+      yvTake.textContent = take;
     }
 
     function renderRecord() {
@@ -726,8 +788,8 @@
       });
       runBtn.disabled = false;
       setFeedback(msg, 'info', m === 1
-        ? '选了「想一步」：机器人只看第一段脑内地图挑路。按「让机器人走」，看它挑哪条路。'
-        : '选了「想两步」：机器人把两段脑内地图都看了再挑路。按「让机器人走」，看它挑哪条路。');
+        ? '选了「想一步」：机器人只看第一段脑内地图挑路。按「让机器人走」，两种走法一起结算。'
+        : '选了「想两步」：机器人把两段脑内地图都看了再挑路。按「让机器人走」，两种走法一起结算。');
     }
 
     function walk() {
@@ -735,7 +797,10 @@
       busy = true;
       [1, 2].forEach(m => { modeBtns[m].disabled = true; });
       runBtn.disabled = true;
-      chosen = pickPath();
+      /* 每轮一次点「走」，两种走法都在同一条院子里结算；抽签顺序：想一步并列、再想两步并列 */
+      const r1 = simulate(1), r2 = simulate(2);
+      const res = mode === 1 ? r1 : r2;
+      chosen = res.lane;
       const i = chosen;
       const dy = BOT_DY[i];
       setFeedback(msg, 'info', '机器人走向 ' + (i + 1) + ' 号路……');
@@ -747,20 +812,25 @@
       later(function () {
         walked = true;
         busy = false;
-        const wetSegs = [0, 1].filter(s => actual[i][s] === 1);
-        const wet = wetSegs.length > 0;
-        stat['t' + mode]++;
-        if (!wet) stat['d' + mode]++;
+        /* 同轮双结算：两种走法各记一次，干鞋各自累计 */
+        stat.t1++; stat.t2++;
+        if (!r1.wet) stat.d1++;
+        if (!r2.wet) stat.d2++;
         renderMarks();
         renderRecord();
+        renderVs(r1, r2);
         let note;
-        if (wet) {
+        if (res.wet) {
           splash.style.transform = 'translate(745px, ' + (LANE_Y[i] - 6) + 'px)';
           splash.style.opacity = '1';
-          note = '扑通！' + (i + 1) + ' 号路第 ' + (wetSegs[0] + 1) + ' 段是真水坑，鞋湿了。';
-          note += (mode === 1 && wetSegs[0] === 1)
-            ? '「想一步」只看第一段脑图，第二段藏着的水坑没看见，这是信息不足的代价。'
-            : '脑内地图把这段画成了无障碍，这是模型出错的代价。';
+          note = '扑通！' + (i + 1) + ' 号路第 ' + (res.wetSegs[0] + 1) + ' 段是真水坑，鞋湿了。';
+          if (mode === 1 && res.wetSegs[0] === 1) {
+            note += '「想一步」只看第一段脑图，第二段藏着的水坑没看见，这是信息不足的代价。';
+          } else if (wetReason(mode, res) === '脑图画错段 · 模型出错') {
+            note += '脑内地图把这段画成了无障碍，这是模型出错的代价。';
+          } else {
+            note += '脑图这段画对了，但三条路的脑图都是水坑，只能随机挑一条踩进去。';
+          }
         } else {
           cheer.style.transform = 'translate(740px, ' + (LANE_Y[i] - 46) + 'px)';
           cheer.style.opacity = '1';
@@ -769,7 +839,7 @@
             ? '脑内地图也把这条路画成全无障碍。'
             : '这条路脑内地图碰巧画了水坑，反而绕开了。';
         }
-        setFeedback(msg, wet ? 'warn' : 'good', note);
+        setFeedback(msg, res.wet ? 'warn' : 'good', note);
       }, 1750);
     }
 

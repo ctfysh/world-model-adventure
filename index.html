@@ -584,7 +584,6 @@
     </div>
     <div class="demo t" data-label="互动实验：闭眼院子，想一步还是想两步？">
       <div class="demo-body">
-        <div class="exp-purpose"><b>实验目的</b>为了在闭眼想象的院子里看清：想得更远是不是一定挑到更好的路。</div>
         <div class="scene-box yard-scene">
           <svg id="yard-svg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="真实院子：三条路各两段，水坑已亮出，脑内地图在下方">
             <rect x="0" y="0" width="900" height="300" fill="#e8f3e7"/>
@@ -622,6 +621,13 @@
           <div class="yb-head"><b>脑内地图</b><span>模型画的 · 只会漏画水坑</span><em>规则：脑图水坑最少者胜 · 并列随机</em></div>
           <div class="yb-cards" id="yb-cards"></div>
         </div>
+        <div class="yard-vs" id="yard-vs">
+          <div class="yv-chips">
+            <div class="yv-chip" id="yv-1"><div class="yv-line"><b>想一步</b><span id="yv-1-main">等一轮结算</span></div><em class="yv-why" id="yv-1-why" hidden></em></div>
+            <div class="yv-chip" id="yv-2"><div class="yv-line"><b>想两步</b><span id="yv-2-main">等一轮结算</span></div><em class="yv-why" id="yv-2-why" hidden></em></div>
+          </div>
+          <div class="yv-take" id="yv-take">走一轮再对比：想得更远，是不是一定挑到更好的路？</div>
+        </div>
         <div class="demo-actions yard-actions">
           <div class="yard-mode-row">
             <button class="btn small" id="yard-mode1" type="button">想一步 · 只看第一段</button>
@@ -639,7 +645,7 @@
     </div>
   </div>
   <div class="footbar"><span>模型负责猜未来，策略负责挑动作；想得越远，越要小心模型自己编故事</span><span class="pg">07 <i>/ 29</i></span></div>
-  <div class="notes">左边这张图是世界模型的工作循环：编码器把画面压成状态 s，动力学模型回答“如果做动作 a，下一步会怎样”，策略 π 根据想出来的结果挑动作。注意解码器可有可无。下面一句带过三个词：多想几步是把模型往前推 N 步；搜索是同时试很多条路、挑看起来最好的；但模型可能只是背答案，也可能编故事。右边是互动实验「闭眼院子」：每轮六段路况随机生成，水坑概率三成；脑内地图只会漏画水坑、不会凭空编出水坑，真实水坑有一半概率被画成无障碍。学生先选走法：「想一步」机器人只看第一段脑内地图挑路，「想两步」两段都看；再按页内规则「脑图水坑最少者胜，并列随机」推一遍机器人会挑哪条路、那条路有没有真实水坑。真实院子和脑内地图在走之前同时亮出。真走后，脑内地图和真实对不上的段用红框标出，两种走法的干鞋次数各自累计对照。判定：想一步容易踩到第二段藏着的水坑，这是信息不足的代价；想两步只在踩进脑图画错的段时湿鞋，这是模型出错的代价；脑图准的时候，想两步稳拿最好的路。结论：搜索越强，越同时找到最好的计划和模型出错的地方。这正好呼应下一页的三个陷阱：脑内地图是模型画的，画出来的地图会有错。</div>
+  <div class="notes">左边这张图是世界模型的工作循环：编码器把画面压成状态 s，动力学模型回答“如果做动作 a，下一步会怎样”，策略 π 根据想出来的结果挑动作。注意解码器可有可无。下面一句带过三个词：多想几步是把模型往前推 N 步；搜索是同时试很多条路、挑看起来最好的；但模型可能只是背答案，也可能编故事。右边是互动实验「闭眼院子」：每轮六段路况随机生成，水坑概率三成；脑内地图只会漏画水坑、不会凭空编出水坑，真实水坑有一半概率被画成无障碍。每按一次「让机器人走」，同一条院子里把两种走法一起结算：「想一步」只看第一段脑内地图挑路，「想两步」两段都看；模式按钮只决定动画走哪条路。下面的对照条同时亮出两种走法挑的路、干鞋还是扑通、湿鞋原因，再给一句主题：想一步湿鞋＝没看第二段，信息不足；想两步湿鞋＝脑图画错段，模型出错；脑图准的时候想两步稳拿最好的路。真实院子和脑内地图在走之前同时亮出，走之后脑内地图和真实对不上的段用红框标出，两种走法的干鞋次数各自累计对照。结论：搜索越强，越同时找到最好的计划和模型出错的地方。这正好呼应下一页的三个陷阱：脑内地图是模型画的，画出来的地图会有错。</div>
 </section>
 
 <!-- ============================================================
@@ -1300,8 +1306,15 @@
     </div>
     <div class="demo p" data-label="动手试试：两种描述，探针问 4 道题，谁答对得多？">
       <div class="demo-body">
-        <div class="exp-purpose"><b>实验目的</b>为了验证「预测全对」是学会了还是空空如也，验证办法是问探针一个问题。</div>
-        <p class="q jepa-q">探针问题：把描述画成点云，同色的图还分得开吗？4 道题：橙·圆↔橙·方、橙·圆↔橙·三角、蓝·圆↔蓝·方、蓝·方↔蓝·三角。</p>
+        <div class="pr-qbox">
+          <div class="pq-head"><b>探针问 4 道题</b><span>问法都一样：两张图同色不同形——描述点云里，还分得开吗？</span></div>
+          <div class="pq-list">
+            <span class="pq">① 橙·圆 vs 橙·方</span>
+            <span class="pq">② 橙·圆 vs 橙·三角</span>
+            <span class="pq">③ 蓝·圆 vs 蓝·方</span>
+            <span class="pq">④ 蓝·方 vs 蓝·三角</span>
+          </div>
+        </div>
         <div class="pr-tiles">
           <span class="pr-tile"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="#d95422"/></svg><i>橙·圆</i></span>
           <span class="pr-tile"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="4" fill="#d95422"/></svg><i>橙·方</i></span>
@@ -1312,7 +1325,7 @@
         </div>
         <div class="pr-ctrl">
           <button class="btn primary" id="pr-ask" type="button">派探针去问</button>
-          <span class="hint">连线就是探针的答案：连得出 = 分得开。</span>
+          <span class="hint">每道题在点云里连一条线：连得出，这道题才算答对。</span>
         </div>
         <div class="jepa-clouds">
           <div class="cloud-box"><span class="cb-tag">作弊版 · 损失 0</span><svg id="pr-cheat" viewBox="0 0 240 170" role="img" aria-label="作弊版点云：6 张图压在同一点"></svg></div>

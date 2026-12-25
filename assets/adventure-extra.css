@@ -226,40 +226,48 @@
 #s2 .fb-card svg{width:38px;height:38px;flex:none}
 #s2 .fb-card b{font-size:20px;font-weight:900;color:var(--ink);line-height:1.2}
 
-/* ============ 第三批 s7：闭眼院子（场景 + 脑内地图条 + 走法/记分；柱状图与下注已删） ============ */
+/* ============ 第三批 s7：闭眼院子（场景 + 脑内地图条 + 同轮双结算对照条 + 走法/记分） ============ */
 #s7 .work-grid{grid-template-columns:1fr 1fr}
-#s7 .demo{padding:18px 22px 16px}
-#s7 .demo-body{justify-content:space-between;gap:12px}
-#s7 .exp-purpose{font-size:21px;padding:6px 13px}
-#s7 .exp-purpose b{font-size:20px}
-#s7 .scene-box{height:256px}
+#s7 .demo{padding:14px 20px 12px}
+#s7 .demo-body{justify-content:space-between;gap:10px}
+#s7 .scene-box{height:216px}
 #s7 #yard-bot{transition:transform .45s cubic-bezier(.4,0,.3,1)}
 #s7 #yard-splash,#s7 #yard-cheer{transition:opacity .3s}
-#s7 .yard-brain{flex:none;border:2.5px solid var(--ink);border-radius:18px;background:var(--paper-2);padding:8px 14px 10px;box-shadow:3px 3px 0 rgba(29,43,58,.13)}
-#s7 .yb-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+#s7 .yard-brain{flex:none;border:2.5px solid var(--ink);border-radius:18px;background:var(--paper-2);padding:6px 14px 8px;box-shadow:3px 3px 0 rgba(29,43,58,.13)}
+#s7 .yb-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;flex-wrap:wrap}
 #s7 .yb-head b{font-size:23px;font-weight:900;color:var(--ink)}
 #s7 .yb-head span{font-size:20px;font-weight:800;color:var(--ink-2)}
 #s7 .yb-head em{font-style:normal;font-size:20px;font-weight:700;color:var(--teal-d);background:var(--teal-s);border-radius:999px;padding:2px 11px;margin-left:auto}
 #s7 .yb-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-#s7 .yb-card{position:relative;display:flex;align-items:center;gap:4px;background:var(--paper-3);border:2px solid var(--ink);border-radius:14px;padding:7px 6px 7px 10px}
+#s7 .yb-card{position:relative;display:flex;align-items:center;gap:4px;background:var(--paper-3);border:2px solid var(--ink);border-radius:14px;padding:5px 6px 5px 10px}
 #s7 .yb-card .fb-no{position:absolute;top:-11px;left:-8px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);font-family:var(--font-num);font-size:20px;font-weight:900;box-shadow:1.5px 1.5px 0 var(--ink)}
 #s7 .yb-seg{display:flex;align-items:center;gap:5px;flex:1;min-width:0;border-radius:9px;padding:1px 2px}
-#s7 .yb-seg svg{width:34px;height:34px;flex:none}
+#s7 .yb-seg svg{width:30px;height:30px;flex:none}
 #s7 .yb-seg b{display:block;font-size:20px;font-weight:900;color:var(--ink);line-height:1.15}
 #s7 .yb-seg span{display:block;font-size:20px;font-weight:700;color:var(--ink-3);line-height:1.15}
 #s7 .yb-seg + .yb-seg{border-left:2px dashed #cbb98d;padding-left:5px}
 #s7 .yb-seg.yb-bad{background:#fde8e4;outline:2.5px solid #d64541;outline-offset:-1px}
 #s7 .yb-seg.yb-bad b{color:#b23e13}
+#s7 .yard-vs{flex:none;border:2.5px solid var(--ink);border-radius:18px;background:var(--paper-2);padding:8px 12px 9px;box-shadow:3px 3px 0 rgba(29,43,58,.13)}
+#s7 .yv-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#s7 .yv-chip{border:2px solid var(--ink);border-radius:13px;background:var(--paper-3);padding:5px 11px 6px;display:flex;flex-direction:column;gap:3px}
+#s7 .yv-chip.yv-dry{background:var(--green-s);border-color:#3f7d4e}
+#s7 .yv-chip.yv-wet{background:#fde8e4;border-color:#d64541}
+#s7 .yv-line{display:flex;align-items:baseline;gap:8px;font-size:20px;line-height:1.25;color:var(--ink)}
+#s7 .yv-line b{font-size:20px;font-weight:900;flex:none}
+#s7 .yv-line span{font-weight:800}
+#s7 .yv-why{font-style:normal;font-size:20px;font-weight:800;line-height:1.25;color:#b23e13}
+#s7 .yv-take{margin-top:7px;font-size:21px;line-height:1.4;font-weight:800;color:var(--teal-d);background:var(--teal-s);border-radius:12px;padding:5px 12px}
 #s7 .yard-link{font-size:22px;font-weight:700;line-height:1.5;color:var(--ink-2);background:var(--paper-3);border:2px dashed var(--ink-3);border-radius:14px;padding:10px 15px}
 #s7 .story-take{font-size:24px;line-height:1.5;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:18px;padding:11px 16px}
 #s7 .pieces-slim{font-size:23px;line-height:1.55}
-#s7 .yard-actions{flex:1;justify-content:center;gap:14px}
+#s7 .yard-actions{flex:1;justify-content:center;gap:10px}
 #s7 .yard-mode-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 #s7 .yard-mode-row .btn{font-size:22px;padding:10px 18px}
 #s7 .yard-record-row{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;color:var(--ink-2);line-height:1.3}
 #s7 .yard-record-row #yard-record{flex:1}
 #s7 .yard-record-row .btn{flex:none;font-size:20px;padding:7px 15px}
-#s7 #yard-msg{font-size:22px;line-height:1.5;padding:11px 16px}
+#s7 #yard-msg{font-size:21px;line-height:1.45;padding:9px 14px}
 
 /* ============ 第三批 s10：语料账本（左计数表 + 右目标/概率条/首选卡） ============ */
 #s10 .demo-body{justify-content:space-between;gap:10px}
