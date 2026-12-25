@@ -4,7 +4,7 @@
  */
 const PW = '/Users/tiger/.vscode/extensions/vscjava.migrate-java-to-azure-1.24.0-darwin-x64/node_modules/playwright';
 const { chromium } = require(PW);
-const EXE = '/Users/tiger/Library/Caches/ms-playwright/chromium-1260/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const EXE = '/Users/tiger/Library/Caches/ms-playwright/chromium-1200/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
 const URL = 'file:///Users/tiger/Desktop/OpenSource/world-model-adventure/index.html';
 
 let pass = 0, fail = 0;
@@ -424,40 +424,38 @@ function ok(name, cond, extra) {
     ok('N2e s2 闭眼乱走挑 3 号路遇障碍、模型猜错更新', (await txt('#fork-msg')).includes('哎呀') && (await txt('#fork-msg')).includes('3 号路是水坑加石头') && (await txt('#fork-msg')).includes('脑内图猜错了') && (await txt('#fs-blind')).includes('安全 0 / 1'), await txt('#fork-msg'));
   }
 
-  /* s7 后院两条路：想一步/想两步 + 下注 */
+  /* s7 闭眼院子：想一步/想两步 同轮双结算（无下注） */
   {
     await goto(7);
-    ok('N7a s7 载入：判定行与初始记分', (await txt('#yard-msg')).includes('先选走法') && (await txt('#yard-record')) === '记分：想一步干鞋 0/0 · 想两步干鞋 0/0 · 下注猜对 0/0', await txt('#yard-record'));
-    ok('N7b s7 下注与走按钮初始禁用', await page.locator('.deck #yard-run').isDisabled() && await page.locator('.deck [data-yard-bet="dry"]').isDisabled());
-    await resetPin([0.5, 0.5, 0.5, 0.5, 0.5, 0.5]);
+    ok('N7a s7 载入：判定行与初始记分', (await txt('#yard-msg')).includes('先选一种走法') && (await txt('#yard-record')) === '记分：想一步干鞋 0/0 · 想两步干鞋 0/0', await txt('#yard-record'));
+    ok('N7b s7 走按钮初始禁用、模式按钮可用', await page.locator('.deck #yard-run').isDisabled() && await page.locator('.deck #yard-mode1').isEnabled());
+    // 轮1 pins：actual=[lane0(0,0), lane1(1,0), lane2(0,0)]；brain 保留 lane1 水坑(0.7>0.5)；tie-break 想一步 0.9→3 号路、想两步 0.1→1 号路，都干鞋
+    await resetPin([0.5, 0.5, 0.2, 0.5, 0.5, 0.5, 0.7, 0.9, 0.1]);
     await clickSel('#yard-new');
     await clickSel('#yard-mode1');
-    await clickSel('[data-yard-bet="dry"]');
-    ok('N7c s7 选想一步后消息提示先推理再猜', (await txt('#yard-msg')).includes('验证你的推理') && (await txt('#yard-msg')).includes('按「让机器人走」'), await txt('#yard-msg'));
-    await resetPin([0.2]);
+    ok('N7c s7 选想一步后提示按「让机器人走」', (await txt('#yard-msg')).includes('选了「想一步」') && (await txt('#yard-msg')).includes('让机器人走'), await txt('#yard-msg'));
     await clickSel('#yard-run');
-    ok('N7d s7 机器人在三条路里挑', (await txt('#yard-msg')).includes('机器人走向'), await txt('#yard-msg'));
+    ok('N7d s7 机器人在三条路里挑', (await txt('#yard-msg')).includes('机器人走向 3 号路'), await txt('#yard-msg'));
     await page.waitForTimeout(1900);
-    ok('N7e s7 第一轮：想一步干鞋 1/1、下注猜对', (await txt('#yard-msg')).includes('干鞋') && (await txt('#yard-record')) === '记分：想一步干鞋 1/1 · 想两步干鞋 0/0 · 下注猜对 1/1', await txt('#yard-record'));
-    await resetPin([0.1, 0.9, 0.9, 0.9, 0.9, 0.9, 0.1]);
+    ok('N7e s7 轮1：想一步干鞋 1/1、对照条双干鞋', (await txt('#yard-msg')).includes('干鞋！3 号路') && (await txt('#yard-msg')).includes('脑内地图也把这条路画成全无障碍') && (await txt('#yard-record')) === '记分：想一步干鞋 1/1 · 想两步干鞋 1/1' && (await txt('#yv-1-main')) === '挑了 3 号路 · 干鞋 ✓' && (await txt('#yv-2-main')) === '挑了 1 号路 · 干鞋 ✓' && (await txt('#yv-take')).includes('两种走法都干鞋'), await txt('#yard-msg') + ' | ' + await txt('#yard-record') + ' | ' + await txt('#yv-take'));
+    // 轮2 pins：actual=[lane0(0,1), 0, 0]；brain 把 lane0 第二段画成无障碍(0.1<0.5)；tie-break 想一步 0.9→3 号路干、想两步 0.1→1 号路踩水坑
+    await resetPin([0.5, 0.2, 0.5, 0.5, 0.5, 0.5, 0.1, 0.9, 0.1]);
     await clickSel('#yard-new');
     await clickSel('#yard-mode2');
-    await clickSel('[data-yard-bet="dry"]');
-    await resetPin([0.2]);
     await clickSel('#yard-run');
     await page.waitForTimeout(1900);
-    ok('N7f s7 第二轮：想两步踩水坑、脑图画成无障碍、记分累计', (await txt('#yard-msg')).includes('扑通') && (await txt('#yard-msg')).includes('脑内地图把这段画成了无障碍') && (await txt('#yard-record')) === '记分：想一步干鞋 1/1 · 想两步干鞋 0/1 · 下注猜对 1/2', await txt('#yard-msg') + ' | ' + await txt('#yard-record'));
+    ok('N7f s7 轮2：想两步踩水坑、脑图画成无障碍、对照条标模型出错', (await txt('#yard-msg')).includes('扑通！1 号路第 2 段是真水坑') && (await txt('#yard-msg')).includes('脑内地图把这段画成了无障碍') && (await txt('#yard-record')) === '记分：想一步干鞋 2/2 · 想两步干鞋 1/2' && (await txt('#yv-1-main')) === '挑了 3 号路 · 干鞋 ✓' && (await txt('#yv-2-main')) === '挑了 1 号路 · 扑通 ✗' && (await txt('#yv-2-why')) === '脑图画错段 · 模型出错' && (await txt('#yv-take')).includes('栽得更深'), await txt('#yard-msg') + ' | ' + await txt('#yard-record') + ' | ' + await txt('#yv-2-why') + ' | ' + await txt('#yv-take'));
   }
 
   /* s10 语料库：换目标重算 */
   {
     await goto(10);
     const rows = page.locator('.deck #corpus-rows .ledger-row');
-    ok('N10a s10 猜词目标：3 行亮、总数 5、首选走60%', (await page.locator('.deck #corpus-rows .ledger-row.lit').count()) === 3 && (await txt('#corpus-note')).includes('一共数了 5 次') && (await txt('#corpus-top')).includes('首选走60%'), await txt('#corpus-top') + ' | ' + await txt('#corpus-note'));
+    ok('N10a s10 猜词目标：3 行亮、总数 5、首选走60%、题目框同步', (await page.locator('.deck #corpus-rows .ledger-row.lit').count()) === 3 && (await txt('#corpus-note')).includes('一共数了 5 次') && (await txt('#corpus-top')).includes('首选走60%') && (await txt('#corpus-q-main')) === '看到「小悟」，后面最可能接哪个词？', await txt('#corpus-top') + ' | ' + await txt('#corpus-note') + ' | ' + await txt('#corpus-q-main'));
     await clickSel('[data-target="pos"]');
-    ok('N10b s10 猜词性：7 行全亮、总数 10、首选动词50%', (await page.locator('.deck #corpus-rows .ledger-row.lit').count()) === 7 && (await txt('#corpus-note')).includes('一共数了 10 次') && (await txt('#corpus-top')).includes('首选动词50%'), await txt('#corpus-top'));
+    ok('N10b s10 猜词性：7 行全亮、总数 10、首选动词50%、题目框同步', (await page.locator('.deck #corpus-rows .ledger-row.lit').count()) === 7 && (await txt('#corpus-note')).includes('一共数了 10 次') && (await txt('#corpus-top')).includes('首选动词50%') && (await txt('#corpus-q-main')) === '看到左边的词，后面那个词是什么词性？', await txt('#corpus-q-main'));
     await clickSel('[data-target="dir"]');
-    ok('N10c s10 猜方向：3 行亮、总数 4、首选前75%', (await page.locator('.deck #corpus-rows .ledger-row.lit').count()) === 3 && (await txt('#corpus-note')).includes('一共数了 4 次') && (await txt('#corpus-top')).includes('首选前75%'), await txt('#corpus-top'));
+    ok('N10c s10 猜方向：3 行亮、总数 4、首选前75%、题目框同步', (await page.locator('.deck #corpus-rows .ledger-row.lit').count()) === 3 && (await txt('#corpus-note')).includes('一共数了 4 次') && (await txt('#corpus-top')).includes('首选前75%') && (await txt('#corpus-q-main')) === '看到动作词（走 / 跑），后面跟哪个方向？', await txt('#corpus-top') + ' | ' + await txt('#corpus-q-main'));
   }
 
   /* s11 房间卡片：随机两间房、吸滑块 */
@@ -471,10 +469,21 @@ function ok(name, cond, extra) {
     ok('N11c s11 吸到 A 房后主房间变门 5.0 高 1.0', (await txt('#rc-now')) === '门 5.0 · 高 1.0', await txt('#rc-now'));
   }
 
+  /* s12 像素预算：对照条 + 右侧两问一标准 */
+  {
+    await goto(12);
+    ok('N12a s12 默认 4 格：87%/还不能/对照条完整', (await txt('#bud-score')) === '87%' && (await txt('#bud-safe')) === '还不能' && (await txt('#budget-val')) === '4 格' && (await txt('#bud-vs')).includes('停在 4 格：87% 像样 · 刹不住') && (await txt('#bud-vs')).includes('拉到 6 格：96%（+9 点）· 能刹车'), await txt('#bud-score') + '/' + await txt('#bud-safe') + '/' + await txt('#bud-vs'));
+    await setRange('#budget', 6);
+    ok('N12b s12 拉到 6 格：96%/可以/六槽全亮', (await txt('#bud-score')) === '96%' && (await txt('#bud-safe')) === '可以' && (await page.locator('.deck .slide.is-active #budget-slots .slot.on').count()) === 6, await txt('#bud-score') + '/' + await txt('#bud-safe'));
+    await setRange('#budget', 4);
+    ok('N12c s12 右侧两问一标准、旧三原则不上页面', (await txt('.cost-right')).includes('预算只看大小') && (await txt('.cost-right')).includes('重画分只问画，不问人') && (await txt('.cost-right')).includes('留住下一步用得着的东西') && !(await txt('.cost-right')).includes('相邻的点要平滑'), await txt('.cost-right'));
+    ok('N12d s12 柱状图六根骑车人末位高亮、小表问画不问人', (await page.locator('.deck .slide.is-active .bud-bars .bb').count()) === 6 && (await page.locator('.deck .slide.is-active .bud-bars .bb.key em').first().textContent()) === '骑车人' && (await txt('.bud-tbl')).includes('画得像不像原图？') && (await txt('.bud-tbl')).includes('路上有没有他？'), 'bars/tbl');
+  }
+
   /* s15 做梦练习：猜能不能 8 天内练完 */
   {
     await goto(15);
-    ok('N15a s15 初始判定与消息', (await txt('#s15 .bk-verdict')).includes('p 小稳但慢') && (await txt('#bk-msg')).includes('先拖比例滑块'), await txt('#bk-msg'));
+    ok('N15a s15 初始判定与消息', (await txt('#s15 .bk-verdict')).includes('p 小稳但慢') && (await txt('#bk-msg')).includes('先拖滑块估平均每轮'), await txt('#bk-msg'));
     await clickSel('#bk-yes');
     await resetPin([0.9, 0.9, 0.9, 0.9, 0.9, 0.9]);
     await clickSel('#bk-run');
@@ -495,7 +504,7 @@ function ok(name, cond, extra) {
     ok('N18a s18 初始未问', (await txt('#pr-n-c')).includes('? / 4') && (await txt('#pr-n-s')).includes('? / 4') && (await txt('#pr-fb')).includes('先看 6 张图'), await txt('#pr-n-c') + ' / ' + await txt('#pr-fb'));
     await clickSel('#pr-ask');
     ok('N18b s18 问完：作弊版 0/4、防塌缩 4/4', (await txt('#pr-n-c')) === '0 / 4 对' && (await txt('#pr-n-s')) === '4 / 4 对', await txt('#pr-n-c') + ' / ' + await txt('#pr-n-s'));
-    ok('N18c s18 条形与反馈到位', (await page.locator('.deck #pr-bar-c').evaluate(e => e.style.width)) === '0%' && (await page.locator('.deck #pr-bar-s').evaluate(e => e.style.width)) === '100%' && (await txt('#pr-fb')).includes('损失 0 不等于学会'), await txt('#pr-fb'));
+    ok('N18c s18 条形与反馈到位', (await page.locator('.deck #pr-bar-c').evaluate(e => e.style.width)) === '0%' && (await page.locator('.deck #pr-bar-s').evaluate(e => e.style.width)) === '100%' && (await txt('#pr-fb')).includes('防塌缩版 4 对全答出') && (await txt('#s18 .pr-verdict')).includes('损失 0 不等于学会'), await txt('#pr-fb'));
   }
 
   /* s19 轨迹分叉：左直右 + 只会直行开关 */

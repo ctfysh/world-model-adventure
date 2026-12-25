@@ -842,7 +842,7 @@
     <span class="kicker">第 4 站 · 潜空间的代价</span>
     <h2 class="s-title"><em>挤得越小</em>，就越<em class="tl">越好</em>吗？</h2>
   </div>
-  <div class="targets-slim">一句话：压缩不是把数字挤小，而是留住下一步用得着的东西。左边实验算这笔账，右边三条是好账的标准。</div>
+  <div class="targets-slim">潜空间装不了多少东西，一格一格记。记什么、丢什么，问题就出在这里。</div>
   <div class="cost-grid">
     <div class="demo o" data-label="动手试试：格子只有几格，谁先被记住、够不够？">
       <div class="demo-body">
@@ -896,24 +896,34 @@
           </svg>
         </div>
         <div class="slider-row"><label for="budget">潜空间容量</label><input class="rng" id="budget" type="range" min="0" max="6" value="4" step="1"><span class="val" id="budget-val">4 格</span></div>
+        <div class="bud-why">刹车全靠<b>骑车人</b>，可他占的地方最小。</div>
         <div class="slots" id="budget-slots">
           <div class="slot on">墙壁</div><div class="slot on">天空</div><div class="slot on">灯光</div><div class="slot on">碎石</div><div class="slot">自行车</div><div class="slot key">骑车人</div>
         </div>
         <div class="cost-read">
-          <div><span>重画得分（像素像不像）</span><b id="bud-score">87%</b></div>
+          <div><span>重画得分（像不像原图）</span><b id="bud-score">87%</b></div>
           <div class="bad" id="bud-safe-box"><span>能安全刹车吗？</span><b id="bud-safe">还不能</b></div>
+        </div>
+        <div class="bud-vs" id="bud-vs">
+          <span class="bv-stop bad">停在 4 格：87% 像样 · 刹不住</span>
+          <span class="bv-arrow">→</span>
+          <span class="bv-stop good">拉到 6 格：96%（+9 点）· 能刹车</span>
         </div>
       </div>
     </div>
     <div class="cost-right">
-      <div class="principle"><span class="pn">1</span><div><b>留住“未来需要的”</b><span>下一步会不同的场景，不能压到同一个点上，丢了关键信息会做错决定。</span></div></div>
-      <div class="principle"><span class="pn" style="background:var(--orange-s)">2</span><div><b>相邻的点要平滑</b><span>潜空间得像个“地方”：中间坐标也要能解码出合理的房间。</span></div></div>
-      <div class="principle"><span class="pn" style="background:var(--purple-s)">3</span><div><b>坐标轴不一定自带名字</b><span>换一组轴，也可能同样好地重画。</span></div></div>
-      <div class="cost-quote">压到什么程度合适？<b>不是越小越好</b>：留住“下一步用得着的东西”就够，光把数字压小不算数。</div>
+      <div class="principle"><div><b>预算只看大小</b>
+        <div class="bud-bars"><span class="bb"><i style="height:205px"></i><em>墙</em></span><span class="bb"><i style="height:162px"></i><em>天空</em></span><span class="bb"><i style="height:87px"></i><em>灯光</em></span><span class="bb"><i style="height:73px"></i><em>碎石</em></span><span class="bb"><i style="height:53px"></i><em>自行车</em></span><span class="bb key"><i style="height:26px"></i><em>骑车人</em></span></div>
+        <div class="bud-note">格子用完就丢，丢的是排在后面的。</div>
+      </div></div>
+      <div class="principle"><div><b>重画分只问画，不问人</b>
+        <div class="bud-tbl"><div class="bt good"><b class="bt-k">像素</b><em>像 ✓</em><span class="bt-n">画得像不像原图？</span></div><div class="bt bad"><b class="bt-k">骑车人</b><em>不问 ✗</em><span class="bt-n">路上有没有他？</span></div></div>
+      </div></div>
+      <div class="cost-quote">刚好＝<b>留住下一步用得着的东西</b>。越小越好吗？不是。</div>
     </div>
   </div>
-  <div class="footbar"><span>拖滑块看看：「刚好」的标准不是重画分，而是骑车人被记住、能安全刹车</span><span class="pg">12 <i>/ 29</i></span></div>
-  <div class="notes">这一页把“挤”的代价做成像素预算实验。滑块从 0 到 6 格，对应潜空间能记住的 6 样东西，顺序按占的像素多少来：墙壁、天空、灯光、碎石、自行车，最后才是骑车人。请学生先停在 4 格：墙、天、太阳、碎石都在，重画得分已经有 87%，看起来挺像一条街；可最关键的骑车人还没被记住，所以安全判断是“还不能”。再拉到 6 格，骑车人出现了，重画得分只涨到 96%，安全判断却变成“可以”。这就是 World Models 101 第四章说的：像素重画只是一个代理目标。占像素最多的往往是墙面、天空和纹理，真正影响决策的却可能是很小的快速物体。右边三条原则也很重要：第一，好的表征要留住影响未来的信息；第二，相邻点要平滑，才能做预测和搜索；第三，坐标轴不是天然有意义的。β-VAE 能加压换来可解释性，但会牺牲画质；Locatello 2019 年还证明了无监督解耦的固有困难。VAE 故意加一点噪声，就是为了相邻点平滑、中间坐标也能解码。</div>
+  <div class="footbar"><span>拖滑块，看看少一格会丢掉什么</span><span class="pg">12 <i>/ 29</i></span></div>
+  <div class="notes">这一页是个像素预算实验。先读左下对照条：停在 4 格，得分 87%，街景挺像样，但“能安全刹车吗”是“还不能”；拉到 6 格，得分只涨 9 点到 96%，安全判断翻成“可以”。再拖滑块验证这两档，对照右上角柱状图看预算怎么花：墙最占地方，先被记住；骑车人最小，最后才被记住，格子用完丢的是排后面的。可刹车全靠骑车人。重画分只问画得像不像原图，不问路上有没有人。所以标准只有一条：留住下一步用得着的东西，越小越好吗？不是。口头延伸（页面上不列）：好的潜空间还有三条标准，留住影响未来的信息、相邻点要平滑才能做预测和搜索、坐标轴不一定自带名字；β-VAE 加压能换来可解释性但画面会变糊；Locatello 等人 2019 年证明，没有标签和偏好时，无监督解耦本身就很困难；VAE 故意加一点噪声，就是为了相邻点平滑、中间坐标也能解码。</div>
 </section>
 
 <!-- ============================================================
