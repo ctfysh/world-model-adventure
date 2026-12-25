@@ -540,16 +540,19 @@ function ok(name, cond, extra) {
     ok('N20d s20 第二轮：红椅子落盲区、B 房变糊、记分累计', (await page.waitForFunction(() => document.querySelector('.deck #look-msg') && document.querySelector('.deck #look-msg').textContent.includes('落进盲区'), null, { timeout: 4000 }).then(() => true).catch(() => false)) && (await txt('#look-msg')).includes('回头变糊了') && (await txt('#look-bar-a-num')) === '4 / 4' && (await txt('#look-bar-b-num')) === '3 / 4', await txt('#look-msg'));
   }
 
-  /* s25 物理 AI 沙盘：三策略抢最高 */
+  /* s25 物理 AI 沙盘：三策略成绩单 */
   {
     await goto(25);
-    ok('N25a s25 初始未考', (await txt('#pb-msg')).includes('按「下一场考试」') && (await txt('#pb-real-score')) === '？', await txt('#pb-msg'));
+    ok('N25a s25 初始未考', (await txt('#pb-round-chip')) === '麻烦总和 T = ？' && (await txt('#pb-num-none')) === '？' && (await txt('#pb-form-data')) === '105 − T = ？' && (await txt('#pb-row-none')).includes('不做准备直接考'), await txt('#pb-round-chip'));
     await resetPin([0.0, 0.9]);
     await clickSel('#pb-exam');
-    ok('N25b s25 第一场：噪声大 T=14、采数据最高', (await txt('#pb-round-chip')) === '本轮麻烦总和 T = 14' && (await txt('#pb-real-score')) === '81' && (await txt('#pb-msg')).includes('麻烦小，多采真实数据最高') && (await page.locator('.deck #pb-badge-data').evaluate(e => getComputedStyle(e).display !== 'none')) && (await txt('#pb-badge-data')) === '最高', await txt('#pb-msg'));
+    ok('N25b s25 第一场：噪声大 T=14、采数据最高、现实侧噪声亮', (await txt('#pb-round-chip')) === '本轮麻烦总和 T = 14' && (await txt('#pb-num-none')) === '81' && (await txt('#pb-num-rand')) === '83' && (await txt('#pb-num-data')) === '91' && (await txt('#pb-form-data')) === '105 − 14 = 91' && (await page.locator('.deck #pb-badge-data').evaluate(e => getComputedStyle(e).display !== 'none')) && (await txt('#pb-badge-data')) === '最高' && (await page.locator('.deck #pb-row-data').evaluate(e => e.classList.contains('win'))) && (await page.locator('.deck #pb-strip').evaluate(e => e.classList.contains('w-noise') && !e.classList.contains('w-wind') && !e.classList.contains('c-wobble') && !e.classList.contains('c-fail'))), await txt('#pb-round-chip'));
     await resetPin([0.3, 0.0, 0.0]);
     await clickSel('#pb-exam');
-    ok('N25c s25 第二场：风大加打滑 T=38、变乱最高', (await txt('#pb-round-chip')) === '本轮麻烦总和 T = 38' && (await txt('#pb-real-score')) === '57' && (await txt('#pb-msg')).includes('麻烦大，把模拟变乱最高'), await txt('#pb-msg'));
+    ok('N25c s25 第二场：风大加打滑 T=38、变乱最高、现实侧风滑亮且车晃', (await txt('#pb-round-chip')) === '本轮麻烦总和 T = 38' && (await txt('#pb-num-none')) === '57' && (await txt('#pb-num-rand')) === '71' && (await txt('#pb-num-data')) === '67' && (await txt('#pb-form-rand')) === '90 − 38÷2 = 71' && (await txt('#pb-badge-rand')) === '最高' && (await page.locator('.deck #pb-row-rand').evaluate(e => e.classList.contains('win'))) && (await page.locator('.deck #pb-strip').evaluate(e => e.classList.contains('w-wind') && e.classList.contains('w-slip') && !e.classList.contains('w-noise') && e.classList.contains('c-wobble'))), await txt('#pb-round-chip'));
+    await resetPin([0.3, 0.0, 0.4]);
+    await clickSel('#pb-exam');
+    ok('N25d s25 第三场：风加乱光 T=30、变乱采数据并列', (await txt('#pb-round-chip')) === '本轮麻烦总和 T = 30' && (await txt('#pb-num-rand')) === '75' && (await txt('#pb-num-data')) === '75' && (await txt('#pb-badge-rand')) === '并列最高' && (await txt('#pb-badge-data')) === '并列最高' && (await page.locator('.deck .pb-row.win').count()) === 2, await txt('#pb-round-chip'));
   }
 
   /* ===== G. 全 29 页溢出扫描 ===== */

@@ -2048,103 +2048,75 @@
     <span class="kicker t">第 10 站 · 现实不配合</span>
     <h2 class="s-title">从<em class="tl">模拟</em>到现实</h2>
   </div>
-  <div class="pb-grid">
-    <div class="pb-col">
-      <div class="panel flat pb-panel" id="pb-track">
-        <div class="pb-lane">
-          <div class="pb-score-top"><h3>在模拟里练习</h3><span class="pb-score-num" id="pb-sim-score">95</span></div>
-          <div class="pb-bar"><div class="pb-fill sim" id="pb-sim-fill" style="width:95%"></div></div>
-          <div class="pb-road">
-            <svg class="pb-car sim-car" viewBox="0 0 120 64" aria-hidden="true">
-              <path d="M14 42 Q14 28 30 26 L44 15 Q48 11 56 11 L78 11 Q86 11 92 17 L100 26 Q108 28 108 42 L108 46 L14 46 Z" fill="#7fb6c4" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M50 17 L74 17 L81 26 L45 26 Z" fill="#eaf6fb" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>
-              <circle cx="36" cy="48" r="10" fill="#1d2b3a"/><circle cx="36" cy="48" r="4" fill="#fff"/>
-              <circle cx="86" cy="48" r="10" fill="#1d2b3a"/><circle cx="86" cy="48" r="4" fill="#fff"/>
-              <rect x="103" y="33" width="8" height="6" rx="2" fill="#ffe08a" stroke="#1d2b3a" stroke-width="2"/>
-            </svg>
-          </div>
-        </div>
-        <div class="pb-lane">
-          <div class="pb-score-top"><h3>到现实里测试（不补）</h3><span class="pb-score-num" id="pb-real-score">？</span></div>
-          <div class="pb-bar"><div class="pb-fill real" id="pb-real-fill" style="width:0%"></div></div>
-          <div class="pb-road">
-            <div class="fx fx-slip"></div>
-            <div class="fx fx-noise"></div>
-            <div class="fx fx-light"></div>
-            <div class="fx fx-wind"></div>
-            <svg class="pb-car real-car" viewBox="0 0 120 64" aria-hidden="true">
-              <g class="car-warn"><path d="M60 0 L72 20 L48 20 Z" fill="#ffe08a" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><rect x="58" y="6" width="4" height="8" rx="2" fill="#1d2b3a"/><rect x="58" y="16" width="4" height="3" rx="1.5" fill="#1d2b3a"/></g>
-              <path d="M14 42 Q14 28 30 26 L44 15 Q48 11 56 11 L78 11 Q86 11 92 17 L100 26 Q108 28 108 42 L108 46 L14 46 Z" fill="#e2891f" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M50 17 L74 17 L81 26 L45 26 Z" fill="#eaf6fb" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>
-              <circle cx="36" cy="48" r="10" fill="#1d2b3a"/><circle cx="36" cy="48" r="4" fill="#fff"/>
-              <circle cx="86" cy="48" r="10" fill="#1d2b3a"/><circle cx="86" cy="48" r="4" fill="#fff"/>
-              <rect x="103" y="33" width="8" height="6" rx="2" fill="#ffe08a" stroke="#1d2b3a" stroke-width="2"/>
-            </svg>
-          </div>
-        </div>
+  <div class="pb-board panel flat">
+    <div class="pb-draw">
+      <button class="btn primary" id="pb-exam" type="button">下一场考试</button>
+      <span class="pb-hint">每轮随机抽 1 到 4 样麻烦，三种策略的真实分当场算出来比高低。</span>
+    </div>
+    <div class="pb-strip" id="pb-strip">
+      <div class="pb-scene">
+        <span class="pb-scene-tag">在模拟里练习</span>
+        <span class="pb-scene-score">95 分</span>
+        <div class="pb-scene-road"></div>
+        <svg class="pb-car sim-car" viewBox="0 0 120 64" aria-hidden="true">
+          <path d="M14 42 Q14 28 30 26 L44 15 Q48 11 56 11 L78 11 Q86 11 92 17 L100 26 Q108 28 108 42 L108 46 L14 46 Z" fill="#7fb6c4" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M50 17 L74 17 L81 26 L45 26 Z" fill="#eaf6fb" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="36" cy="48" r="10" fill="#1d2b3a"/><circle cx="36" cy="48" r="4" fill="#fff"/>
+          <circle cx="86" cy="48" r="10" fill="#1d2b3a"/><circle cx="86" cy="48" r="4" fill="#fff"/>
+          <rect x="103" y="33" width="8" height="6" rx="2" fill="#ffe08a" stroke="#1d2b3a" stroke-width="2"/>
+        </svg>
       </div>
-      <div class="panel flat pb-panel">
-        <div class="pb-ctrl-row">
-          <span class="pb-trouble" id="pb-t-wind">风很大 −18</span>
-          <span class="pb-trouble" id="pb-t-slip">地面打滑 −20</span>
-          <span class="pb-trouble" id="pb-t-light">灯光乱 −12</span>
-          <span class="pb-trouble" id="pb-t-noise">噪声大 −14</span>
-        </div>
-        <div class="pb-ctrl-row">
-          <span class="pb-round-chip" id="pb-round-chip">麻烦总和 T = ？</span>
-          <span class="pb-hint">每轮随机抽 1 到 4 样麻烦。</span>
-        </div>
+      <div class="pb-gap">
+        <svg viewBox="0 0 64 32" aria-hidden="true"><path d="M4 16 H46 M34 5 L50 16 L34 27" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>sim-to-real 差距</span>
+      </div>
+      <div class="pb-scene real">
+        <span class="pb-scene-tag">到现实里测试</span>
+        <div class="fx fx-wind"></div>
+        <div class="fx fx-slip"></div>
+        <div class="fx fx-light"></div>
+        <div class="fx fx-noise"></div>
+        <div class="pb-scene-road"></div>
+        <svg class="pb-car real-car" viewBox="0 0 120 64" aria-hidden="true">
+          <g class="car-warn"><path d="M60 0 L72 20 L48 20 Z" fill="#ffe08a" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><rect x="58" y="6" width="4" height="8" rx="2" fill="#1d2b3a"/><rect x="58" y="16" width="4" height="3" rx="1.5" fill="#1d2b3a"/></g>
+          <path d="M14 42 Q14 28 30 26 L44 15 Q48 11 56 11 L78 11 Q86 11 92 17 L100 26 Q108 28 108 42 L108 46 L14 46 Z" fill="#e2891f" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M50 17 L74 17 L81 26 L45 26 Z" fill="#eaf6fb" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="36" cy="48" r="10" fill="#1d2b3a"/><circle cx="36" cy="48" r="4" fill="#fff"/>
+          <circle cx="86" cy="48" r="10" fill="#1d2b3a"/><circle cx="86" cy="48" r="4" fill="#fff"/>
+          <rect x="103" y="33" width="8" height="6" rx="2" fill="#ffe08a" stroke="#1d2b3a" stroke-width="2"/>
+        </svg>
       </div>
     </div>
-    <div class="pb-col">
-      <div class="panel flat pb-strats">
-        <div class="pb-strat" id="pb-strat-none">
-          <div class="ps-top"><h3>不补</h3><span class="ps-badge" id="pb-badge-none" style="display:none"></span></div>
-          <p>全吃麻烦，真实分直接掉下去。</p>
-          <div class="ps-formula" id="pb-form-none">真实分 = 95 − T</div>
-        </div>
-        <div class="pb-strat" id="pb-strat-rand">
-          <div class="ps-top"><h3>把模拟变乱</h3><span class="ps-badge" id="pb-badge-rand" style="display:none"></span></div>
-          <p>麻烦减半，固定花 5 分随机化成本。</p>
-          <div class="ps-formula" id="pb-form-rand">真实分 = 90 − T÷2</div>
-        </div>
-        <div class="pb-strat" id="pb-strat-data">
-          <div class="ps-top"><h3>多采真实数据</h3><span class="ps-badge" id="pb-badge-data" style="display:none"></span></div>
-          <p>加 10 分数据红利，真实数据贵。</p>
-          <div class="ps-formula" id="pb-form-data">真实分 = 105 − T</div>
-        </div>
+    <div class="pb-chips">
+      <span class="pb-trouble" id="pb-t-wind">风很大 −18</span>
+      <span class="pb-trouble" id="pb-t-slip">地面打滑 −20</span>
+      <span class="pb-trouble" id="pb-t-light">灯光乱 −12</span>
+      <span class="pb-trouble" id="pb-t-noise">噪声大 −14</span>
+      <span class="pb-round-chip" id="pb-round-chip">麻烦总和 T = ？</span>
+    </div>
+    <div class="pb-rows">
+      <div class="pb-row r-none" id="pb-row-none">
+        <div class="pr-name"><i class="pr-dot"></i>不做准备直接考<span class="ps-badge" id="pb-badge-none" style="display:none"></span></div>
+        <div class="ps-formula" id="pb-form-none">95 − T = ？</div>
+        <div class="pr-track"><div class="pr-fill" id="pb-fill-none" style="width:0%"></div></div>
+        <div class="pr-num" id="pb-num-none">？</div>
       </div>
-      <div class="demo p pb-exp" data-label="演示实验：三策略考试">
-        <div class="demo-body">
-          <div class="exp-purpose"><b>实验目的</b>为了比较三种补差距策略的 sim-to-real 差距，看输赢怎么随麻烦大小换人。</div>
-          <div class="pb3-ops">
-            <button class="btn small primary" id="pb-exam" type="button">下一场考试</button>
-            <span class="pb-hint">抽一轮新麻烦，三根真实分柱当场变，输赢当场换人。</span>
-          </div>
-          <div class="pb3-reads">
-            <svg id="pb-bars" viewBox="0 0 300 190" role="img" aria-label="三策略真实分柱状图">
-              <line x1="16" y1="150" x2="284" y2="150" stroke="#1d2b3a" stroke-width="3"/>
-              <rect id="pb-bar-none" x="34" y="150" width="56" height="0" rx="6" fill="#8b97a5" stroke="#1d2b3a" stroke-width="3"/>
-              <rect id="pb-bar-rand" x="122" y="150" width="56" height="0" rx="6" fill="#d95422" stroke="#1d2b3a" stroke-width="3"/>
-              <rect id="pb-bar-data" x="210" y="150" width="56" height="0" rx="6" fill="#1f7c91" stroke="#1d2b3a" stroke-width="3"/>
-              <text id="pb-num-none" x="62" y="142" text-anchor="middle" font-size="20" font-weight="900" fill="#485767">？</text>
-              <text id="pb-num-rand" x="150" y="142" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">？</text>
-              <text id="pb-num-data" x="238" y="142" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">？</text>
-              <text x="62" y="176" text-anchor="middle" font-size="20" font-weight="900" fill="#485767">不补</text>
-              <text x="150" y="176" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">变乱</text>
-              <text x="238" y="176" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">采数据</text>
-            </svg>
-            <div class="pb3-side">
-              <div id="pb-msg">按「下一场考试」：抽一轮麻烦，看三策略里谁赢。</div>
-              <div class="pb3-verdict">判定：不补的差距最大；T 小采数据赢，T 大变乱赢；变乱固定花 5 分，采数据只加 10 分。</div>
-              <div class="pb3-take">结论：现实不配合，sim-to-real 要靠域随机化（把模拟变乱）或真实数据。</div>
-            </div>
-          </div>
-        </div>
+      <div class="pb-row r-rand" id="pb-row-rand">
+        <div class="pr-name"><i class="pr-dot"></i>把模拟变乱<span class="ps-badge" id="pb-badge-rand" style="display:none"></span></div>
+        <div class="ps-formula" id="pb-form-rand">90 − T÷2 = ？</div>
+        <div class="pr-track"><div class="pr-fill" id="pb-fill-rand" style="width:0%"></div></div>
+        <div class="pr-num" id="pb-num-rand">？</div>
+      </div>
+      <div class="pb-row r-data" id="pb-row-data">
+        <div class="pr-name"><i class="pr-dot"></i>多采真实数据<span class="ps-badge" id="pb-badge-data" style="display:none"></span></div>
+        <div class="ps-formula" id="pb-form-data">105 − T = ？</div>
+        <div class="pr-track"><div class="pr-fill" id="pb-fill-data" style="width:0%"></div></div>
+        <div class="pr-num" id="pb-num-data">？</div>
       </div>
     </div>
+    <div class="pb3-take">结论：麻烦小多采真实数据赢，麻烦大靠域随机化（把模拟变乱）赢，T 正好 30 打平；变乱固定花 5 分，采数据只加 10 分，各有代价。</div>
   </div>  <div class="footbar"><span>下一页：把十站收进一张图</span><span class="pg">25 <i>/ 29</i></span></div>
-  <div class="notes">这一页是三策略考试演示。每轮从风很大、地面打滑、灯光乱、噪声大里随机抽 1 到 4 样，风 −18 分、滑 −20 分、乱光 −12 分、噪声 −14 分；麻烦值全偶数，总和 T 恒偶，T÷2 恒整数。三种补差距的策略写在三张效果卡上：不补全吃麻烦，真实分 = 95 − T；把模拟变乱，麻烦减半但固定花 5 分随机化成本，真实分 = 90 − T÷2；多采真实数据，加 10 分数据红利，真实分 = 105 − T。让学生按「下一场考试」抽新一轮麻烦，看三根真实分柱当场变：T 小于 30 时采数据最高，T 大于 30 时变乱最高，T 等于 30 时两者打平，不补恒垫底。三根柱的相对高低就是结论本身：现实不配合，sim-to-real 要靠域随机化或真实数据。变乱固定花 5 分，采数据只加 10 分，各有代价。四样麻烦全抽时 T = 64，不补只剩 31 分，小车晃得厉害、车顶冒出警告三角，判定翻车。补充案例：DayDreamer 在梦里的潜空间训练，再搬到真机器人身上验证；V-JEPA 2 用少量数据训练动作预测器，一显式一隐式，都在补模拟到现实的差距。自动驾驶里，模拟路况可以无限造，真实马路却有突然并线和极端天气，GAIA 和 AD-L-JEPA 都要对着现实一点点补。挑战标签来自教程 5.0 节：摩擦会变、有延迟、有风、零件会磨损、数据不免费。光把模拟造得更像，补不齐这个差距。</div>
+  <div class="notes">这一页是三策略考试演示。顶部对比横条讲清整个故事：左边小车在模拟里练习，分数永远是 95；中间是 sim-to-real 差距；右边到现实里测试。每轮从风很大、地面打滑、灯光乱、噪声大里随机抽 1 到 4 样，风 −18 分、滑 −20 分、乱光 −12 分、噪声 −14 分；麻烦值全偶数，总和 T 恒偶，T÷2 恒整数。抽中的麻烦会在右边现实场景里点亮对应效果：风线、打滑痕、乱光闪烁、噪声点；不做准备直接考的分越小，小车越难受，低于 80 开始晃，低于 50 车顶冒出警告三角，判定翻车。下面成绩单三行把 T 代入公式当场比高低：不做准备直接考全吃麻烦，真实分 = 95 − T；把模拟变乱，就是域随机化，麻烦减半但固定花 5 分随机化成本，真实分 = 90 − T÷2；多采真实数据，加 10 分数据红利，真实分 = 105 − T。让学生按「下一场考试」抽新一轮麻烦，看三行横条当场变高低：T 小于 30 时采数据最高，T 大于 30 时变乱最高，T 等于 30 时两者打平，不做准备直接考恒垫底。三行的相对高低就是结论本身：现实不配合，sim-to-real 要靠域随机化或真实数据。变乱固定花 5 分，采数据只加 10 分，各有代价。四样麻烦全抽时 T = 64，不做准备只剩 31 分，小车晃得厉害、车顶冒出警告三角。补充案例：DayDreamer 在梦里的潜空间训练，再搬到真机器人身上验证；V-JEPA 2 用少量数据训练动作预测器，一显式一隐式，都在补模拟到现实的差距。自动驾驶里，模拟路况可以无限造，真实马路却有突然并线和极端天气，GAIA 和 AD-L-JEPA 都要对着现实一点点补。挑战标签来自教程 5.0 节：摩擦会变、有延迟、有风、零件会磨损、数据不免费。光把模拟造得更像，补不齐这个差距。</div>
 </section>
 
 <!-- ============================================================

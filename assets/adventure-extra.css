@@ -430,23 +430,6 @@
 #s20 .lk-verdict{font-size:20px;font-weight:800;line-height:1.35;color:var(--ink);background:var(--yellow-s);border:2px solid var(--ink);border-radius:12px;padding:5px 10px}
 #s20 .lk-take{font-size:20px;line-height:1.4;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:6px 11px}
 
-/* ============ 第三批 s25：三策略考试（演示，公式卡 + 读数柱） ============ */
-#s25 .pb-strats{padding:13px 20px;gap:8px}
-#s25 .pb-strat{background:var(--paper-3);border:2.5px solid var(--ink);border-radius:14px;padding:7px 13px}
-#s25 .ps-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#s25 .ps-top h3{margin:0;font-size:23px}
-#s25 .ps-badge{font-size:20px;font-weight:900;color:#fffaf0;background:var(--orange);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;white-space:nowrap}
-#s25 .pb-strat p{margin:3px 0 6px;font-size:20px;line-height:1.35;color:var(--ink-2)}
-#s25 .ps-formula{display:inline-block;font-family:var(--font-num);font-size:20px;font-weight:900;color:var(--teal-d);background:var(--teal-s);border:2px dashed var(--teal-d);border-radius:10px;padding:3px 12px}
-#s25 .pb3-ops{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#s25 .pb3-reads{display:grid;grid-template-columns:280px 1fr;gap:14px;align-items:start;flex:1;min-height:0}
-#s25 #pb-bars{width:280px;max-width:100%;height:auto}
-#s25 #pb-bars rect{transition:y .35s var(--ease),height .35s var(--ease)}
-#s25 .pb3-side{display:flex;flex-direction:column;gap:8px;min-width:0}
-#s25 #pb-msg{font-size:20px;font-weight:800;line-height:1.4;color:var(--ink);background:var(--paper-3);border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px}
-#s25 .pb3-verdict{font-size:20px;font-weight:800;line-height:1.35;color:var(--ink);background:var(--yellow-s);border:2px solid var(--ink);border-radius:12px;padding:5px 10px}
-#s25 .pb3-take{font-size:20px;line-height:1.4;font-weight:800;color:var(--teal-d);background:var(--teal-s);border:2.5px solid var(--teal-d);border-radius:16px;padding:6px 11px}
-
 /* ============ Phase C：全片排版，栏死带修复 ============ */
 
 /* s1 序章：判定反馈条压到演示栏底 */

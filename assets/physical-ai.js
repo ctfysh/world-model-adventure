@@ -79,34 +79,39 @@
   }
   initDiver();
 
-  /* ---------- s25 从模拟到现实：三策略考试（演示，无猜题无下注） ---------- */
+  /* ---------- s25 从模拟到现实：三策略考试（单张成绩单） ---------- */
   /* 每考随机抽 1 到 4 样麻烦，T 为麻烦总和（全偶数，T÷2 恒整数）。
-     三策略公式写在效果卡上：不补 95−T；变乱 90−T÷2；采数据 105−T。
-     T<30 采数据最高，T>30 变乱最高，不补恒垫底。 */
+     三行成绩单把 T 代入公式比高低：不做准备直接考 95−T；变乱 90−T÷2；采数据 105−T。
+     T<30 采数据最高，T>30 变乱最高，T=30 两者并列，不做准备直接考恒垫底。 */
   function initSandbox() {
     const examBtn = $('#pb-exam');
     if (!examBtn) return;
-    const track = $('#pb-track');
-    const realEl = $('#pb-real-score'), fill = $('#pb-real-fill');
-    const roundChip = $('#pb-round-chip'), msg = $('#pb-msg');
-    const BAR = {
-      none: { rect: $('#pb-bar-none'), num: $('#pb-num-none'), badge: $('#pb-badge-none') },
-      rand: { rect: $('#pb-bar-rand'), num: $('#pb-num-rand'), badge: $('#pb-badge-rand') },
-      data: { rect: $('#pb-bar-data'), num: $('#pb-num-data'), badge: $('#pb-badge-data') }
+    const roundChip = $('#pb-round-chip'), strip = $('#pb-strip');
+    const ROW = {
+      none: { row: $('#pb-row-none'), form: $('#pb-form-none'), fill: $('#pb-fill-none'), num: $('#pb-num-none'), badge: $('#pb-badge-none') },
+      rand: { row: $('#pb-row-rand'), form: $('#pb-form-rand'), fill: $('#pb-fill-rand'), num: $('#pb-num-rand'), badge: $('#pb-badge-rand') },
+      data: { row: $('#pb-row-data'), form: $('#pb-form-data'), fill: $('#pb-fill-data'), num: $('#pb-num-data'), badge: $('#pb-badge-data') }
     };
-    const SIM = 95, SCALE = 1.3, BASE = 150;
+    const SIM = 95, FULL = 105;
     const TROUBLES = [
       { id: 'pb-t-wind', name: '风很大', pen: 18 },
       { id: 'pb-t-slip', name: '地面打滑', pen: 20 },
       { id: 'pb-t-light', name: '灯光乱', pen: 12 },
       { id: 'pb-t-noise', name: '噪声大', pen: 14 }
     ];
-    const state = { rounds: 0, drawn: [], T: null };
+    const state = { drawn: [], T: null };
 
-    /* scoresOf(T)：三策略真实分，公式都在效果卡上写着 */
+    /* scoresOf(T)：三策略真实分，公式就写在每行成绩单上 */
     function scoresOf(T) {
       return { none: SIM - T, rand: 90 - T / 2, data: 105 - T };
     }
+
+    /* FORM：开考前是通用式，考完把 T 代进去 */
+    const FORM = {
+      none: { base: '95 − T = ？', sub: function (T) { return '95 − ' + T + ' = ' + (SIM - T); } },
+      rand: { base: '90 − T÷2 = ？', sub: function (T) { return '90 − ' + T + '÷2 = ' + (90 - T / 2); } },
+      data: { base: '105 − T = ？', sub: function (T) { return '105 − ' + T + ' = ' + (105 - T); } }
+    };
 
     /* drawTroubles：k 随机 1 到 4，部分洗牌从 4 样里挑 k 样 */
     function drawTroubles() {
@@ -119,14 +124,14 @@
       return pool.slice(0, k);
     }
 
-    /* render()：把本轮状态同步成画面、柱子与文字 */
+    /* render()：把本轮状态同步成麻烦片、代入式、横条与徽章 */
     function render() {
       const rec = state.T === null ? null : { drawn: state.drawn, T: state.T };
       TROUBLES.forEach(function (t) {
         const el = document.getElementById(t.id);
         if (el) el.classList.toggle('on', !!(rec && rec.drawn.indexOf(t) >= 0));
       });
-      if (track) {
+      if (strip) {
         const drawn = rec ? rec.drawn : [];
         const W = {
           'w-wind': drawn.indexOf(TROUBLES[0]) >= 0,
@@ -134,68 +139,47 @@
           'w-light': drawn.indexOf(TROUBLES[2]) >= 0,
           'w-noise': drawn.indexOf(TROUBLES[3]) >= 0
         };
-        Object.keys(W).forEach(function (c) { track.classList.toggle(c, W[c]); });
-        track.classList.remove('c-steady', 'c-wobble', 'c-fail');
+        Object.keys(W).forEach(function (c) { strip.classList.toggle(c, W[c]); });
+        strip.classList.remove('c-wobble', 'c-fail');
         if (rec) {
           const noFix = SIM - rec.T;
-          track.classList.add(noFix >= 80 ? 'c-steady' : (noFix >= 50 ? 'c-wobble' : 'c-fail'));
+          if (noFix < 80) strip.classList.add(noFix >= 50 ? 'c-wobble' : 'c-fail');
         }
       }
       const sc = rec ? scoresOf(rec.T) : null;
-      ['none', 'rand', 'data'].forEach(function (key) {
-        const b = BAR[key];
-        if (!b || !b.rect) return;
+      const keys = ['none', 'rand', 'data'];
+      const mx = sc ? Math.max(sc.none, sc.rand, sc.data) : 0;
+      const tied = sc ? keys.filter(function (key) { return sc[key] === mx; }) : [];
+      keys.forEach(function (key) {
+        const r = ROW[key];
+        if (!r.row) return;
+        const win = tied.indexOf(key) >= 0;
+        r.row.classList.toggle('win', win);
         if (!sc) {
-          b.rect.setAttribute('height', '0');
-          b.rect.setAttribute('y', String(BASE));
-          if (b.num) b.num.textContent = '？';
-          if (b.badge) b.badge.style.display = 'none';
+          setText(r.form, FORM[key].base);
+          if (r.fill) r.fill.style.width = '0%';
+          setText(r.num, '？');
+          if (r.badge) r.badge.style.display = 'none';
           return;
         }
-        const v = sc[key];
-        const h = Math.max(0, v * SCALE);
-        b.rect.setAttribute('height', String(h));
-        b.rect.setAttribute('y', String(BASE - h));
-        if (b.num) {
-          b.num.textContent = String(v);
-          b.num.setAttribute('y', String(BASE - h - 8));
-        }
-        if (b.badge) b.badge.style.display = 'none';
-      });
-      if (sc) {
-        const keys = ['none', 'rand', 'data'];
-        const mx = Math.max(sc.none, sc.rand, sc.data);
-        const tied = keys.filter(function (key) { return sc[key] === mx; });
-        tied.forEach(function (key) {
-          const b = BAR[key];
-          if (b && b.badge) {
-            b.badge.textContent = tied.length > 1 ? '并列最高' : '最高';
-            b.badge.style.display = '';
+        setText(r.form, FORM[key].sub(rec.T));
+        if (r.fill) r.fill.style.width = clamp(sc[key], 0, FULL) / FULL * 100 + '%';
+        setText(r.num, String(sc[key]));
+        if (r.badge) {
+          if (win) {
+            r.badge.textContent = tied.length > 1 ? '并列最高' : '最高';
+            r.badge.style.display = '';
+          } else {
+            r.badge.style.display = 'none';
           }
-        });
-      }
-      setText(realEl, rec ? String(SIM - rec.T) : '？');
-      if (fill) fill.style.width = (rec ? Math.max(0, SIM - rec.T) : 0) + '%';
-      setText(roundChip, rec ? '本轮麻烦总和 T = ' + rec.T : '麻烦总和 T = ？');
-      if (msg) {
-        if (!rec) {
-          msg.textContent = '按「下一场考试」：抽一轮麻烦，看三策略里谁赢。';
-        } else {
-          const names = rec.drawn.map(function (t) { return t.name; }).join('、');
-          let win;
-          if (rec.T < 30) win = '麻烦小，多采真实数据最高';
-          else if (rec.T > 30) win = '麻烦大，把模拟变乱最高';
-          else win = '麻烦正好 30，变乱和采数据打平';
-          msg.textContent = '第 ' + state.rounds + ' 场：抽到' + names + '，T = ' + rec.T +
-            '。不补 ' + sc.none + ' 分，变乱 ' + sc.rand + ' 分，采数据 ' + sc.data + ' 分。' + win + '。';
         }
-      }
+      });
+      setText(roundChip, rec ? '本轮麻烦总和 T = ' + rec.T : '麻烦总和 T = ？');
     }
 
     on(examBtn, 'click', function () {
       state.drawn = drawTroubles();
       state.T = state.drawn.reduce(function (s, t) { return s + t.pen; }, 0);
-      state.rounds += 1;
       render();
     });
     render();
