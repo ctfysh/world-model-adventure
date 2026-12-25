@@ -501,10 +501,12 @@ function ok(name, cond, extra) {
   /* s18 对比学习：派探针去问 */
   {
     await goto(18);
-    ok('N18a s18 初始未问', (await txt('#pr-n-c')).includes('? / 4') && (await txt('#pr-n-s')).includes('? / 4') && (await txt('#pr-fb')).includes('先看 6 张图'), await txt('#pr-n-c') + ' / ' + await txt('#pr-fb'));
+    ok('N18a s18 初始未问', (await txt('#pr-n-c')).includes('? / 2') && (await txt('#pr-n-s')).includes('? / 2'), await txt('#pr-n-c') + ' / ' + await txt('#pr-n-s'));
+    ok('N18a2 s18 两句探针问颜色问形状', (await page.locator('.deck #s18 .pq').count()) === 2 && (await txt('#s18 .pq-list')).includes('颜色记没记住') && (await txt('#s18 .pq-list')).includes('形状记没记住'), await txt('#s18 .pq-list'));
     await clickSel('#pr-ask');
-    ok('N18b s18 问完：作弊版 0/4、防塌缩 4/4', (await txt('#pr-n-c')) === '0 / 4 对' && (await txt('#pr-n-s')) === '4 / 4 对', await txt('#pr-n-c') + ' / ' + await txt('#pr-n-s'));
-    ok('N18c s18 条形与反馈到位', (await page.locator('.deck #pr-bar-c').evaluate(e => e.style.width)) === '0%' && (await page.locator('.deck #pr-bar-s').evaluate(e => e.style.width)) === '100%' && (await txt('#pr-fb')).includes('防塌缩版 4 对全答出') && (await txt('#s18 .pr-verdict')).includes('损失 0 不等于学会'), await txt('#pr-fb'));
+    ok('N18b s18 问完：作弊版 0/2、防塌缩 2/2', (await txt('#pr-n-c')) === '0 / 2 题' && (await txt('#pr-n-s')) === '2 / 2 题', await txt('#pr-n-c') + ' / ' + await txt('#pr-n-s'));
+    ok('N18c s18 条形到位且无反馈/判定残留', (await page.locator('.deck #pr-bar-c').evaluate(e => e.style.width)) === '0%' && (await page.locator('.deck #pr-bar-s').evaluate(e => e.style.width)) === '100%' && (await page.locator('.deck #s18 #pr-fb, .deck #s18 .pr-verdict').count()) === 0, 'bars ok, fb/verdict removed');
+    ok('N18d s18 点云连线两条且带题号', (await page.locator('.deck #pr-spread-links line').count()) === 2 && (await page.locator('.deck #pr-spread-links text').count()) === 3, await page.locator('.deck #pr-spread-links').innerHTML());
   }
 
   /* s19 轨迹分叉：左直右 + 只会直行开关 */

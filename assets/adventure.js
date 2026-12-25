@@ -2043,7 +2043,6 @@
       if (bs) bs.style.width = '100%';
       setText('#pr-n-c', '0 / 2 题');
       setText('#pr-n-s', '2 / 2 题');
-      setFeedback($('#pr-fb'), 'good', '防塌缩版两道都答出：颜色分左右、形状分上下；作弊版全压在同一点，一道也答不出。');
     }
     on(btn, 'click', ask);
     drawClouds();
