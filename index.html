@@ -619,7 +619,7 @@
           </svg>
         </div>
         <div class="yard-brain" id="yard-brain">
-          <div class="yb-head"><b>脑内地图</b><span>模型画的 · 只高估不低估</span><em>规则：脑图水坑最少者胜 · 并列随机</em></div>
+          <div class="yb-head"><b>脑内地图</b><span>模型画的 · 只会漏画水坑</span><em>规则：脑图水坑最少者胜 · 并列随机</em></div>
           <div class="yb-cards" id="yb-cards"></div>
         </div>
         <div class="demo-actions yard-actions">
@@ -639,7 +639,7 @@
     </div>
   </div>
   <div class="footbar"><span>模型负责猜未来，策略负责挑动作；想得越远，越要小心模型自己编故事</span><span class="pg">07 <i>/ 29</i></span></div>
-  <div class="notes">左边这张图是世界模型的工作循环：编码器把画面压成状态 s，动力学模型回答“如果做动作 a，下一步会怎样”，策略 π 根据想出来的结果挑动作。注意解码器可有可无。下面一句带过三个词：多想几步是把模型往前推 N 步；搜索是同时试很多条路、挑看起来最好的；但模型可能只是背答案，也可能编故事。右边是互动实验「闭眼院子」：每轮六段路况随机生成，水坑概率三成；脑内地图只高估不低估，真实水坑有一半概率被画成无障碍。学生先选走法：「想一步」机器人只看第一段脑内地图挑路，「想两步」两段都看；再按页内规则「脑图水坑最少者胜，并列随机」推一遍机器人会挑哪条路、那条路有没有真实水坑。真实院子和脑内地图在走之前同时亮出。真走后，脑内地图和真实对不上的段用红框标出，两种走法的干鞋次数各自累计对照。判定：想一步容易踩到第二段藏着的水坑，这是信息不足的代价；想两步只在踩进脑图画错的段时湿鞋，这是模型出错的代价；脑图准的时候，想两步稳拿最好的路。结论：搜索越强，越同时找到最好的计划和模型出错的地方。这正好呼应下一页的三个陷阱：脑内地图是模型画的，画出来的地图会有错。</div>
+  <div class="notes">左边这张图是世界模型的工作循环：编码器把画面压成状态 s，动力学模型回答“如果做动作 a，下一步会怎样”，策略 π 根据想出来的结果挑动作。注意解码器可有可无。下面一句带过三个词：多想几步是把模型往前推 N 步；搜索是同时试很多条路、挑看起来最好的；但模型可能只是背答案，也可能编故事。右边是互动实验「闭眼院子」：每轮六段路况随机生成，水坑概率三成；脑内地图只会漏画水坑、不会凭空编出水坑，真实水坑有一半概率被画成无障碍。学生先选走法：「想一步」机器人只看第一段脑内地图挑路，「想两步」两段都看；再按页内规则「脑图水坑最少者胜，并列随机」推一遍机器人会挑哪条路、那条路有没有真实水坑。真实院子和脑内地图在走之前同时亮出。真走后，脑内地图和真实对不上的段用红框标出，两种走法的干鞋次数各自累计对照。判定：想一步容易踩到第二段藏着的水坑，这是信息不足的代价；想两步只在踩进脑图画错的段时湿鞋，这是模型出错的代价；脑图准的时候，想两步稳拿最好的路。结论：搜索越强，越同时找到最好的计划和模型出错的地方。这正好呼应下一页的三个陷阱：脑内地图是模型画的，画出来的地图会有错。</div>
 </section>
 
 <!-- ============================================================
@@ -727,11 +727,11 @@
       </div>
     </div>
     <div class="learn-right">
-      <p class="lead">规则很简单：<b>看一眼前两个点 → 猜下一个 → 对答案 → 把权重改一点点</b>。猜上几百次，它就自己摸出了波浪的规律。</p>
+      <p class="lead">规则很简单：<b>看一眼前两个点 → 猜下一个 → 对答案 → 把权重改一点点</b>。猜上一百多次，它就自己摸出了波浪的规律。</p>
       <div class="mini-cards">
         <div class="mini-card"><span class="mc-ico">自</span><div><b>自监督：数据自己出题</b><span>答案就是“下一个数 / 下一帧 / 下一个词”，不用老师一张张贴标签。</span></div></div>
         <div class="mini-card"><span class="mc-ico" style="background:var(--teal-s)">压</span><div><b>预测 = 压缩（香农 1948）</b><span>越会猜下一个，越能用更短的话说清楚一段信息。</span></div></div>
-        <div class="mini-card"><span class="mc-ico" style="background:var(--orange-s)">偷</span><div><b>“偷渡客”：没人要求，却不得不学</b><span>猜下一帧 → 学会方向和速度；猜下一个词 → 学会语法（Elman 1990）；猜下一手棋 → 脑内长出棋盘（Othello-GPT 2022）。</span></div></div>
+        <div class="mini-card"><span class="mc-ico" style="background:var(--orange-s)">学</span><div><b>没人要求、却不得不学的本领</b><span>猜下一帧 → 学会方向和速度；猜下一个词 → 学会语法（Elman 1990）；猜下一手棋 → 脑内长出棋盘（Othello-GPT 2022）。</span></div></div>
       </div>
     </div>
   </div>
@@ -758,7 +758,7 @@
     </div>
     <div class="demo t" data-label="演示实验：换个猜的目标，看模型在数什么">
       <div class="demo-body">
-        <div class="exp-purpose"><b>实验目的</b>为了看清偷渡客：让模型猜什么，它就偷偷数什么、优化什么。</div>
+        <div class="exp-purpose"><b>实验目的</b>语言模型猜下一个词的法子：数一数谁常接在谁后面，下次就猜最常接的那个。</div>
         <div class="corpus-targets">
           <button class="btn primary" data-target="word" type="button">猜下一个词</button>
           <button class="btn" data-target="pos" type="button">猜词性</button>
@@ -770,13 +770,13 @@
         </div>
         <div class="corpus-bars" id="corpus-bars" aria-label="当前目标下各候选的概率条"></div>
         <div class="corpus-top" id="corpus-top"></div>
-        <div class="feedback info" id="corpus-verdict">判定：换目标，亮起来的行和首选一起变，偷渡客就生效了。</div>
-        <div class="cl-take">结论：让它猜词就学会语法，让它猜方向就学会速度。猜什么，就偷偷数什么、学什么。</div>
+        <div class="feedback info" id="corpus-verdict">判定：模型没变，变的只是它在数什么——亮起来的行和首选一起变。</div>
+        <div class="cl-take">结论：让它猜词就学会语法，猜方向就学会方向感。没人教它，是它自己数出来的。</div>
       </div>
     </div>
   </div>
   <div class="footbar"><span>猜下一个，其实是在逼模型把影响未来的东西装进脑子</span><span class="pg">10 <i>/ 29</i></span></div>
-  <div class="notes">第 3 站的后半段：同样是“猜下一个”，猜词、猜帧、猜状态，会把模型逼向不同的本领。右边是演示实验「语料账本」：模型把五句话（小悟走前、小悟走后、小悟走前、小悟跑前、小悟吃苹果）数成一张词对计数表，每行记着一个词对、出现次数，还有词性和方向标签。学生切换三个猜的目标：猜下一个词，就只看“小悟”后面接的行，按右边的词分组，首选是“走”占六成；猜词性，就把整张表按词性汇总，动词最多；猜动作方向，就只数带方向的行，首选是“前”占四分之三。换目标时，账本里被数到的行同步点亮，上面的题目框也同步换题并写明「数的是」哪些行，概率条由计数现场加法算出来，偷渡客看得见。判定：换目标，计数行与首选都变，偷渡客生效。这正是 Elman 1990 年的发现：逼网络猜下一个词，它自己把名词、动词、有生命和无生命分到了一起；Othello-GPT 逼它猜下一手棋，内部就长出了棋盘。预测目标选得越贴近未来，它越可能学到真规律。结论：猜什么，就偷偷学会影响那个猜的东西。</div>
+  <div class="notes">第 3 站的后半段：这页就是语言模型猜词的做法——把词对数成表，再猜最常接的那个。同样是“猜下一个”，猜词、猜帧、猜状态，会把模型逼向不同的本领。右边是演示实验「语料账本」：模型把五句话（小悟走前、小悟走后、小悟走前、小悟跑前、小悟吃苹果）数成一张词对计数表，每行记着一个词对、出现次数，还有词性和方向标签。学生切换三个猜的目标：猜下一个词，就只看“小悟”后面接的行，按右边的词分组，首选是“走”占六成；猜词性，就把整张表按词性汇总，动词最多；猜动作方向，就只数带方向的行，首选是“前”占四分之三。换目标时，账本里被数到的行同步点亮，上面的题目框也同步换题并写明「数的是」哪些行，概率条由计数现场加法算出来。判定：模型没变，变的只是它在数什么——计数行与首选一起变。这正是 Elman 1990 年的发现：逼网络猜下一个词，它自己把名词、动词、有生命和无生命分到了一起；Othello-GPT 逼它猜下一手棋，内部就长出了棋盘。预测目标选得越贴近未来，它越可能学到真规律。结论：猜什么，就偷偷学会影响那个猜的东西。</div>
 </section>
 
 <!-- ============================================================
@@ -945,7 +945,7 @@
         <span class="mi">己</span>
         <div><b>实战：吃自己的输出</b><span>从第 2 步起，它接到的是自己上一步的答案。</span></div>
       </div>
-      <div class="warn-card">所以，<b>单步准确率高不等于长时程可靠</b>。</div>
+      <div class="warn-card">所以，<b>单步准确率高不等于长时程可靠</b>。这个坑叫「第二步问题」。</div>
     </div>
   </div>
   <div class="footbar"><span>第二步问题：训练时见过的输入，和真正上场后接到的输入，完全不一样</span><span class="pg">13 <i>/ 29</i></span></div>
@@ -976,7 +976,7 @@
         <span class="my-title">两派轮流坐庄</span>
         <div class="my-row"><span>1997 LSTM</span><span>2017 Transformer</span><span>2021 S4</span><span>2023 Mamba</span></div>
       </div>
-      <div class="mem-recover"><b>恢复力</b>走偏后能自己回来：计划采样（2015）· <span class="nw">Professor Forcing</span> · 恢复盆地。</div>
+      <div class="mem-recover"><b>恢复力</b>走偏后能自己回来：训练时偶尔喂它自己的错答案，逼它练「改回来」。</div>
       <div class="mem-take">要旧细节就开大窗口；要省算力就带摘要本。</div>
     </aside>
     <div class="demo o mem-demo" data-label="随机实验：连考 12 题">
@@ -1063,10 +1063,10 @@
       <div class="bk-counters">
         <span class="bk-chip">第 <b id="bk-round">0</b> / 10 轮</span>
         <span class="bk-chip">已用 <b id="bk-days-live">0.0</b> 天</span>
-        <span class="bk-chip">skill <b id="bk-skill-live">0.0</b></span>
+        <span class="bk-chip">本领 <b id="bk-skill-live">0.0</b></span>
       </div>
       <div class="bk-progress"><div class="bk-progress-fill" id="bk-bar"></div></div>
-      <div class="bk-progress-cap"><span>skill 进度</span><span>满 6 分练完</span></div>
+      <div class="bk-progress-cap"><span>本领进度</span><span>满 6 分练完</span></div>
     </div>
     <div class="demo p" data-label="随机实验：搬进梦里能省多少真实时间？">
       <div class="demo-body">
@@ -1076,7 +1076,7 @@
           <div class="bk-rule"><b class="rk o">梦课</b><span>梦里练：+0.5 分 · 只花 0.2 天</span></div>
           <div class="bk-rule"><b class="rk b">三成学歪</b><span>梦课这堂倒退 -0.5 分</span></div>
         </div>
-        <div class="bk-rule-goal">练完 = skill 到 6 分 · 最多 10 轮 · 真课与梦课每天平均都是 1 分，差在忽快忽慢</div>
+        <div class="bk-rule-goal">练完 = 本领到 6 分 · 最多 10 轮 · 真课与梦课每天平均都是 1 分，差在忽快忽慢</div>
         <div class="slider-row"><label for="bk-p">梦课比例 p</label><input class="rng" id="bk-p" type="range" min="0" max="100" value="50" step="5"><span class="val" id="bk-p-val">50%</span></div>
         <div class="bk-ctrl">
           <span class="bk-gq">猜：这个比例能 8 天内练完吗？</span>
@@ -1085,7 +1085,7 @@
           <button class="btn primary" id="bk-run" type="button">开始练习</button>
         </div>
         <div class="bk-chart">
-          <svg id="bk-curve" viewBox="0 0 760 185" role="img" aria-label="skill 曲线：横轴是轮次，纵轴是 skill，6 分处有及格线">
+          <svg id="bk-curve" viewBox="0 0 760 185" role="img" aria-label="本领曲线：横轴是轮次，纵轴是本领分，6 分处有及格线">
             <line x1="50" y1="170" x2="740" y2="170" stroke="#1d2b3a" stroke-width="3"/>
             <line x1="50" y1="12" x2="50" y2="170" stroke="#1d2b3a" stroke-width="3"/>
             <g font-size="20" font-weight="800" fill="#5a6b7a">
@@ -1099,7 +1099,7 @@
               <text x="522" y="184" text-anchor="middle">8</text>
               <text x="640" y="184" text-anchor="middle">10</text>
             </g>
-            <text x="58" y="22" font-size="20" font-weight="800" fill="#5a6b7a">skill（分）</text>
+            <text x="58" y="22" font-size="20" font-weight="800" fill="#5a6b7a">本领（分）</text>
             <line x1="50" y1="32" x2="740" y2="32" stroke="#b23e13" stroke-width="2.5" stroke-dasharray="9 7"/>
             <text x="736" y="24" text-anchor="end" font-size="20" font-weight="900" fill="#b23e13">及格线 6 分</text>
             <g id="bk-pts"></g>
@@ -1122,7 +1122,7 @@
     </div>
   </div>
   <div class="footbar"><span>想象经验像另一种货币：省时间，但会打折；离真实越远，越不能全信</span><span class="pg">15 <i>/ 29</i></span></div>
-  <div class="notes">第 6 站进入 Dreamer。现实里训练机器人很贵：抓一次杯子要花真实时间，掉了还要人捡、重置场景。Dreamer 的思路是把大部分练习搬进学到的世界模型里：真实世界先收集一点经验，训练世界模型，再在模型里做长程想象练习，用想象出来的奖励训练策略，最后把更好的策略带回现实。这个循环要转好几圈，因为第一版模型只见过笨策略去过的地方。这套循环 1990 年由 Dyna 起步，2019 年 Dreamer 把它换成深度网络，2020 年 DreamerV2 在 Atari 上开始赢过直接在真实环境里练的智能体，2025 年 DreamerV3 用一套设置跑了 150 多个任务，论文登上 Nature。右边实验卡是投篮练习：真课稳，一堂 +1 分花 1 天；梦课快而便宜，一堂 +0.5 分只花 0.2 天，但三成概率学歪，这堂倒退 0.5 分。学生先拖比例滑块 p，对着规则表心算平均每轮赚几分，再猜这个比例能不能 8 天内练完，按「开始练习」逐轮画曲线：横轴轮次、纵轴 skill，真课是青色圆点，梦课是橙色菱形，学歪是深红菱形，6 分处画及格线，记分卡累计猜对次数。数值上有个巧处：真课期望每天 1 分，梦课期望也是每天 1 分，两者打平；差别在梦课忽快忽慢。比例小，稳稳 6 天练完；比例大，省时但容易学歪，甚至 10 轮都练不完。结论：想象经验是另一种货币，省时间，但会打折。下一页看看梦里的漏洞。</div>
+  <div class="notes">第 6 站进入 Dreamer。现实里训练机器人很贵：抓一次杯子要花真实时间，掉了还要人捡、重置场景。Dreamer 的思路是把大部分练习搬进学到的世界模型里：真实世界先收集一点经验，训练世界模型，再在模型里做长程想象练习，用想象出来的奖励训练策略，最后把更好的策略带回现实。这个循环要转好几圈，因为第一版模型只见过笨策略去过的地方。这套循环 1990 年由 Dyna 起步，2019 年 Dreamer 把它换成深度网络，2020 年 DreamerV2 在 Atari 上开始赢过直接在真实环境里练的智能体，2025 年 DreamerV3 用一套设置跑了 150 多个任务，论文登上 Nature。右边实验卡是投篮练习：真课稳，一堂 +1 分花 1 天；梦课快而便宜，一堂 +0.5 分只花 0.2 天，但三成概率学歪，这堂倒退 0.5 分。学生先拖比例滑块 p，对着规则表心算平均每轮赚几分，再猜这个比例能不能 8 天内练完，按「开始练习」逐轮画曲线：横轴轮次、纵轴本领分，真课是青色圆点，梦课是橙色菱形，学歪是深红菱形，6 分处画及格线，记分卡累计猜对次数。数值上有个巧处：真课期望每天 1 分，梦课期望也是每天 1 分，两者打平；差别在梦课忽快忽慢。比例小，稳稳 6 天练完；比例大，省时但容易学歪，甚至 10 轮都练不完。结论：想象经验是另一种货币，省时间，但会打折。下一页看看梦里的漏洞。</div>
 </section>
 
 <!-- ============================================================
@@ -1167,7 +1167,7 @@
           <path d="M452 166 H470" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 7"/>
         </svg>
       </div>
-      <div class="fire-tip"><span>提示</span><div><b>让梦更真，堵不住漏洞。</b>管用的是让同一招时灵时不灵：<b>调高采样温度、随机化场景</b>。</div></div>
+      <div class="fire-tip"><span>提示</span><div><b>让梦更真，堵不住漏洞。</b>管用的是三招：<b>调高采样温度、随机化场景、在不确定的地方扣分</b>。</div></div>
     </div>
     <div class="demo p" data-label="动手试试：转动「预测采样温度」旋钮">
       <div class="demo-body">
@@ -1180,7 +1180,7 @@
           <div class="sbar real"><span class="k">现实得分</span><div class="track"><div class="fill" id="fire-real-fill" style="width:85%"></div></div><span class="v"><span id="fire-real-val">17</span><small>/20</small></span></div>
         </div>
         <div id="fire-msg" class="good">刚刚好：钻空子的把戏时灵时不灵，梦里的任务还讲得通。</div>
-        <div class="feedback info" style="font-size:20px;padding:8px 13px">温度、随机化场景、别想太远：让漏洞更难被钻，但都没法把评分变全对。</div>
+        <div class="feedback info" style="font-size:20px;padding:8px 13px">温度、随机化场景、在不确定的地方扣分：让漏洞更难被钻，但都没法把评分变全对。</div>
       </div>
     </div>
   </div>
@@ -1200,7 +1200,7 @@
   <div class="jepa-grid">
     <div class="demo p" data-label="随机实验：小球去哪边？">
       <div class="demo-body">
-        <div class="jepa-purpose"><b>实验目的</b>检验平方误差会不会挑中一个球永远不会去的位置，弄清 JEPA 为什么改猜描述。</div>
+        <div class="jepa-purpose"><b>实验目的</b>检验平方误差会不会挑中一个球永远不会去的位置。误差 = 猜的位置与球实际位置之差的平方，所以单位是米²。弄清 JEPA 为什么改猜描述。</div>
         <div class="jepa-q"><b>问题</b>小球每次滚进左筐或右筐，各一半概率。抛 20 次，三种猜法谁的误差小、谁真的猜中过？</div>
         <div class="jepa-scene">
           <svg id="jepa-scene-svg" viewBox="0 0 900 264" role="img" aria-label="小球每次滚进左筐或右筐，中间 0 米处是隔板">
@@ -1290,13 +1290,13 @@
         <span class="jf-chip"><b>I-JEPA</b>看图猜被遮块</span>
         <span class="jf-chip"><b>V-JEPA 2</b>看视频学动作</span>
         <span class="jf-chip"><b>AD-L-JEPA</b>激光雷达俯视图里猜</span>
-        <span class="jf-chip cost"><b>防塌缩</b>推开 · 慢半拍 · 罚塌缩</span>
+        <span class="jf-chip cost"><b>防塌缩</b>想各种办法，别让所有图压成一个点</span>
       </div>
     </div>
     <div class="demo p" data-label="演示实验：探针问 4 道题，两个编码器各答对几对？">
       <div class="demo-body">
         <div class="exp-purpose"><b>实验目的</b>为了验证「预测全对」是学会了还是空空如也，验证办法是问探针一个问题。</div>
-        <p class="q jepa-q">探针问题：同色的图，点云里分得开吗？下面 6 张图里选 4 对同色的当探针。</p>
+        <p class="q jepa-q">探针问题：同色的图，点云里分得开吗？系统已从下面 6 张图里挑好 4 对同色的当探针。</p>
         <div class="pr-tiles">
           <span class="pr-tile"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="#d95422"/></svg><i>橙·圆</i></span>
           <span class="pr-tile"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="4" fill="#d95422"/></svg><i>橙·方</i></span>
@@ -1410,7 +1410,7 @@
       <div class="steer-takeaway">能走进视频里转动方向盘，才是世界模拟器。</div>
     </div>
   </div>
-  <div class="footbar"><span>条件（conditioning）只是把动作喂进去；控制（control）要看未来是否真的按动作分开</span><span class="pg">19 <i>/ 29</i></span></div>
+  <div class="footbar"><span>把动作喂进去容易；未来真的按动作分开，才叫能控制</span><span class="pg">19 <i>/ 29</i></span></div>
   <div class="notes">第 8 站开始讨论视频模型。2024 年以前，视频生成模型自己选未来，你只能看；加上动作输入以后，同一个开头可以按方向键生成不同续集。但把动作当条件输进去，不等于真的能控制。左边是一个演示实验：先按「随机抽一个场景」，在开阔路口、左墙、右墙、坡道里抽一个，再依次按左转、直行、右转。车有朝向和位置，三个指令从同一开头各自模拟一次未来，三条轨迹逐步画出来；被墙挡住是场景事实，模型照实模拟。然后打开「只会直行」开关，轨迹清空，再按一遍，三个指令叠成一条线，这就是一个收下指令却无视指令的模型。规划器向模型要三个反事实的“如果”，如果模型给出三条一样的路，它其实只拿到了一个未来。这对应 World Models 101 第八章的提醒：动作输入可以存在，却毫无作用；画面越漂亮，越容易掩盖弱控制。</div>
 </section>
 
@@ -1629,11 +1629,11 @@
   <div class="fail-grid">
     <div class="fail-left">
       <div class="fail-card"><span class="fi">1</span><div><h3>东西不再“还是它自己”</h3><p>物体离开视野再回来，可能悄悄换了一个。<b>没有哪一帧是错的</b>，只是沿着时间看，椅子慢慢变成了另一把。物体恒存性，是渲染器最难过的关。</p></div></div>
-      <div class="fail-card"><span class="fi">2</span><div><h3>“如果”不可靠，而且它从不犹豫</h3><p>模型能答“接下来会怎样”，却未必答得对“如果我换一个动作会怎样”。离开训练分布时，它照样用同样的自信给出答案，<b>不告诉你自己没见过</b>。</p></div></div>
-      <div class="fail-card"><span class="fi">3</span><div><h3>排行榜的错位：画质最常被报，却最不重要</h3><p>VBench（2023）能分别评画质、运动等维度，但智能体真正需要的<b>长时程一致性、动作保真、成本</b>常常没人报。同一个平均误差 0.08，可能藏着两台完全不同的机器。</p></div></div>
+      <div class="fail-card"><span class="fi">2</span><div><h3>“如果”不可靠，而且它从不犹豫</h3><p>模型能答“接下来会怎样”，却未必答得对“如果我换一个动作会怎样”。遇到训练里没见过的情形，它照样用同样的自信给出答案，<b>不告诉你自己没见过</b>。</p></div></div>
+      <div class="fail-card"><span class="fi">3</span><div><h3>排行榜的错位：画质最常被报，却最不重要</h3><p>VBench（2023）能分别评画质、运动等维度，但智能体真正需要的<b>长时程一致性、动作是否走样、成本</b>常常没人报。同一个平均误差 0.08，可能藏着两台完全不同的机器。</p></div></div>
       <div class="board-box">
         <h4>没有“世界模型质量”这一条总分数线</h4>
-        <p>渲染器先考持久性和动作保真；模拟器要能导出结构让别人检验；动力学模型看时程和搜索会不会钻漏洞；表征要看有没有丢掉任务需要的变量；隐式模型则要用小型探针去问。先问“它签的是哪种合同”，再谈分数。</p>
+        <p>渲染器先考持久性和动作是否走样；模拟器要能导出结构让别人检验；动力学模型看时程和搜索会不会钻漏洞；表征要看有没有丢掉任务需要的变量；隐式模型则要用小型探针去问。先问清“该用哪把尺子考它”，再谈分数。</p>
       </div>
     </div>
     <div class="panel flat five-panel">
@@ -1650,7 +1650,7 @@
       </button>
       <button class="five-item" data-five="2" type="button">
         <span class="fq"><b>3</b>能撑多少步？是谁测的？</span>
-        <span class="fa">时程比架构名字更重要。还要追问：这是实验室自报、自选指标，还是有独立复现？Genie 3 的“几分钟”就是研发方报告。</span>
+        <span class="fa">时程比架构名字更重要。还要追问：这是实验室自报、自选指标，还是有独立复现？Genie 3（几分钟不散架那个）的“几分钟”就是研发方自报。</span>
         <span class="fi-ico ico-panel t-g" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="36" r="17" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><path d="M32 27v9l7 5" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 11h14M32 11v8" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/></svg></span>
       </button>
       <button class="five-item" data-five="3" type="button">
@@ -1660,7 +1660,7 @@
       </button>
       <button class="five-item" data-five="4" type="button">
         <span class="fq"><b>5</b>什么观察能证明“里面其实没有模型”？</span>
-        <span class="fa">这是验证问题。Othello-GPT 的探针要对照一个没训练过的同形状网络；隐式模型尤其需要小探针，因为大探针可能从随机网络里也“读出”棋盘。</span>
+        <span class="fa">这是验证问题。脑内长出棋盘的 Othello-GPT，探针也要对照一个没训练过的同形状网络；隐式模型尤其需要小探针，因为大探针可能从随机网络里也“读出”棋盘。</span>
         <span class="fi-ico ico-panel t-g" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M9 32c8-13 38-13 46 0-8 13-38 13-46 0z" fill="#fff" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="32" r="8" fill="#7fb6c4" stroke="#1d2b3a" stroke-width="3"/><circle cx="32" cy="32" r="2.5" fill="#1d2b3a"/></svg></span>
       </button>
     </div>
@@ -1904,7 +1904,7 @@
     </div>
   </div>
   <div class="footbar"><span>下一页：机器为什么也需要它</span><span class="pg">23 <i>/ 29</i></span></div>
-  <div class="notes">上一页刚学会识破看起来很懂的模型，这一站起小悟要把这套本事带进真实的马路和机器人车间。进总览页之前，先看人是怎么读世界的。左边是一张仰视的跳水镜头：运动员抱膝翻腾，跳台在左上角，轨迹冲下画外，水面偏偏不画进画面。请学生点三个带编号的小圆点，右栏三张卡也能点，和小圆点等价。第一个，画外藏着什么？照片里没有水面，我们却自动补上水面和浪花，点下去画面浮出虚线幻影水面和思考泡泡，这是关联。第二个，接下来一秒会发生什么？入水、水花、裁判举牌，脑子会提前把这几秒想完，点下去运动员滑进水花、裁判举起 9.0，这是预测。第三个，如果没有水会怎样？同样的腾空动作立刻变成灾难，点下去画面罩红、换成硬地，换个假设再想一遍，这是反事实。看、想、换假设，三样本事装在一起，就是世界模型：脑子里装着一个世界的样子。右边三张卡对应因果阶梯的三级，可以让学生各举一个自己生活里的例子。</div>
+  <div class="notes">上一页刚学会识破看起来很懂的模型，这一站起小悟要把这套本事带进真实的马路和机器人车间。进总览页之前，先看人是怎么读世界的。左边是一张仰视的跳水镜头：运动员抱膝翻腾，跳台在左上角，轨迹冲下画外，水面偏偏不画进画面。请学生点三个带编号的小圆点，右栏三张卡也能点，和小圆点等价。第一个，画外藏着什么？照片里没有水面，我们却自动补上水面和浪花，点下去画面浮出虚线幻影水面和思考泡泡，这是关联。第二个，接下来一秒会发生什么？入水、水花、裁判举牌，脑子会提前把这几秒想完，点下去运动员滑进水花、裁判举起 9.0，这是预测。第三个，如果没有水会怎样？同样的腾空动作立刻变成灾难，点下去画面罩红、换成硬地，换个假设再想一遍，这是反事实。看、想、换假设，三样本事装在一起，就是世界模型：脑子里装着一个世界的样子。右边三张卡是三种「想」的法子，下一页才把它们放上因果阶梯；可以让学生各举一个自己生活里的例子。</div>
 </section>
 
 <!-- ============================================================
@@ -1980,7 +1980,7 @@
         <p>摩擦、风、延迟、磨损……训练里的世界和真实世界对不上。预测得准还不够，还要<b>知道自己哪里不准</b>。</p>
         <div class="gap-chips"><span class="tag o">摩擦变了</span><span class="tag t">有风</span><span class="tag y">传感器延迟</span><span class="tag">零件磨损</span><span class="tag g">地面打滑</span><span class="tag p">只看到一部分</span></div>
       </div>
-      <div class="foundation"><span>基础模型打底：</span><span class="tag t">Cosmos · 世界基础模型</span><span class="tag o">Gemini Robotics · 视觉-语言-动作</span><span>大规模通用先验 + 少量任务适配</span></div>
+      <div class="foundation"><span>基础模型打底：</span><span class="tag t">Cosmos · 世界基础模型</span><span class="tag o">Gemini Robotics · 视觉-语言-动作</span><span>大规模通用经验打底 + 少量适配任务</span></div>
     </div>
     <div class="phys-col">
       <div class="panel flat arena">
@@ -1989,15 +1989,15 @@
           <h3>机器人：显式想象 vs 隐式预测</h3>
         </div>
         <div class="ar-row"><span class="tag t">显式</span><p><b>DayDreamer：</b>把 Dreamer 的潜空间想象搬到真实机器人，在梦里想好几步来训练出招和打分，同一套架构用于机械臂、四足和移动机器人。真实数据慢、贵。</p></div>
-        <div class="ar-row"><span class="tag o">隐式</span><p><b>V-JEPA 2-AC：</b>冻结视频编码器，用少量数据只练动作条件预测器，在表示空间里比较候选动作、滚动规划。数据省，但规划时程有限。</p></div>
+        <div class="ar-row"><span class="tag o">隐式</span><p><b>V-JEPA 2-AC：</b>看视频的那部分脑子不再改动，只用少量数据练「照目标图片挑动作」，在压缩数字的世界里比较候选动作、走一步看一步。数据省，但想不了太远。</p></div>
       </div>
       <div class="panel flat arena">
         <div class="ar-head">
           <svg class="ar-ico" viewBox="0 0 44 44"><rect x="5" y="16" width="34" height="15" rx="6" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="3"/><path d="M12 16 L16 9 H27 L31 16" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><circle cx="13" cy="32" r="4" fill="#1d2b3a"/><circle cx="31" cy="32" r="4" fill="#1d2b3a"/></svg>
           <h3>自动驾驶：没有唯一配方，只有一条光谱</h3>
         </div>
-        <div class="ar-row"><span class="tag t">生成式</span><p><b>GAIA-1：</b>把视频和动作编码成潜 token，自回归地猜未来。能生成反事实未来，但算力贵、误差会滚雪球。</p></div>
-        <div class="ar-row"><span class="tag o">隐式</span><p><b>AD-L-JEPA：</b>把激光雷达点云分成可见区与遮罩区，只在遮罩区做潜空间回归。擅长学表征，不是完整决策系统。</p></div>
+        <div class="ar-row"><span class="tag t">生成式</span><p><b>GAIA-1：</b>把画面和动作压成一串编号，一个接一个地猜未来。能想出没发生过的未来，但算力贵、误差会滚雪球。</p></div>
+        <div class="ar-row"><span class="tag o">隐式</span><p><b>AD-L-JEPA：</b>把激光雷达看到的空间分成看得见和被遮住两块，只练「补全被遮住的部分」。擅长学描述，不是完整决策系统。</p></div>
       </div>
     </div>
   </div>
@@ -2068,7 +2068,7 @@
         </div>
         <div class="pb-ctrl-row">
           <span class="pb-round-chip" id="pb-round-chip">麻烦总和 T = ？</span>
-          <span class="pb-hint">每轮随机抽 1 到 4 样；麻烦值全偶数，T 恒偶，T÷2 恒整数。</span>
+          <span class="pb-hint">每轮随机抽 1 到 4 样麻烦。</span>
         </div>
       </div>
     </div>
@@ -2113,7 +2113,7 @@
             <div class="pb3-side">
               <div id="pb-msg">按「下一场考试」：抽一轮麻烦，看三策略里谁赢。</div>
               <div class="pb3-verdict">判定：不补的差距最大；T 小采数据赢，T 大变乱赢；变乱固定花 5 分，采数据只加 10 分。</div>
-              <div class="pb3-take">结论：现实不配合，sim-to-real 要靠域随机化或真实数据。</div>
+              <div class="pb3-take">结论：现实不配合，sim-to-real 要靠域随机化（把模拟变乱）或真实数据。</div>
             </div>
           </div>
         </div>
@@ -2159,7 +2159,7 @@
       <div class="panel flat recap-card c3">
         <div class="rc-head"><span class="rc-no">3</span><h3>学习：猜错，然后改一点点</h3></div>
         <ul>
-          <li><b>第 3 站：</b>自监督“猜-查-调”；预测即压缩；猜下一个词/帧/状态，会“偷渡”学会语法、方向、棋盘。</li>
+          <li><b>第 3 站：</b>自监督“猜-查-调”；预测即压缩；猜下一个词/帧/状态，就会自己学会语法、方向、棋盘。</li>
           <li><b>第 4 站：</b>潜空间 = 编码器 → 窄瓶颈 → 解码器；压缩要留住“未来需要的”，相邻点要平滑，坐标轴不一定自带名字。</li>
           <li><b>第 5 站：</b>老师喂真值和实战吃自己的输出，完全两回事；记忆有“摘要本”和“大桌子”两派，还要练<b>恢复力</b>。</li>
         </ul>
@@ -2175,7 +2175,7 @@
       </div>
     </div>
   </div>
-  <div class="footbar"><span>下一页：7 道小题，看看你拿到了几颗星</span><span class="pg">26 <i>/ 29</i></span></div>
+  <div class="footbar"><span>下一页：7 道小题，看看你能拿到什么称号</span><span class="pg">26 <i>/ 29</i></span></div>
   <div class="notes">这一页把十站收成四张卡片。第一张“认识”：世界模型至少有五种所指，先问它输出什么；共同骨架是 s<sub>t</sub>、a<sub>t</sub> 到 s<sub>t+1</sub>。第二张“脑内小剧场”：三件套、多想几步、搜索，以及三个陷阱。第三张“学习”：预测即学习、潜空间、动力学模型的训练与实战差异、记忆两派和恢复力。第四张“想象与检验”：Dreamer 的梦、JEPA 的描述与塌缩、视频模型的方向盘测试和长时程翻车，最后是五问和物理 AI。可以请学生合上上一页，只看这张图复述：世界模型是什么、怎么工作、怎么学习、怎么检验。下一页进入小测验。</div>
 </section>
 
@@ -2199,7 +2199,7 @@
     </div>
   </div>
   <div class="footbar"><span>点选项就会立刻看到解释 · 做完 7 题可重玩</span><span class="pg">27 <i>/ 29</i></span></div>
-  <div class="notes">最后用 7 道小题检验一下。题目分别对应：第 1 站五种定义与公式；第 7 站的幽灵车；第 5 站的老师模式与实战模式；第 7 站的塌缩；第 8 站的方向盘测试；第 6 站的火球策略、预测温度和防钻空子；第 10 站的 sim-to-real gap。每道题点选后立刻出现对错和解释，右上角的圆点记录进度。全部完成后会根据得分给出称号，可以点“再玩一次”重新开始。如果时间有限，也可以挑其中两三题现场抢答，再请学生说说为什么。</div>
+  <div class="notes">最后用 7 道小题检验一下。题目分别对应：第 1 站五种定义与公式；第 7 站的幽灵车；第 5 站的老师模式与实战模式；第 7 站的塌缩；第 8 站的方向盘测试；第 6 站的火球策略、预测温度和防钻空子；第 10 站的 sim-to-real gap。每道题点选后立刻出现对错和解释，左上角的圆点记录进度。全部完成后会根据得分给出称号，可以点“再玩一次”重新开始。如果时间有限，也可以挑其中两三题现场抢答，再请学生说说为什么。</div>
 </section>
 
 <!-- ============================================================
@@ -2321,11 +2321,11 @@
     <div class="src-col">
       <div class="panel flat src-card">
         <h3>核心内容来源 · World Models 101</h3>
-        <p>作者 <b>Nilushanan Kulasingham</b> · <a href="https://worldmodels101.com" target="_blank" rel="noopener">worldmodels101.com</a>。本片十站的知识结构、概念表述与部分互动设计（五种定义、路口幽灵、潜空间房间、方向盘测试、走开回头、长时程等）改编自该项目；原文为英文，本片改写为中文、加入原创故事线“小悟的脑内历险记”，全部插图用 SVG 重新绘制，互动用原生 JavaScript 重写，并非官方翻译。</p>
+        <p>作者 <b>Nilushanan Kulasingham</b> · <a href="https://worldmodels101.com" target="_blank" rel="noopener">worldmodels101.com</a>。本片前九站的知识结构、概念表述与部分互动设计（五种定义、路口幽灵、潜空间房间、方向盘测试、走开回头、长时程等）改编自该项目；原文为英文，本片改写为中文、加入原创故事线“小悟的脑内历险记”，全部插图用 SVG 重新绘制，互动用原生 JavaScript 重写，并非官方翻译。</p>
       </div>
       <div class="panel flat src-card">
         <h3>第 10 站来源 · 世界模型与物理 AI 教程</h3>
-        <p><b>Il-Seok Oh.</b> <i>A Tutorial on World Models and Physical AI.</i> ACM Computing Surveys, Vol. 58, No. 4, Article 111, August 2026. 第 5 节“Physical AI”为第 23 页知识来源：Mode-1/Mode-2、sim-to-real gap、DayDreamer、V-JEPA 2-AC、GAIA-1、AD-L-JEPA、Cosmos、Gemini Robotics，以及因果阶梯与未来挑战。</p>
+        <p><b>Il-Seok Oh.</b> <i>A Tutorial on World Models and Physical AI.</i> ACM Computing Surveys, Vol. 58, No. 4, Article 111, August 2026. 第 5 节“Physical AI”为第 24 页知识来源：Mode-1/Mode-2、sim-to-real gap、DayDreamer、V-JEPA 2-AC、GAIA-1、AD-L-JEPA、Cosmos、Gemini Robotics，以及因果阶梯与未来挑战。</p>
       </div>
       <div class="license">
         <b>许可 · CC BY-SA 4.0</b>　原作品采用 Creative Commons Attribution-ShareAlike 4.0 International 许可。本改编作品以<b>相同许可</b>发布：你可以复制、分发、改编，但须署名原作者 Nilushanan Kulasingham 与 World Models 101、注明本片做了改动，并以相同许可共享。<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:var(--teal-d);font-weight:800">creativecommons.org/licenses/by-sa/4.0/</a>
