@@ -265,6 +265,9 @@
 #s10 .ledger{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
 #s10 .ledger h4{font-size:28px;font-weight:900;margin:0}
 #s10 .ledger-sub{font-size:20px;line-height:1.45;color:var(--ink-2);margin:0}
+#s10 .ledger-sents{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}
+#s10 .ls-label{font-size:20px;font-weight:900;color:var(--ink-2)}
+#s10 .ls-chip{font-size:20px;font-weight:800;color:var(--ink);background:var(--paper-2);border:2px dashed var(--line-strong);border-radius:10px;padding:1px 10px}
 #s10 .ledger-rows{display:flex;flex-direction:column;gap:8px}
 #s10 .ledger-row{display:flex;align-items:center;gap:9px;padding:6px 14px;border:2px solid var(--line);border-radius:13px;background:#fff;font-size:23px;font-weight:800;line-height:1.2}
 #s10 .ledger-row.lit{background:var(--yellow-s);border-color:var(--ink);box-shadow:2.5px 2.5px 0 rgba(29,43,58,.16)}
