@@ -1280,25 +1280,28 @@
 <section class="slide" id="s18" data-title="第 7 站：JEPA 家族与塌缩代价">
   <div class="topbar"><div class="brand"><span class="mini-bot"><svg viewBox="0 0 24 24"><use href="#minibot"/></svg></span>小悟的脑内历险记</div><span class="station-tag y">第 7 站 · JEPA 家族</span></div>
   <div class="s-head" style="margin-bottom:12px">
-    <span class="kicker p">第 7 站 · 从一张图，到一段视频，到一辆车</span>
-    <h2 class="s-title">JEPA 家族：<em>联合嵌入</em>，预测未来</h2>
+    <span class="kicker p">第 7 站 · 猜描述的捷径与后门</span>
+    <h2 class="s-title">猜描述省了像素，怎么防它<em>作弊</em>？</h2>
   </div>
+  <div class="targets-slim">一句话：JEPA 一家都不画像素，只把图压成「描述」再猜；后门是能把所有图压成一个点、混到零损失——右边派探针问 4 道题，验描述里还有没有货。</div>
   <div class="pipe-grid">
     <div class="jepa-left">
       <div class="jepa-block"><b>JEPA 的捷径</b><span>不猜像素，猜“描述”（嵌入）：编码器把图压成紧凑的描述，预测器去猜被遮住或未来那部分的描述。</span></div>
       <div class="jepa-block"><b>附带的代价：塌缩</b><span>编码器要是作弊，把所有图压成同一个点，损失立刻变 0，描述却什么也没说。</span></div>
       <div class="jepa-takeaway">损失 0 不等于学会，必须派探针去问。</div>
+      <div class="jf-label">一家子各守一站，也都得防塌缩：</div>
       <div class="jepa-famline">
         <span class="jf-chip"><b>I-JEPA</b>看图猜被遮块</span>
         <span class="jf-chip"><b>V-JEPA 2</b>看视频学动作</span>
         <span class="jf-chip"><b>AD-L-JEPA</b>激光雷达俯视图里猜</span>
         <span class="jf-chip cost"><b>防塌缩</b>想各种办法，别让所有图压成一个点</span>
       </div>
+      <div class="jepa-block"><b>下一站预告</b><span>探针验过的描述，能不能直接拿来开车？下一页做方向盘测试。</span></div>
     </div>
-    <div class="demo p" data-label="演示实验：探针问 4 道题，两个编码器各答对几对？">
+    <div class="demo p" data-label="动手试试：两种描述，探针问 4 道题，谁答对得多？">
       <div class="demo-body">
         <div class="exp-purpose"><b>实验目的</b>为了验证「预测全对」是学会了还是空空如也，验证办法是问探针一个问题。</div>
-        <p class="q jepa-q">探针问题：同色的图，点云里分得开吗？系统已从下面 6 张图里挑好 4 对同色的当探针。</p>
+        <p class="q jepa-q">探针问题：把描述画成点云，同色的图还分得开吗？系统已从下面 6 张图里挑好 4 对同色的当考题。</p>
         <div class="pr-tiles">
           <span class="pr-tile"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="#d95422"/></svg><i>橙·圆</i></span>
           <span class="pr-tile"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="4" fill="#d95422"/></svg><i>橙·方</i></span>
@@ -1321,7 +1324,6 @@
         </div>
         <div class="feedback" id="pr-fb">先看 6 张图和两个点云，再按「派探针去问」。</div>
         <div class="pr-verdict">判定：损失 0 不等于学会，答得出对数才是证据。</div>
-        <div class="pr-take">结论：JEPA 省了像素和解码器，却多一个麻烦：要证明描述里真留下了有用信息。</div>
       </div>
     </div>
   </div>

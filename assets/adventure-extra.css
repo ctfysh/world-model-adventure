@@ -101,9 +101,9 @@
 
 /* 7 搜索树：已重构为闭眼院子（见文末第三批样式） */
 
-/* 10 语料账本（批3 演示实验）：targets-slim 保留复用，旧猜词规则已删，新样式见文末批3区块 */
-#s10 .targets-slim{font-size:22px;line-height:1.5;font-weight:800;color:var(--ink);background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:10px 16px;box-shadow:3px 3px 0 rgba(29,43,58,.12);margin-bottom:14px}
-#s12 .targets-slim{font-size:22px;line-height:1.5;font-weight:800;color:var(--ink);background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:10px 16px;box-shadow:3px 3px 0 rgba(29,43,58,.12);margin-bottom:14px}
+/* 主旨条 targets-slim：s10 语料账本 / s12 像素预算 / s18 JEPA 后门 共用 */
+#s10 .targets-slim,#s12 .targets-slim,#s18 .targets-slim{font-size:22px;line-height:1.5;font-weight:800;color:var(--ink);background:var(--paper-2);border:2.5px solid var(--ink);border-radius:18px;padding:10px 16px;box-shadow:3px 3px 0 rgba(29,43,58,.12);margin-bottom:14px}
+#s18 .jf-label{font-size:20px;font-weight:800;color:var(--ink);margin:12px 0 8px}
 
 /* 13 第 10 步不换行 */
 #s13 .slider-row .val{min-width:118px}
@@ -388,8 +388,8 @@
 #s18 .pr-ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
 #s18 .pr-ctrl .hint{font-size:20px;font-weight:700;color:var(--ink-2)}
 #s18 .pr-bars{display:flex;flex-direction:column;gap:7px}
-#s18 .pr-bar{display:grid;grid-template-columns:112px 1fr 96px;gap:10px;align-items:center}
-#s18 .pr-bar .k{font-size:20px;font-weight:900;color:var(--ink)}
+#s18 .pr-bar{display:grid;grid-template-columns:128px 1fr 96px;gap:10px;align-items:center}
+#s18 .pr-bar .k{font-size:20px;font-weight:900;color:var(--ink);white-space:nowrap}
 #s18 .pr-bar .track{height:20px;border:2.5px solid var(--ink);border-radius:999px;background:var(--paper-3);overflow:hidden}
 #s18 .pr-bar .fill{height:100%;width:0;border-radius:999px;transition:width .5s var(--ease);background:var(--purple)}
 #s18 .pr-bar b{font-family:var(--font-num);font-size:20px;font-weight:900;color:#3f3278;text-align:right;white-space:nowrap}
