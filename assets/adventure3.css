@@ -133,9 +133,9 @@
 #s26 .recap-card .rc-head{display:flex;align-items:center;gap:9px}
 #s26 .recap-card .rc-no{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;border:2.5px solid var(--ink);background:var(--yellow);font-family:var(--font-num);font-weight:900;font-size:20px}
 #s26 .recap-card h3{font-size:27px;margin:0;line-height:1.2}
-#s26 .recap-card ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:4px}
-#s26 .recap-card li{font-size:20px;line-height:1.4;color:var(--ink-2);font-weight:600;padding-left:17px;position:relative}
-#s26 .recap-card li::before{content:"";position:absolute;left:1px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--orange);border:1.5px solid var(--ink)}
+#s26 .recap-card ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+#s26 .recap-card li{font-size:22px;line-height:1.45;color:var(--ink-2);font-weight:600;padding-left:17px;position:relative}
+#s26 .recap-card li::before{content:"";position:absolute;left:1px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--orange);border:1.5px solid var(--ink)}
 #s26 .recap-card li b{color:var(--ink)}
 #s26 .recap-card.c2 .rc-no{background:var(--teal-s)}#s26 .recap-card.c3 .rc-no{background:var(--orange-s)}#s26 .recap-card.c4 .rc-no{background:var(--purple-s)}
 
