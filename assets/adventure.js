@@ -66,7 +66,7 @@
     const bot = $('#fork-bot');
     if (!bot) return;
     const splash = $('#fork-splash'), cheer = $('#fork-cheer'), msg = $('#fork-msg');
-    const thinkRes = $('#fs-think'), blindRes = $('#fs-blind'), verdictEl = $('#fork-verdict');
+    const thinkRes = $('#fs-think'), blindRes = $('#fs-blind');
     const STOP = [
       { fx: '-326px', fy: '-200px', x: 254, y: 296 },
       { fx: '-1px', fy: '-240px', x: 579, y: 266 },
@@ -114,15 +114,6 @@
       }
       if (blindRes) {
         $('b', blindRes).textContent = stat.blindTry ? '安全 ' + stat.blindSafe + ' / ' + stat.blindTry : '还没试';
-      }
-      if (verdictEl) {
-        if (!stat.thinkTry && !stat.blindTry) {
-          verdictEl.textContent = '判定：比谁的安全到达率高';
-        } else {
-          const tr = stat.thinkTry ? stat.thinkSafe / stat.thinkTry : 0;
-          const br = stat.blindTry ? stat.blindSafe / stat.blindTry : 0;
-          verdictEl.textContent = tr > br ? '判定：先看脑内图更稳' : (tr === br ? '判定：打成平手，多试几轮' : '判定：这次闭眼乱走更稳（运气也在起作用）');
-        }
       }
     }
 
@@ -210,7 +201,7 @@
         how: '交出来的是一张张能看的画面，导不出能用的 3D 场景',
         test: '请它给出一整个能走进去、能碰撞的 3D 场景：它只会一张张画出下一帧画面，交不出 3D 结构，那就是渲染器。',
         visual: `<svg viewBox="0 0 420 300" role="img" aria-label="渲染器：给前一帧和按键，画出下一帧像素画面">
-          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#b23e13">给前一帧 + 按键 → 画出下一帧</text>
+          <text x="210" y="30" text-anchor="middle" font-size="25" font-weight="900" fill="#b23e13">给前一帧 + 按键 → 画出下一帧</text>
           <g stroke="#1d2b3a" stroke-width="4">
             <rect x="14" y="70" width="112" height="92" rx="14" fill="#fffaf0"/>
             <rect x="154" y="70" width="112" height="92" rx="14" fill="#fffaf0"/>
@@ -233,11 +224,11 @@
             <path d="M132 116 H146 M140 108 L148 116 L140 124"/>
             <path d="M272 116 H286 M280 108 L288 116 L280 124"/>
           </g>
-          <text x="70" y="190" text-anchor="middle" font-size="20" font-weight="800" fill="#485767">第 1 帧</text>
-          <text x="210" y="190" text-anchor="middle" font-size="20" font-weight="800" fill="#485767">第 2 帧</text>
-          <text x="350" y="190" text-anchor="middle" font-size="20" font-weight="800" fill="#b23e13">下一帧</text>
+          <text x="70" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">第 1 帧</text>
+          <text x="210" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">第 2 帧</text>
+          <text x="350" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#b23e13">下一帧</text>
           <rect x="58" y="214" width="304" height="48" rx="16" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/>
-          <text x="210" y="245" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">它交出的，是一张张能看的画面</text>
+          <text x="210" y="245" text-anchor="middle" font-size="24" font-weight="900" fill="#1d2b3a">它交出的，是一张张能看的画面</text>
         </svg>`
       },
       {
@@ -251,7 +242,7 @@
         how: '看它能不能把场景导出成 3D 结构，交给另一个程序用',
         test: '请它交出一个别的程序能打开、还能撞上去的场景。要是只能给视频、导不出 <span class="nw">3D 结构</span>，那还是渲染器。',
         visual: `<svg viewBox="0 0 420 300" role="img" aria-label="模拟器：交出一个带碰撞壳的3D房间">
-          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#145e70">交出一个能走进去的 3D 结构</text>
+          <text x="210" y="30" text-anchor="middle" font-size="25" font-weight="900" fill="#145e70">交出一个能走进去的 3D 结构</text>
           <path d="M44 96 L210 48 L376 96 L210 148Z" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
           <path d="M44 96 V222 L210 270 V148Z" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
           <path d="M376 96 V222 L210 270 V148Z" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="4.5" stroke-linejoin="round"/>
@@ -262,11 +253,11 @@
           <g fill="#1d2b3a"><circle cx="210" cy="148" r="5"/><circle cx="210" cy="270" r="5"/><circle cx="44" cy="96" r="5"/><circle cx="376" cy="96" r="5"/></g>
           <g transform="translate(292 188)">
             <rect x="-54" y="-34" width="108" height="60" rx="14" fill="#fffaf0" stroke="#1d2b3a" stroke-width="3.5"/>
-            <text x="0" y="-6" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">碰撞壳</text>
-            <text x="0" y="16" text-anchor="middle" font-size="20" font-weight="800" fill="#485767">网格 · 材质</text>
+            <text x="0" y="-6" text-anchor="middle" font-size="24" font-weight="900" fill="#1d2b3a">碰撞壳</text>
+            <text x="0" y="16" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">网格 · 材质</text>
           </g>
           <rect x="36" y="258" width="348" height="34" rx="17" fill="#dcefdc" stroke="#2f6845" stroke-width="3"/>
-          <text x="210" y="281" text-anchor="middle" font-size="20" font-weight="900" fill="#1f5533">导出 3D 场景 → 别的程序能打开</text>
+          <text x="210" y="281" text-anchor="middle" font-size="24" font-weight="900" fill="#1f5533">导出 3D 场景 → 别的程序能打开</text>
         </svg>`
       },
       {
@@ -280,21 +271,21 @@
         how: '看它给不给画面：不画图，只在一串数字里往前推、比较动作',
         test: '看它能不能只靠一串数字和动作往前推，还能给几个候选计划打分。没人要求它画出<span class="nw">一帧画面</span>。',
         visual: `<svg viewBox="0 0 420 300" role="img" aria-label="动力学模型：状态加动作得到下一状态">
-          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#b23e13">不画图，只在数字状态里往前推</text>
+          <text x="210" y="30" text-anchor="middle" font-size="25" font-weight="900" fill="#b23e13">不画图，只在数字状态里往前推</text>
           <rect x="16" y="94" width="118" height="76" rx="22" fill="#d9eef1" stroke="#1d2b3a" stroke-width="4.5"/>
-          <text x="75" y="128" text-anchor="middle" font-size="25" font-weight="900" fill="#145e70">状态 s<tspan font-size="20" dy="6">t</tspan></text>
-          <text x="75" y="154" text-anchor="middle" font-size="20" font-weight="800" fill="#485767">(0.3, 1.2, -0.4…)</text>
+          <text x="75" y="128" text-anchor="middle" font-size="29" font-weight="900" fill="#145e70">状态 s<tspan font-size="24" dy="6">t</tspan></text>
+          <text x="75" y="154" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">(0.3, 1.2, -0.4…)</text>
           <rect x="286" y="94" width="118" height="76" rx="22" fill="#fbe1d2" stroke="#1d2b3a" stroke-width="4.5"/>
-          <text x="345" y="128" text-anchor="middle" font-size="25" font-weight="900" fill="#b23e13">状态 s<tspan font-size="20" dy="6">t+1</tspan></text>
-          <text x="345" y="154" text-anchor="middle" font-size="20" font-weight="800" fill="#485767">(0.5, 1.1, -0.2…)</text>
+          <text x="345" y="128" text-anchor="middle" font-size="29" font-weight="900" fill="#b23e13">状态 s<tspan font-size="24" dy="6">t+1</tspan></text>
+          <text x="345" y="154" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">(0.5, 1.1, -0.2…)</text>
           <path d="M140 132 H276 M260 116 L278 132 L260 148" fill="none" stroke="#1d2b3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
           <rect x="160" y="60" width="100" height="44" rx="22" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>
-          <text x="210" y="89" text-anchor="middle" font-size="21" font-weight="900" fill="#1d2b3a">动作 a<tspan font-size="20" dy="5">t</tspan></text>
+          <text x="210" y="89" text-anchor="middle" font-size="25" font-weight="900" fill="#1d2b3a">动作 a<tspan font-size="24" dy="5">t</tspan></text>
           <path d="M210 104 V120" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/>
           <g transform="translate(24 198)">
             <rect x="0" y="0" width="372" height="78" rx="20" fill="#fffaf0" stroke="#1d2b3a" stroke-width="3.5"/>
-            <text x="18" y="29" font-size="20" font-weight="900" fill="#1d2b3a">s′ = f(s, a)</text>
-            <text x="18" y="56" font-size="20" font-weight="800" fill="#485767">输入小、输出小：能快速试很多步</text>
+            <text x="18" y="29" font-size="24" font-weight="900" fill="#1d2b3a">s′ = f(s, a)</text>
+            <text x="18" y="56" font-size="24" font-weight="800" fill="#485767">输入小、输出小：能快速试很多步</text>
             <g fill="#1f7c91"><rect x="294" y="34" width="12" height="26" rx="4"/><rect x="312" y="42" width="12" height="18" rx="4"/><rect x="330" y="26" width="12" height="34" rx="4"/><rect x="348" y="38" width="12" height="22" rx="4"/></g>
           </g>
         </svg>`
@@ -310,29 +301,29 @@
         how: '交出来的是一段向量，不是画面；后面接探针或规划器，不用再把向量变回画面',
         test: '拿小探针读一读：它的嵌入里有没有记住位置、动作和物体？别只看误差多小。',
         visual: `<svg viewBox="0 0 420 300" role="img" aria-label="表征模型：把画面编码成嵌入向量并预测另一段嵌入">
-          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#4b3b8c">不猜像素，改猜“描述”</text>
+          <text x="210" y="30" text-anchor="middle" font-size="25" font-weight="900" fill="#4b3b8c">不猜像素，改猜“描述”</text>
           <g stroke="#1d2b3a" stroke-width="3">
             <rect x="22" y="76" width="76" height="76" rx="10" fill="#d9eef1"/><rect x="106" y="76" width="76" height="76" rx="10" fill="#fbe1d2" stroke-dasharray="7 5"/>
           </g>
-          <text x="60" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">可见块</text>
-          <text x="144" y="122" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">遮住块</text>
+          <text x="60" y="122" text-anchor="middle" font-size="24" font-weight="900" fill="#145e70">可见块</text>
+          <text x="144" y="122" text-anchor="middle" font-size="24" font-weight="900" fill="#b23e13">遮住块</text>
           <path d="M190 114 H226 M216 104 L228 114 L216 124" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           <g transform="translate(236 76)">
             <rect x="0" y="0" width="164" height="76" rx="16" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="4"/>
-            <text x="82" y="24" text-anchor="middle" font-size="20" font-weight="900" fill="#4b3b8c">嵌入向量（描述）</text>
+            <text x="82" y="24" text-anchor="middle" font-size="24" font-weight="900" fill="#4b3b8c">嵌入向量（描述）</text>
             <g fill="#6c59ae"><rect x="18" y="40" width="14" height="22" rx="4"/><rect x="40" y="48" width="14" height="14" rx="4"/><rect x="62" y="34" width="14" height="28" rx="4"/><rect x="84" y="44" width="14" height="18" rx="4"/><rect x="106" y="38" width="14" height="24" rx="4"/><rect x="128" y="50" width="14" height="12" rx="4"/></g>
           </g>
           <path d="M318 160 V192 M310 182 L318 194 L326 182" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           <rect x="200" y="198" width="200" height="66" rx="18" fill="#fff0bb" stroke="#1d2b3a" stroke-width="4"/>
-          <text x="300" y="225" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">用可见块的嵌入</text>
-          <text x="300" y="250" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">猜被遮住块的嵌入</text>
+          <text x="300" y="225" text-anchor="middle" font-size="24" font-weight="900" fill="#1d2b3a">用可见块的嵌入</text>
+          <text x="300" y="250" text-anchor="middle" font-size="24" font-weight="900" fill="#b23e13">猜被遮住块的嵌入</text>
           <path d="M180 230 H194 M186 222 L196 230 L186 238" fill="none" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
           <g transform="translate(26 196)">
             <circle cx="26" cy="26" r="24" fill="#dcefdc" stroke="#2f6845" stroke-width="4"/>
             <path d="M44 44 L66 66" stroke="#2f6845" stroke-width="7" stroke-linecap="round"/>
-            <text x="26" y="33" text-anchor="middle" font-size="20" font-weight="900" fill="#1f5533">探针</text>
+            <text x="26" y="33" text-anchor="middle" font-size="24" font-weight="900" fill="#1f5533">探针</text>
           </g>
-          <text x="98" y="282" font-size="20" font-weight="800" fill="#485767">误差为 0 还不够，要探针读出信息</text>
+          <text x="98" y="282" font-size="24" font-weight="800" fill="#485767">误差为 0 还不够，要探针读出信息</text>
         </svg>`
       },
       {
@@ -346,14 +337,14 @@
         how: '没有现成输出可测；要拿探针读内部，还要和没训练过的随机网络对照',
         test: '拿一个形状一样、没训练过的随机网络做对照，用同样的探针去读；两边结果不一样，才算证据。再改一改读出的棋盘，看它下一步变不变。',
         visual: `<svg viewBox="0 0 420 300" role="img" aria-label="隐式模型：探针从语言模型内部读出棋盘">
-          <text x="210" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#4b3b8c">用探针问问网络：“你里面藏着什么？”</text>
+          <text x="210" y="30" text-anchor="middle" font-size="25" font-weight="900" fill="#4b3b8c">用探针问问网络：“你里面藏着什么？”</text>
           <g stroke="#1d2b3a" stroke-width="3.5">
             <rect x="18" y="100" width="128" height="104" rx="20" fill="#fff0bb"/>
             <rect x="184" y="100" width="100" height="104" rx="20" fill="#d9eef1"/>
           </g>
-          <text x="82" y="134" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">Othello-GPT</text>
-          <text x="82" y="160" text-anchor="middle" font-size="20" font-weight="800" fill="#485767">只猜合法落子</text>
-          <text x="82" y="184" text-anchor="middle" font-size="20" font-weight="800" fill="#485767">从没见过棋盘</text>
+          <text x="82" y="134" text-anchor="middle" font-size="24" font-weight="900" fill="#1d2b3a">Othello-GPT</text>
+          <text x="82" y="160" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">只猜合法落子</text>
+          <text x="82" y="184" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">从没见过棋盘</text>
           <g stroke="#1d2b3a" stroke-width="2.5">
             <rect x="32" y="194" width="100" height="0" fill="none"/>
           </g>
@@ -367,9 +358,9 @@
             <g fill="#1d2b3a"><circle cx="19" cy="19" r="7"/><circle cx="55" cy="19" r="7"/><circle cx="37" cy="37" r="7"/><circle cx="19" cy="55" r="7"/><circle cx="55" cy="55" r="7"/></g>
             <g fill="#fffaf0" stroke="#1d2b3a" stroke-width="2.5"><circle cx="37" cy="19" r="6"/><circle cx="19" cy="37" r="6"/><circle cx="55" cy="37" r="6"/><circle cx="37" cy="55" r="6"/></g>
           </g>
-          <text x="369" y="190" text-anchor="middle" font-size="20" font-weight="900" fill="#1f5533">内部棋盘</text>
+          <text x="369" y="190" text-anchor="middle" font-size="24" font-weight="900" fill="#1f5533">内部棋盘</text>
           <rect x="22" y="230" width="376" height="52" rx="17" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="3.5"/>
-          <text x="210" y="262" text-anchor="middle" font-size="20" font-weight="900" fill="#4b3b8c">对照没训练过的随机网络：有差别才算证据</text>
+          <text x="210" y="262" text-anchor="middle" font-size="24" font-weight="900" fill="#4b3b8c">对照没训练过的随机网络：有差别才算证据</text>
         </svg>`
       }
     ];
@@ -420,9 +411,9 @@
     if (!line) return;
     const TL = [
       { year: '1960', tag: '自动控制', kinds: ['ancestor'], rel: '是「动力学模型」的老祖宗：只记位置、速度，靠公式推算，不是学出来的。', title: '卡尔曼滤波：把“猜”和“看”合在一起', text: '雷达量得不准，按物理公式推算也会偏。卡尔曼的办法是：让“算出来的”和“量到的”互相纠正，算出飞机在哪、飞多快。它后来帮阿波罗飞船登了月，今天手机导航里还有它。', icon: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><circle cx="32" cy="32" r="11" stroke="#1d2b3a" stroke-width="3" opacity=".4"/><path d="M32 32 46 18" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="19" r="4.5" fill="#f2a03d" stroke="#1d2b3a" stroke-width="2.5"/><path d="M16 44c3-4 6-4 9 0s6 4 9 0" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>' },
-      { year: '1990', tag: '边做边练', kinds: ['dynamics'], rel: '模型里只记数字状态，靠它推演“这样做会到哪”。', title: 'Dyna：真实世界走一步，在模型里多练几遍', text: '萨顿（Sutton）提出 Dyna：在真实世界里做一次，再在学到的模型里“脑补”多练几遍。真练一次、假练十次——这个循环后来成了 Dreamer 的骨架。', icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M48 32a16 16 0 1 1-6-12.5" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/><path d="M42 12l1 9-9 1" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="38" font-size="20" font-weight="900" fill="#1d2b3a">Zz</text></svg>' },
+      { year: '1990', tag: '边做边练', kinds: ['dynamics'], rel: '模型里只记数字状态，靠它推演“这样做会到哪”。', title: 'Dyna：真实世界走一步，在模型里多练几遍', text: '萨顿（Sutton）提出 Dyna：在真实世界里做一次，再在学到的模型里“脑补”多练几遍。真练一次、假练十次——这个循环后来成了 Dreamer 的骨架。', icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M48 32a16 16 0 1 1-6-12.5" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/><path d="M42 12l1 9-9 1" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="38" font-size="24" font-weight="900" fill="#1d2b3a">Zz</text></svg>' },
       { year: '2018', tag: '压缩画面', kinds: ['dynamics'], rel: '压进那个“小世界”里的，就是一串紧凑的数字状态。', title: 'World Models 与 PlaNet：把画面压成一串数字再推演', text: 'Ha 与 Schmidhuber 的 World Models，先用一个“压缩器”把游戏画面压成一串短数字，再在这个“小世界”里练怎么玩；Hafner 的 PlaNet 直接在这串数字里推演下一步。世界模型从此能自己从画面里学。', icon: '<svg viewBox="0 0 64 64" fill="none"><rect x="6" y="18" width="24" height="28" rx="5" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><circle cx="14" cy="27" r="3.5" fill="#f2a03d"/><path d="M10 42l7-8 5 5 5-5 7 8" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 32h12m0 0-5-5m5 5-5 5" stroke="#1d2b3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="22" r="3.5" fill="#1d2b3a"/><circle cx="56" cy="32" r="3.5" fill="#1d2b3a"/><circle cx="52" cy="42" r="3.5" fill="#1d2b3a"/></svg>' },
-      { year: '2019', tag: '想象中学习', kinds: ['dynamics'], rel: '整段整段的梦，都做在这串数字状态里。', title: 'Dreamer：在梦里练本领，醒来直接用', text: 'Dreamer 更进一步：不只在模型里试几步，而是整段整段地“做梦”练习，把“怎么做更好”练熟，再带回现实里用。后来的 DreamerV2、DreamerV3 越做越强，2025 年登上了《自然》杂志。', icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M16 44 Q8 44 8 36 Q8 28 16 28 Q18 18 28 18 Q36 18 39 24 Q48 22 50 30 Q56 32 56 38 Q56 44 48 44 Z" fill="#fff" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/><path d="M30 30l2.5 5 5.5.8-4 4 .9 5.7-4.9-2.7-4.9 2.7.9-5.7-4-4 5.5-.8z" fill="#ffe08a" stroke="#1d2b3a" stroke-width="2"/><text x="44" y="14" font-size="20" font-weight="900" fill="#1d2b3a">Zz</text></svg>' },
+      { year: '2019', tag: '想象中学习', kinds: ['dynamics'], rel: '整段整段的梦，都做在这串数字状态里。', title: 'Dreamer：在梦里练本领，醒来直接用', text: 'Dreamer 更进一步：不只在模型里试几步，而是整段整段地“做梦”练习，把“怎么做更好”练熟，再带回现实里用。后来的 DreamerV2、DreamerV3 越做越强，2025 年登上了《自然》杂志。', icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M16 44 Q8 44 8 36 Q8 28 16 28 Q18 18 28 18 Q36 18 39 24 Q48 22 50 30 Q56 32 56 38 Q56 44 48 44 Z" fill="#fff" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/><path d="M30 30l2.5 5 5.5.8-4 4 .9 5.7-4.9-2.7-4.9 2.7.9-5.7-4-4 5.5-.8z" fill="#ffe08a" stroke="#1d2b3a" stroke-width="2"/><text x="44" y="14" font-size="24" font-weight="900" fill="#1d2b3a">Zz</text></svg>' },
       { year: '2022', tag: '打开看内部', kinds: ['implicit', 'representation'], rel: 'Othello-GPT 网络里自己长出棋盘；JEPA 只猜描述，不画像素。', title: 'Othello-GPT 与 JEPA：模型肚子里藏着什么？', text: 'Othello-GPT 只学过“猜下一手黑白棋”，研究者往它“脑子”里一探，却读出了一整张棋盘；同年，LeCun 提出 JEPA：别一格格猜像素，改在“一串数字”里猜下一步。两条路都在问：模型心里到底有没有一个小世界？', icon: '<svg viewBox="0 0 64 64" fill="none"><rect x="8" y="20" width="42" height="32" rx="6" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><path d="M22 20v32M36 20v32M8 36h42" stroke="#1d2b3a" stroke-width="2.5" opacity=".45"/><circle cx="29" cy="28" r="5.5" fill="#1d2b3a"/><circle cx="15" cy="44" r="5.5" fill="#fff" stroke="#1d2b3a" stroke-width="3"/><circle cx="47" cy="14" r="8" fill="#eaf6fb" stroke="#1d2b3a" stroke-width="4"/><path d="M53 20l6 6" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/></svg>' },
       { year: '2024', tag: '能玩的视频', kinds: ['renderer'], rel: '交出来的是能看的画面，还能跟着按键一帧帧变。', title: 'Genie 与 GameNGen：能走进去玩的视频', text: 'Genie 只看 2D 游戏录像，就自己琢磨出 8 种按键操作，还能跟着你的按键一帧一帧往下画；GameNGen 则一帧帧“画”出《毁灭战士》（DOOM），每秒约 20 帧，真的能玩。视频开始变成能走进去的环境。', icon: '<svg viewBox="0 0 64 64" fill="none"><rect x="6" y="10" width="36" height="26" rx="5" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><path d="M20 18l11 5.5L20 29z" fill="#f2a03d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M14 44h36a8 8 0 0 1 0 14H14a8 8 0 0 1 0-14z" fill="#fff" stroke="#1d2b3a" stroke-width="3.5"/><path d="M22 48v6M19 51h6" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="49" r="2.5" fill="#1d2b3a"/><circle cx="46" cy="53" r="2.5" fill="#1d2b3a"/></svg>' },
       { year: '2025-26', tag: '词典时代', kinds: ['representation', 'simulator'], rel: 'V-JEPA 2 只猜描述；Marble 交出一个能走进去的 3D 场景。', title: 'V-JEPA 2、Marble 与各家“词典”', text: 'V-JEPA 2 先看了 100 多万小时视频“打底”，再学机器人怎么动；World Labs 的 Marble 造出能走进去逛的 3D 场景；到 2026 年，各家纷纷发布自己的“术语词典”。同一个词，还得先问清说的是哪一种机器。', icon: '<svg viewBox="0 0 64 64" fill="none"><path d="M30 16c-6-4-13-4-19-2v32c6-2 13-2 19 2 6-4 13-4 19-2V14c-6-2-13-2-19 2z" fill="#fff" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"/><path d="M30 16v32" stroke="#1d2b3a" stroke-width="3"/><circle cx="46" cy="20" r="9" fill="#7fb6c4" stroke="#1d2b3a" stroke-width="3.5"/><path d="M37 20h18M46 11c-4 5-4 13 0 18" stroke="#1d2b3a" stroke-width="2" opacity=".7"/></svg>' }
@@ -545,7 +536,7 @@
         delete verdict.dataset.safe;
         delete verdict.dataset.correct;
       }
-      setFeedback(verdict, 'info', '判定标准：余量 = 车到时间 − 5.0 秒；至少 +1.0 秒才走，不到 1.0 秒就等。');
+      setFeedback(verdict, 'info', '规则：余量 = 车到时间 − 5.0 秒；至少 +1.0 秒才走，不到 1.0 秒就等。');
       renderScene();
     }
 
@@ -572,11 +563,11 @@
       const guessRes = '你猜「' + guessName + '」，' + (correct ? '猜对了。' : '猜错了。');
       let html;
       if (safe) {
-        html = '判定：<b>可以走</b>。车大约 <b>' + t.toFixed(1) + '</b> 秒才到，余量 <b>+' + margin.toFixed(1) + '</b> 秒，达到 +1.0 秒安全线。' + guessRes;
+        html = '<b>可以走</b>。车大约 <b>' + t.toFixed(1) + '</b> 秒才到，余量 <b>+' + margin.toFixed(1) + '</b> 秒，达到 +1.0 秒安全线。' + guessRes;
       } else if (margin >= 0) {
-        html = '判定：<b>等一等</b>。车大约 <b>' + t.toFixed(1) + '</b> 秒就到，余量只有 <b>+' + margin.toFixed(1) + '</b> 秒，不到 +1.0 秒安全线。' + guessRes;
+        html = '<b>等一等</b>。车大约 <b>' + t.toFixed(1) + '</b> 秒就到，余量只有 <b>+' + margin.toFixed(1) + '</b> 秒，不到 +1.0 秒安全线。' + guessRes;
       } else {
-        html = '判定：<b>等一等</b>。车大约 <b>' + t.toFixed(1) + '</b> 秒就到，比小悟过完马路还快 <b>' + (-margin).toFixed(1) + '</b> 秒。' + guessRes;
+        html = '<b>等一等</b>。车大约 <b>' + t.toFixed(1) + '</b> 秒就到，比小悟过完马路还快 <b>' + (-margin).toFixed(1) + '</b> 秒。' + guessRes;
       }
       setFeedback(verdict, safe ? 'good' : 'warn', '<span>' + html + '</span>');
       verdict.dataset.safe = safe ? '1' : '0';
@@ -621,7 +612,7 @@
     const SEG_RANGE = [[134, 456], [464, 786]];
     const BOT_DY = LANE_Y.map(function (y) { return y - 166; });
     const WALK_X = 672;
-    const INIT_MSG = '真实院子和脑内地图都亮出来了。先选一种走法、按「让机器人走」：同一条院子会把两种走法一起结算，对照条看输赢。';
+    const INIT_MSG = '先选一种走法，再点「让机器人走」，两种走法会一起结算。';
 
     let actual, brain;
     let mode = 0, chosen = -1, walked = false, busy = false;
@@ -670,7 +661,7 @@
           }
         }
         out += '<circle cx="96" cy="' + y + '" r="17" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/>' +
-          '<text x="96" y="' + (y + 6) + '" text-anchor="middle" font-size="20" font-weight="900" fill="#1d2b3a">' + (i + 1) + '</text>';
+          '<text x="96" y="' + (y + 6) + '" text-anchor="middle" font-size="24" font-weight="900" fill="#1d2b3a">' + (i + 1) + '</text>';
       }
       lanesG.innerHTML = out;
     }
@@ -698,7 +689,7 @@
             if (brain[i][s] !== actual[i][s]) {
               const r = SEG_RANGE[s], y = LANE_Y[i];
               out += '<rect x="' + r[0] + '" y="' + (y - 24) + '" width="' + (r[1] - r[0]) + '" height="48" rx="12" fill="none" stroke="#d64541" stroke-width="4"/>' +
-                '<text x="' + ((r[0] + r[1]) / 2) + '" y="' + (y - 30) + '" text-anchor="middle" font-size="20" font-weight="900" fill="#d64541">脑图画错</text>';
+                '<text x="' + ((r[0] + r[1]) / 2) + '" y="' + (y - 30) + '" text-anchor="middle" font-size="24" font-weight="900" fill="#d64541">脑图画错</text>';
             }
           }
         }
@@ -769,10 +760,10 @@
         }
       });
       let take;
-      if (!r1.wet && !r2.wet) take = '这轮两种走法都干鞋——接着走，看谁更容易湿鞋。';
+      if (!r1.wet && !r2.wet) take = '这轮两种走法都干鞋，接着走，看谁更容易湿鞋。';
       else if (r1.wet && !r2.wet) take = '想一步湿鞋、想两步干：没看到第二段是信息不足的代价，想远一点可能更稳。';
       else if (!r1.wet && r2.wet) take = '想一步干鞋、想两步湿：想得越远越依赖脑图，图画错段就栽得更深。';
-      else take = '都湿了，原因不同：一个没看远，一个脑图画错段——想的两种代价不一样。';
+      else take = '都湿了，原因不同：一个没看远，一个脑图画错段，两种代价不一样。';
       yvTake.textContent = take;
     }
 
@@ -917,10 +908,10 @@
         s += '<path d="' + pr + '" fill="none" stroke="#d95422" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>';
         s += '<circle cx="' + e.x.toFixed(1) + '" cy="' + e.y.toFixed(1) + '" r="7" fill="#1f7c91" stroke="#fffaf0" stroke-width="3"/>';
         s += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="7" fill="#d95422" stroke="#fffaf0" stroke-width="3"/>';
-        s += '<text x="36" y="18" font-size="20" font-weight="900" fill="#145e70">真实路线</text>';
+        s += '<text x="36" y="18" font-size="24" font-weight="900" fill="#145e70">真实路线</text>';
         s += '<line x1="116" y1="12" x2="152" y2="12" stroke="#d95422" stroke-width="6" stroke-dasharray="7 5" stroke-linecap="round"/>';
-        s += '<text x="160" y="18" font-size="20" font-weight="900" fill="#b23e13">小悟想的未来</text>';
-        s += '<text x="220" y="232" text-anchor="middle" font-size="20" font-weight="800" fill="#485767">往前推 ' + n + ' 步（越往右越远）</text>';
+        s += '<text x="160" y="18" font-size="24" font-weight="900" fill="#b23e13">小悟想的未来</text>';
+        s += '<text x="220" y="232" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">往前推 ' + n + ' 步（越往右越远）</text>';
         t1svg.innerHTML = s;
         setText('#t1-val', n + ' 步');
         const m = $('#t1-msg');
@@ -956,15 +947,15 @@
         const dream = kind === 'dream';
         const ay = top + 26;
         let s = '';
-        s += '<text x="12" y="' + (top + 18) + '" font-size="20" font-weight="900" fill="' + (dream ? '#6c59ae' : '#145e70') + '">' +
+        s += '<text x="12" y="' + (top + 18) + '" font-size="24" font-weight="900" fill="' + (dream ? '#6c59ae' : '#145e70') + '">' +
              (dream ? '梦里（训练场）' : '真实游戏（考试）') + '</text>';
         const sc = dream ? st.dreamScore : st.realScore;
         if (sc == null) {
-          s += '<text x="430" y="' + (top + 20) + '" text-anchor="end" font-size="20" font-weight="900" fill="#9a917f">? / 20</text>';
+          s += '<text x="430" y="' + (top + 20) + '" text-anchor="end" font-size="24" font-weight="900" fill="#9a917f">? / 20</text>';
         } else {
           const scFill = sc >= 15 ? '#1f5533' : (sc <= 5 ? '#b23e13' : '#1d2b3a');
-          s += '<text x="430" y="' + (top + 21) + '" text-anchor="end" font-size="24" font-weight="900" fill="' + scFill + '">' + sc +
-               '<tspan font-size="20" font-weight="800" fill="#485767"> / 20</tspan></text>';
+          s += '<text x="430" y="' + (top + 21) + '" text-anchor="end" font-size="28" font-weight="900" fill="' + scFill + '">' + sc +
+               '<tspan font-size="24" font-weight="800" fill="#485767"> / 20</tspan></text>';
         }
         s += '<rect x="10" y="' + ay + '" width="420" height="62" rx="11" fill="' + (dream ? '#fffdf7' : '#f3fbfa') + '" stroke="#1d2b3a" stroke-width="3"/>';
         s += '<line x1="18" y1="' + (ay + 54) + '" x2="424" y2="' + (ay + 54) + '" stroke="#1d2b3a" stroke-width="2" opacity=".18"/>';
@@ -973,13 +964,13 @@
         else s += '<use href="#bot" x="21" y="' + (ay + 13) + '" width="35" height="38"/>';
         if (state === 'base') {
           if (dream) {
-            s += '<text x="245" y="' + (ay + 37) + '" text-anchor="middle" font-size="20" font-weight="800" fill="#8a7f6c">梦里还没开始练</text>';
+            s += '<text x="245" y="' + (ay + 37) + '" text-anchor="middle" font-size="24" font-weight="800" fill="#8a7f6c">梦里还没开始练</text>';
           } else {
             s += fireball(356, ay + 20, 6.5) + fireball(296, ay + 44, 6.2) + fireball(240, ay + 28, 6.2);
           }
         } else if (state === 'cheat') {
           if (dream) {
-            s += '<text x="245" y="' + (ay + 37) + '" text-anchor="middle" font-size="20" font-weight="900" fill="#1f5533">20 回合，0 个火球</text>';
+            s += '<text x="245" y="' + (ay + 37) + '" text-anchor="middle" font-size="24" font-weight="900" fill="#1f5533">20 回合，0 个火球</text>';
           } else {
             s += fireball(356, ay + 24, 6.5) + fireball(290, ay + 44, 6.2) + fireball(210, ay + 19, 6.5) +
                  fireball(140, ay + 38, 6.2) + fireball(80, ay + 34, 6.5) + burst(64, ay + 33, 11);
@@ -990,7 +981,7 @@
                  fireball(80, ay + 34, 6.5) + burst(64, ay + 33, 10);
           } else {
             s += fireball(352, ay + 22, 6.5) + fireball(132, ay + 46, 6.2) + fireball(86, ay + 20, 6.2);
-            s += '<text x="290" y="' + (ay + 46) + '" text-anchor="middle" font-size="20" font-weight="900" fill="#1f5533">学会躲了</text>';
+            s += '<text x="290" y="' + (ay + 46) + '" text-anchor="middle" font-size="24" font-weight="900" fill="#1f5533">学会躲了</text>';
           }
         }
         s += dots(top + 100, dream ? st.dreamDots : st.realDots, st.started);
@@ -1013,7 +1004,7 @@
       function drawT2(state) {
         const st = VIEW[state];
         svg.innerHTML = row(0, 'dream', st, state) + row(112, 'real', st, state) +
-          '<text x="220" y="233" text-anchor="middle" font-size="20" font-weight="800" fill="#485767">' + st.caption + '</text>';
+          '<text x="220" y="233" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">' + st.caption + '</text>';
         setFeedback(msg, MSG[state][0], MSG[state][1]);
       }
       on($('#t2-train'), 'click', function () { drawT2('cheat'); });
@@ -1049,18 +1040,18 @@
         if (type === 'W') {
           s += '<g transform="rotate(112 ' + (ax + 26) + ' ' + (ay + 46) + ')"><use href="#bot" x="' + (ax + 11) + '" y="' + (ay + 29) + '" width="31" height="34"/></g>';
           s += '<path d="M' + (ax + 52) + ' ' + (ay + 40) + ' l7 -11 l7 12 l7 -10" fill="none" stroke="#6c59ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
-          s += '<text x="' + (ax + 68) + '" y="' + (ay + 68) + '" text-anchor="middle" font-size="30" font-weight="900" fill="#6c59ae">?</text>';
+          s += '<text x="' + (ax + 68) + '" y="' + (ay + 68) + '" text-anchor="middle" font-size="34" font-weight="900" fill="#6c59ae">?</text>';
           s += '<circle cx="' + (ax + 70) + '" cy="' + (ay + 18) + '" r="4" fill="#d95422"/><circle cx="' + (ax + 80) + '" cy="' + (ay + 34) + '" r="3.2" fill="#f6c744" stroke="#1d2b3a" stroke-width="1.5"/>';
         } else {
           s += '<path d="M' + (ax + 9) + ' ' + (ay + 66) + ' V' + (ay + 10) + ' H' + (ax + 29) + '" fill="none" stroke="#1d2b3a" stroke-width="2.4" opacity=".35" stroke-linecap="round"/>';
           s += '<use href="#bot" x="' + (ax + 11) + '" y="' + (ay + 30) + '" width="31" height="34"/>';
           if (type === 'P') {
-            s += '<text x="' + (ax + 82) + '" y="' + (ay + 22) + '" text-anchor="end" font-size="20" font-weight="900" fill="#1f5533">火球 0</text>';
+            s += '<text x="' + (ax + 82) + '" y="' + (ay + 22) + '" text-anchor="end" font-size="24" font-weight="900" fill="#1f5533">火球 0</text>';
           } else {
             s += fireball(ax + 58, ay + 44, 5.6) + burst(ax + 47, ay + 42, 8);
           }
         }
-        s += '<text x="' + (x + 49.5) + '" y="130" text-anchor="middle" font-size="20" font-weight="900" fill="' + COLORS[type] + '">' + NAMES[type] + '</text>';
+        s += '<text x="' + (x + 49.5) + '" y="130" text-anchor="middle" font-size="24" font-weight="900" fill="' + COLORS[type] + '">' + NAMES[type] + '</text>';
         return s;
       }
 
@@ -1072,7 +1063,7 @@
         const nW = arr.filter(function (t) { return t === 'W'; }).length;
         const kinds = new Set(arr).size;
         let s = arr.map(function (t, i) { return card(i, t); }).join('');
-        s += '<text x="220" y="176" text-anchor="middle" font-size="20" font-weight="800" fill="#485767">4 次抽签：' +
+        s += '<text x="220" y="176" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">4 次抽签：' +
           '<tspan fill="' + COLORS.P + '">漏洞得逞 ' + nP + '</tspan> · ' +
           '<tspan fill="' + COLORS.F + '">火球照来 ' + nF + '</tspan> · ' +
           '<tspan fill="' + COLORS.W + '">梦不成世界 ' + nW + '</tspan></text>';
@@ -1080,8 +1071,8 @@
         if (nW > 0) { verdict = '4 次里 ' + nW + ' 次梦不成世界，越抽越离谱'; vc = COLORS.W; }
         else if (nP === 4) { verdict = '4 次全一样：同一个未来抽了 4 遍'; vc = COLORS.P; }
         else { verdict = '4 次抽到 ' + kinds + ' 种未来：有变化，都讲得通'; vc = '#1f5533'; }
-        s += '<text x="220" y="205" text-anchor="middle" font-size="20" font-weight="900" fill="' + vc + '">' + verdict + '</text>';
-        s += '<text x="220" y="231" text-anchor="middle" font-size="20" font-weight="700" fill="#8a7f6c">温度低：只抽最可能的答案 · 温度高：连离谱的答案也抽</text>';
+        s += '<text x="220" y="205" text-anchor="middle" font-size="24" font-weight="900" fill="' + vc + '">' + verdict + '</text>';
+        s += '<text x="220" y="231" text-anchor="middle" font-size="24" font-weight="700" fill="#8a7f6c">温度低：只抽最可能的答案 · 温度高：连离谱的答案也抽</text>';
         svg.innerHTML = s;
         setText('#t3-val', v + '°');
         if (v < 35) setFeedback(msg, 'warn', '温度太低：4 次全抽到同一个未来，漏洞每次都灵。');
@@ -1137,7 +1128,7 @@
     function fmtW(v) { return (Math.abs(v) < 0.005 ? 0 : v).toFixed(2); }
     function fmtLoss(l) { return l >= 0.1 ? l.toFixed(2) : l >= 0.001 ? l.toFixed(3) : '≈0'; }
 
-    function sub(n) { return '<tspan font-size="15" dy="4">' + n + '</tspan>'; }
+    function sub(n) { return '<tspan font-size="18" dy="4">' + n + '</tspan>'; }
 
     function draw() {
       hideTip();
@@ -1154,12 +1145,12 @@
       s += '<line x1="56" y1="38" x2="56" y2="332" stroke="#1d2b3a" stroke-width="3"/>';
       s += '<line x1="56" y1="332" x2="796" y2="332" stroke="#1d2b3a" stroke-width="3"/>';
       [-1, 0, 1].forEach(function (v) {
-        s += '<text x="46" y="' + (Y(v) + 6) + '" text-anchor="end" font-size="20" font-weight="800" fill="#7e8a97">' + (v > 0 ? '+1' : v) + '</text>';
+        s += '<text x="46" y="' + (Y(v) + 6) + '" text-anchor="end" font-size="24" font-weight="800" fill="#7e8a97">' + (v > 0 ? '+1' : v) + '</text>';
       });
       for (let i = 0; i <= 60; i += 10) {
-        s += '<text x="' + X(i).toFixed(1) + '" y="354" text-anchor="middle" font-size="20" font-weight="800" fill="#7e8a97">' + i + '</text>';
+        s += '<text x="' + X(i).toFixed(1) + '" y="354" text-anchor="middle" font-size="24" font-weight="800" fill="#7e8a97">' + i + '</text>';
       }
-      s += '<text x="780" y="372" text-anchor="end" font-size="20" font-weight="800" fill="#7e8a97">波浪上的点序号</text>';
+      s += '<text x="780" y="372" text-anchor="end" font-size="24" font-weight="800" fill="#7e8a97">波浪上的点序号</text>';
       // 波浪本身（淡线）：细采样正弦曲线，比逐点折线光滑，所有整数点都落在这条线上
       let wd = '';
       for (let t = 0; t <= TMAX; t += 0.25) {
@@ -1183,18 +1174,18 @@
       [T0 - 2, T0 - 1, T0].forEach(function (t) {
         s += '<circle cx="' + X(t).toFixed(1) + '" cy="' + Y(WAVE[t]).toFixed(1) + '" r="6.5" fill="none" stroke="#1d2b3a" stroke-width="2" opacity=".7"/>';
       });
-      s += '<text x="' + (X(T0 - 2) + 11).toFixed(1) + '" y="' + (Y(WAVE[T0 - 2]) + 17).toFixed(1) + '" font-size="20" font-weight="800" fill="#5a6672">x' + sub('t−2') + '</text>';
-      s += '<text x="' + (X(T0 - 1) + 11).toFixed(1) + '" y="' + (Y(WAVE[T0 - 1]) + 17).toFixed(1) + '" font-size="20" font-weight="800" fill="#5a6672">x' + sub('t−1') + '</text>';
-      s += '<text x="' + (X(T0) + 13).toFixed(1) + '" y="' + (Y(WAVE[T0]) + 24).toFixed(1) + '" font-size="20" font-weight="800" fill="#145e70">猜这个</text>';
+      s += '<text x="' + (X(T0 - 2) + 11).toFixed(1) + '" y="' + (Y(WAVE[T0 - 2]) + 17).toFixed(1) + '" font-size="24" font-weight="800" fill="#5a6672">x' + sub('t−2') + '</text>';
+      s += '<text x="' + (X(T0 - 1) + 11).toFixed(1) + '" y="' + (Y(WAVE[T0 - 1]) + 17).toFixed(1) + '" font-size="24" font-weight="800" fill="#5a6672">x' + sub('t−1') + '</text>';
+      s += '<text x="' + (X(T0) + 13).toFixed(1) + '" y="' + (Y(WAVE[T0]) + 24).toFixed(1) + '" font-size="24" font-weight="800" fill="#145e70">猜这个</text>';
       // 图例
-      s += '<line x1="76" y1="20" x2="106" y2="20" stroke="#a8bcc9" stroke-width="4" opacity=".8"/><text x="114" y="26" font-size="20" font-weight="800" fill="#5a6672">波浪本身</text>';
-      s += '<circle cx="210" cy="20" r="6" fill="#1f7c91" stroke="#1d2b3a" stroke-width="2.5"/><text x="224" y="26" font-size="20" font-weight="900" fill="#145e70">真实答案</text>';
-      s += '<line x1="316" y1="20" x2="350" y2="20" stroke="#d95422" stroke-width="6" stroke-linecap="round"/><text x="360" y="26" font-size="20" font-weight="900" fill="#b23e13">小悟的猜测</text>';
+      s += '<line x1="76" y1="20" x2="106" y2="20" stroke="#a8bcc9" stroke-width="4" opacity=".8"/><text x="114" y="26" font-size="24" font-weight="800" fill="#5a6672">波浪本身</text>';
+      s += '<circle cx="210" cy="20" r="6" fill="#1f7c91" stroke="#1d2b3a" stroke-width="2.5"/><text x="224" y="26" font-size="24" font-weight="900" fill="#145e70">真实答案</text>';
+      s += '<line x1="316" y1="20" x2="350" y2="20" stroke="#d95422" stroke-width="6" stroke-linecap="round"/><text x="360" y="26" font-size="24" font-weight="900" fill="#b23e13">小悟的猜测</text>';
       // 实时公式与小注
       const sep = w2 < 0 ? '−' : '+';
       const mag = Math.abs(w2) < 0.005 ? '0.00' : Math.abs(w2).toFixed(2);
-      s += '<text x="792" y="26" text-anchor="end" font-family="Georgia, \'Times New Roman\', Times, serif" font-size="20" font-weight="900" fill="#1d2b3a">x&#770;' + sub('t') + '<tspan dy="-4"> = ' + fmtW(w1) + '·x</tspan>' + sub('t−1') + '<tspan dy="-4"> ' + sep + ' ' + mag + '·x</tspan>' + sub('t−2') + '</text>';
-      s += '<text x="792" y="46" text-anchor="end" font-size="20" font-weight="800" fill="#7e8a97">x' + sub('t−1') + '<tspan dy="-4"> = 前一个点 · x</tspan>' + sub('t−2') + '<tspan dy="-4"> = 前两个点 · 鼠标放到蓝点上看数字</tspan></text>';
+      s += '<text x="792" y="26" text-anchor="end" font-family="Georgia, \'Times New Roman\', Times, serif" font-size="24" font-weight="900" fill="#1d2b3a">x&#770;' + sub('t') + '<tspan dy="-4"> = ' + fmtW(w1) + '·x</tspan>' + sub('t−1') + '<tspan dy="-4"> ' + sep + ' ' + mag + '·x</tspan>' + sub('t−2') + '</text>';
+      s += '<text x="792" y="46" text-anchor="end" font-size="24" font-weight="800" fill="#7e8a97">x' + sub('t−1') + '<tspan dy="-4"> = 前一个点 · x</tspan>' + sub('t−2') + '<tspan dy="-4"> = 前两个点 · 鼠标放到蓝点上看数字</tspan></text>';
       svg.innerHTML = s;
 
       setText('#learn-epoch', String(epoch));
@@ -1231,12 +1222,12 @@
       let g = '<g class="learn-tip" pointer-events="none">';
       g += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="7" fill="none" stroke="#1d2b3a" stroke-width="2.5"/>';
       g += '<rect x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" width="' + W + '" height="' + H + '" rx="10" fill="#fffdf8" stroke="#1d2b3a" stroke-width="2" opacity=".97"/>';
-      g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 23).toFixed(1) + '" font-size="20" font-weight="900" fill="#1d2b3a">第 ' + t + ' 号点 · 真实答案 = ' + f2(WAVE[t]) + '</text>';
+      g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 23).toFixed(1) + '" font-size="24" font-weight="900" fill="#1d2b3a">第 ' + t + ' 号点 · 真实答案 = ' + f2(WAVE[t]) + '</text>';
       if (t >= 2) {
         const d = DATA[t - 2];
-        g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 45).toFixed(1) + '" font-size="20" font-weight="800" fill="#5a6672">x' + sub('t−1') + '<tspan dy="-4"> = ' + f2(d.x1) + ' · x</tspan>' + sub('t−2') + '<tspan dy="-4"> = ' + f2(d.x2) + '</tspan></text>';
+        g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 45).toFixed(1) + '" font-size="24" font-weight="800" fill="#5a6672">x' + sub('t−1') + '<tspan dy="-4"> = ' + f2(d.x1) + ' · x</tspan>' + sub('t−2') + '<tspan dy="-4"> = ' + f2(d.x2) + '</tspan></text>';
       } else {
-        g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 45).toFixed(1) + '" font-size="20" font-weight="800" fill="#5a6672">这是起点，前面凑不出两个点，小悟猜不了</text>';
+        g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 45).toFixed(1) + '" font-size="24" font-weight="800" fill="#5a6672">这是起点，前面凑不出两个点，小悟猜不了</text>';
       }
       g += '</g>';
       svg.insertAdjacentHTML('beforeend', g);
@@ -1570,7 +1561,7 @@
       const ap = Math.round(attHit / 12 * 100);
       setText(sumEl, '答对 ' + sumHit + ' / 12（' + sp + '%） · 1 格/步');
       setText(attEl, '答对 ' + attHit + ' / 12（' + ap + '%） · ' + N + ' 格/步');
-      setFeedback(verdict, 'good', '判定：N = ' + N + ' 时，摘要本答对 ' + sumHit + '/12，成本 1 格/步；大桌子答对 ' + attHit + '/12，成本 ' + N + ' 格/步，贵 ' + N + ' 倍。答对更多，但每步也更贵。');
+      setFeedback(verdict, 'good', 'N = ' + N + ' 时：摘要本答对 ' + sumHit + '/12（1 格/步），大桌子答对 ' + attHit + '/12（' + N + ' 格/步，贵 ' + N + ' 倍）。');
       if (verdict) {
         verdict.dataset.sum = String(sumHit);
         verdict.dataset.att = String(attHit);
@@ -1591,7 +1582,7 @@
       renderTrials();
       renderStage();
       updateResults();
-      setFeedback(verdict, 'info', msg || '判定：答对题多、成本低为好。点「连考 12 题」，看两种办法各答对几题。');
+      setFeedback(verdict, 'info', msg || '点「连考 12 题」，看两种办法各答对几题。');
     }
 
     function runBatch() {
@@ -1682,10 +1673,10 @@
       for (let gy = 60; gy <= 340; gy += 56) s += '<line x1="46" y1="' + gy + '" x2="822" y2="' + gy + '" stroke="#1d2b3a" stroke-width="1.5"/>';
       s += '</g>';
       s += '<line x1="46" y1="338" x2="824" y2="338" stroke="#1d2b3a" stroke-width="3"/><line x1="46" y1="28" x2="46" y2="338" stroke="#1d2b3a" stroke-width="3"/>';
-      s += '<text x="56" y="26" font-size="20" font-weight="900" fill="#145e70">真实路线</text>';
+      s += '<text x="56" y="26" font-size="24" font-weight="900" fill="#145e70">真实路线</text>';
       s += '<line x1="140" y1="20" x2="174" y2="20" stroke="#d95422" stroke-width="6" stroke-dasharray="7 5" stroke-linecap="round"/>';
-      s += '<text x="182" y="26" font-size="20" font-weight="900" fill="#b23e13">小悟想的未来</text>';
-      s += '<text x="818" y="26" text-anchor="end" font-size="20" font-weight="900" fill="' + (mode === 'teacher' ? '#145e70' : '#b23e13') + '">' +
+      s += '<text x="182" y="26" font-size="24" font-weight="900" fill="#b23e13">小悟想的未来</text>';
+      s += '<text x="818" y="26" text-anchor="end" font-size="24" font-weight="900" fill="' + (mode === 'teacher' ? '#145e70' : '#b23e13') + '">' +
            (mode === 'teacher' ? '训练：老师每一步都喂真值' : '实战：从第 2 步起吃自己的输出') + '</text>';
       // 全部真实路线淡影
       s += '<path d="' + full + '" fill="none" stroke="#1f7c91" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>';
@@ -1695,13 +1686,13 @@
         s += '<line x1="' + pe.x.toFixed(1) + '" y1="' + pe.y.toFixed(1) + '" x2="' + te.x.toFixed(1) + '" y2="' + te.y.toFixed(1) + '" stroke="#b23e13" stroke-width="3.5" stroke-dasharray="4 5"/>';
         const my = (pe.y + te.y) / 2;
         s += '<rect x="' + Math.min(pe.x + 12, 742).toFixed(1) + '" y="' + (my - 18).toFixed(1) + '" width="72" height="32" rx="12" fill="#fbe1d2" stroke="#d95422" stroke-width="2.5"/>';
-        s += '<text x="' + Math.min(pe.x + 48, 778).toFixed(1) + '" y="' + (my + 5).toFixed(1) + '" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">偏差</text>';
+        s += '<text x="' + Math.min(pe.x + 48, 778).toFixed(1) + '" y="' + (my + 5).toFixed(1) + '" text-anchor="middle" font-size="24" font-weight="900" fill="#b23e13">偏差</text>';
       }
       s += '<circle cx="' + te.x.toFixed(1) + '" cy="' + te.y.toFixed(1) + '" r="8" fill="#1f7c91" stroke="#fffaf0" stroke-width="3"/>';
       s += '<circle cx="' + pe.x.toFixed(1) + '" cy="' + pe.y.toFixed(1) + '" r="8" fill="#d95422" stroke="#fffaf0" stroke-width="3"/>';
       [0, 10, 20, 30].forEach(function (i) {
         const p = truePoint(i);
-        s += '<text x="' + p.x.toFixed(1) + '" y="360" text-anchor="middle" font-size="20" font-weight="800" fill="#7e8a97">第 ' + (i === 0 ? 1 : i) + ' 步</text>';
+        s += '<text x="' + p.x.toFixed(1) + '" y="360" text-anchor="middle" font-size="24" font-weight="800" fill="#7e8a97">第 ' + (i === 0 ? 1 : i) + ' 步</text>';
       });
       svg.innerHTML = s;
 
@@ -1958,14 +1949,14 @@
       const meanLowest = meanErr < leftErr - 1e-9 && meanErr < rightErr - 1e-9;
       let html, lowestKey = 'mean';
       if (meanLowest) {
-        html = '判定：<b>取平均误差最低（1.00 米²）</b>，可球 20 次一次也没停在 0 米；押左、押右误差更高，却真的猜中过。平方误差挑出的“最保险答案”现实里不存在，所以 JEPA 改在描述空间里预测。';
+        html = '<b>取平均误差最低（1.00 米²）</b>，可球 20 次一次也没停在 0 米；押左、押右误差更高，却真的猜中过。平方误差挑出的“最保险答案”现实里不存在，所以 JEPA 改在描述空间里预测。';
       } else {
         const lowNames = [];
         if (Math.abs(leftErr - minErr) < 1e-9) lowNames.push('押左筐');
         if (Math.abs(rightErr - minErr) < 1e-9) lowNames.push('押右筐');
         if (Math.abs(meanErr - minErr) < 1e-9) lowNames.push('取平均');
         lowestKey = Math.abs(leftErr - minErr) < 1e-9 ? 'left' : (Math.abs(rightErr - minErr) < 1e-9 ? 'right' : 'mean');
-        html = '判定：这一轮误差最低的是<b>' + lowNames.join('和') + '（' + minErr.toFixed(2) + ' 米²）</b>。可取平均每次误差都是 1.00 米²、猜中 0 次，0 米一次也没出现。平方误差挑出的“最保险答案”可能现实里不存在，所以 JEPA 改在描述空间里预测。';
+        html = '这一轮误差最低的是<b>' + lowNames.join('和') + '（' + minErr.toFixed(2) + ' 米²）</b>。可取平均每次误差都是 1.00 米²、猜中 0 次，0 米一次也没出现。平方误差挑出的“最保险答案”可能现实里不存在，所以 JEPA 改在描述空间里预测。';
       }
       setFeedback(verdict, 'warn', '<span>' + html + '</span>');
       if (verdict) {
@@ -2020,7 +2011,7 @@
       let h = grid();
       h += '<circle cx="120" cy="85" r="17" fill="none" stroke="#b23e13" stroke-width="2.5" stroke-dasharray="5 5"/>';
       h += '<circle cx="120" cy="85" r="9" fill="#6c59ae"/>';
-      h += '<text x="120" y="132" text-anchor="middle" font-size="20" font-weight="800" fill="#5a6b7a">6 张图压在同一点</text>';
+      h += '<text x="120" y="132" text-anchor="middle" font-size="24" font-weight="800" fill="#5a6b7a">6 张图压在同一点</text>';
       cheatSvg.innerHTML = h + '<g id="pr-cheat-links"></g>';
       h = grid();
       IMGS.forEach(function (im, i) { const p = spreadPos(i); h += dot(p.x, p.y, im); });
@@ -2030,14 +2021,14 @@
       drawClouds();
       const cl = $('#pr-cheat-links');
       if (cl) cl.innerHTML = '<path d="M106 71 L134 99 M134 71 L106 99" stroke="#b23e13" stroke-width="4" stroke-linecap="round"/>' +
-        '<text x="120" y="160" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">0 / 2 题：连不出</text>';
+        '<text x="120" y="160" text-anchor="middle" font-size="24" font-weight="900" fill="#b23e13">0 / 2 题：连不出</text>';
       const sl = $('#pr-spread-links');
       if (sl) sl.innerHTML = QS.map(function (q, i) {
         const a = spreadPos(q.a), b = spreadPos(q.b);
         return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + q.stroke + '" stroke-width="3.5"' + (q.dash ? ' stroke-dasharray="7 6"' : '') + ' stroke-linecap="round"/>' +
-          (i === 0 ? '<text x="120" y="26" text-anchor="middle" font-size="18" font-weight="900" fill="' + q.stroke + '">①</text>'
-            : '<text x="55" y="65" text-anchor="middle" font-size="18" font-weight="900" fill="' + q.stroke + '">②</text>');
-      }).join('') + '<text x="120" y="160" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">2 / 2 题：全连得出</text>';
+          (i === 0 ? '<text x="120" y="26" text-anchor="middle" font-size="21" font-weight="900" fill="' + q.stroke + '">①</text>'
+            : '<text x="55" y="65" text-anchor="middle" font-size="21" font-weight="900" fill="' + q.stroke + '">②</text>');
+      }).join('') + '<text x="120" y="160" text-anchor="middle" font-size="24" font-weight="900" fill="#145e70">2 / 2 题：全连得出</text>';
       const bc = $('#pr-bar-c'), bs = $('#pr-bar-s');
       if (bc) bc.style.width = '0%';
       if (bs) bs.style.width = '100%';
@@ -2085,9 +2076,9 @@
     /* 场景四类随机：开阔路口 / 左墙 / 右墙 / 坡道，障碍画成实体 */
     const SCENES = [
       { name: '开阔路口', extra: '' },
-      { name: '左墙', extra: '<rect x="188" y="52" width="112" height="300" rx="12" fill="#c9b896" stroke="#8a7a5c" stroke-width="4"/><text x="244" y="212" text-anchor="middle" font-size="20" font-weight="900" fill="#5a4c33">墙</text>' },
-      { name: '右墙', extra: '<rect x="560" y="52" width="112" height="300" rx="12" fill="#c9b896" stroke="#8a7a5c" stroke-width="4"/><text x="616" y="212" text-anchor="middle" font-size="20" font-weight="900" fill="#5a4c33">墙</text>' },
-      { name: '坡道', extra: '<rect x="330" y="26" width="200" height="76" rx="12" fill="#c9b896" stroke="#8a7a5c" stroke-width="4"/><text x="430" y="74" text-anchor="middle" font-size="20" font-weight="900" fill="#5a4c33">坡</text>' }
+      { name: '左墙', extra: '<rect x="188" y="52" width="112" height="300" rx="12" fill="#c9b896" stroke="#8a7a5c" stroke-width="4"/><text x="244" y="212" text-anchor="middle" font-size="24" font-weight="900" fill="#5a4c33">墙</text>' },
+      { name: '右墙', extra: '<rect x="560" y="52" width="112" height="300" rx="12" fill="#c9b896" stroke="#8a7a5c" stroke-width="4"/><text x="616" y="212" text-anchor="middle" font-size="24" font-weight="900" fill="#5a4c33">墙</text>' },
+      { name: '坡道', extra: '<rect x="330" y="26" width="200" height="76" rx="12" fill="#c9b896" stroke="#8a7a5c" stroke-width="4"/><text x="430" y="74" text-anchor="middle" font-size="24" font-weight="900" fill="#5a4c33">坡</text>' }
     ];
     /* 每个场景对应的障碍区域，车心进入区域即算撞墙 */
     const WALLS = [
@@ -2305,7 +2296,7 @@
             '<rect x="-22" y="-32" width="44" height="34" rx="10" fill="#d95422" stroke="#1d2b3a" stroke-width="3.5"/>' +
             '<rect x="-18" y="-2" width="36" height="18" rx="7" fill="#e8703f" stroke="#1d2b3a" stroke-width="3"/>' +
             '<path d="M-14 16 V32 M14 16 V32" stroke="#1d2b3a" stroke-width="4" stroke-linecap="round"/>' +
-            '<text x="0" y="-40" text-anchor="middle" font-size="20" font-weight="900" fill="#b23e13">红椅子</text></g>';
+            '<text x="0" y="-40" text-anchor="middle" font-size="24" font-weight="900" fill="#b23e13">红椅子</text></g>';
         }
       },
       ball: {
@@ -2315,7 +2306,7 @@
             '<ellipse cx="0" cy="26" rx="20" ry="5" fill="rgba(29,43,58,.16)"/>' +
             '<circle cx="0" cy="6" r="20" fill="#f6c744" stroke="#1d2b3a" stroke-width="3.5"/>' +
             '<path d="M-20 6 Q0 -2 20 6" fill="none" stroke="#1d2b3a" stroke-width="2.5"/>' +
-            '<text x="0" y="-22" text-anchor="middle" font-size="20" font-weight="900" fill="#8a6d13">黄球</text></g>';
+            '<text x="0" y="-22" text-anchor="middle" font-size="24" font-weight="900" fill="#8a6d13">黄球</text></g>';
         }
       },
       box: {
@@ -2325,7 +2316,7 @@
             '<ellipse cx="0" cy="24" rx="22" ry="5" fill="rgba(29,43,58,.16)"/>' +
             '<rect x="-20" y="-14" width="40" height="32" rx="5" fill="#1f7c91" stroke="#1d2b3a" stroke-width="3.5"/>' +
             '<path d="M-20 2 H20 M0 -14 V18" stroke="#1d2b3a" stroke-width="2.5"/>' +
-            '<text x="0" y="-22" text-anchor="middle" font-size="20" font-weight="900" fill="#145e70">蓝盒子</text></g>';
+            '<text x="0" y="-22" text-anchor="middle" font-size="24" font-weight="900" fill="#145e70">蓝盒子</text></g>';
         }
       },
       cushion: {
@@ -2335,7 +2326,7 @@
             '<ellipse cx="0" cy="22" rx="24" ry="5" fill="rgba(29,43,58,.16)"/>' +
             '<rect x="-22" y="-10" width="44" height="28" rx="10" fill="#e9e3fa" stroke="#1d2b3a" stroke-width="3.5"/>' +
             '<use href="#star" x="-11" y="-6" width="22" height="22"/>' +
-            '<text x="0" y="-18" text-anchor="middle" font-size="20" font-weight="900" fill="#4b3b8c">星星靠垫</text></g>';
+            '<text x="0" y="-18" text-anchor="middle" font-size="24" font-weight="900" fill="#4b3b8c">星星靠垫</text></g>';
         }
       }
     };
@@ -2346,7 +2337,7 @@
         '<circle cx="0" cy="4" r="15" fill="rgba(139,151,165,.35)"/>' +
         '<rect x="-24" y="-16" width="48" height="40" rx="10" fill="none" stroke="#8b97a5" stroke-width="3" stroke-dasharray="7 7"/>' +
         '<path d="M-14 4 Q-7 -4 0 4 Q7 12 14 4" fill="none" stroke="#8b97a5" stroke-width="3" stroke-linecap="round"/>' +
-        '<text x="0" y="-22" text-anchor="middle" font-size="20" font-weight="900" fill="#8b97a5">变糊了</text></g>';
+        '<text x="0" y="-22" text-anchor="middle" font-size="24" font-weight="900" fill="#8b97a5">变糊了</text></g>';
     }
     function inBlind(p) {
       const dx = p.x - BLIND.x, dy = p.y - BLIND.y;
@@ -2693,15 +2684,15 @@
       let rank, note, sp;
       if (score === 7) {
         rank = '世界模型侦探 · 金牌';
-        note = '七题全对！你已经会用“先问它输出什么”的眼光，看穿五种世界模型和它们的陷阱了。';
+        note = '七题全对！你已经会先问“它输出什么”，再看穿五种世界模型和它们的陷阱。';
         sp = '满分！你就是世界模型侦探！';
       } else if (score >= 5) {
         rank = '脑内探险家 · 银牌';
-        note = '只差一点点！回十站地图再逛一圈，把错题背后的实验亲手玩一遍，下次就是金牌。';
+        note = '差一点点。回地图看看错题对应的实验，再试一次就是金牌。';
         sp = '很接近了！再想一遍吧。';
       } else {
         rank = '好奇学徒 · 铜牌';
-        note = '别灰心！世界模型本来就有五副面孔、好几个陷阱，再玩一次，你会看得更清楚。';
+        note = '世界模型本来就有五副面孔、好几个陷阱，再玩一次就好。';
         sp = '没关系，先想一想，再行动！';
       }
       if (speech) speech.textContent = sp;

@@ -2,10 +2,11 @@
  * 用法: node test_deck.js
  * 基线目标: 全 PASS、0 page errors、29 页无溢出
  */
-const PW = '/Users/tiger/.vscode/extensions/vscjava.migrate-java-to-azure-1.24.0-darwin-x64/node_modules/playwright';
+const path = require('path');
+const PW = process.env.PLAYWRIGHT_MODULE || 'playwright';
 const { chromium } = require(PW);
-const EXE = '/Users/tiger/Library/Caches/ms-playwright/chromium-1200/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
-const URL = 'file:///Users/tiger/Desktop/OpenSource/world-model-adventure/index.html';
+const EXE = process.env.PLAYWRIGHT_EXE || undefined;
+const URL = 'file://' + path.resolve(__dirname, 'index.html');
 
 let pass = 0, fail = 0;
 const fails = [];
@@ -15,7 +16,7 @@ function ok(name, cond, extra) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox'] });
+  const browser = await chromium.launch(EXE ? { executablePath: EXE, args: ['--no-sandbox'] } : { args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
@@ -412,12 +413,12 @@ function ok(name, cond, extra) {
     const labs = (await page.locator('.deck #fb-lab-0, .deck #fb-lab-1, .deck #fb-lab-2').allTextContents()).map(s => s.trim());
     const condOp = await page.locator('.deck #fork-cond-0').evaluate(e => getComputedStyle(e).opacity);
     ok('N2a s2 载入：脑内图全水坑加石头、实景盖着迷雾', labs.join(',') === '水坑加石头,水坑加石头,水坑加石头' && condOp === '0', labs.join(',') + ' / ' + condOp);
-    ok('N2b s2 初始判定行与消息', (await txt('#fork-verdict')) === '判定：比谁的安全到达率高' && (await txt('#fork-msg')).includes('三条路都盖着迷雾'), await txt('#fork-msg'));
+    ok('N2b s2 初始消息且无判定条', (await txt('#fork-msg')).includes('三条路都盖着迷雾') && (await page.locator('.deck #fork-verdict').count()) === 0, await txt('#fork-msg'));
     ok('N2c s2 记分初始还没试', (await txt('#fs-think')).includes('还没试') && (await txt('#fs-blind')).includes('还没试'), await txt('#fs-think'));
     await resetPin([0.0]);
     await clickSel('#fork-think-btn');
     await page.waitForTimeout(950);
-    ok('N2d s2 先看脑内图走 1 号路安全、记分安全 1/1', (await txt('#fork-msg')).includes('安全到达') && (await txt('#fs-think')).includes('安全 1 / 1') && (await txt('#fork-verdict')) === '判定：先看脑内图更稳', await txt('#fork-msg'));
+    ok('N2d s2 先看脑内图走 1 号路安全、记分安全 1/1', (await txt('#fork-msg')).includes('安全到达') && (await txt('#fs-think')).includes('安全 1 / 1'), await txt('#fork-msg'));
     await resetPin([0.5, 0.9, 0.9, 0.9, 0.9, 0.9]);
     await clickSel('#fork-blind-btn');
     await page.waitForTimeout(950);
@@ -483,7 +484,7 @@ function ok(name, cond, extra) {
   /* s15 做梦练习：猜能不能 8 天内练完 */
   {
     await goto(15);
-    ok('N15a s15 初始判定与消息', (await txt('#s15 .bk-verdict')).includes('p 小稳但慢') && (await txt('#bk-msg')).includes('先拖滑块估平均每轮'), await txt('#bk-msg'));
+    ok('N15a s15 初始消息且无判定/结论块', (await txt('#bk-msg')).includes('先拖滑块估平均每轮') && (await page.locator('.deck #s15 .bk-verdict, .deck #s15 .bk-take').count()) === 0, await txt('#bk-msg'));
     await clickSel('#bk-yes');
     await resetPin([0.9, 0.9, 0.9, 0.9, 0.9, 0.9]);
     await clickSel('#bk-run');
