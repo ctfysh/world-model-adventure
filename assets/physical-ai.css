@@ -6,7 +6,7 @@
 
 /* ---------- 站卡通用 ---------- */
 .dc-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.dc-head h3{margin:0;font-size:29px}
+.dc-head h3{margin:0;font-size:32px}
 
 /* ---------- s23 · 人也这么读世界 ---------- */
 #s23 .dive-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:22px;flex:1;min-height:0}
@@ -25,7 +25,7 @@
 #s23 #dive-count{flex:none;display:flex;align-items:center;font-family:var(--font-num);font-size:26px;font-weight:900;background:var(--paper-3);border:2.5px solid var(--ink);border-radius:14px;padding:0 16px}
 #s23 #dive-reset{flex:none;align-self:center}
 #s23 .dive-card{padding:14px 18px;cursor:pointer;transition:background .2s,border-color .2s}
-#s23 .dive-card p{font-size:24px;line-height:1.45;margin:0}
+#s23 .dive-card p{font-size:27px;line-height:1.5;margin:0}
 #s23 .dive-card.lit{background:var(--teal-s);border-color:var(--teal-d)}
 #s23 #dive-callout{background:var(--yellow-s);border:3px solid var(--ink);border-radius:20px;padding:14px 20px;font-size:26px;font-weight:800;line-height:1.5;box-shadow:var(--shadow)}
 /* s23 场景状态机：st1 亮幻影水面+思考泡泡；st2 亮水花+运动员滑向水花；st3 红罩+硬地+恐慌姿势 */
@@ -108,5 +108,5 @@
 #s23 .dive-card .dc-head{grid-column:1;grid-row:1;align-self:end}
 #s23 .dive-card p{grid-column:1;grid-row:2;align-self:start}
 #s23 .dive-card .dc-ico{grid-column:2;grid-row:1/3;width:96px}
-#s23 .dive-card .dc-ico svg{width:56px;height:56px}
+#s23 .dive-card .dc-ico svg{width:84px;height:84px}
 

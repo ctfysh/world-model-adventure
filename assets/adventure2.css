@@ -37,8 +37,8 @@
 #s13 .dyn-chart svg{display:block;width:100%;height:auto}
 #s13 .dyn-read{display:flex;align-items:center;gap:12px}
 #s13 .dyn-read .stat{flex:none;min-width:190px;background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;padding:7px 14px}
-#s13 .dyn-read .stat .k{font-size:24px;font-weight:900;color:var(--ink-3);display:block;line-height:1.2}
-#s13 .dyn-read .stat .v{font-family:var(--font-num);font-size:34px;font-weight:900;display:block;line-height:1.2;color:var(--orange-d)}
+#s13 .dyn-read .stat .k{font-size:24px;font-weight:900;color:var(--ink-3);display:block;line-height:1.5}
+#s13 .dyn-read .stat .v{font-family:var(--font-num);font-size:34px;font-weight:900;display:block;line-height:1.35;color:var(--orange-d)}
 #s13 .dyn-read .stat.t .v{color:var(--teal-d)}
 #s13 .dyn-read .feedback{flex:1;font-size:25px;padding:7px 13px;min-height:62px}
 #s13 .dyn-right{display:flex;flex-direction:column;gap:11px;justify-content:center}

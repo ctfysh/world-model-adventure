@@ -227,8 +227,8 @@
           <text x="70" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">第 1 帧</text>
           <text x="210" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">第 2 帧</text>
           <text x="350" y="190" text-anchor="middle" font-size="24" font-weight="800" fill="#b23e13">下一帧</text>
-          <rect x="58" y="214" width="304" height="48" rx="16" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/>
-          <text x="210" y="245" text-anchor="middle" font-size="24" font-weight="900" fill="#1d2b3a">它交出的，是一张张能看的画面</text>
+          <rect x="28" y="214" width="364" height="48" rx="16" fill="#fff0bb" stroke="#1d2b3a" stroke-width="3"/>
+          <text x="210" y="245" text-anchor="middle" font-size="22" font-weight="900" fill="#1d2b3a">它交出的，是一张张能看的画面</text>
         </svg>`
       },
       {
@@ -689,7 +689,8 @@
             if (brain[i][s] !== actual[i][s]) {
               const r = SEG_RANGE[s], y = LANE_Y[i];
               out += '<rect x="' + r[0] + '" y="' + (y - 24) + '" width="' + (r[1] - r[0]) + '" height="48" rx="12" fill="none" stroke="#d64541" stroke-width="4"/>' +
-                '<text x="' + ((r[0] + r[1]) / 2) + '" y="' + (y - 30) + '" text-anchor="middle" font-size="24" font-weight="900" fill="#d64541">脑图画错</text>';
+                '<rect x="' + (r[1] - 90) + '" y="' + (y - 16) + '" width="84" height="32" rx="10" fill="#fffaf0" stroke="#d64541" stroke-width="2.5"/>' +
+                '<text x="' + (r[1] - 48) + '" y="' + (y + 7) + '" text-anchor="middle" font-size="19" font-weight="900" fill="#b23e13">脑图画错</text>';
             }
           }
         }
@@ -823,7 +824,7 @@
             note += '脑图这段画对了，但三条路的脑图都是水坑，只能随机挑一条踩进去。';
           }
         } else {
-          cheer.style.transform = 'translate(740px, ' + (LANE_Y[i] - 46) + 'px)';
+          cheer.style.transform = 'translate(740px, ' + (LANE_Y[i] - 18) + 'px)';
           cheer.style.opacity = '1';
           note = '干鞋！' + (i + 1) + ' 号路两段都没水坑，拿到糖了。';
           note += (brain[i][0] === 0 && brain[i][1] === 0)
@@ -879,11 +880,11 @@
     if (t1svg) {
       const stepEl = $('#t1-step');
       function truePoint(i) {
-        return { x: 34 + i * (372 / 30), y: 142 + 28 * Math.sin(i * 0.36) };
+        return { x: 38 + i * (370 / 30), y: 146 + 26 * Math.sin(i * 0.36) };
       }
       function predPoint(i) {
         const t = truePoint(i);
-        return { x: t.x, y: Math.max(20, t.y - 0.95 * Math.pow(i, 1.25)) };
+        return { x: t.x, y: Math.max(48, t.y - 0.95 * Math.pow(i, 1.25)) };
       }
       function pathOf(fn, n) {
         let d = '';
@@ -897,21 +898,21 @@
         const n = +stepEl.value;
         const full = pathOf(truePoint, 30), tr = pathOf(truePoint, n), pr = pathOf(predPoint, n);
         const e = truePoint(n), p = predPoint(n);
-        let s = '<rect width="440" height="240" fill="#fff8ea"/>';
+        let s = '<rect width="440" height="250" fill="#fff8ea"/>';
         s += '<g opacity=".2">';
-        for (let gx = 34; gx <= 406; gx += 62) s += '<line x1="' + gx + '" y1="24" x2="' + gx + '" y2="202" stroke="#1d2b3a" stroke-width="1.5"/>';
-        for (let gy = 40; gy <= 200; gy += 40) s += '<line x1="24" y1="' + gy + '" x2="416" y2="' + gy + '" stroke="#1d2b3a" stroke-width="1.5"/>';
+        for (let gx = 38; gx <= 408; gx += 61) s += '<line x1="' + gx.toFixed(1) + '" y1="40" x2="' + gx.toFixed(1) + '" y2="208" stroke="#1d2b3a" stroke-width="1.5"/>';
+        for (let gy = 40; gy <= 200; gy += 40) s += '<line x1="26" y1="' + gy + '" x2="420" y2="' + gy + '" stroke="#1d2b3a" stroke-width="1.5"/>';
         s += '</g>';
-        s += '<line x1="24" y1="202" x2="420" y2="202" stroke="#1d2b3a" stroke-width="3"/><line x1="24" y1="24" x2="24" y2="202" stroke="#1d2b3a" stroke-width="3"/>';
+        s += '<line x1="26" y1="208" x2="422" y2="208" stroke="#1d2b3a" stroke-width="3"/><line x1="26" y1="36" x2="26" y2="208" stroke="#1d2b3a" stroke-width="3"/>';
         s += '<path d="' + full + '" fill="none" stroke="#1f7c91" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".22"/>';
         s += '<path d="' + tr + '" fill="none" stroke="#1f7c91" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
         s += '<path d="' + pr + '" fill="none" stroke="#d95422" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>';
         s += '<circle cx="' + e.x.toFixed(1) + '" cy="' + e.y.toFixed(1) + '" r="7" fill="#1f7c91" stroke="#fffaf0" stroke-width="3"/>';
         s += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="7" fill="#d95422" stroke="#fffaf0" stroke-width="3"/>';
-        s += '<text x="36" y="18" font-size="24" font-weight="900" fill="#145e70">真实路线</text>';
-        s += '<line x1="116" y1="12" x2="152" y2="12" stroke="#d95422" stroke-width="6" stroke-dasharray="7 5" stroke-linecap="round"/>';
-        s += '<text x="160" y="18" font-size="24" font-weight="900" fill="#b23e13">小悟想的未来</text>';
-        s += '<text x="220" y="232" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">往前推 ' + n + ' 步（越往右越远）</text>';
+        s += '<text x="26" y="22" font-size="22" font-weight="900" fill="#145e70">真实路线</text>';
+        s += '<line x1="120" y1="15" x2="154" y2="15" stroke="#d95422" stroke-width="6" stroke-dasharray="7 5" stroke-linecap="round"/>';
+        s += '<text x="162" y="22" font-size="22" font-weight="900" fill="#b23e13">小悟想的未来</text>';
+        s += '<text x="220" y="240" text-anchor="middle" font-size="22" font-weight="800" fill="#485767">往前推 ' + n + ' 步（越往右越远）</text>';
         t1svg.innerHTML = s;
         setText('#t1-val', n + ' 步');
         const m = $('#t1-msg');
@@ -947,14 +948,14 @@
         const dream = kind === 'dream';
         const ay = top + 26;
         let s = '';
-        s += '<text x="12" y="' + (top + 18) + '" font-size="24" font-weight="900" fill="' + (dream ? '#6c59ae' : '#145e70') + '">' +
+        s += '<text x="12" y="' + (top + 20) + '" font-size="23" font-weight="900" fill="' + (dream ? '#6c59ae' : '#145e70') + '">' +
              (dream ? '梦里（训练场）' : '真实游戏（考试）') + '</text>';
         const sc = dream ? st.dreamScore : st.realScore;
         if (sc == null) {
-          s += '<text x="430" y="' + (top + 20) + '" text-anchor="end" font-size="24" font-weight="900" fill="#9a917f">? / 20</text>';
+          s += '<text x="430" y="' + (top + 22) + '" text-anchor="end" font-size="24" font-weight="900" fill="#9a917f">? / 20</text>';
         } else {
           const scFill = sc >= 15 ? '#1f5533' : (sc <= 5 ? '#b23e13' : '#1d2b3a');
-          s += '<text x="430" y="' + (top + 21) + '" text-anchor="end" font-size="28" font-weight="900" fill="' + scFill + '">' + sc +
+          s += '<text x="430" y="' + (top + 23) + '" text-anchor="end" font-size="28" font-weight="900" fill="' + scFill + '">' + sc +
                '<tspan font-size="24" font-weight="800" fill="#485767"> / 20</tspan></text>';
         }
         s += '<rect x="10" y="' + ay + '" width="420" height="62" rx="11" fill="' + (dream ? '#fffdf7' : '#f3fbfa') + '" stroke="#1d2b3a" stroke-width="3"/>';
@@ -984,7 +985,7 @@
             s += '<text x="290" y="' + (ay + 46) + '" text-anchor="middle" font-size="24" font-weight="900" fill="#1f5533">学会躲了</text>';
           }
         }
-        s += dots(top + 100, dream ? st.dreamDots : st.realDots, st.started);
+        s += dots(top + 112, dream ? st.dreamDots : st.realDots, st.started);
         return s;
       }
 
@@ -1003,8 +1004,11 @@
       };
       function drawT2(state) {
         const st = VIEW[state];
-        svg.innerHTML = row(0, 'dream', st, state) + row(112, 'real', st, state) +
-          '<text x="220" y="233" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">' + st.caption + '</text>';
+        const cap = state === 'base'
+          ? '<text x="220" y="250" text-anchor="middle" font-size="18" font-weight="800" fill="#485767">20 回合，每回合右边飞来 1 个火球，</text>' +
+            '<text x="220" y="276" text-anchor="middle" font-size="18" font-weight="800" fill="#485767">躲开 1 回合得 1 分</text>'
+          : '<text x="220" y="262" text-anchor="middle" font-size="21" font-weight="800" fill="#485767">' + st.caption + '</text>';
+        svg.innerHTML = row(12, 'dream', st, state) + row(124, 'real', st, state) + cap;
         setFeedback(msg, MSG[state][0], MSG[state][1]);
       }
       on($('#t2-train'), 'click', function () { drawT2('cheat'); });
@@ -1033,10 +1037,10 @@
       }
 
       function card(i, type) {
-        const x = 10 + i * 107, ax = x + 6, ay = 14;
-        let s = '<rect x="' + x + '" y="8" width="99" height="140" rx="13" fill="#fffdf7" stroke="#1d2b3a" stroke-width="3"/>';
-        s += '<rect x="' + ax + '" y="' + ay + '" width="87" height="86" rx="9" fill="' + (type === 'W' ? '#efe7fb' : '#fff8ea') + '" stroke="#1d2b3a" stroke-width="2.2"/>';
-        s += '<line x1="' + (ax + 4) + '" y1="' + (ay + 72) + '" x2="' + (ax + 83) + '" y2="' + (ay + 72) + '" stroke="#1d2b3a" stroke-width="1.8" opacity=".2"/>';
+        const x = 6 + i * 107, ax = x + 6, ay = 14;
+        let s = '<rect x="' + x + '" y="8" width="99" height="150" rx="13" fill="#fffdf7" stroke="#1d2b3a" stroke-width="3"/>';
+        s += '<rect x="' + ax + '" y="' + ay + '" width="87" height="96" rx="9" fill="' + (type === 'W' ? '#efe7fb' : '#fff8ea') + '" stroke="#1d2b3a" stroke-width="2.2"/>';
+        s += '<line x1="' + (ax + 4) + '" y1="' + (ay + 82) + '" x2="' + (ax + 83) + '" y2="' + (ay + 82) + '" stroke="#1d2b3a" stroke-width="1.8" opacity=".2"/>';
         if (type === 'W') {
           s += '<g transform="rotate(112 ' + (ax + 26) + ' ' + (ay + 46) + ')"><use href="#bot" x="' + (ax + 11) + '" y="' + (ay + 29) + '" width="31" height="34"/></g>';
           s += '<path d="M' + (ax + 52) + ' ' + (ay + 40) + ' l7 -11 l7 12 l7 -10" fill="none" stroke="#6c59ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -1051,7 +1055,7 @@
             s += fireball(ax + 58, ay + 44, 5.6) + burst(ax + 47, ay + 42, 8);
           }
         }
-        s += '<text x="' + (x + 49.5) + '" y="130" text-anchor="middle" font-size="24" font-weight="900" fill="' + COLORS[type] + '">' + NAMES[type] + '</text>';
+        s += '<text x="' + (x + 49.5) + '" y="141" text-anchor="middle" font-size="' + (type === 'W' ? 19 : 21) + '" font-weight="900" fill="' + COLORS[type] + '">' + NAMES[type] + '</text>';
         return s;
       }
 
@@ -1063,7 +1067,7 @@
         const nW = arr.filter(function (t) { return t === 'W'; }).length;
         const kinds = new Set(arr).size;
         let s = arr.map(function (t, i) { return card(i, t); }).join('');
-        s += '<text x="220" y="176" text-anchor="middle" font-size="24" font-weight="800" fill="#485767">4 次抽签：' +
+        s += '<text x="220" y="188" text-anchor="middle" font-size="19" font-weight="800" fill="#485767">4 次抽签：' +
           '<tspan fill="' + COLORS.P + '">漏洞得逞 ' + nP + '</tspan> · ' +
           '<tspan fill="' + COLORS.F + '">火球照来 ' + nF + '</tspan> · ' +
           '<tspan fill="' + COLORS.W + '">梦不成世界 ' + nW + '</tspan></text>';
@@ -1071,8 +1075,9 @@
         if (nW > 0) { verdict = '4 次里 ' + nW + ' 次梦不成世界，越抽越离谱'; vc = COLORS.W; }
         else if (nP === 4) { verdict = '4 次全一样：同一个未来抽了 4 遍'; vc = COLORS.P; }
         else { verdict = '4 次抽到 ' + kinds + ' 种未来：有变化，都讲得通'; vc = '#1f5533'; }
-        s += '<text x="220" y="205" text-anchor="middle" font-size="24" font-weight="900" fill="' + vc + '">' + verdict + '</text>';
-        s += '<text x="220" y="231" text-anchor="middle" font-size="24" font-weight="700" fill="#8a7f6c">温度低：只抽最可能的答案 · 温度高：连离谱的答案也抽</text>';
+        s += '<text x="220" y="218" text-anchor="middle" font-size="22" font-weight="900" fill="' + vc + '">' + verdict + '</text>';
+        s += '<text x="220" y="246" text-anchor="middle" font-size="19" font-weight="700" fill="#8a7f6c">温度低：只抽最可能的答案</text>';
+        s += '<text x="220" y="270" text-anchor="middle" font-size="19" font-weight="700" fill="#8a7f6c">温度高：连离谱的答案也抽</text>';
         svg.innerHTML = s;
         setText('#t3-val', v + '°');
         if (v < 35) setFeedback(msg, 'warn', '温度太低：4 次全抽到同一个未来，漏洞每次都灵。');
@@ -1138,19 +1143,19 @@
       let s = '<rect width="820" height="380" fill="#fffdf8"/>';
       // 网格与坐标轴
       s += '<g stroke="#1d2b3a" stroke-width="1.5" opacity=".16">';
-      [-1, 0, 1].forEach(function (v) { s += '<line x1="60" y1="' + Y(v) + '" x2="790" y2="' + Y(v) + '"/>'; });
-      for (let i = 0; i <= 60; i += 10) s += '<line x1="' + X(i).toFixed(1) + '" y1="42" x2="' + X(i).toFixed(1) + '" y2="330"/>';
+      [-1, 0, 1].forEach(function (v) { s += '<line x1="56" y1="' + Y(v) + '" x2="796" y2="' + Y(v) + '"/>'; });
+      for (let i = 0; i <= 60; i += 10) s += '<line x1="' + X(i).toFixed(1) + '" y1="56" x2="' + X(i).toFixed(1) + '" y2="312"/>';
       s += '</g>';
       s += '<line x1="56" y1="190" x2="794" y2="190" stroke="#1d2b3a" stroke-width="2.5" opacity=".45"/>';
-      s += '<line x1="56" y1="38" x2="56" y2="332" stroke="#1d2b3a" stroke-width="3"/>';
-      s += '<line x1="56" y1="332" x2="796" y2="332" stroke="#1d2b3a" stroke-width="3"/>';
+      s += '<line x1="56" y1="54" x2="56" y2="314" stroke="#1d2b3a" stroke-width="3"/>';
+      s += '<line x1="56" y1="312" x2="796" y2="312" stroke="#1d2b3a" stroke-width="3"/>';
       [-1, 0, 1].forEach(function (v) {
-        s += '<text x="46" y="' + (Y(v) + 6) + '" text-anchor="end" font-size="24" font-weight="800" fill="#7e8a97">' + (v > 0 ? '+1' : v) + '</text>';
+        s += '<text x="46" y="' + (Y(v) + 6) + '" text-anchor="end" font-size="22" font-weight="800" fill="#7e8a97">' + (v > 0 ? '+1' : v) + '</text>';
       });
       for (let i = 0; i <= 60; i += 10) {
-        s += '<text x="' + X(i).toFixed(1) + '" y="354" text-anchor="middle" font-size="24" font-weight="800" fill="#7e8a97">' + i + '</text>';
+        s += '<text x="' + X(i).toFixed(1) + '" y="338" text-anchor="middle" font-size="22" font-weight="800" fill="#7e8a97">' + i + '</text>';
       }
-      s += '<text x="780" y="372" text-anchor="end" font-size="24" font-weight="800" fill="#7e8a97">波浪上的点序号</text>';
+      s += '<text x="794" y="368" text-anchor="end" font-size="20" font-weight="800" fill="#7e8a97">波浪上的点序号</text>';
       // 波浪本身（淡线）：细采样正弦曲线，比逐点折线光滑，所有整数点都落在这条线上
       let wd = '';
       for (let t = 0; t <= TMAX; t += 0.25) {
@@ -1177,15 +1182,15 @@
       s += '<text x="' + (X(T0 - 2) + 11).toFixed(1) + '" y="' + (Y(WAVE[T0 - 2]) + 17).toFixed(1) + '" font-size="24" font-weight="800" fill="#5a6672">x' + sub('t−2') + '</text>';
       s += '<text x="' + (X(T0 - 1) + 11).toFixed(1) + '" y="' + (Y(WAVE[T0 - 1]) + 17).toFixed(1) + '" font-size="24" font-weight="800" fill="#5a6672">x' + sub('t−1') + '</text>';
       s += '<text x="' + (X(T0) + 13).toFixed(1) + '" y="' + (Y(WAVE[T0]) + 24).toFixed(1) + '" font-size="24" font-weight="800" fill="#145e70">猜这个</text>';
-      // 图例
-      s += '<line x1="76" y1="20" x2="106" y2="20" stroke="#a8bcc9" stroke-width="4" opacity=".8"/><text x="114" y="26" font-size="24" font-weight="800" fill="#5a6672">波浪本身</text>';
-      s += '<circle cx="210" cy="20" r="6" fill="#1f7c91" stroke="#1d2b3a" stroke-width="2.5"/><text x="224" y="26" font-size="24" font-weight="900" fill="#145e70">真实答案</text>';
-      s += '<line x1="316" y1="20" x2="350" y2="20" stroke="#d95422" stroke-width="6" stroke-linecap="round"/><text x="360" y="26" font-size="24" font-weight="900" fill="#b23e13">小悟的猜测</text>';
+      // 图例（放左上，与右侧公式留出空隙）
+      s += '<line x1="64" y1="22" x2="94" y2="22" stroke="#a8bcc9" stroke-width="4" opacity=".8"/><text x="102" y="28" font-size="21" font-weight="800" fill="#5a6672">波浪本身</text>';
+      s += '<circle cx="190" cy="22" r="5.5" fill="#1f7c91" stroke="#1d2b3a" stroke-width="2.5"/><text x="202" y="28" font-size="21" font-weight="900" fill="#145e70">真实答案</text>';
+      s += '<line x1="300" y1="22" x2="330" y2="22" stroke="#d95422" stroke-width="6" stroke-linecap="round"/><text x="338" y="28" font-size="21" font-weight="900" fill="#b23e13">小悟的猜测</text>';
       // 实时公式与小注
       const sep = w2 < 0 ? '−' : '+';
       const mag = Math.abs(w2) < 0.005 ? '0.00' : Math.abs(w2).toFixed(2);
-      s += '<text x="792" y="26" text-anchor="end" font-family="Georgia, \'Times New Roman\', Times, serif" font-size="24" font-weight="900" fill="#1d2b3a">x&#770;' + sub('t') + '<tspan dy="-4"> = ' + fmtW(w1) + '·x</tspan>' + sub('t−1') + '<tspan dy="-4"> ' + sep + ' ' + mag + '·x</tspan>' + sub('t−2') + '</text>';
-      s += '<text x="792" y="46" text-anchor="end" font-size="24" font-weight="800" fill="#7e8a97">x' + sub('t−1') + '<tspan dy="-4"> = 前一个点 · x</tspan>' + sub('t−2') + '<tspan dy="-4"> = 前两个点 · 鼠标放到蓝点上看数字</tspan></text>';
+      s += '<text x="794" y="28" text-anchor="end" font-family="Georgia, \'Times New Roman\', Times, serif" font-size="22" font-weight="900" fill="#1d2b3a">x&#770;' + sub('t') + '<tspan dy="-4"> = ' + fmtW(w1) + '·x</tspan>' + sub('t−1') + '<tspan dy="-4"> ' + sep + ' ' + mag + '·x</tspan>' + sub('t−2') + '</text>';
+      s += '<text x="64" y="368" font-size="20" font-weight="800" fill="#7e8a97">x' + sub('t−1') + '<tspan dy="-4"> = 前一个点 · x</tspan>' + sub('t−2') + '<tspan dy="-4"> = 前两个点 · 鼠标放到蓝点上看数字</tspan></text>';
       svg.innerHTML = s;
 
       setText('#learn-epoch', String(epoch));
@@ -1214,7 +1219,7 @@
     function showTip(t) {
       hideTip();
       const px = 66 + t * (704 / TMAX), py = 190 - WAVE[t] * (132 / 1.75);
-      const W = 284, H = 58;
+      const W = 320, H = 64;
       let tx = px + 14;
       if (tx + W > 794) tx = px - 14 - W;
       let ty = py - H - 12;
@@ -1222,12 +1227,12 @@
       let g = '<g class="learn-tip" pointer-events="none">';
       g += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="7" fill="none" stroke="#1d2b3a" stroke-width="2.5"/>';
       g += '<rect x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" width="' + W + '" height="' + H + '" rx="10" fill="#fffdf8" stroke="#1d2b3a" stroke-width="2" opacity=".97"/>';
-      g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 23).toFixed(1) + '" font-size="24" font-weight="900" fill="#1d2b3a">第 ' + t + ' 号点 · 真实答案 = ' + f2(WAVE[t]) + '</text>';
+      g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 24).toFixed(1) + '" font-size="23" font-weight="900" fill="#1d2b3a">第 ' + t + ' 号点 · 真实答案 = ' + f2(WAVE[t]) + '</text>';
       if (t >= 2) {
         const d = DATA[t - 2];
-        g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 45).toFixed(1) + '" font-size="24" font-weight="800" fill="#5a6672">x' + sub('t−1') + '<tspan dy="-4"> = ' + f2(d.x1) + ' · x</tspan>' + sub('t−2') + '<tspan dy="-4"> = ' + f2(d.x2) + '</tspan></text>';
+        g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 48).toFixed(1) + '" font-size="22" font-weight="800" fill="#5a6672">x' + sub('t−1') + '<tspan dy="-4"> = ' + f2(d.x1) + ' · x</tspan>' + sub('t−2') + '<tspan dy="-4"> = ' + f2(d.x2) + '</tspan></text>';
       } else {
-        g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 45).toFixed(1) + '" font-size="24" font-weight="800" fill="#5a6672">这是起点，前面凑不出两个点，小悟猜不了</text>';
+        g += '<text x="' + (tx + 12).toFixed(1) + '" y="' + (ty + 48).toFixed(1) + '" font-size="22" font-weight="800" fill="#5a6672">这是起点，前面凑不出两个点，小悟猜不了</text>';
       }
       g += '</g>';
       svg.insertAdjacentHTML('beforeend', g);
